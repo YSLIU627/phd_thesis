@@ -1,0 +1,17 @@
+\chapter{Paper I: Maximize to Explore}
+\label{chap:paper1}
+
+\section*{Chapter Overview}
+
+This chapter presents the work published as \citet{liu2023mex}: \emph{Maximize to Explore: One Objective Function Fusing Estimation, Planning, and Exploration} (NeurIPS 2023). The central contribution is the MEX (Maximize to Explore) framework, which addresses the sample-efficiency problem in online reinforcement learning with general function approximation by fusing estimation, planning, and exploration into a single unconstrained maximization objective -- without requiring data-dependent confidence sets or posterior sampling. Under the Generalized Eluder Coefficient (GEC) complexity measure, MEX provably achieves a sublinear regret of $\tilde{\mathcal{O}}(\mathrm{Poly}(H) \cdot d_{\mathrm{GEC}}^{1/2} \cdot K^{1/2})$, recovering existing bounds for all known tractable MDP classes in a unified manner. The framework extends naturally to two-player zero-sum Markov games (MEX-MG), for which a corresponding two-player GEC measure is introduced and comparable sample-efficiency guarantees are established. The offline counterpart, MAC (Maximin to Conserve), applies the same objective-centric design principle to the offline RL setting and achieves a $\tilde{\mathcal{O}}(n^{-1/2})$ suboptimality rate under partial coverage -- the best known convergence rate for unconstrained offline RL with general function approximation. Deep RL implementations built on top of TD3 and MBPO in the online setting, and IQL in the offline setting, are evaluated on MuJoCo environments with sparse rewards, where they consistently outperform strong baselines with low computational overhead. This chapter lays the methodological foundation for the remainder of the dissertation: the principle of encoding exploration and conservatism directly into objective structure, rather than delegating them to external mechanisms, is carried forward into all subsequent chapters.
+
+\input{../1.mex and mac/tex/introduction.tex}
+\input{../1.mex and mac/tex/preliminaries.tex}
+\input{../1.mex and mac/tex/algorithm.tex}
+\input{../1.mex and mac/tex/theory.tex}
+\input{../1.mex and mac/tex/examples.tex}
+\input{../1.mex and mac/tex/mg.tex}
+\input{../1.mex and mac/tex/offline.tex}
+\input{../1.mex and mac/tex/exp.tex}
+\input{../1.mex and mac/tex/offline_exp.tex}
+\input{../1.mex and mac/tex/conclusion.tex}

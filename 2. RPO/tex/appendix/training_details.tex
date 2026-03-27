@@ -1,0 +1,203 @@
+\section{Additional Details on Experiments}
+\subsection{Training Details}
+\label{app:training_details}
+We train the gemma series models with 8 NVIDIA A6000 GPUs and the beta series models with 8 NVIDIA A100 GPUs, where they are all GPT-like models with around 7 billion parameters.  It takes around three hours to train a beta series model and five hours to train a gemma one. 
+Our codebase is adapted from the Alignment Handbook \citep{alignment_handbook2023}. By comparing the validation loss on the test split (not used for later evaluation), we select the hyperparameter $\eta$ of both RPO (beta) and RPO (gemma) to be $0.005$. We list the remaining training configurations in Table \ref{tab:hype}, which are recommended by the Alignment Handbook. 
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c |cc}
+    \toprule 
+        Configuration & Beta Series & Gemma Series\\
+        \midrule
+        learning rate & 5.0e-7 & 5.0e-7\\
+        learning scheduler type& cosine &cosine \\
+        warmup ratio & 1.0 &1.0\\
+        batch size &128 &128\\
+        gradient accumulation & 2 & 16\\
+        batch size per device & 8 & 1 \\
+        training epoch & 1 &2
+        \\
+        $\beta$ & 0.01 &0.05\\
+        optimizer & adamw torch & adamw torch \\
+        seed& 42 &42 \\
+        precision & bfloat16 & bfloat16
+        \\
+         \bottomrule
+    \end{tabular}
+    \vspace{1mm}
+    \caption{Training configurations for beta series and gemma series models in this paper.} 
+    \label{tab:hype}
+\end{table}
+
+\subsection{Evaluation Details}
+\label{app:eval}
+
+
+\paragraph{GPT-4 evaluation on the test split.} We use the following prompts to guide GPT-4 (0613) to annotate the preferences among win, lose, and tie (we denote them by A, B, and C, respectively). 
+\begin{tcolorbox}[ colback=pink!10, boxrule=0.15mm]
+    \textbf{Prompts:} Please act as an impartial judge and evaluate the quality of the responses provided by two AI assistants to the user question displayed below. You should choose the assistant that follows the user's instructions and answers the user's question better. Your evaluation should consider factors such as the helpfulness, relevance, accuracy, depth, creativity, and level of detail of their responses. Begin your evaluation by comparing the two responses and provide a short explanation. Avoid any position biases and ensure that the order in which the responses were presented does not influence your decision. Do not allow the length of the responses to influence your evaluation. Do not favor certain names of the assistants. Be as objective as possible. After providing your explanation, output your final verdict by strictly following this format: [[A]] if assistant A is better, [[B]] if assistant B is better, and [[C]] for a tie.
+[Instruction]
+{instruction}
+[The Start of Assistant A's Answer]
+\{\textit{answer A}\}
+[The End of Assistant A's Answer]
+[The Start of Assistant B's Answer]
+\{\textit{answer B}\}
+[The End of Assistant B's Answer]
+\end{tcolorbox}
+Here, we replace \{\textit{answer A}\} and \{\textit{answer B}\} with the answers of two models. Since GPT annotation has shown to prefer the answer in the first position \citep{wang2023large}, we randomly exchange the positions between two answers during the evaluation to ensure a fair comparison. 
+
+\paragraph{Benchmark evaluation.} We use the default configuration for the evaluations on MT-Bench\footnote{\url{https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge}}  and AlpacaEval 2.0\footnote{\url{https://github.com/tatsu-lab/alpaca_eval/tree/main}}. By default, the annotator of MT-Bench is the \textit{latest version} of GPT-4. The default annotator and the competitor model are both GPT-4 (Preview 11/06).   
+We only need to manually import the proper chat template that formats the training dataset, which are shown as follows. 
+\begin{tcolorbox}[colback=pink!10, boxrule=0.15mm]\textbf{Chat Template for Beta Series:}
+\textless\textbar system\textbar\textgreater\textless/s\textgreater\textless\textbar user\textbar\textgreater\\
+\{\textit{instruction}\}\textless/s\textgreater\\
+\textless\textbar assistant\textbar\textgreater\\
+\end{tcolorbox}
+\begin{tcolorbox}[colback=pink!10, boxrule=0.15mm]\textbf{Chat Template for Gemma Series:}
+\textless bos\textgreater \textless\textbar im\_start\textbar\textgreater user\\
+\{\textit{instruction}\}\textless\textbar im\_end\textbar\textgreater\\
+\textless\textbar im\_start\textbar\textgreater assistant\\
+\end{tcolorbox}
+
+\subsection{Additional Results on Experiments}\label{app:more_results}
+In this section, we provide the additional results to show the performance gain for RPO (beta) in MT-Bench and RPO (gemma) in AlpacaEval 2.0.  We report the pairwise win rates in Tables \ref{tab:mt_pair_beta}, \ref{tab:alpaca_pair_gemma}, and \ref{tab:alpaca_pair_gemma2} to analyze their performance gaps, where all the annotation configurations are the same in Table \ref{tab:benchmark}. Results show that RPO still exceeds DPO in the metric of the pairwise win rates on the benchmarks for both beta series and gemma series. 
+\label{app:exp}
+
+\begin{table}[H]
+    \centering
+   % \resizebox{\textwidth}{!}
+    {%
+    \begin{tabular}{c | c | c |c  }
+    \toprule
+       win rate (\%) & RPO (beta) & Ref.  (beta) & DPO (beta)  \\
+        \midrule
+         RPO (beta) & 50.00 & \textcolor{blue}{\textbf{83.75}}  &  \textcolor{blue}{\textbf{57.81}} \\
+        Ref. (beta)& 16.25 & 50.00 & 21.25 \\
+        DPO (beta)& 78.75 & 42.19 & 50.00 \\
+    \bottomrule
+    \end{tabular}%  
+    }
+    \vspace{1mm}
+\caption{ Pairwise win rates (left vs. right) for beta series models on MT-Benchmark.}
+   \label{tab:mt_pair_beta}
+\end{table}
+\begin{table}[H]
+    \centering
+   % \resizebox{\textwidth}{!}
+    {%
+    \begin{tabular}{c | c | c |c  }
+    \toprule
+        win rate (\%) & RPO (beta) & Ref. (beta) & DPO (beta)  \\
+        \midrule
+         RPO(beta) & 50.00 & \textcolor{blue}{\textbf{80.13}}  & \textcolor{blue}{\textbf{52.02}} \\
+         Ref.(beta)& 19.87 & 50.00 & 20.61 \\
+        DPO (beta)& 47.98 & 79.39 & 50.00\\
+    \bottomrule
+    \end{tabular}%  
+    }
+    \vspace{1mm}
+\caption{ Pairwise win rates (left vs. right)  for gemma series models on AlpacaEval 2.0.}
+   \label{tab:alpaca_pair_gemma}
+\end{table}
+\begin{table}[H]
+    \centering
+   % \resizebox{\textwidth}{!}
+    {%
+    \begin{tabular}{c | c | c |c  }
+    \toprule
+        win rate (\%) & RPO (beta) & Ref. (beta) & DPO (beta)  \\
+        \midrule
+         RPO (beta) & 50.00 & \textcolor{blue}{\textbf{64.93}}  &  \textcolor{blue}{\textbf{51.33}} \\
+        Ref. (beta)& 35.07 & 50.00 & 36.44 \\
+        DPO (beta)& 48.67 & 64.56 & 50.00 \\
+    \bottomrule
+    \end{tabular}%  
+    }
+    \vspace{1mm}
+\caption{ Pairwise Length-Control (LC) win rates (left vs. right) for gemma series models on AlpacaEval 2.0.}
+   \label{tab:alpaca_pair_gemma2}
+\end{table}
+
+
+\section{Experiments on  Math, Reasoning, and Coding Tasks}\label{subsec: further experiments}
+
+\subsection{Experimental Details} To provide a more comprehensive analysis of the trained LLM, we introduce more benchmarks on the math, reasoning, and coding tasks for evaluations. 
+Specifically, we choose the Grade School Math 8K (GSM8K), AI2 Reasoning Challenge (ARC), and Mostly Basic Python Programming (MBPP) to measure math, reasoning, and coding abilities, respectively. 
+In this section, we focus on the gemma series for the experiments.
+We do not use chain-of-thought or few shots in all the benchmarks. 
+We compare the greedy decoding result (pass $@1$) on the MBPP  benchmark.
+
+Here we use the  OpenRLHF codebase \citep{hu2024openrlhf} to implement a new variant of RPO, where the SFT loss regularizer is averaged by the number of tokens of the chosen labels, that is, $(\log \pi_\theta(a_{\text{cho}}|x))/|a_{\text{cho}}|$. Such a variant balances the weight of the averaged SFT loss regularizer between the shorter chosen response and the longer one. %We denote by RPO (new) and DPO (new) the newly trained models with the averaged SFT loss regularizer and the DPO baseline, respectively. 
+We set the coefficient for the SFT loss regularizer as $0.2$. 
+We use 8 NVIDIA A100 GPUs for the training and evaluation. 
+The remaining hyperparameters are in Table~\ref{tab:hype2}.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c |c}
+    \toprule 
+        Configuration & Gemma Series\\
+        \midrule
+        learning rate & 5.0e-7 \\
+        learning scheduler type& {cosine with a minimum learning rate} \\
+        batch size &128\\
+        gradient accumulation & 8\\
+        batch size per device & 2 \\
+        training epoch  &2
+        \\
+        $\beta$ & 0.5\\
+        optimizer & adamw torch  \\
+        seed& 42 \\
+        precision & bfloat16 
+        \\
+         \bottomrule
+    \end{tabular}
+    \vspace{1mm}
+    \caption{Training configurations for DPO and RPO for the experiments in Appendix \ref{subsec: further experiments}.} 
+    \label{tab:hype2}
+\end{table}
+
+\subsection{Experimental Results}
+Table \ref{tab:benchmark2} demonstrates that our proposed method still outperforms or performs equally to the vanilla DPO on these benchmarks of math, reasoning, and coding, which verifies the effectiveness of our proposed method.
+
+
+\begin{table}[h]
+    \centering
+
+    {
+    \begin{tabular}{    ccc ccc}
+    \toprule
+    \multirow{2}{*}{Model Name} &GSM8K  & \multicolumn{2}{c}{ARC}  & \multicolumn{2}{c}{MBPP (Pass $@1$)} \\
+    \cline{3-4}\cline{5-6}
+        & (\%) & Easy (\%) & Challenge (\%)&
+         Normal (\%) & Plus (\%)\\
+        \midrule
+        RPO & \textcolor{blue}{\textbf{49.9}} & 
+\textcolor{blue}{\textbf{79.1}} &
+{49.8} &
+%47.3 & 40.2&
+54.2 &\textcolor{blue}{\textbf{46.3}}\\
+        DPO & 45.3 &
+ 75.7 &
+\textcolor{blue}{\textbf{50.0}} & %46.3 & 39.0 &
+54.2 & 43.9 \\
+  Ref.   & 45.4 & 
+75.0 & 45.8 
+%&
+%38.4 & 29.9 
+& 50.3 & 44.2  \\
+         \texttt{zephyr-gemma-7b}& 47.3 
+&77.6 &
+48.6 
+%&48.2 & 39.0 
+&
+\textcolor{blue}{\textbf{54.5}} &44.7\\
+    \bottomrule
+    \end{tabular}%
+    }
+    \vspace{1mm}
+    \caption{The results on GSM8K, ARC, and MBPP. Here, \texttt{zephyr-gemma-7b} is the officially released models trained by DPO and Ref. denotes the reference model \texttt{zephyr-7b-gemma-sft} used for our training. 
+    RPO and DPO are trained with the  OpenRLHF codebase \citep{hu2024openrlhf} and we average the SFT loss regularizer in RPO by the number of tokens of the chosen response. We do not use chain-of-thought or few shots in all the benchmarks. 
+    We compare the greedy decoding result (pass $@1$) for MBPP.}
+    \label{tab:benchmark2}
+\end{table}

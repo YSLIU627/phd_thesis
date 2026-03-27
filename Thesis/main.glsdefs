@@ -1,0 +1,28 @@
+\glsdefs@newdocentry{Maths}%
+{%
+name={Mathematics},%
+sort={Mathematics},%
+type={main},%
+first={Mathematics},%
+firstplural={Mathematicss},%
+text={Mathematics},%
+plural={Mathematicss},%
+description={What mathematicians do},%
+descriptionplural={What mathematicians do},%
+symbol={\relax },%
+symbolplural={\relax },%
+user1={},%
+user2={},%
+user3={},%
+user4={},%
+user5={},%
+user6={},%
+long={},%
+longplural={},%
+short={},%
+shortplural={},%
+counter={page},%
+parent={},%
+%
+}%
+

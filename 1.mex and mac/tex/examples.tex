@@ -1,0 +1,94 @@
+\subsection{Examples of MEX Framework and Theory}\label{sec: examples mdp}
+
+In this section, we specify Algorithm \ref{alg: implicit optimism mdp} and theorem~\ref{thm:reg} to model-based and model-free hypothesis classes for various examples of MDPs of low GEC (Assumption \ref{ass: gec}), including MDPs with low witness rank \citep{sun2019model}, MDPs with low Bellman eluder dimension \citep{jin2021bellman}, and MDPs of bilinear class \citep{du2021bilinear}.
+Meanwhile, we show that Condition \ref{ass: supervised learning} (generalization) holds for both model-free and model-based settings.
+It is worth highlighting that for both model-free and model-based hypotheses, we provide generalization guarantees in a neat and unified manner, independent of specific MDP examples.
+
+
+\subsubsection{Model-free online RL in Markov Decision Processes}\label{subsec: model free MDP}
+
+In this subsection, we specify Algorithm \ref{alg: implicit optimism mdp} for model-free hypothesis (Example \ref{exp: model free}).
+For a model-free hypothesis class, we choose the discrepancy function $\ell$ as, given $\mathcal{D}_h = (x_h,a_h,r_h,x_{h+1})$, 
+\begin{align}\label{eq: example model free ell}
+    \ell_{f'}(f;\mathcal{D}_h) = \left(\mathbb{E}_{x_{h+1}\sim\mathbb{P}_h(\cdot|x_h,a_h)}[l_{f'}((f_h,f_{h+1});\mathcal{D}_h)]\right)^2.
+\end{align}
+where the function $l:\mathcal{H}\times\mathcal{H}_h\times\mathcal{H}_{h+1}\times(\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S})\mapsto\mathbb{R}$ satisfies Condition \ref{ass: l function}.
+We specify the choice of $l$ in concrete examples of MDPs later.
+
+In the following, we check and specify Assumption \ref{ass: gec} and Condition \ref{ass: supervised learning} for model-free hypothesis classes.
+
+\begin{prop}[Generalization: model-free RL]\label{prop: supervised learning model free rl}
+    We assume that $\mathcal{H}$ is finite, i.e., $|\mathcal{H}|<+\infty$. Then under Assumption \ref{ass: l function}, with probability at least $1-\delta$, for any $k\in[K]$ and $f\in\mathcal{H}$, it holds that 
+    \begin{align*}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) \lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^s)}[ \ell_{f^s}(f;\xi_h)] +  HB_l^2\log(HK/\delta) + B_l^2\log(|\mathcal{H}|),
+    \end{align*}
+    where $L$ and $\ell$ are defined in \eqref{eq: implicit optimism mdp free based L} and \eqref{eq: example model free ell} respectively. Here $B_l$ is specified in Assumption \ref{ass: l function}.
+\end{prop}
+
+\begin{proof}[Proof of Proposition \ref{prop: supervised learning model free rl}]
+    See Appendix \ref{subsec: proof prop supervised learning model free rl} for detailed proof.
+\end{proof}
+
+Proposition \ref{prop: supervised learning model free rl} specifies Condition \ref{ass: supervised learning}.
+For Assumption~\ref{ass: gec}, we need structural assumptions on the MDP.
+Given an MDP with GEC $d_{\mathrm{GEC}}$, we have the following corollary of Theorem \ref{thm:reg}.
+
+\begin{corollary}[Online regret of \texttt{MEX}: model-free hypothesis]\label{cor: regret model free mdp}
+    Given an MDP with generalized eluder coefficient $d_{\mathrm{GEC}}(\cdot)$ and a finite model-free hypothesis class $\mathcal{H}$ with $f^{\ast}\in\mathcal{H}$, under Assumption~\ref{ass: l function}, setting 
+    \begin{align}
+        \eta = \sqrt{\frac{d_{\mathrm{GEC}}(1/\sqrt{HK})}{ (H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot B_l^2\cdot K}},
+    \end{align}
+    then the regret of Algorithm \ref{alg: implicit optimism mdp} after $K$ episodes is upper bounded by
+    \begin{align}
+        \mathrm{Regret}(T)&\lesssim  B_l\cdot \sqrt{d_{\mathrm{GEC}}(1/\sqrt{HK})\cdot (H\log(HK/\delta)+\log(|\mathcal{H}|))\cdot K},\label{eq: regret model free 1}
+    \end{align}
+    with probability at least $1-\delta$. Here $B_l$ is specified in Assumption \ref{ass: l function}.
+\end{corollary}
+
+Corollary \ref{cor: regret model free mdp} can be directly specified to MDPs with low GEC, including MDPs with low Bellman eluder dimension \citep{jin2021bellman} and MDPs of bilinear class \citep{du2021bilinear}. 
+We refer the readers to Appendix~\ref{subsec: example model free mdp} for a detailed discussion of these two examples.
+
+
+
+\subsubsection{Model-based online RL in Markov Decision Processes}\label{subsec: model based MDP}
+
+In this part, we specify Algorithm \ref{alg: implicit optimism mdp} to model-based hypothesis (Example \ref{exp: model based}).
+For a model-based hypothesis class, we choose the discrepancy function $\ell$ as the \emph{Hellinger distance}.
+Given $\mathcal{D}_h = (x_h,a_h,r_h,x_{h+1})$, we let
+\begin{align}\label{eq: example model based ell}
+    \ell_{f'}(f;\mathcal{D}_h) = D_{\mathrm{H}}^2(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h)),
+\end{align}
+where $D_{\mathrm{H}}(\cdot\|\cdot)$ denotes the Hellinger distance.
+According to \eqref{eq: example model based ell}, the discrepancy function $\ell$ does not depend on the input $f'\in\mathcal{H}$.
+In the following, we specify Assumption \ref{ass: gec} and Condition \ref{ass: supervised learning}.
+
+\begin{prop}[Generalization: model-based RL]\label{prop: supervised learning model based rl}
+    We assume that $\mathcal{H}$ is finite, i.e., $|\mathcal{H}|<+\infty$. Then with probability at least $1-\delta$, for any $k\in[K]$, $f\in\mathcal{H}$, it holds that 
+    \begin{align}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) \lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\mathrm{exp}}(f^s)}[\ell_{f^s}(f;\xi_h)] + H\log(H/\delta) + \log(|\mathcal{H}|),  \notag
+    \end{align}
+    where $L$ and $\ell$ are defined in \eqref{eq: implicit optimism mdp model based L} and \eqref{eq: example model based ell} respectively.
+\end{prop}
+
+\begin{proof}[Proof of Proposition \ref{prop: supervised learning model based rl}]
+    See Appendix \ref{subsec: proof prop supervised learning model based rl} for detailed proof.
+\end{proof}
+
+
+Proposition \ref{prop: supervised learning model based rl} specifies Condition \ref{ass: supervised learning}.
+For Assumption \ref{ass: gec}, we also need structural assumptions on the MDP.
+Given an MDP with GEC $d_{\mathrm{GEC}}$, we have the following corollary of Theorem~\ref{thm:reg}.
+
+\begin{corollary}[Online regret of \texttt{MEX}: model-based hypothesis]\label{cor: regret model based mdp}
+    Given an MDP with generalized eluder coefficient $d_{\mathrm{GEC}}(\cdot)$ and a finite model-based hypothesis class $\mathcal{H}$ with $f^{\ast}\in\mathcal{H}$, by setting 
+    \begin{align*}
+        \eta = \sqrt{\frac{d_{\mathrm{GEC}}(1/\sqrt{HK})}{(H\log(H/\delta)+\log(|\mathcal{H}|))\cdot K}},
+    \end{align*}
+    then the regret of Algorithm \ref{alg: implicit optimism mdp} after $K$ episodes is upper bounded by, with probability at least $1-\delta$,
+    \begin{align}
+        \mathrm{Regret}(K)\lesssim \sqrt{d_{\mathrm{GEC}}(1/\sqrt{HK})\cdot (H\log(H/\delta)+\log(|\mathcal{H}|))\cdot K},\label{eq: regret model based 1}
+    \end{align}
+\end{corollary}
+
+Corollary \ref{cor: regret model based mdp} can be directly specified to MDPs having low GEC, including MDPs with low witness rank \citep{sun2019model}.
+We refer the readers to Appendix \ref{subsec: example model based mdp} for a detailed discussion of this example.

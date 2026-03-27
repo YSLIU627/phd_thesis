@@ -1,0 +1,265 @@
+\section{Proof of Main Theoretical Results}
+
+\subsection{Proof of Theorem \ref{thm:reg}}\label{subsec: proof regret mdp}
+
+\begin{proof}[Proof of Theorem \ref{thm:reg}]
+    Consider the following decomposition of the regret,
+    \begin{align}
+        \mathrm{Regret}(K) &= \sum_{k=1}^K V_{1}^{\ast}(x_1) - V_{1}^{\pi_{f^k}}(x_1) \notag \\
+            & = \underbrace{\sum_{k=1}^K V_{1}^{\ast}(x_1) -  V_{1,f^k}(x_1)}_{\displaystyle{\text{Term (i)}}} + \underbrace{\sum_{k=1}^K V_{1,f^k}(x_1) - V_{1}^{\pi_{f^k}}(x_1)}_{\displaystyle{\text{Term (ii)}}}
+    \end{align}
+    
+    \paragraph{Term (i).} Note that by our definition in both Example \ref{exp: model based} and \ref{exp: model free}, we have that $V_1^{\ast} = V_{1,f^{\ast}}$.
+    Thus we can rewrite the term (i) as 
+    \begin{align}\label{eq: proof regret mdp 1}
+        \text{Term (i)} = \sum_{k=1}^K V_{1,f^{\ast}}(x_1) - V_{1,f^k}(x_1).
+    \end{align}
+    Then by our choice of $f^k$ in \eqref{eq: implicit optimism mdp} and the fact that $f^{\ast}\in\mathcal{H}$, we have that for each $k\in[K]$,
+    \begin{align}\label{eq: proof regret mdp 2}
+        V_{1,f^{\ast}}(x_1) - \eta\sum_{h=1}^HL_h^{k-1}(f^{\ast})(x_1) \leq  V_{1,f^{k}}(x_1) - \eta\sum_{h=1}^HL_h^{k-1}(f^{k})(x_1)
+    \end{align}
+    By combining \eqref{eq: proof regret mdp 1} and \eqref{eq: proof regret mdp 2}, we can derive that 
+    \begin{align}\label{eq: proof regret mdp 3}
+        \text{Term (i)} \leq \eta \sum_{k=1}^K\sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f^{k})
+    \end{align}
+    Now by applying Condition \ref{ass: supervised learning} to \eqref{eq: proof regret mdp 3}, we can further derive that with probability at least $1-\delta$,
+    \begin{align}\label{eq: proof regret mdp term i}
+        \text{Term (i)} \leq -c_{\mathrm{(i)}}\cdot\eta\sum_{k=1}^K\sum_{s=1}^{k-1}\sum_{h=1}^H\mathbb{E}_{\xi_h\sim \pi_{\mathrm{exp}}(f^s)}[\ell_{f^s}(f^k;\xi_h)] + c_{\mathrm{(i)}}\cdot\eta B K\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big).
+    \end{align}
+    where $c_{\mathrm{(i)}}>0$ is some absolute constant (recall the definition of $\lesssim$).
+    
+    
+    \paragraph{Term (ii).}
+    For term (ii) of \eqref{eq: proof regret mdp 1}, we apply Assumption \ref{ass: gec} and obtain that, for any $\epsilon>0$,
+    \begin{align}
+        \text{Term (ii)} \leq\inf_{\mu > 0} \left\{\frac{\mu}{2} \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \pi_{\exp}(f^{s})}[
+            \ell_{f^s}(f^k;\xi_h)] + \frac{d_{\mathrm{GEC}}(\epsilon)}{2\mu} + \sqrt{d_{\mathrm{GEC}}(\epsilon)HK} + \epsilon HK \right\}.\notag
+    \end{align}
+    By taking $\mu/2 = c_{\mathrm{(i)}}\cdot\eta$, we can further derive that,
+    \begin{align}\label{eq: proof regret mdp term ii}
+        \text{Term (ii)} \leq c_{\mathrm{(i)}}\cdot \eta \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \pi_{\exp}(f^{s})}[
+            \ell_{f^s}(f^k;\xi_h)] + \frac{d_{\mathrm{GEC}}(\epsilon)}{4c_{\mathrm{(i)}}\eta} + \sqrt{d_{\mathrm{GEC}}(\epsilon)HK} + \epsilon HK. 
+    \end{align}
+    
+
+    \paragraph{Combining Term (i) and Term (ii).}
+    Now by combining \eqref{eq: proof regret mdp term i} and \eqref{eq: proof regret mdp term ii}, we can obtain that with probability at least $1-\delta$,
+    \begin{align}
+        \mathrm{Regret}(T) &=  \text{Term (i)}  +  \text{Term (ii)} \notag \\
+        &\leq -c_{\mathrm{(i)}}\cdot\eta\sum_{k=1}^K\sum_{s=1}^{k-1}\sum_{h=1}^H\mathbb{E}_{\xi_h\sim \pi_{\mathrm{exp}}(f^s)}[\ell_{f^s}(f^k;\xi_h)] + c_{\text{(i)}} \cdot\eta B K\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big), \notag\\
+        &\qquad + c_{\mathrm{(i)}}\cdot\eta \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \pi_{\exp}(f^{s})}[
+            \ell_{f^s}(f^k;\xi_h)] + \frac{d_{\mathrm{GEC}}(\epsilon)}{4c_{\mathrm{(i)}}\eta} + \sqrt{d_{\mathrm{GEC}}(\epsilon)HK} + \epsilon HK \notag\\
+        & = c_{\text{(i)}}\cdot \eta B K\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big) + \frac{d_{\mathrm{GEC}}(\epsilon)}{4c_{\mathrm{(i)}}\eta} + \sqrt{d_{\mathrm{GEC}}(\epsilon)HK} + \epsilon HK. \label{eq: proof regret 3}
+    \end{align}
+    By taking $\epsilon = 1/\sqrt{HK}$, $\eta = \sqrt{d_{\mathrm{GEC}}(\epsilon)/(H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot B\cdot K)}$, we can derive from \eqref{eq: proof regret 3} that, with probability at least $1-\delta$, it holds that
+    \begin{align}
+        \mathrm{Regret}(K) %&\lesssim \sqrt{\texttt{Poly}(H,B_l)\cdot K}\log(HK\mathcal{N}(\mathcal{H},1/K)/\delta) + (\sqrt{\texttt{Poly}(H,B_l)}d_{\mathrm{GEC}}(1/\sqrt{HK})+ \sqrt{H})\sqrt{K}\notag \\
+        \lesssim \sqrt{d_{\mathrm{GEC}}(1/\sqrt{HK})\cdot (H\log(HK/\delta) + \log(|\mathcal{H}|)) \cdot  B\cdot  K}.
+    \end{align}
+    This finishes the proof of Theorem \ref{thm:reg}.
+\end{proof}
+
+
+\subsection{Proof of Theorem \ref{thm: reg mg}}\label{subsec: proof regret mg}
+
+\begin{proof}[Proof of Theorem \ref{thm: reg mg}]
+    Consider the following decomposition of the regret,
+    \begin{align}
+        \mathrm{Regret}(K) &= \sum_{k=1}^K V_{1}^{\ast}(x_1) - V_{1}^{\mu^k,\dagger}(x_1) \notag \\
+            & = \sum_{k=1}^K V_{1}^{\ast}(x_1) - V_{1}^{\mu^k,\nu^k}(x_1) + \sum_{k=1}^KV_{1}^{\mu^k,\nu^k}(x_1) - V_{1}^{\mu^k,\dagger}(x_1) \notag \\
+            & = \underbrace{\sum_{k=1}^K V_{1}^{\star} -  V_{1,f^k}}_{\displaystyle{\text{Term (Max.i)}}} + \underbrace{\sum_{k=1}^K V_{1,f^k} - V_{1}^{\mu^k,\nu^k}}_{\displaystyle{\text{Term (Max.ii)}}} + \underbrace{\sum_{k=1}^K V_{1,g^k}^{\mu^k,\dagger} -  V_{1}^{\mu^k,\dagger}}_{\displaystyle{\text{Term (Min.i)}}} + \underbrace{\sum_{k=1}^K V_{1}^{\mu^k,\nu^k} - V_{1,g^k}^{\mu^k,\dagger}}_{\displaystyle{\text{Term (Min.ii)}}},
+    \end{align}
+    where in the last equality we omit the dependence on $x_1$ for simplicity.
+
+    \paragraph{Term (Max.i).} Note that by our definition in both Example \ref{exp: model free mg} and Example \ref{exp: model based mg}, we have that $V_1^{\ast} = V_{1,f^{\ast}}$.
+    Thus we can rewrite the term (Max.i) as 
+    \begin{align}\label{eq: proof regret mg max 1}
+        \text{Term (Max.i)} = \sum_{k=1}^K V_{1,f^{\ast}}(x_1) - V_{1,f^k}(x_1).
+    \end{align}
+    Then by our choice of $f^k$ in \eqref{eq: implicit optimism mg max} and the fact that $f^{\ast}\in\mathcal{H}$, we have that for each $k\in[K]$,
+    \begin{align}\label{eq: proof regret mg max 2}
+        V_{1,f^{\ast}}(x_1) - \eta\sum_{h=1}^HL_h^{k-1}(f^{\ast}) \leq  V_{1,f^{k}}(x_1) - \eta\sum_{h=1}^HL_h^{k-1}(f^{k}).
+    \end{align}
+    By combining \eqref{eq: proof regret mg max 1} and \eqref{eq: proof regret mg max 2}, we can derive that 
+    \begin{align}\label{eq: proof regret mg max 3}
+        \text{Term (Max.i)} \leq \eta \sum_{k=1}^K\sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f^{k}).
+    \end{align}
+    Now applying Condition \ref{ass: supervised learning mg} to \eqref{eq: proof regret mg max 3}, we can further derive that with probability at least $1-\delta$, 
+    \begin{align}\label{eq: proof regret mg max 4}
+        \text{Term (Max.i)} \leq - c_{\mathrm{(max.i)}}\cdot \eta \sum_{k=1}^K\sum_{s=1}^{k-1}\sum_{h=1}^H\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{f^s}(f;\xi_h)] +c_{\mathrm{(max.i)}}\cdot BK\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big),
+    \end{align}
+    for some absolute constant $c_{\mathrm{(max.i)}}>0$.
+    
+    \paragraph{Term (Max.ii).} For term (Max.ii), we apply Assumption \ref{ass: gec mg} and obtain that, for any $\epsilon>0$, 
+    \begin{align*}
+        \text{Term (Max.ii)} \le \inf_{\zeta > 0} \left\{\frac{\zeta}{2} \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[
+        \ell_{f^s}(f^k;\xi_h)] + \frac{d_{\mathrm{TGEC}}(\epsilon)}{2\zeta} + \sqrt{d_{\mathrm{TGEC}}(\epsilon)HK} + \epsilon HK \right\}.
+    \end{align*}
+    By taking $\zeta/2 = c_{\mathrm{(max.i)}}\cdot\eta$, we can further derive that 
+    \begin{align}\label{eq: proof regret mg max 5}
+        \text{Term (Max.ii)} \le c_{\mathrm{(max.i)}}\cdot\eta \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[
+        \ell_{f^s}(f^k;\xi_h)] + \frac{d_{\mathrm{TGEC}}(\epsilon)}{4c_{\mathrm{(max.i)}}\eta} + \sqrt{d_{\mathrm{TGEC}}(\epsilon)HK} + \epsilon HK .
+    \end{align}
+
+    
+    \paragraph{Term (Min.i).} 
+    For either model-free or model-based hypothsis, by our definition in Example \ref{exp: model free mg} and Example \ref{exp: model based mg} respectively, we both have that $V_{1}^{\mu^k,\dagger} = V_{1,\star}^{\mu^k,\dagger}$.
+    Here $\star = Q^{\mu^k,\dagger}$ for model-free hypothesis and $\star=f^{\ast}$ for model-based hypothesis.
+    %$V_1^{\mu^k,\dagger} = V_{1,Q^{\mu^k,\dagger}}^{\mu^k,\dagger}$\footnote{We remark that this notation is well-defined, since we assume that $Q^{\mu_f,\dagger}\in\mathcal{H}$ for any $f\in\mathcal{H}$ in Assumption \ref{ass: realizability}.}.
+    Thus we can rewrite the term (Min.i) as\footnote{We remark that this notation is well-defined, since we assume that $Q^{\mu_f,\dagger}\in\mathcal{H}$ for any $f\in\mathcal{H}$ in Condition \ref{ass: realizability}.}.
+    \begin{align}\label{eq: proof regret mg min 1}
+        \text{Term (Min.i)} = \sum_{k=1}^K V_{1,g^k}^{\mu^k,\dagger}(x_1) - V_{1,\star}^{\mu^k,\dagger}(x_1).
+    \end{align}
+    Then by our choice of $g^k$ in \eqref{eq: implicit optimism mg min} and the fact that $\star\in\mathcal{H}$ (Assumption \ref{ass: realizability mg}), we have that for each $k\in[K]$,
+    \begin{align}\label{eq: proof regret mg min 2}
+        -V_{1,\star}^{\mu^k,\dagger}(x_1) - \eta \sum_{h=1}^HL_{h,\mu^k}^{k-1}(\star) \leq -V_{1, g^k}^{\mu^k,\dagger}(x_1) - \eta \sum_{h=1}^HL_{h,\mu^k}^{k-1}(g^k)
+    \end{align}
+    By combining \eqref{eq: proof regret mg min 1} and \eqref{eq: proof regret mg min 2}, we can derive that 
+    \begin{align}\label{eq: proof regret mg min 3}
+        \text{Term (Min.i)} \leq \eta \sum_{k=1}^K\sum_{h=1}^HL_{h,\mu^k}^{k-1}(\star) - L_{h,\mu^k}^{k-1}(g^{k})
+    \end{align}
+    Now applying Condition \ref{ass: supervised learning mg} to \eqref{eq: proof regret mg min 3}, we can further derive that with probability at least $1-\delta$, 
+    \begin{align}\label{eq: proof regret mg min 4}
+        \text{Term (Min.i)} \leq -c_{\mathrm{(min.i)}}\cdot\eta \sum_{k=1}^K\sum_{s=1}^{k-1}\sum_{h=1}^H\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{g^s, \mu^k}(g;\xi_h)] + c_{\mathrm{(min.i)}}\cdot\eta BK\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big).
+    \end{align}
+
+
+    \paragraph{Term (Min.ii).} For term (Min.ii), we apply Assumption \ref{ass: gec mg} and obtain that, for any $\epsilon>0$, 
+    \begin{align*}
+        \text{Term (Min.ii)} \le \inf_{\zeta > 0} \left\{\frac{\zeta}{2} \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[
+        \ell_{g^s, \mu^k}(g^k;\xi_h)] + \frac{d_{\mathrm{TGEC}}(\epsilon)}{2\zeta} + \sqrt{d_{\mathrm{TGEC}}(\epsilon)HK} + \epsilon HK \right\}.
+    \end{align*}
+    By taking $\zeta/2 = c_{\mathrm{(min.i)}}\cdot\eta$, we can further derive that 
+    \begin{align}\label{eq: proof regret mg min 5}
+        \!\!\!\!\!\!\text{Term (Max.ii)} \le c_{\mathrm{(min.i)}}\cdot\eta \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[
+        \ell_{g^s, \mu^k}(g^k;\xi_h)] + \frac{d_{\mathrm{TGEC}}(\epsilon)}{4c_{\mathrm{(min.i)}}\eta} + \sqrt{d_{\mathrm{TGEC}}(\epsilon)HK} + \epsilon HK .
+    \end{align}
+
+    \paragraph{Combining Term (Max.i),  Term (Max.ii), Term (Min.i), and Term (Min.ii).}
+    Finally, combining \eqref{eq: proof regret mg max 4}, \eqref{eq: proof regret mg max 5}, \eqref{eq: proof regret mg min 4}, and \eqref{eq: proof regret mg max 5}, taking $\epsilon = 1/\sqrt{HK}$ and
+    \begin{align}
+        \eta = \sqrt{\frac{d_{\mathrm{TGEC}}(1/\sqrt{HK})}{(H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot B\cdot K}},
+    \end{align}
+    we can finally derive that with probability at least $1-2\delta$,
+    \begin{align*}
+        \mathrm{Regret}(K) \lesssim  \sqrt{d_{\mathrm{TGEC}}(1/\sqrt{HK})\cdot(H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot  B\cdot K}.
+    \end{align*}
+    This finishes the proof of Theorem \ref{thm: reg mg}.
+\end{proof}
+
+
+
+
+\subsection{Proof of Theorem~\ref{thm: offline}}\label{subsec: proof theorem offline}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm: offline}]
+    Consider the following decomposition of the suboptimality, 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi})=V_1^{\ast}(x_1) - V_1^{\widehat{\pi}}(x_1)  &= \underbrace{V_{1}^{\ast}(x_1) - \operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\hat\pi)\right\}}_{\displaystyle{\text{Term (i)}}}\notag \\
+        &\qquad + \underbrace{\operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\hat\pi)\right\} - V_1^{\widehat{\pi}}(x_1).}_{\displaystyle{\text{Term (ii)}}}
+    \end{align}
+
+    \paragraph{Term (i).} 
+    Note that by the definitions in Examples~\ref{exp: model based} and \ref{exp: model free}, it holds that $V_1^{\ast} = V_{1,f^{\ast}}^{\pi^{\ast}}$. Thus 
+    \begin{align}
+        \text{Term (i)} & = V_{1,f^{\ast}}^{\pi^\ast}(x_1) - \operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\hat\pi)\right\}\notag \\
+        &\leq  V_{1,f^{\ast}}^{\pi^\ast}(x_1) - \operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\pi^{\ast}}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast})\right\}\notag \\
+        &=\sup_{f\in\cH}\left\{V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1) - \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast})\right\},\label{eq: proof offline 1}
+    \end{align}
+    where the inequality is due to the choice of $\hat\pi$ in Algorithm~\ref{alg: offline}.  
+
+    \paragraph{Term (ii).} We handle Term (ii) and subsequent proofs for model-free and model-based cases respectively. 
+    % Now we decompose the value difference term in \eqref{eq: proof offline 1}. 
+    % We achieve this for model-free and model-based hypothesis respectively.
+
+    ~\\
+    \noindent
+    \emph{Model-free hypothesis (Example~\ref{exp: model free}).} For this case, notice that by realizability (Assumption~\ref{ass: realizability offline}), $V_1^{\hat\pi}=V_{1,Q^{\widehat{\pi}}}^{\hat\pi}$,
+    \begin{align}
+        \text{Term (ii)} &= \operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\hat\pi)\right\} - V_{1,Q^{\widehat{\pi}}}^{\hat\pi}(x_1)\notag \\
+        &\leq V_{1, Q^{\widehat{\pi}}}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (Q^{\widehat{\pi}},\hat\pi) - V_{1,Q^{\widehat{\pi}}}^{\hat\pi}(x_1) = \eta \cdot  \sum_{h=1}^HL_{h,\cD} (Q^{\widehat{\pi}},\hat\pi).
+    \end{align}
+    Thus by combining Term (i) and Term (ii), we have that 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi})\leq \sup_{f\in\cH}\left\{V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1)  + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (Q^{\widehat{\pi}},\hat\pi) - \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast})\right\}.\label{eq: proof offline 2}
+    \end{align}
+    Now we invoke Proposition~\ref{prop: offline performance difference} and Proposition~\ref{prop: offline model free concentration} to further upper bound the right hand side of \eqref{eq: proof offline 2}. 
+    On the one hand, by Proposition~\ref{prop: offline performance difference}, we can upper bound the value difference term by  
+    \begin{align}
+        V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1) \leq C_{\texttt{cov}}^{\star}\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right]}.\label{eq: proof offline 3}
+    \end{align}
+    On the other hand, we have by Proposition~\ref{prop: offline model free concentration} that with probability at least $1-\delta$  
+    \begin{align}
+         \sum_{h=1}^HL_{h,\cD} (Q^{\widehat{\pi}},\hat\pi) - \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast}) & \lesssim - n\cdot \sum_{h=1}^H\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right] \notag \\
+         &\qquad + HB_f^2\log(Hn/\delta) + B_f^2\log(|\cH||\Pi|).\label{eq: proof offline 4}
+    \end{align}
+    Combining \eqref{eq: proof offline 3} and \eqref{eq: proof offline 4}, we can upper bound \eqref{eq: proof offline 2} via 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi}) & \leq C_{\texttt{cov}}^{\star}\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right]}\notag \\
+        &\qquad - n \eta\cdot \sum_{h=1}^H \mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right] \notag \\
+        &\qquad + \eta HB_f^2\log(Hn/\delta) + \eta B_f^2\log(|\cH||\Pi|).\label{eq: proof offline 5}
+    \end{align}
+    By using the inequality $az-bz^2 \leq a^2/(4b)$, we can upper bound the right hand side of \eqref{eq: proof offline 5} via 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi})  \leq \frac{(C_{\texttt{cov}}^{\star})^2H}{4n\eta} + \eta HB_f^2\log(Hn/\delta) + \eta B_f^2\log(|\cH||\Pi|).
+    \end{align}
+    By taking the hyperparameter $\eta$ as 
+    \begin{align}
+        \eta = \sqrt{\frac{(C_{\texttt{cov}}^{\star})^2H}{4\cdot (H\log(Hn/\delta) +\log(|\cH||\Pi|))\cdot n\cdot B_f^2}},
+    \end{align}
+    we can obtain that with probability at least $1-\delta$ 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi}) \leq C_{\texttt{cov}}^{\star}\cdot B_f\cdot \sqrt{\frac{H\cdot (H\log(Hn/\delta) +\log(|\cH||\Pi|))}{n}}
+    \end{align}
+    This proves Theorem~\ref{thm: offline} for the model-free setup (Example~\ref{exp: model free}).
+
+    ~\\
+    \noindent
+    \emph{Model-based hypothesis (Example~\ref{exp: model based}).} 
+    For this case, by realizability (Assumption~\ref{ass: realizability offline}), $V_1^{\widehat{\pi}} = V^{\widehat{\pi}}_{1,f^{\ast}}$,
+        \begin{align}
+        \text{Term (ii)} &= \operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\hat\pi)\right\} - V_{1,f^{\ast}}^{\hat\pi}(x_1)\notag \\
+        &\leq V_{1, f^{\ast}}^{\hat\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f^{\ast},\hat\pi) - V_{1,f^{\ast}}^{\hat\pi}(x_1) = \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f^{\ast},\hat\pi).
+    \end{align}
+    Thus by combining Term (i) and Term (ii), we have that 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi})\leq \sup_{f\in\cH}\left\{V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1)  + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f^{\ast},\hat\pi) - \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast})\right\}.\label{eq: proof offline 6}
+    \end{align}
+    Now we invoke Proposition~\ref{prop: offline performance difference} and Proposition~\ref{prop: offline model based concentration} to further upper bound the right hand side of \eqref{eq: proof offline 6}. 
+    On the one hand, by Proposition~\ref{prop: offline performance difference}, we can upper bound the value difference term by  
+    \begin{align}
+        V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1) &\leq C_{\texttt{cov}}^{\star}\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right]}\notag \\
+        & = C_{\texttt{cov}}^{\star}\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(\mathbb{E}_{x_{h+1}\sim \mathbb{P}_{h,f}}[V_{h+1,f}^{\pi^{\ast}}(x_{h+1})]- \mathbb{E}_{x_{h+1}\sim \mathbb{P}_{h,f^{\ast}}}[V_{h+1,f}^{\pi^{\ast}}(x_{h+1})]\Big)^2\right]}\notag \\
+        &\leq C_{\texttt{cov}}^{\star}H\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[D^2_\mathrm{TV}(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h))\right]}.
+        \label{eq: proof offline 7}
+    \end{align}
+    On the other hand, we have by Proposition~\ref{prop: offline model based concentration} that with probability at least $1-\delta$ 
+    \begin{align}
+         \sum_{h=1}^HL_{h,\cD} (f^{\ast},\hat\pi) - \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast}) & \lesssim - n\cdot \sum_{h=1}^H\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[D^2_\mathrm{H}(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h))\right] \notag \\
+         &\qquad + H\log(H/\delta) + \log(|\cH|)\notag \\
+         &\lesssim - n\cdot \sum_{h=1}^H\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[D^2_\mathrm{TV}(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h))\right] \notag \\
+         &\qquad + H\log(H/\delta) + \log(|\cH|),\label{eq: proof offline 8}
+    \end{align}
+    where we have used the fact that $D_{\mathrm{TV}}(p\|q)\lesssim D_{\mathrm{H}}(p\|q)$.
+        Combining \eqref{eq: proof offline 7} and \eqref{eq: proof offline 8}, we can upper bound \eqref{eq: proof offline 6} via 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi}) & \leq C_{\texttt{cov}}^{\star}H\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[D^2_\mathrm{TV}(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h))^2\right]}\notag \\
+        &\qquad - n\eta\cdot \sum_{h=1}^H\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[D^2_\mathrm{TV}(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h))\right] \notag \\
+        &\qquad + \eta H\log(H/\delta) + \eta\log(|\cH|).\label{eq: proof offline 9}
+    \end{align}
+    By using the inequality $az-bz^2 \leq a^2/(4b)$, we can upper bound the right hand side of \eqref{eq: proof offline 6} via 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi})  \leq \frac{(C_{\texttt{cov}}^{\star})^2H^3}{4n\eta} + \eta H\log(H/\delta) + \eta \log(|\cH|).
+    \end{align}
+    By taking the hyperparameter $\eta$ as 
+    \begin{align}
+        \eta = \sqrt{\frac{(C_{\texttt{cov}}^{\star})^2 H^3}{4\cdot (H\log(H/\delta) +\log(|\cH|))\cdot n}},
+    \end{align}
+    we can obtain that with probability at least $1-\delta$ 
+    \begin{align}
+        \mathrm{SubOpt}(\widehat{\pi}) \leq C_{\texttt{cov}}^{\star}\cdot H\cdot \sqrt{\frac{H\cdot (H\log(Hn/\delta) +\log(|\cH||\Pi|))}{n}}
+    \end{align}
+    This proves Theorem~\ref{thm: offline} for the model-based setup (Example~\ref{exp: model based}). 
+    Thus we have proved Theorem~\ref{thm: offline}.
+\end{proof}

@@ -1,0 +1,157 @@
+\section{Technical Lemmas}
+
+\begin{lemma}[Martingale exponential inequality]\label{lem: concentration}
+    For a sequence of real-valued random variables $\{X_t\}_{t\leq T}$ adapted to a filtration $\{\mathcal{F}_t\}_{t\leq T}$ , the following holds with probability at least $1-\delta$, for any $t\in[T]$,
+    \begin{align*}
+        -\sum_{s=1}^t X_s \leq \sum_{s=1}^t\log\mathbb{E}[\exp(-X_s)|\mathcal{F}_{s-1}] + \log(1/\delta).
+    \end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem: concentration}]
+    %See Lemma A.4 in \cite{foster2021statistical} for a detailed proof.
+    See e.g., Theorem 13.2 of \citet{zhang2022mathematical} for a detailed proof. 
+\end{proof}
+
+\begin{lemma}[Freedman's inequality]\label{lem: freedman}
+    Let $\{X_t\}_{t \leq T}$ be a real-valued martingale difference sequence adapted to filtration $\{\mathcal{F}_t\}_{t\leq T}$.
+    If $|X_t| \leq R$ almost surely, then for any $\eta \in(0, 1/R)$ it holds that with probability at least $1-\delta$,
+    \begin{align*}
+        \sum_{t=1}^T X_t \leq \mathcal{O}\left(\eta \sum_{t=1}^T \mathbb{E}[X_t^2|\mathcal{F}_{t-1}]+\frac{\log(1/\delta)}{\eta}\right).
+    \end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem: freedman}]
+    See \cite{freedman1975tail} for a detailed proof.
+\end{proof}
+
+\begin{lemma}[Elliptical potential]
+  \label{lem:ell}
+  Let $\{x_s\}_{s\in[K]}$ be a sequence of vectors with $x_s\in\mathcal{V}$ for some Hilbert space $\cV$. 
+  Let $\Lambda_0$ be a positive definite matrix and define $\Lambda_k = \Lambda_0 + \sum_{s=1}^kx_sx_s^\top$.
+  Then it holds that 
+  \begin{align*}
+      \sum_{s=1}^K\min\left\{1, \|x_s\|_{\Lambda_{s}^{-1}}\right\}\leq 2\log\left(\frac{\det(\Lambda_{K+1})}{\det(\Lambda_1)}\right).
+  \end{align*}
+\end{lemma}
+\begin{proof}[Proof of Lemma \ref{lem:ell}]
+  See Lemma 11 of \citet{abbasi2011improved} for a detailed proof.
+\end{proof}
+
+
+\section{Experiment Settings}\label{app_exp_setting}
+
+Our experiments utilize 8 NVIDIA GeForce 1080Ti GPUs and 4 NVIDIA A6000 GPUs. Each result is averaged over five random seeds.
+
+\subsection{Implementation Details of \texttt{MEX-MF}}\label{subsec: details mex mf}
+Below, we describe the detailed implementation of the model-free algorithm \texttt{MEX-MF}.
+ We select $\eta'$ to be $1e-3$ for sparse-reward tasks and $5e-4$ for standard gym tasks since dense reward tasks require less exploration. Other parameters are kept the same with the baseline~\cite {fujimoto2018addressing} across all domains and are summarized as in Table~\ref{tab:mf_param}.
+
+
+\subsection{Implementation Details of \texttt{MEX-MB}}\label{subsec: details mex mb}
+When employing the model-based algorithm \texttt{MEX-MB}, we configured the parameter $\eta'$ as $1e-4$ for the \texttt{Hopper-v2} and \texttt{hopper-vel} tasks, and $1e-3$ for all other tasks. The hyper-parameters are kept the same with the MBPO baseline~\cite {janner2019trust} across all domains and are summarized as in Table~\ref{tab:mb_param}.
+
+\begin{table}[t]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \begin{tabular}{ll}
+      \toprule
+      Hyperparameter   & Value \\
+      \midrule
+      \hspace{0.3cm} Optimizer & Adam \\
+      \hspace{0.3cm} Critic learning rate & 3e-4 \\
+      \hspace{0.3cm} Actor learning rate & 3e-4 \\
+      \hspace{0.3cm} Mini-batch size & 256 \\
+      \hspace{0.3cm} Discount factor & 0.99 \\
+      \hspace{0.3cm} Target update rate & 5e-3 \\
+      \hspace{0.3cm} Policy noise & 0.2 \\
+      \hspace{0.3cm} Policy noise clipping & (-0.5, 0.5) \\
+      \hspace{0.3cm} TD3+BC parameter $\alpha$ & 2.5\\
+      \midrule
+      Architecture & Value \\
+      \midrule
+      \hspace{0.3cm} Critic hidden dim & 256 \\
+      \hspace{0.3cm} Critic hidden layers & 2 \\
+      \hspace{0.3cm} Critic activation function & ReLU \\
+      \hspace{0.3cm} Actor hidden dim & 256 \\
+      \hspace{0.3cm} Actor hidden layers & 2 \\
+      \hspace{0.3cm} Actor activation function & ReLU \\
+      \bottomrule
+    \end{tabular}
+    \caption{Hyper-parameters sheet of \texttt{MEX-MF}.}
+    \label{tab:mf_param}
+  \end{minipage}\hfill
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \begin{tabular}{ll}
+      \toprule
+      Hyperparameter   & Value \\
+      \midrule
+      \hspace{0.3cm} Optimizer & Adam \\
+      \hspace{0.3cm} Critic learning rate & 3e-4 \\
+      \hspace{0.3cm} Actor learning rate & 3e-4 \\
+      \hspace{0.3cm} Model learning rate & 1e-3 \\
+      \hspace{0.3cm} Mini-batch size & 256 \\
+      \hspace{0.3cm} Discount factor & 0.99 \\
+      \hspace{0.3cm} Target update rate & 5e-3 \\
+      \hspace{0.3cm} SAC updates per step & 40 \\
+      \midrule
+      Architecture & Value \\
+      \midrule
+      \hspace{0.3cm} Critic hidden layers & 3 \\
+      \hspace{0.3cm} Critic activation function & ReLU \\
+      \hspace{0.3cm} Actor hidden layers & 2 \\
+      \hspace{0.3cm} Actor activation function & ReLU \\
+      \hspace{0.3cm} Model hidden dim & 200 \\
+         \hspace{0.3cm} Model hidden layers & 4 \\
+  \hspace{0.3cm} Model activation function & SiLU \\
+  \bottomrule
+\end{tabular}
+\caption{Hyper-parameters sheet of \texttt{MEX-MB}.}
+\label{tab:mb_param}
+\end{minipage}\hfill
+\end{table}
+
+\subsection{Implementation Details of practical \texttt{MAC} }\label{subsec: details practical mop}
+
+We adopt the same hyperparameter as used in IQL~\citep{kostrikovoffline} and choose $\eta=0.01$ across all tasks and dataset, as shown in Table~\ref{table: mop hyperparam}. 
+\begin{table}
+\caption{Hyper-parameter Sheet for practical \texttt{MAC}}
+\label{table: mop hyperparam}
+\centering
+\begin{tabular}{c|c}
+     Hyper-Parameter & Value \\
+     \hline
+      Learning Rate for $Q_\theta$ and $V_\psi$ & 1e-3 \\
+     Actor Learning Rate for $\pi_\phi$ & 1e-3 \\
+     Optimizer & Adam \\
+     Target $Q_{\hat \theta}$ Update Rate~($\kappa$) & 0.005 \\
+     Memory Update Period & 100 \\
+     Batch Size & 128 \\
+     Discount Factor & 0.99 \\
+     Gradient Steps per Update & 200 \\
+     Expectile $\tau$ & 0.7 \\
+     \texttt{MAC} coefficient $\eta$ & 0.01 \\       
+     \hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Tabular Experiments}
+We also conduct experiments in tabular MDPs. Specifically, we evaluate \texttt{MEX-MB} and \texttt{MnM} \citep{eysenbach2022mismatched} in a 10x10 gridworld with stochastic dynamics and sparse reward functions. As illustrated in Figure \ref{fig:gridenv}, the stochastic gridworld environment is associated with a navigation task to reach the red star from the initial upper left cell position. The action space contains four discrete actions, corresponding to moving to the four adjacent cells. The transition noise moves the agent to neighbor states with equal probability. The black region represents the obstacle that the agent cannot enter. The agent receives a $+0.001$ reward at every timestep and a $+10$ when reaching the goal state. Each episode has $200$ timesteps. The performance results are shown in Figure \ref{fig:gridworld}.
+
+\begin{figure}[t]
+\begin{minipage}[t]{0.4\textwidth}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/mb/gridworld_env.pdf}
+  \caption{Illustration of the stochastic griworld environment \citep{eysenbach2022mismatched}.}
+  \label{fig:gridenv}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figs/mb/gridworld.pdf}
+  \caption{Model-based \texttt{MEX-MB} in the stochastic gridworld environment.}
+  \label{fig:gridworld}
+\end{minipage}
+\end{figure}
+

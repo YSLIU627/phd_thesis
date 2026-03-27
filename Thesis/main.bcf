@@ -1,0 +1,3330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bcf:controlfile version="3.10" bltxversion="3.19" xmlns:bcf="https://sourceforge.net/projects/biblatex">
+  <!-- BIBER OPTIONS -->
+  <bcf:options component="biber" type="global">
+    <bcf:option type="singlevalued">
+      <bcf:key>output_encoding</bcf:key>
+      <bcf:value>utf8</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>input_encoding</bcf:key>
+      <bcf:value>utf8</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>debug</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>mincrossrefs</bcf:key>
+      <bcf:value>2</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minxrefs</bcf:key>
+      <bcf:value>2</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>sortcase</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>sortupper</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+  </bcf:options>
+  <!-- BIBLATEX OPTIONS -->
+  <!-- GLOBAL -->
+  <bcf:options component="biblatex" type="global">
+    <bcf:option type="singlevalued">
+      <bcf:key>alphaothers</bcf:key>
+      <bcf:value>+</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>extradatecontext</bcf:key>
+      <bcf:value order="1">labelname</bcf:value>
+      <bcf:value order="2">labeltitle</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labelalpha</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>labelnamespec</bcf:key>
+      <bcf:value order="1">shortauthor</bcf:value>
+      <bcf:value order="2">author</bcf:value>
+      <bcf:value order="3">shorteditor</bcf:value>
+      <bcf:value order="4">editor</bcf:value>
+      <bcf:value order="5">translator</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labeltitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>labeltitlespec</bcf:key>
+      <bcf:value order="1">shorttitle</bcf:value>
+      <bcf:value order="2">title</bcf:value>
+      <bcf:value order="3">maintitle</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labeltitleyear</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labeldateparts</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>labeldatespec</bcf:key>
+      <bcf:value order="1" type="field">date</bcf:value>
+      <bcf:value order="2" type="field">year</bcf:value>
+      <bcf:value order="3" type="field">eventdate</bcf:value>
+      <bcf:value order="4" type="field">origdate</bcf:value>
+      <bcf:value order="5" type="field">urldate</bcf:value>
+      <bcf:value order="6" type="string">nodate</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>julian</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>gregorianstart</bcf:key>
+      <bcf:value>1582-10-15</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxalphanames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxbibnames</bcf:key>
+      <bcf:value>6</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxcitenames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxsortnames</bcf:key>
+      <bcf:value>6</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxitems</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minalphanames</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minbibnames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>mincitenames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minsortnames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minitems</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>nohashothers</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>noroman</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>nosortothers</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>pluralothers</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>singletitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>skipbib</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>skipbiblist</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>skiplab</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>sortalphaothers</bcf:key>
+      <bcf:value>+</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>sortlocale</bcf:key>
+      <bcf:value>english</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>sortingtemplatename</bcf:key>
+      <bcf:value>none</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>sortsets</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquelist</bcf:key>
+      <bcf:value>false</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquename</bcf:key>
+      <bcf:value>false</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniqueprimaryauthor</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquetitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquebaretitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquework</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useprefix</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useafterword</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useannotator</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useauthor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usebookauthor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usecommentator</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditora</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditorb</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditorc</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useforeword</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useholder</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useintroduction</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usenamea</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usenameb</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usenamec</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usetranslator</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useshortauthor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useshorteditor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+  </bcf:options>
+  <!-- online -->
+  <bcf:options component="biblatex" type="online">
+    <bcf:option type="multivalued">
+      <bcf:key>extradatecontext</bcf:key>
+      <bcf:value order="1">labelname</bcf:value>
+      <bcf:value order="2">labeltitle</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labelalpha</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>labelnamespec</bcf:key>
+      <bcf:value order="1">shortauthor</bcf:value>
+      <bcf:value order="2">author</bcf:value>
+      <bcf:value order="3">shorteditor</bcf:value>
+      <bcf:value order="4">editor</bcf:value>
+      <bcf:value order="5">translator</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labeltitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>labeltitlespec</bcf:key>
+      <bcf:value order="1">shorttitle</bcf:value>
+      <bcf:value order="2">title</bcf:value>
+      <bcf:value order="3">maintitle</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labeltitleyear</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>labeldateparts</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="multivalued">
+      <bcf:key>labeldatespec</bcf:key>
+      <bcf:value order="1" type="field">date</bcf:value>
+      <bcf:value order="2" type="field">year</bcf:value>
+      <bcf:value order="3" type="field">eventdate</bcf:value>
+      <bcf:value order="4" type="field">origdate</bcf:value>
+      <bcf:value order="5" type="field">urldate</bcf:value>
+      <bcf:value order="6" type="string">nodate</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxalphanames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxbibnames</bcf:key>
+      <bcf:value>6</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxcitenames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxsortnames</bcf:key>
+      <bcf:value>6</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>maxitems</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minalphanames</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minbibnames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>mincitenames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minsortnames</bcf:key>
+      <bcf:value>3</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>minitems</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>nohashothers</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>noroman</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>nosortothers</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>singletitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>skipbib</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>skipbiblist</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>skiplab</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquelist</bcf:key>
+      <bcf:value>false</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquename</bcf:key>
+      <bcf:value>false</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniqueprimaryauthor</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquetitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquebaretitle</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>uniquework</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useprefix</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useafterword</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useannotator</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useauthor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usebookauthor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usecommentator</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditora</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditorb</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useeditorc</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useforeword</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useholder</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useintroduction</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usenamea</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usenameb</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usenamec</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>usetranslator</bcf:key>
+      <bcf:value>0</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useshortauthor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+    <bcf:option type="singlevalued">
+      <bcf:key>useshorteditor</bcf:key>
+      <bcf:value>1</bcf:value>
+    </bcf:option>
+  </bcf:options>
+  <!-- BIBLATEX OPTION SCOPE -->
+  <bcf:optionscope type="GLOBAL">
+    <bcf:option datatype="xml">datamodel</bcf:option>
+    <bcf:option datatype="xml">labelalphanametemplate</bcf:option>
+    <bcf:option datatype="xml">labelalphatemplate</bcf:option>
+    <bcf:option datatype="xml">inheritance</bcf:option>
+    <bcf:option datatype="xml">translit</bcf:option>
+    <bcf:option datatype="xml">uniquenametemplate</bcf:option>
+    <bcf:option datatype="xml">sortingnamekeytemplate</bcf:option>
+    <bcf:option datatype="xml">sortingtemplate</bcf:option>
+    <bcf:option datatype="xml">extradatespec</bcf:option>
+    <bcf:option datatype="xml">extradatecontext</bcf:option>
+    <bcf:option datatype="xml">labelnamespec</bcf:option>
+    <bcf:option datatype="xml">labeltitlespec</bcf:option>
+    <bcf:option datatype="xml">labeldatespec</bcf:option>
+    <bcf:option datatype="string">controlversion</bcf:option>
+    <bcf:option datatype="string">alphaothers</bcf:option>
+    <bcf:option datatype="string">sortalphaothers</bcf:option>
+    <bcf:option datatype="string">presort</bcf:option>
+    <bcf:option datatype="string">texencoding</bcf:option>
+    <bcf:option datatype="string">bibencoding</bcf:option>
+    <bcf:option datatype="string">sortingtemplatename</bcf:option>
+    <bcf:option datatype="string">sortlocale</bcf:option>
+    <bcf:option datatype="string">language</bcf:option>
+    <bcf:option datatype="string">autolang</bcf:option>
+    <bcf:option datatype="string">langhook</bcf:option>
+    <bcf:option datatype="string">indexing</bcf:option>
+    <bcf:option datatype="string">hyperref</bcf:option>
+    <bcf:option datatype="string">backrefsetstyle</bcf:option>
+    <bcf:option datatype="string">block</bcf:option>
+    <bcf:option datatype="string">pagetracker</bcf:option>
+    <bcf:option datatype="string">citecounter</bcf:option>
+    <bcf:option datatype="string">citetracker</bcf:option>
+    <bcf:option datatype="string">ibidtracker</bcf:option>
+    <bcf:option datatype="string">idemtracker</bcf:option>
+    <bcf:option datatype="string">opcittracker</bcf:option>
+    <bcf:option datatype="string">loccittracker</bcf:option>
+    <bcf:option datatype="string">labeldate</bcf:option>
+    <bcf:option datatype="string">labeltime</bcf:option>
+    <bcf:option datatype="string">dateera</bcf:option>
+    <bcf:option datatype="string">date</bcf:option>
+    <bcf:option datatype="string">time</bcf:option>
+    <bcf:option datatype="string">eventdate</bcf:option>
+    <bcf:option datatype="string">eventtime</bcf:option>
+    <bcf:option datatype="string">origdate</bcf:option>
+    <bcf:option datatype="string">origtime</bcf:option>
+    <bcf:option datatype="string">urldate</bcf:option>
+    <bcf:option datatype="string">urltime</bcf:option>
+    <bcf:option datatype="string">alldatesusetime</bcf:option>
+    <bcf:option datatype="string">alldates</bcf:option>
+    <bcf:option datatype="string">alltimes</bcf:option>
+    <bcf:option datatype="string">gregorianstart</bcf:option>
+    <bcf:option datatype="string">autocite</bcf:option>
+    <bcf:option datatype="string">notetype</bcf:option>
+    <bcf:option datatype="string">uniquelist</bcf:option>
+    <bcf:option datatype="string">uniquename</bcf:option>
+    <bcf:option datatype="string">refsection</bcf:option>
+    <bcf:option datatype="string">refsegment</bcf:option>
+    <bcf:option datatype="string">citereset</bcf:option>
+    <bcf:option datatype="string">sortlos</bcf:option>
+    <bcf:option datatype="string">babel</bcf:option>
+    <bcf:option datatype="string">datelabel</bcf:option>
+    <bcf:option datatype="string">backrefstyle</bcf:option>
+    <bcf:option datatype="string">arxiv</bcf:option>
+    <bcf:option datatype="boolean">familyinits</bcf:option>
+    <bcf:option datatype="boolean">giveninits</bcf:option>
+    <bcf:option datatype="boolean">prefixinits</bcf:option>
+    <bcf:option datatype="boolean">suffixinits</bcf:option>
+    <bcf:option datatype="boolean">useafterword</bcf:option>
+    <bcf:option datatype="boolean">useannotator</bcf:option>
+    <bcf:option datatype="boolean">useauthor</bcf:option>
+    <bcf:option datatype="boolean">usebookauthor</bcf:option>
+    <bcf:option datatype="boolean">usecommentator</bcf:option>
+    <bcf:option datatype="boolean">useeditor</bcf:option>
+    <bcf:option datatype="boolean">useeditora</bcf:option>
+    <bcf:option datatype="boolean">useeditorb</bcf:option>
+    <bcf:option datatype="boolean">useeditorc</bcf:option>
+    <bcf:option datatype="boolean">useforeword</bcf:option>
+    <bcf:option datatype="boolean">useholder</bcf:option>
+    <bcf:option datatype="boolean">useintroduction</bcf:option>
+    <bcf:option datatype="boolean">usenamea</bcf:option>
+    <bcf:option datatype="boolean">usenameb</bcf:option>
+    <bcf:option datatype="boolean">usenamec</bcf:option>
+    <bcf:option datatype="boolean">usetranslator</bcf:option>
+    <bcf:option datatype="boolean">useshortauthor</bcf:option>
+    <bcf:option datatype="boolean">useshorteditor</bcf:option>
+    <bcf:option datatype="boolean">debug</bcf:option>
+    <bcf:option datatype="boolean">loadfiles</bcf:option>
+    <bcf:option datatype="boolean">safeinputenc</bcf:option>
+    <bcf:option datatype="boolean">sortcase</bcf:option>
+    <bcf:option datatype="boolean">sortupper</bcf:option>
+    <bcf:option datatype="boolean">terseinits</bcf:option>
+    <bcf:option datatype="boolean">abbreviate</bcf:option>
+    <bcf:option datatype="boolean">dateabbrev</bcf:option>
+    <bcf:option datatype="boolean">clearlang</bcf:option>
+    <bcf:option datatype="boolean">sortcites</bcf:option>
+    <bcf:option datatype="boolean">sortsets</bcf:option>
+    <bcf:option datatype="boolean">backref</bcf:option>
+    <bcf:option datatype="boolean">backreffloats</bcf:option>
+    <bcf:option datatype="boolean">trackfloats</bcf:option>
+    <bcf:option datatype="boolean">parentracker</bcf:option>
+    <bcf:option datatype="boolean">labeldateusetime</bcf:option>
+    <bcf:option datatype="boolean">datecirca</bcf:option>
+    <bcf:option datatype="boolean">dateuncertain</bcf:option>
+    <bcf:option datatype="boolean">dateusetime</bcf:option>
+    <bcf:option datatype="boolean">eventdateusetime</bcf:option>
+    <bcf:option datatype="boolean">origdateusetime</bcf:option>
+    <bcf:option datatype="boolean">urldateusetime</bcf:option>
+    <bcf:option datatype="boolean">julian</bcf:option>
+    <bcf:option datatype="boolean">datezeros</bcf:option>
+    <bcf:option datatype="boolean">timezeros</bcf:option>
+    <bcf:option datatype="boolean">timezones</bcf:option>
+    <bcf:option datatype="boolean">seconds</bcf:option>
+    <bcf:option datatype="boolean">autopunct</bcf:option>
+    <bcf:option datatype="boolean">punctfont</bcf:option>
+    <bcf:option datatype="boolean">labelnumber</bcf:option>
+    <bcf:option datatype="boolean">labelalpha</bcf:option>
+    <bcf:option datatype="boolean">labeltitle</bcf:option>
+    <bcf:option datatype="boolean">labeltitleyear</bcf:option>
+    <bcf:option datatype="boolean">labeldateparts</bcf:option>
+    <bcf:option datatype="boolean">pluralothers</bcf:option>
+    <bcf:option datatype="boolean">nohashothers</bcf:option>
+    <bcf:option datatype="boolean">nosortothers</bcf:option>
+    <bcf:option datatype="boolean">noroman</bcf:option>
+    <bcf:option datatype="boolean">singletitle</bcf:option>
+    <bcf:option datatype="boolean">uniquetitle</bcf:option>
+    <bcf:option datatype="boolean">uniquebaretitle</bcf:option>
+    <bcf:option datatype="boolean">uniquework</bcf:option>
+    <bcf:option datatype="boolean">uniqueprimaryauthor</bcf:option>
+    <bcf:option datatype="boolean">defernumbers</bcf:option>
+    <bcf:option datatype="boolean">locallabelwidth</bcf:option>
+    <bcf:option datatype="boolean">bibwarn</bcf:option>
+    <bcf:option datatype="boolean">useprefix</bcf:option>
+    <bcf:option datatype="boolean">skipbib</bcf:option>
+    <bcf:option datatype="boolean">skipbiblist</bcf:option>
+    <bcf:option datatype="boolean">skiplab</bcf:option>
+    <bcf:option datatype="boolean">dataonly</bcf:option>
+    <bcf:option datatype="boolean">defernums</bcf:option>
+    <bcf:option datatype="boolean">firstinits</bcf:option>
+    <bcf:option datatype="boolean">sortfirstinits</bcf:option>
+    <bcf:option datatype="boolean">sortgiveninits</bcf:option>
+    <bcf:option datatype="boolean">labelyear</bcf:option>
+    <bcf:option datatype="boolean">isbn</bcf:option>
+    <bcf:option datatype="boolean">url</bcf:option>
+    <bcf:option datatype="boolean">doi</bcf:option>
+    <bcf:option datatype="boolean">eprint</bcf:option>
+    <bcf:option datatype="boolean">related</bcf:option>
+    <bcf:option datatype="boolean">subentry</bcf:option>
+    <bcf:option datatype="boolean">dashed</bcf:option>
+    <bcf:option datatype="boolean">subentrycomp</bcf:option>
+    <bcf:option datatype="boolean">bibtexcaseprotection</bcf:option>
+    <bcf:option datatype="integer">mincrossrefs</bcf:option>
+    <bcf:option datatype="integer">minxrefs</bcf:option>
+    <bcf:option datatype="integer">maxnames</bcf:option>
+    <bcf:option datatype="integer">minnames</bcf:option>
+    <bcf:option datatype="integer">maxbibnames</bcf:option>
+    <bcf:option datatype="integer">minbibnames</bcf:option>
+    <bcf:option datatype="integer">maxcitenames</bcf:option>
+    <bcf:option datatype="integer">mincitenames</bcf:option>
+    <bcf:option datatype="integer">maxsortnames</bcf:option>
+    <bcf:option datatype="integer">minsortnames</bcf:option>
+    <bcf:option datatype="integer">maxitems</bcf:option>
+    <bcf:option datatype="integer">minitems</bcf:option>
+    <bcf:option datatype="integer">maxalphanames</bcf:option>
+    <bcf:option datatype="integer">minalphanames</bcf:option>
+    <bcf:option datatype="integer">maxparens</bcf:option>
+    <bcf:option datatype="integer">dateeraauto</bcf:option>
+  </bcf:optionscope>
+  <bcf:optionscope type="ENTRYTYPE">
+    <bcf:option datatype="string">alphaothers</bcf:option>
+    <bcf:option datatype="string">sortalphaothers</bcf:option>
+    <bcf:option datatype="string">presort</bcf:option>
+    <bcf:option datatype="string">indexing</bcf:option>
+    <bcf:option datatype="string">citetracker</bcf:option>
+    <bcf:option datatype="string">ibidtracker</bcf:option>
+    <bcf:option datatype="string">idemtracker</bcf:option>
+    <bcf:option datatype="string">opcittracker</bcf:option>
+    <bcf:option datatype="string">loccittracker</bcf:option>
+    <bcf:option datatype="string">uniquelist</bcf:option>
+    <bcf:option datatype="string">uniquename</bcf:option>
+    <bcf:option datatype="boolean">familyinits</bcf:option>
+    <bcf:option datatype="boolean">giveninits</bcf:option>
+    <bcf:option datatype="boolean">prefixinits</bcf:option>
+    <bcf:option datatype="boolean">suffixinits</bcf:option>
+    <bcf:option datatype="boolean">useafterword</bcf:option>
+    <bcf:option datatype="boolean">useannotator</bcf:option>
+    <bcf:option datatype="boolean">useauthor</bcf:option>
+    <bcf:option datatype="boolean">usebookauthor</bcf:option>
+    <bcf:option datatype="boolean">usecommentator</bcf:option>
+    <bcf:option datatype="boolean">useeditor</bcf:option>
+    <bcf:option datatype="boolean">useeditora</bcf:option>
+    <bcf:option datatype="boolean">useeditorb</bcf:option>
+    <bcf:option datatype="boolean">useeditorc</bcf:option>
+    <bcf:option datatype="boolean">useforeword</bcf:option>
+    <bcf:option datatype="boolean">useholder</bcf:option>
+    <bcf:option datatype="boolean">useintroduction</bcf:option>
+    <bcf:option datatype="boolean">usenamea</bcf:option>
+    <bcf:option datatype="boolean">usenameb</bcf:option>
+    <bcf:option datatype="boolean">usenamec</bcf:option>
+    <bcf:option datatype="boolean">usetranslator</bcf:option>
+    <bcf:option datatype="boolean">useshortauthor</bcf:option>
+    <bcf:option datatype="boolean">useshorteditor</bcf:option>
+    <bcf:option datatype="boolean">terseinits</bcf:option>
+    <bcf:option datatype="boolean">abbreviate</bcf:option>
+    <bcf:option datatype="boolean">dateabbrev</bcf:option>
+    <bcf:option datatype="boolean">clearlang</bcf:option>
+    <bcf:option datatype="boolean">labelnumber</bcf:option>
+    <bcf:option datatype="boolean">labelalpha</bcf:option>
+    <bcf:option datatype="boolean">labeltitle</bcf:option>
+    <bcf:option datatype="boolean">labeltitleyear</bcf:option>
+    <bcf:option datatype="boolean">labeldateparts</bcf:option>
+    <bcf:option datatype="boolean">nohashothers</bcf:option>
+    <bcf:option datatype="boolean">nosortothers</bcf:option>
+    <bcf:option datatype="boolean">noroman</bcf:option>
+    <bcf:option datatype="boolean">singletitle</bcf:option>
+    <bcf:option datatype="boolean">uniquetitle</bcf:option>
+    <bcf:option datatype="boolean">uniquebaretitle</bcf:option>
+    <bcf:option datatype="boolean">uniquework</bcf:option>
+    <bcf:option datatype="boolean">uniqueprimaryauthor</bcf:option>
+    <bcf:option datatype="boolean">useprefix</bcf:option>
+    <bcf:option datatype="boolean">skipbib</bcf:option>
+    <bcf:option datatype="boolean">skipbiblist</bcf:option>
+    <bcf:option datatype="boolean">skiplab</bcf:option>
+    <bcf:option datatype="boolean">dataonly</bcf:option>
+    <bcf:option datatype="boolean">skiplos</bcf:option>
+    <bcf:option datatype="boolean">labelyear</bcf:option>
+    <bcf:option datatype="boolean">isbn</bcf:option>
+    <bcf:option datatype="boolean">url</bcf:option>
+    <bcf:option datatype="boolean">doi</bcf:option>
+    <bcf:option datatype="boolean">eprint</bcf:option>
+    <bcf:option datatype="boolean">related</bcf:option>
+    <bcf:option datatype="boolean">subentry</bcf:option>
+    <bcf:option datatype="boolean">subentrycomp</bcf:option>
+    <bcf:option datatype="boolean">bibtexcaseprotection</bcf:option>
+    <bcf:option datatype="xml">labelalphatemplate</bcf:option>
+    <bcf:option datatype="xml">translit</bcf:option>
+    <bcf:option datatype="xml">sortexclusion</bcf:option>
+    <bcf:option datatype="xml">sortinclusion</bcf:option>
+    <bcf:option datatype="xml">extradatecontext</bcf:option>
+    <bcf:option datatype="xml">labelnamespec</bcf:option>
+    <bcf:option datatype="xml">labeltitlespec</bcf:option>
+    <bcf:option datatype="xml">labeldatespec</bcf:option>
+    <bcf:option datatype="integer">maxnames</bcf:option>
+    <bcf:option datatype="integer">minnames</bcf:option>
+    <bcf:option datatype="integer">maxbibnames</bcf:option>
+    <bcf:option datatype="integer">minbibnames</bcf:option>
+    <bcf:option datatype="integer">maxcitenames</bcf:option>
+    <bcf:option datatype="integer">mincitenames</bcf:option>
+    <bcf:option datatype="integer">maxsortnames</bcf:option>
+    <bcf:option datatype="integer">minsortnames</bcf:option>
+    <bcf:option datatype="integer">maxitems</bcf:option>
+    <bcf:option datatype="integer">minitems</bcf:option>
+    <bcf:option datatype="integer">maxalphanames</bcf:option>
+    <bcf:option datatype="integer">minalphanames</bcf:option>
+  </bcf:optionscope>
+  <bcf:optionscope type="ENTRY">
+    <bcf:option datatype="string">noinherit</bcf:option>
+    <bcf:option datatype="string" backendin="sortingnamekeytemplatename,uniquenametemplatename,labelalphanametemplatename">nametemplates</bcf:option>
+    <bcf:option datatype="string" backendout="1">labelalphanametemplatename</bcf:option>
+    <bcf:option datatype="string" backendout="1">uniquenametemplatename</bcf:option>
+    <bcf:option datatype="string" backendout="1">sortingnamekeytemplatename</bcf:option>
+    <bcf:option datatype="string">presort</bcf:option>
+    <bcf:option datatype="string" backendout="1">indexing</bcf:option>
+    <bcf:option datatype="string" backendout="1">citetracker</bcf:option>
+    <bcf:option datatype="string" backendout="1">ibidtracker</bcf:option>
+    <bcf:option datatype="string" backendout="1">idemtracker</bcf:option>
+    <bcf:option datatype="string" backendout="1">opcittracker</bcf:option>
+    <bcf:option datatype="string" backendout="1">loccittracker</bcf:option>
+    <bcf:option datatype="string">uniquelist</bcf:option>
+    <bcf:option datatype="string">uniquename</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">familyinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">giveninits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">prefixinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">suffixinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useafterword</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useannotator</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useauthor</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">usebookauthor</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">usecommentator</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useeditor</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useeditora</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useeditorb</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useeditorc</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useforeword</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useholder</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useintroduction</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">usenamea</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">usenameb</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">usenamec</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">usetranslator</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useshortauthor</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useshorteditor</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">terseinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">abbreviate</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">dateabbrev</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">clearlang</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">labelnumber</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">labelalpha</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">labeltitle</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">labeltitleyear</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">labeldateparts</bcf:option>
+    <bcf:option datatype="boolean">nohashothers</bcf:option>
+    <bcf:option datatype="boolean">nosortothers</bcf:option>
+    <bcf:option datatype="boolean">noroman</bcf:option>
+    <bcf:option datatype="boolean">singletitle</bcf:option>
+    <bcf:option datatype="boolean">uniquetitle</bcf:option>
+    <bcf:option datatype="boolean">uniquebaretitle</bcf:option>
+    <bcf:option datatype="boolean">uniquework</bcf:option>
+    <bcf:option datatype="boolean">uniqueprimaryauthor</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useprefix</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">skipbib</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">skipbiblist</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">skiplab</bcf:option>
+    <bcf:option datatype="boolean" backendin="uniquename=false,uniquelist=false,skipbib=true,skipbiblist=true,skiplab=true">dataonly</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">skiplos</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">isbn</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">url</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">doi</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">eprint</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">related</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">subentry</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">subentrycomp</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">bibtexcaseprotection</bcf:option>
+    <bcf:option datatype="integer" backendin="maxcitenames,maxbibnames,maxsortnames">maxnames</bcf:option>
+    <bcf:option datatype="integer" backendin="mincitenames,minbibnames,minsortnames">minnames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">maxbibnames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">minbibnames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">maxcitenames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">mincitenames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">maxsortnames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">minsortnames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">maxitems</bcf:option>
+    <bcf:option datatype="integer" backendout="1">minitems</bcf:option>
+    <bcf:option datatype="integer" backendout="1">maxalphanames</bcf:option>
+    <bcf:option datatype="integer" backendout="1">minalphanames</bcf:option>
+  </bcf:optionscope>
+  <bcf:optionscope type="NAMELIST">
+    <bcf:option datatype="string" backendin="sortingnamekeytemplatename,uniquenametemplatename,labelalphanametemplatename">nametemplates</bcf:option>
+    <bcf:option datatype="string" backendout="1">labelalphanametemplatename</bcf:option>
+    <bcf:option datatype="string" backendout="1">uniquenametemplatename</bcf:option>
+    <bcf:option datatype="string" backendout="1">sortingnamekeytemplatename</bcf:option>
+    <bcf:option datatype="string">uniquelist</bcf:option>
+    <bcf:option datatype="string">uniquename</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">familyinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">giveninits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">prefixinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">suffixinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">terseinits</bcf:option>
+    <bcf:option datatype="boolean">nohashothers</bcf:option>
+    <bcf:option datatype="boolean">nosortothers</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useprefix</bcf:option>
+  </bcf:optionscope>
+  <bcf:optionscope type="NAME">
+    <bcf:option datatype="string" backendin="sortingnamekeytemplatename,uniquenametemplatename,labelalphanametemplatename">nametemplates</bcf:option>
+    <bcf:option datatype="string" backendout="1">labelalphanametemplatename</bcf:option>
+    <bcf:option datatype="string" backendout="1">uniquenametemplatename</bcf:option>
+    <bcf:option datatype="string" backendout="1">sortingnamekeytemplatename</bcf:option>
+    <bcf:option datatype="string">uniquename</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">familyinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">giveninits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">prefixinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">suffixinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">terseinits</bcf:option>
+    <bcf:option datatype="boolean" backendout="1">useprefix</bcf:option>
+  </bcf:optionscope>
+  <!-- DATAFIELDSETS -->
+  <bcf:datafieldset name="setnames">
+    <bcf:member datatype="name" fieldtype="list"/>
+  </bcf:datafieldset>
+  <bcf:datafieldset name="settitles">
+    <bcf:member field="title"/>
+    <bcf:member field="booktitle"/>
+    <bcf:member field="eventtitle"/>
+    <bcf:member field="issuetitle"/>
+    <bcf:member field="journaltitle"/>
+    <bcf:member field="maintitle"/>
+    <bcf:member field="origtitle"/>
+  </bcf:datafieldset>
+  <!-- SOURCEMAP -->
+  <bcf:sourcemap>
+    <bcf:maps datatype="bibtex" level="driver">
+      <bcf:map>
+        <bcf:map_step map_field_set="day" map_null="1"/>
+      </bcf:map>
+      <bcf:map>
+        <bcf:map_step map_type_source="conference" map_type_target="inproceedings"/>
+        <bcf:map_step map_type_source="electronic" map_type_target="online"/>
+        <bcf:map_step map_type_source="www" map_type_target="online"/>
+      </bcf:map>
+      <bcf:map>
+        <bcf:map_step map_type_source="mastersthesis" map_type_target="thesis" map_final="1"/>
+        <bcf:map_step map_field_set="type" map_field_value="mathesis"/>
+      </bcf:map>
+      <bcf:map>
+        <bcf:map_step map_type_source="phdthesis" map_type_target="thesis" map_final="1"/>
+        <bcf:map_step map_field_set="type" map_field_value="phdthesis"/>
+      </bcf:map>
+      <bcf:map>
+        <bcf:map_step map_type_source="techreport" map_type_target="report" map_final="1"/>
+        <bcf:map_step map_field_set="type" map_field_value="techreport"/>
+      </bcf:map>
+      <bcf:map>
+        <bcf:map_step map_field_source="hyphenation" map_field_target="langid"/>
+        <bcf:map_step map_field_source="address" map_field_target="location"/>
+        <bcf:map_step map_field_source="school" map_field_target="institution"/>
+        <bcf:map_step map_field_source="annote" map_field_target="annotation"/>
+        <bcf:map_step map_field_source="archiveprefix" map_field_target="eprinttype"/>
+        <bcf:map_step map_field_source="journal" map_field_target="journaltitle"/>
+        <bcf:map_step map_field_source="primaryclass" map_field_target="eprintclass"/>
+        <bcf:map_step map_field_source="key" map_field_target="sortkey"/>
+        <bcf:map_step map_field_source="pdf" map_field_target="file"/>
+      </bcf:map>
+    </bcf:maps>
+  </bcf:sourcemap>
+  <!-- LABELALPHA NAME TEMPLATE -->
+  <bcf:labelalphanametemplate name="global">
+    <bcf:namepart order="1" use="1" pre="1" substring_width="1" substring_compound="1">prefix</bcf:namepart>
+    <bcf:namepart order="2">family</bcf:namepart>
+  </bcf:labelalphanametemplate>
+  <!-- LABELALPHA TEMPLATE -->
+  <bcf:labelalphatemplate type="global">
+    <bcf:labelelement order="1">
+      <bcf:labelpart final="1">shorthand</bcf:labelpart>
+      <bcf:labelpart>label</bcf:labelpart>
+      <bcf:labelpart substring_width="3" substring_side="left" ifnames="1">labelname</bcf:labelpart>
+      <bcf:labelpart substring_width="1" substring_side="left">labelname</bcf:labelpart>
+    </bcf:labelelement>
+    <bcf:labelelement order="2">
+      <bcf:labelpart substring_width="2" substring_side="right">year</bcf:labelpart>
+    </bcf:labelelement>
+  </bcf:labelalphatemplate>
+  <!-- EXTRADATE -->
+  <bcf:extradatespec>
+    <bcf:scope>
+      <bcf:field order="1">labelyear</bcf:field>
+      <bcf:field order="2">year</bcf:field>
+    </bcf:scope>
+  </bcf:extradatespec>
+  <!-- INHERITANCE -->
+  <bcf:inheritance>
+    <bcf:defaults inherit_all="true" override_target="false">
+    </bcf:defaults>
+    <bcf:inherit>
+      <bcf:type_pair source="mvbook" target="inbook"/>
+      <bcf:type_pair source="mvbook" target="bookinbook"/>
+      <bcf:type_pair source="mvbook" target="suppbook"/>
+      <bcf:type_pair source="book" target="inbook"/>
+      <bcf:type_pair source="book" target="bookinbook"/>
+      <bcf:type_pair source="book" target="suppbook"/>
+      <bcf:field source="author" target="author"/>
+      <bcf:field source="author" target="bookauthor"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="mvbook" target="book"/>
+      <bcf:type_pair source="mvbook" target="inbook"/>
+      <bcf:type_pair source="mvbook" target="bookinbook"/>
+      <bcf:type_pair source="mvbook" target="suppbook"/>
+      <bcf:field source="title" target="maintitle"/>
+      <bcf:field source="subtitle" target="mainsubtitle"/>
+      <bcf:field source="titleaddon" target="maintitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="mvcollection" target="collection"/>
+      <bcf:type_pair source="mvcollection" target="reference"/>
+      <bcf:type_pair source="mvcollection" target="incollection"/>
+      <bcf:type_pair source="mvcollection" target="inreference"/>
+      <bcf:type_pair source="mvcollection" target="suppcollection"/>
+      <bcf:type_pair source="mvreference" target="collection"/>
+      <bcf:type_pair source="mvreference" target="reference"/>
+      <bcf:type_pair source="mvreference" target="incollection"/>
+      <bcf:type_pair source="mvreference" target="inreference"/>
+      <bcf:type_pair source="mvreference" target="suppcollection"/>
+      <bcf:field source="title" target="maintitle"/>
+      <bcf:field source="subtitle" target="mainsubtitle"/>
+      <bcf:field source="titleaddon" target="maintitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="mvproceedings" target="proceedings"/>
+      <bcf:type_pair source="mvproceedings" target="inproceedings"/>
+      <bcf:field source="title" target="maintitle"/>
+      <bcf:field source="subtitle" target="mainsubtitle"/>
+      <bcf:field source="titleaddon" target="maintitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="book" target="inbook"/>
+      <bcf:type_pair source="book" target="bookinbook"/>
+      <bcf:type_pair source="book" target="suppbook"/>
+      <bcf:field source="title" target="booktitle"/>
+      <bcf:field source="subtitle" target="booksubtitle"/>
+      <bcf:field source="titleaddon" target="booktitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="collection" target="incollection"/>
+      <bcf:type_pair source="collection" target="inreference"/>
+      <bcf:type_pair source="collection" target="suppcollection"/>
+      <bcf:type_pair source="reference" target="incollection"/>
+      <bcf:type_pair source="reference" target="inreference"/>
+      <bcf:type_pair source="reference" target="suppcollection"/>
+      <bcf:field source="title" target="booktitle"/>
+      <bcf:field source="subtitle" target="booksubtitle"/>
+      <bcf:field source="titleaddon" target="booktitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="proceedings" target="inproceedings"/>
+      <bcf:field source="title" target="booktitle"/>
+      <bcf:field source="subtitle" target="booksubtitle"/>
+      <bcf:field source="titleaddon" target="booktitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="periodical" target="article"/>
+      <bcf:type_pair source="periodical" target="suppperiodical"/>
+      <bcf:field source="title" target="journaltitle"/>
+      <bcf:field source="subtitle" target="journalsubtitle"/>
+      <bcf:field source="titleaddon" target="journaltitleaddon"/>
+      <bcf:field source="shorttitle" skip="true"/>
+      <bcf:field source="sorttitle" skip="true"/>
+      <bcf:field source="indextitle" skip="true"/>
+      <bcf:field source="indexsorttitle" skip="true"/>
+    </bcf:inherit>
+    <bcf:inherit>
+      <bcf:type_pair source="*" target="*"/>
+      <bcf:field source="ids" skip="true"/>
+      <bcf:field source="crossref" skip="true"/>
+      <bcf:field source="xref" skip="true"/>
+      <bcf:field source="entryset" skip="true"/>
+      <bcf:field source="entrysubtype" skip="true"/>
+      <bcf:field source="execute" skip="true"/>
+      <bcf:field source="label" skip="true"/>
+      <bcf:field source="options" skip="true"/>
+      <bcf:field source="presort" skip="true"/>
+      <bcf:field source="related" skip="true"/>
+      <bcf:field source="relatedoptions" skip="true"/>
+      <bcf:field source="relatedstring" skip="true"/>
+      <bcf:field source="relatedtype" skip="true"/>
+      <bcf:field source="shorthand" skip="true"/>
+      <bcf:field source="shorthandintro" skip="true"/>
+      <bcf:field source="sortkey" skip="true"/>
+    </bcf:inherit>
+  </bcf:inheritance>
+  <!-- UNIQUENAME TEMPLATES -->
+  <bcf:uniquenametemplate name="global">
+    <bcf:namepart order="1" use="1" base="1">prefix</bcf:namepart>
+    <bcf:namepart order="2" base="1">family</bcf:namepart>
+    <bcf:namepart order="3">given</bcf:namepart>
+  </bcf:uniquenametemplate>
+  <!-- SORTING NAME KEY TEMPLATES -->
+  <bcf:sortingnamekeytemplate name="global" visibility="sort">
+    <bcf:keypart order="1">
+      <bcf:part type="namepart" order="1" use="1">prefix</bcf:part>
+      <bcf:part type="namepart" order="2">family</bcf:part>
+    </bcf:keypart>
+    <bcf:keypart order="2">
+      <bcf:part type="namepart" order="1">given</bcf:part>
+    </bcf:keypart>
+    <bcf:keypart order="3">
+      <bcf:part type="namepart" order="1">suffix</bcf:part>
+    </bcf:keypart>
+    <bcf:keypart order="4">
+      <bcf:part type="namepart" order="1" use="0">prefix</bcf:part>
+    </bcf:keypart>
+  </bcf:sortingnamekeytemplate>
+  <bcf:presort>mm</bcf:presort>
+  <!-- DATA MODEL -->
+  <bcf:datamodel>
+    <bcf:constants>
+      <bcf:constant type="list" name="gender">sf,sm,sn,pf,pm,pn,pp</bcf:constant>
+      <bcf:constant type="list" name="nameparts">family,given,prefix,suffix</bcf:constant>
+      <bcf:constant type="list" name="optiondatatypes">boolean,integer,string,xml</bcf:constant>
+      <bcf:constant type="list" name="multiscriptforms">default,transliteration,transcription,translation</bcf:constant>
+    </bcf:constants>
+    <bcf:entrytypes>
+      <bcf:entrytype>article</bcf:entrytype>
+      <bcf:entrytype>artwork</bcf:entrytype>
+      <bcf:entrytype>audio</bcf:entrytype>
+      <bcf:entrytype>bibnote</bcf:entrytype>
+      <bcf:entrytype>book</bcf:entrytype>
+      <bcf:entrytype>bookinbook</bcf:entrytype>
+      <bcf:entrytype>booklet</bcf:entrytype>
+      <bcf:entrytype>collection</bcf:entrytype>
+      <bcf:entrytype>commentary</bcf:entrytype>
+      <bcf:entrytype>customa</bcf:entrytype>
+      <bcf:entrytype>customb</bcf:entrytype>
+      <bcf:entrytype>customc</bcf:entrytype>
+      <bcf:entrytype>customd</bcf:entrytype>
+      <bcf:entrytype>custome</bcf:entrytype>
+      <bcf:entrytype>customf</bcf:entrytype>
+      <bcf:entrytype>dataset</bcf:entrytype>
+      <bcf:entrytype>inbook</bcf:entrytype>
+      <bcf:entrytype>incollection</bcf:entrytype>
+      <bcf:entrytype>inproceedings</bcf:entrytype>
+      <bcf:entrytype>inreference</bcf:entrytype>
+      <bcf:entrytype>image</bcf:entrytype>
+      <bcf:entrytype>jurisdiction</bcf:entrytype>
+      <bcf:entrytype>legal</bcf:entrytype>
+      <bcf:entrytype>legislation</bcf:entrytype>
+      <bcf:entrytype>letter</bcf:entrytype>
+      <bcf:entrytype>manual</bcf:entrytype>
+      <bcf:entrytype>misc</bcf:entrytype>
+      <bcf:entrytype>movie</bcf:entrytype>
+      <bcf:entrytype>music</bcf:entrytype>
+      <bcf:entrytype>mvcollection</bcf:entrytype>
+      <bcf:entrytype>mvreference</bcf:entrytype>
+      <bcf:entrytype>mvproceedings</bcf:entrytype>
+      <bcf:entrytype>mvbook</bcf:entrytype>
+      <bcf:entrytype>online</bcf:entrytype>
+      <bcf:entrytype>patent</bcf:entrytype>
+      <bcf:entrytype>performance</bcf:entrytype>
+      <bcf:entrytype>periodical</bcf:entrytype>
+      <bcf:entrytype>proceedings</bcf:entrytype>
+      <bcf:entrytype>reference</bcf:entrytype>
+      <bcf:entrytype>report</bcf:entrytype>
+      <bcf:entrytype>review</bcf:entrytype>
+      <bcf:entrytype>set</bcf:entrytype>
+      <bcf:entrytype>software</bcf:entrytype>
+      <bcf:entrytype>standard</bcf:entrytype>
+      <bcf:entrytype>suppbook</bcf:entrytype>
+      <bcf:entrytype>suppcollection</bcf:entrytype>
+      <bcf:entrytype>suppperiodical</bcf:entrytype>
+      <bcf:entrytype>thesis</bcf:entrytype>
+      <bcf:entrytype>unpublished</bcf:entrytype>
+      <bcf:entrytype>video</bcf:entrytype>
+      <bcf:entrytype skip_output="true">xdata</bcf:entrytype>
+    </bcf:entrytypes>
+    <bcf:fields>
+      <bcf:field fieldtype="field" datatype="integer">sortyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="integer">volume</bcf:field>
+      <bcf:field fieldtype="field" datatype="integer">volumes</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">abstract</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">addendum</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">annotation</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">booksubtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">booktitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">booktitleaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">chapter</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">edition</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">eid</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">entrysubtype</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">eprintclass</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">eprinttype</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">eventtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">eventtitleaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">gender</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">howpublished</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">indexsorttitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">indextitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">isan</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">isbn</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">ismn</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">isrn</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">issn</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">issue</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">issuesubtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">issuetitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">issuetitleaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">iswc</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">journalsubtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">journaltitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">journaltitleaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">label</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">langid</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">langidopts</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">library</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">mainsubtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">maintitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">maintitleaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">nameaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">note</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">number</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">origtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">pagetotal</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">part</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">relatedstring</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">relatedtype</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">reprinttitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">series</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">shorthandintro</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">subtitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">title</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">titleaddon</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">usera</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">userb</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">userc</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">userd</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">usere</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">userf</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">venue</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal">version</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" label="true">shorthand</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" label="true">shortjournal</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" label="true">shortseries</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" label="true">shorttitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" skip_output="true">sorttitle</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" skip_output="true">sortshorthand</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" skip_output="true">sortkey</bcf:field>
+      <bcf:field fieldtype="field" datatype="literal" skip_output="true">presort</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">institution</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">lista</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">listb</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">listc</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">listd</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">liste</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">listf</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">location</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">organization</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">origlocation</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">origpublisher</bcf:field>
+      <bcf:field fieldtype="list" datatype="literal">publisher</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">afterword</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">annotator</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">author</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">bookauthor</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">commentator</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">editor</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">editora</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">editorb</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">editorc</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">foreword</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">holder</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">introduction</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">namea</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">nameb</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">namec</bcf:field>
+      <bcf:field fieldtype="list" datatype="name">translator</bcf:field>
+      <bcf:field fieldtype="list" datatype="name" label="true">shortauthor</bcf:field>
+      <bcf:field fieldtype="list" datatype="name" label="true">shorteditor</bcf:field>
+      <bcf:field fieldtype="list" datatype="name" skip_output="true">sortname</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">authortype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">editoratype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">editorbtype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">editorctype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">editortype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">bookpagination</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">nameatype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">namebtype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">namectype</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">pagination</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">pubstate</bcf:field>
+      <bcf:field fieldtype="field" datatype="key">type</bcf:field>
+      <bcf:field fieldtype="list" datatype="key">language</bcf:field>
+      <bcf:field fieldtype="list" datatype="key">origlanguage</bcf:field>
+      <bcf:field fieldtype="field" datatype="entrykey">crossref</bcf:field>
+      <bcf:field fieldtype="field" datatype="entrykey">xref</bcf:field>
+      <bcf:field fieldtype="field" datatype="date" skip_output="true">date</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">endyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">year</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">month</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">day</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">hour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">minute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">second</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">timezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">yeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endhour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endtimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">endyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="date" skip_output="true">eventdate</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">eventendyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">eventyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventhour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventtimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendhour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendtimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">eventendyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="date" skip_output="true">origdate</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">origendyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">origyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">orighour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origtimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendhour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendtimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">origendyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="date" skip_output="true">urldate</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">urlendyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart" nullok="true">urlyear</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlhour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urltimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendmonth</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendday</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendhour</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendminute</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendsecond</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendtimezone</bcf:field>
+      <bcf:field fieldtype="field" datatype="datepart">urlendyeardivision</bcf:field>
+      <bcf:field fieldtype="field" datatype="verbatim">doi</bcf:field>
+      <bcf:field fieldtype="field" datatype="verbatim">eprint</bcf:field>
+      <bcf:field fieldtype="field" datatype="verbatim">file</bcf:field>
+      <bcf:field fieldtype="field" datatype="verbatim">verba</bcf:field>
+      <bcf:field fieldtype="field" datatype="verbatim">verbb</bcf:field>
+      <bcf:field fieldtype="field" datatype="verbatim">verbc</bcf:field>
+      <bcf:field fieldtype="field" datatype="uri">url</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="entrykey" skip_output="true">xdata</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="entrykey" skip_output="true">ids</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="entrykey" skip_output="true">entryset</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="entrykey">related</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="keyword">keywords</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="option" skip_output="true">options</bcf:field>
+      <bcf:field fieldtype="field" format="xsv" datatype="option" skip_output="true">relatedoptions</bcf:field>
+      <bcf:field fieldtype="field" datatype="range">pages</bcf:field>
+      <bcf:field fieldtype="field" datatype="code">execute</bcf:field>
+    </bcf:fields>
+    <bcf:entryfields>
+      <bcf:field>abstract</bcf:field>
+      <bcf:field>annotation</bcf:field>
+      <bcf:field>authortype</bcf:field>
+      <bcf:field>bookpagination</bcf:field>
+      <bcf:field>crossref</bcf:field>
+      <bcf:field>day</bcf:field>
+      <bcf:field>doi</bcf:field>
+      <bcf:field>eprint</bcf:field>
+      <bcf:field>eprintclass</bcf:field>
+      <bcf:field>eprinttype</bcf:field>
+      <bcf:field>endday</bcf:field>
+      <bcf:field>endhour</bcf:field>
+      <bcf:field>endminute</bcf:field>
+      <bcf:field>endmonth</bcf:field>
+      <bcf:field>endsecond</bcf:field>
+      <bcf:field>endtimezone</bcf:field>
+      <bcf:field>endyear</bcf:field>
+      <bcf:field>endyeardivision</bcf:field>
+      <bcf:field>entryset</bcf:field>
+      <bcf:field>entrysubtype</bcf:field>
+      <bcf:field>execute</bcf:field>
+      <bcf:field>file</bcf:field>
+      <bcf:field>gender</bcf:field>
+      <bcf:field>hour</bcf:field>
+      <bcf:field>ids</bcf:field>
+      <bcf:field>indextitle</bcf:field>
+      <bcf:field>indexsorttitle</bcf:field>
+      <bcf:field>isan</bcf:field>
+      <bcf:field>ismn</bcf:field>
+      <bcf:field>iswc</bcf:field>
+      <bcf:field>keywords</bcf:field>
+      <bcf:field>label</bcf:field>
+      <bcf:field>langid</bcf:field>
+      <bcf:field>langidopts</bcf:field>
+      <bcf:field>library</bcf:field>
+      <bcf:field>lista</bcf:field>
+      <bcf:field>listb</bcf:field>
+      <bcf:field>listc</bcf:field>
+      <bcf:field>listd</bcf:field>
+      <bcf:field>liste</bcf:field>
+      <bcf:field>listf</bcf:field>
+      <bcf:field>minute</bcf:field>
+      <bcf:field>month</bcf:field>
+      <bcf:field>namea</bcf:field>
+      <bcf:field>nameb</bcf:field>
+      <bcf:field>namec</bcf:field>
+      <bcf:field>nameatype</bcf:field>
+      <bcf:field>namebtype</bcf:field>
+      <bcf:field>namectype</bcf:field>
+      <bcf:field>nameaddon</bcf:field>
+      <bcf:field>options</bcf:field>
+      <bcf:field>origday</bcf:field>
+      <bcf:field>origendday</bcf:field>
+      <bcf:field>origendhour</bcf:field>
+      <bcf:field>origendminute</bcf:field>
+      <bcf:field>origendmonth</bcf:field>
+      <bcf:field>origendsecond</bcf:field>
+      <bcf:field>origendtimezone</bcf:field>
+      <bcf:field>origendyear</bcf:field>
+      <bcf:field>origendyeardivision</bcf:field>
+      <bcf:field>orighour</bcf:field>
+      <bcf:field>origminute</bcf:field>
+      <bcf:field>origmonth</bcf:field>
+      <bcf:field>origsecond</bcf:field>
+      <bcf:field>origtimezone</bcf:field>
+      <bcf:field>origyear</bcf:field>
+      <bcf:field>origyeardivision</bcf:field>
+      <bcf:field>origlocation</bcf:field>
+      <bcf:field>origpublisher</bcf:field>
+      <bcf:field>origtitle</bcf:field>
+      <bcf:field>pagination</bcf:field>
+      <bcf:field>presort</bcf:field>
+      <bcf:field>related</bcf:field>
+      <bcf:field>relatedoptions</bcf:field>
+      <bcf:field>relatedstring</bcf:field>
+      <bcf:field>relatedtype</bcf:field>
+      <bcf:field>second</bcf:field>
+      <bcf:field>shortauthor</bcf:field>
+      <bcf:field>shorteditor</bcf:field>
+      <bcf:field>shorthand</bcf:field>
+      <bcf:field>shorthandintro</bcf:field>
+      <bcf:field>shortjournal</bcf:field>
+      <bcf:field>shortseries</bcf:field>
+      <bcf:field>shorttitle</bcf:field>
+      <bcf:field>sortkey</bcf:field>
+      <bcf:field>sortname</bcf:field>
+      <bcf:field>sortshorthand</bcf:field>
+      <bcf:field>sorttitle</bcf:field>
+      <bcf:field>sortyear</bcf:field>
+      <bcf:field>timezone</bcf:field>
+      <bcf:field>url</bcf:field>
+      <bcf:field>urlday</bcf:field>
+      <bcf:field>urlendday</bcf:field>
+      <bcf:field>urlendhour</bcf:field>
+      <bcf:field>urlendminute</bcf:field>
+      <bcf:field>urlendmonth</bcf:field>
+      <bcf:field>urlendsecond</bcf:field>
+      <bcf:field>urlendtimezone</bcf:field>
+      <bcf:field>urlendyear</bcf:field>
+      <bcf:field>urlhour</bcf:field>
+      <bcf:field>urlminute</bcf:field>
+      <bcf:field>urlmonth</bcf:field>
+      <bcf:field>urlsecond</bcf:field>
+      <bcf:field>urltimezone</bcf:field>
+      <bcf:field>urlyear</bcf:field>
+      <bcf:field>usera</bcf:field>
+      <bcf:field>userb</bcf:field>
+      <bcf:field>userc</bcf:field>
+      <bcf:field>userd</bcf:field>
+      <bcf:field>usere</bcf:field>
+      <bcf:field>userf</bcf:field>
+      <bcf:field>verba</bcf:field>
+      <bcf:field>verbb</bcf:field>
+      <bcf:field>verbc</bcf:field>
+      <bcf:field>xdata</bcf:field>
+      <bcf:field>xref</bcf:field>
+      <bcf:field>year</bcf:field>
+      <bcf:field>yeardivision</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>set</bcf:entrytype>
+      <bcf:field>entryset</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>article</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>issn</bcf:field>
+      <bcf:field>issue</bcf:field>
+      <bcf:field>issuetitle</bcf:field>
+      <bcf:field>issuesubtitle</bcf:field>
+      <bcf:field>issuetitleaddon</bcf:field>
+      <bcf:field>journalsubtitle</bcf:field>
+      <bcf:field>journaltitle</bcf:field>
+      <bcf:field>journaltitleaddon</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>version</bcf:field>
+      <bcf:field>volume</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>bibnote</bcf:entrytype>
+      <bcf:field>note</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>book</bcf:entrytype>
+      <bcf:field>author</bcf:field>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>mvbook</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>inbook</bcf:entrytype>
+      <bcf:entrytype>bookinbook</bcf:entrytype>
+      <bcf:entrytype>suppbook</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>booktitle</bcf:field>
+      <bcf:field>bookauthor</bcf:field>
+      <bcf:field>booksubtitle</bcf:field>
+      <bcf:field>booktitleaddon</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>booklet</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>howpublished</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>collection</bcf:entrytype>
+      <bcf:entrytype>reference</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>mvcollection</bcf:entrytype>
+      <bcf:entrytype>mvreference</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>incollection</bcf:entrytype>
+      <bcf:entrytype>suppcollection</bcf:entrytype>
+      <bcf:entrytype>inreference</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>booksubtitle</bcf:field>
+      <bcf:field>booktitle</bcf:field>
+      <bcf:field>booktitleaddon</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>dataset</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+      <bcf:field>version</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>manual</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>edition</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+      <bcf:field>version</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>misc</bcf:entrytype>
+      <bcf:entrytype>software</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>howpublished</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+      <bcf:field>version</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>online</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>version</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>patent</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>holder</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+      <bcf:field>version</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>periodical</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>editoratype</bcf:field>
+      <bcf:field>editorbtype</bcf:field>
+      <bcf:field>editorctype</bcf:field>
+      <bcf:field>issn</bcf:field>
+      <bcf:field>issue</bcf:field>
+      <bcf:field>issuesubtitle</bcf:field>
+      <bcf:field>issuetitle</bcf:field>
+      <bcf:field>issuetitleaddon</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>yeardivision</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>mvproceedings</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>eventday</bcf:field>
+      <bcf:field>eventendday</bcf:field>
+      <bcf:field>eventendhour</bcf:field>
+      <bcf:field>eventendminute</bcf:field>
+      <bcf:field>eventendmonth</bcf:field>
+      <bcf:field>eventendsecond</bcf:field>
+      <bcf:field>eventendtimezone</bcf:field>
+      <bcf:field>eventendyear</bcf:field>
+      <bcf:field>eventendyeardivision</bcf:field>
+      <bcf:field>eventhour</bcf:field>
+      <bcf:field>eventminute</bcf:field>
+      <bcf:field>eventmonth</bcf:field>
+      <bcf:field>eventsecond</bcf:field>
+      <bcf:field>eventtimezone</bcf:field>
+      <bcf:field>eventyear</bcf:field>
+      <bcf:field>eventyeardivision</bcf:field>
+      <bcf:field>eventtitle</bcf:field>
+      <bcf:field>eventtitleaddon</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>venue</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>proceedings</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>eventday</bcf:field>
+      <bcf:field>eventendday</bcf:field>
+      <bcf:field>eventendhour</bcf:field>
+      <bcf:field>eventendminute</bcf:field>
+      <bcf:field>eventendmonth</bcf:field>
+      <bcf:field>eventendsecond</bcf:field>
+      <bcf:field>eventendtimezone</bcf:field>
+      <bcf:field>eventendyear</bcf:field>
+      <bcf:field>eventendyeardivision</bcf:field>
+      <bcf:field>eventhour</bcf:field>
+      <bcf:field>eventminute</bcf:field>
+      <bcf:field>eventmonth</bcf:field>
+      <bcf:field>eventsecond</bcf:field>
+      <bcf:field>eventtimezone</bcf:field>
+      <bcf:field>eventyear</bcf:field>
+      <bcf:field>eventyeardivision</bcf:field>
+      <bcf:field>eventtitle</bcf:field>
+      <bcf:field>eventtitleaddon</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>venue</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>inproceedings</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>booksubtitle</bcf:field>
+      <bcf:field>booktitle</bcf:field>
+      <bcf:field>booktitleaddon</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editortype</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>eventday</bcf:field>
+      <bcf:field>eventendday</bcf:field>
+      <bcf:field>eventendhour</bcf:field>
+      <bcf:field>eventendminute</bcf:field>
+      <bcf:field>eventendmonth</bcf:field>
+      <bcf:field>eventendsecond</bcf:field>
+      <bcf:field>eventendtimezone</bcf:field>
+      <bcf:field>eventendyear</bcf:field>
+      <bcf:field>eventendyeardivision</bcf:field>
+      <bcf:field>eventhour</bcf:field>
+      <bcf:field>eventminute</bcf:field>
+      <bcf:field>eventmonth</bcf:field>
+      <bcf:field>eventsecond</bcf:field>
+      <bcf:field>eventtimezone</bcf:field>
+      <bcf:field>eventyear</bcf:field>
+      <bcf:field>eventyeardivision</bcf:field>
+      <bcf:field>eventtitle</bcf:field>
+      <bcf:field>eventtitleaddon</bcf:field>
+      <bcf:field>isbn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>venue</bcf:field>
+      <bcf:field>volume</bcf:field>
+      <bcf:field>volumes</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>report</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>institution</bcf:field>
+      <bcf:field>isrn</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>number</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+      <bcf:field>version</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>thesis</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>eid</bcf:field>
+      <bcf:field>institution</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>pages</bcf:field>
+      <bcf:field>pagetotal</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+    </bcf:entryfields>
+    <bcf:entryfields>
+      <bcf:entrytype>unpublished</bcf:entrytype>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>eventday</bcf:field>
+      <bcf:field>eventendday</bcf:field>
+      <bcf:field>eventendhour</bcf:field>
+      <bcf:field>eventendminute</bcf:field>
+      <bcf:field>eventendmonth</bcf:field>
+      <bcf:field>eventendsecond</bcf:field>
+      <bcf:field>eventendtimezone</bcf:field>
+      <bcf:field>eventendyear</bcf:field>
+      <bcf:field>eventendyeardivision</bcf:field>
+      <bcf:field>eventhour</bcf:field>
+      <bcf:field>eventminute</bcf:field>
+      <bcf:field>eventmonth</bcf:field>
+      <bcf:field>eventsecond</bcf:field>
+      <bcf:field>eventtimezone</bcf:field>
+      <bcf:field>eventyear</bcf:field>
+      <bcf:field>eventyeardivision</bcf:field>
+      <bcf:field>eventtitle</bcf:field>
+      <bcf:field>eventtitleaddon</bcf:field>
+      <bcf:field>howpublished</bcf:field>
+      <bcf:field>language</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>pubstate</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>type</bcf:field>
+      <bcf:field>venue</bcf:field>
+    </bcf:entryfields>
+    <bcf:multiscriptfields>
+      <bcf:field>abstract</bcf:field>
+      <bcf:field>addendum</bcf:field>
+      <bcf:field>afterword</bcf:field>
+      <bcf:field>annotator</bcf:field>
+      <bcf:field>author</bcf:field>
+      <bcf:field>bookauthor</bcf:field>
+      <bcf:field>booksubtitle</bcf:field>
+      <bcf:field>booktitle</bcf:field>
+      <bcf:field>booktitleaddon</bcf:field>
+      <bcf:field>chapter</bcf:field>
+      <bcf:field>commentator</bcf:field>
+      <bcf:field>editor</bcf:field>
+      <bcf:field>editora</bcf:field>
+      <bcf:field>editorb</bcf:field>
+      <bcf:field>editorc</bcf:field>
+      <bcf:field>foreword</bcf:field>
+      <bcf:field>holder</bcf:field>
+      <bcf:field>institution</bcf:field>
+      <bcf:field>introduction</bcf:field>
+      <bcf:field>issuesubtitle</bcf:field>
+      <bcf:field>issuetitle</bcf:field>
+      <bcf:field>issuetitleaddon</bcf:field>
+      <bcf:field>journalsubtitle</bcf:field>
+      <bcf:field>journaltitle</bcf:field>
+      <bcf:field>journaltitleaddon</bcf:field>
+      <bcf:field>location</bcf:field>
+      <bcf:field>mainsubtitle</bcf:field>
+      <bcf:field>maintitle</bcf:field>
+      <bcf:field>maintitleaddon</bcf:field>
+      <bcf:field>nameaddon</bcf:field>
+      <bcf:field>note</bcf:field>
+      <bcf:field>organization</bcf:field>
+      <bcf:field>origlanguage</bcf:field>
+      <bcf:field>origlocation</bcf:field>
+      <bcf:field>origpublisher</bcf:field>
+      <bcf:field>origtitle</bcf:field>
+      <bcf:field>part</bcf:field>
+      <bcf:field>publisher</bcf:field>
+      <bcf:field>relatedstring</bcf:field>
+      <bcf:field>series</bcf:field>
+      <bcf:field>shortauthor</bcf:field>
+      <bcf:field>shorteditor</bcf:field>
+      <bcf:field>shorthand</bcf:field>
+      <bcf:field>shortjournal</bcf:field>
+      <bcf:field>shortseries</bcf:field>
+      <bcf:field>shorttitle</bcf:field>
+      <bcf:field>sortname</bcf:field>
+      <bcf:field>sortshorthand</bcf:field>
+      <bcf:field>sorttitle</bcf:field>
+      <bcf:field>subtitle</bcf:field>
+      <bcf:field>title</bcf:field>
+      <bcf:field>titleaddon</bcf:field>
+      <bcf:field>translator</bcf:field>
+      <bcf:field>venue</bcf:field>
+    </bcf:multiscriptfields>
+    <bcf:constraints>
+      <bcf:entrytype>article</bcf:entrytype>
+      <bcf:entrytype>book</bcf:entrytype>
+      <bcf:entrytype>inbook</bcf:entrytype>
+      <bcf:entrytype>bookinbook</bcf:entrytype>
+      <bcf:entrytype>suppbook</bcf:entrytype>
+      <bcf:entrytype>booklet</bcf:entrytype>
+      <bcf:entrytype>collection</bcf:entrytype>
+      <bcf:entrytype>incollection</bcf:entrytype>
+      <bcf:entrytype>suppcollection</bcf:entrytype>
+      <bcf:entrytype>manual</bcf:entrytype>
+      <bcf:entrytype>misc</bcf:entrytype>
+      <bcf:entrytype>mvbook</bcf:entrytype>
+      <bcf:entrytype>mvcollection</bcf:entrytype>
+      <bcf:entrytype>online</bcf:entrytype>
+      <bcf:entrytype>patent</bcf:entrytype>
+      <bcf:entrytype>periodical</bcf:entrytype>
+      <bcf:entrytype>suppperiodical</bcf:entrytype>
+      <bcf:entrytype>proceedings</bcf:entrytype>
+      <bcf:entrytype>inproceedings</bcf:entrytype>
+      <bcf:entrytype>reference</bcf:entrytype>
+      <bcf:entrytype>inreference</bcf:entrytype>
+      <bcf:entrytype>report</bcf:entrytype>
+      <bcf:entrytype>set</bcf:entrytype>
+      <bcf:entrytype>thesis</bcf:entrytype>
+      <bcf:entrytype>unpublished</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:fieldxor>
+          <bcf:field>date</bcf:field>
+          <bcf:field>year</bcf:field>
+        </bcf:fieldxor>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>set</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>entryset</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>article</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>journaltitle</bcf:field>
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>book</bcf:entrytype>
+      <bcf:entrytype>mvbook</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>inbook</bcf:entrytype>
+      <bcf:entrytype>bookinbook</bcf:entrytype>
+      <bcf:entrytype>suppbook</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+        <bcf:field>booktitle</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>booklet</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:fieldor>
+          <bcf:field>author</bcf:field>
+          <bcf:field>editor</bcf:field>
+        </bcf:fieldor>
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>collection</bcf:entrytype>
+      <bcf:entrytype>reference</bcf:entrytype>
+      <bcf:entrytype>mvcollection</bcf:entrytype>
+      <bcf:entrytype>mvreference</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>editor</bcf:field>
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>incollection</bcf:entrytype>
+      <bcf:entrytype>suppcollection</bcf:entrytype>
+      <bcf:entrytype>inreference</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>editor</bcf:field>
+        <bcf:field>title</bcf:field>
+        <bcf:field>booktitle</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>dataset</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>manual</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>misc</bcf:entrytype>
+      <bcf:entrytype>software</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>online</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>title</bcf:field>
+        <bcf:fieldor>
+          <bcf:field>url</bcf:field>
+          <bcf:field>doi</bcf:field>
+          <bcf:field>eprint</bcf:field>
+        </bcf:fieldor>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>patent</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+        <bcf:field>number</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>periodical</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>editor</bcf:field>
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>proceedings</bcf:entrytype>
+      <bcf:entrytype>mvproceedings</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>inproceedings</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+        <bcf:field>booktitle</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>report</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+        <bcf:field>type</bcf:field>
+        <bcf:field>institution</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>thesis</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+        <bcf:field>type</bcf:field>
+        <bcf:field>institution</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:entrytype>unpublished</bcf:entrytype>
+      <bcf:constraint type="mandatory">
+        <bcf:field>author</bcf:field>
+        <bcf:field>title</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+    <bcf:constraints>
+      <bcf:constraint type="data" datatype="isbn">
+        <bcf:field>isbn</bcf:field>
+      </bcf:constraint>
+      <bcf:constraint type="data" datatype="issn">
+        <bcf:field>issn</bcf:field>
+      </bcf:constraint>
+      <bcf:constraint type="data" datatype="ismn">
+        <bcf:field>ismn</bcf:field>
+      </bcf:constraint>
+      <bcf:constraint type="data" datatype="pattern" pattern="(?:sf|sm|sn|pf|pm|pn|pp)">
+        <bcf:field>gender</bcf:field>
+      </bcf:constraint>
+    </bcf:constraints>
+  </bcf:datamodel>
+  <!-- CITATION DATA -->
+  <!-- SECTION 0 -->
+  <bcf:bibdata section="0">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">template_references.bib</bcf:datasource>
+    <bcf:datasource type="file" datatype="bibtex" glob="false">bib/thesis_merged.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="0">
+    <bcf:citekey order="1" intorder="1">liu2023mex</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">liu2024rpo</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">zhang2025reward</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">zhang2025selm</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">xiong2024mamex</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">liu2023mex</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="7" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="7" intorder="3">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="8" intorder="2">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="8" intorder="3">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">azar2017minimax</bcf:citekey>
+    <bcf:citekey order="9" intorder="2">jin2020provably</bcf:citekey>
+    <bcf:citekey order="9" intorder="3">cai2020provably</bcf:citekey>
+    <bcf:citekey order="9" intorder="4">zhou2021nearly</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">jiangnanOffline</bcf:citekey>
+    <bcf:citekey order="10" intorder="2">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="10" intorder="3">kumar2020conservative</bcf:citekey>
+    <bcf:citekey order="10" intorder="4">pessimismRl-Jinchi</bcf:citekey>
+    <bcf:citekey order="10" intorder="5">PessFQI</bcf:citekey>
+    <bcf:citekey order="10" intorder="6">PessOfflinPOLICY</bcf:citekey>
+    <bcf:citekey order="10" intorder="7">PessOfflinPOLICY2</bcf:citekey>
+    <bcf:citekey order="10" intorder="8">importanceofpess</bcf:citekey>
+    <bcf:citekey order="10" intorder="9">liu2022learning</bcf:citekey>
+    <bcf:citekey order="10" intorder="10">sunwenOffline</bcf:citekey>
+    <bcf:citekey order="10" intorder="11">cheng2022adversarially</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">wiering2008ensemble</bcf:citekey>
+    <bcf:citekey order="11" intorder="2">osband2016deep</bcf:citekey>
+    <bcf:citekey order="11" intorder="3">chen2017ucb</bcf:citekey>
+    <bcf:citekey order="11" intorder="4">lu2017ensemble</bcf:citekey>
+    <bcf:citekey order="11" intorder="5">kurutach2018model</bcf:citekey>
+    <bcf:citekey order="11" intorder="6">chua2018deep</bcf:citekey>
+    <bcf:citekey order="11" intorder="7">lee2021sunrise</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">haarnoja2018off</bcf:citekey>
+    <bcf:citekey order="12" intorder="2">aubret2019survey</bcf:citekey>
+    <bcf:citekey order="12" intorder="3">burda2018exploration</bcf:citekey>
+    <bcf:citekey order="12" intorder="4">bellemare2016unifying</bcf:citekey>
+    <bcf:citekey order="12" intorder="5">choi2018contingency</bcf:citekey>
+    <bcf:citekey order="12" intorder="6">pathak2017curiosity</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="13" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="13" intorder="3">chen2022general</bcf:citekey>
+    <bcf:citekey order="13" intorder="4">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">fujimoto2018addressing</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">janner2019trust</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">kostrikovoffline</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">todorov2012mujoco</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">auer2002finite</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">jin2020provably</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="24" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">jiang2017contextual</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">liu2022partially</bcf:citekey>
+    <bcf:citekey order="27" intorder="2">chen2022unified</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">thompson1933likelihood</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">zhang2022feel</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">zhang2022feel</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">jiangnanOffline</bcf:citekey>
+    <bcf:citekey order="36" intorder="2">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="36" intorder="3">jiangnanOffline3</bcf:citekey>
+    <bcf:citekey order="36" intorder="4">kumar2020conservative</bcf:citekey>
+    <bcf:citekey order="36" intorder="5">pessimismRl-Jinchi</bcf:citekey>
+    <bcf:citekey order="36" intorder="6">PessFQI</bcf:citekey>
+    <bcf:citekey order="36" intorder="7">PessOfflinPOLICY</bcf:citekey>
+    <bcf:citekey order="36" intorder="8">PessOfflinPOLICY2</bcf:citekey>
+    <bcf:citekey order="36" intorder="9">importanceofpess</bcf:citekey>
+    <bcf:citekey order="36" intorder="10">liu2022learning</bcf:citekey>
+    <bcf:citekey order="36" intorder="11">sunwenOffline</bcf:citekey>
+    <bcf:citekey order="36" intorder="12">cheng2022adversarially</bcf:citekey>
+    <bcf:citekey order="36" intorder="13">huang2022tiered</bcf:citekey>
+    <bcf:citekey order="36" intorder="14">luo2023reward</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">importanceofpess</bcf:citekey>
+    <bcf:citekey order="37" intorder="2">LowerboundOfflineRL</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">PessFQI</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">uniform4</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">pessimismRl-Jinchi</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">JiangnanOffline2</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">pessimismRl-Jinchi</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">sunwenOffline</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">cheng2022adversarially</bcf:citekey>
+    <bcf:citekey order="46" intorder="1">bai2020near</bcf:citekey>
+    <bcf:citekey order="46" intorder="2">bai2020provable</bcf:citekey>
+    <bcf:citekey order="46" intorder="3">liu2020sharp</bcf:citekey>
+    <bcf:citekey order="47" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="47" intorder="2">chen2021almost</bcf:citekey>
+    <bcf:citekey order="48" intorder="1">jin2021power</bcf:citekey>
+    <bcf:citekey order="48" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="48" intorder="3">xiong22b</bcf:citekey>
+    <bcf:citekey order="49" intorder="1">puterman2014markov</bcf:citekey>
+    <bcf:citekey order="50" intorder="1">puterman2014markov</bcf:citekey>
+    <bcf:citekey order="51" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="51" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="51" intorder="3">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="52" intorder="1">jin2021pessimism</bcf:citekey>
+    <bcf:citekey order="52" intorder="2">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="52" intorder="3">sunwenOffline</bcf:citekey>
+    <bcf:citekey order="53" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="53" intorder="2">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="53" intorder="3">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="53" intorder="4">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="53" intorder="5">chen2022general</bcf:citekey>
+    <bcf:citekey order="54" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="54" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="54" intorder="3">chen2022general</bcf:citekey>
+    <bcf:citekey order="55" intorder="1">NIPS1999_6449f44a</bcf:citekey>
+    <bcf:citekey order="56" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="57" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="58" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="58" intorder="2">chen2022general</bcf:citekey>
+    <bcf:citekey order="59" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="59" intorder="2">chen2022general</bcf:citekey>
+    <bcf:citekey order="60" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="60" intorder="2">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="60" intorder="3">dann2021provably</bcf:citekey>
+    <bcf:citekey order="60" intorder="4">jin2022power</bcf:citekey>
+    <bcf:citekey order="60" intorder="5">lu2022pessimism</bcf:citekey>
+    <bcf:citekey order="60" intorder="6">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="60" intorder="7">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="61" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="62" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="63" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="64" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="65" intorder="1">yang2019sample</bcf:citekey>
+    <bcf:citekey order="65" intorder="2">jin2020provably</bcf:citekey>
+    <bcf:citekey order="66" intorder="1">ayoub2020model</bcf:citekey>
+    <bcf:citekey order="66" intorder="2">modi2020sample</bcf:citekey>
+    <bcf:citekey order="66" intorder="3">cai2020provably</bcf:citekey>
+    <bcf:citekey order="67" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="68" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="69" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="70" intorder="1">wainwright2019high</bcf:citekey>
+    <bcf:citekey order="70" intorder="2">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="70" intorder="3">liu2022welfare</bcf:citekey>
+    <bcf:citekey order="70" intorder="4">jin2022power</bcf:citekey>
+    <bcf:citekey order="71" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="71" intorder="2">chen2022general</bcf:citekey>
+    <bcf:citekey order="72" intorder="1">jiang2017contextual</bcf:citekey>
+    <bcf:citekey order="72" intorder="2">sun2019model</bcf:citekey>
+    <bcf:citekey order="72" intorder="3">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="72" intorder="4">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="72" intorder="5">dann2021provably</bcf:citekey>
+    <bcf:citekey order="72" intorder="6">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="72" intorder="7">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="73" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="74" intorder="1">zhan2022pac</bcf:citekey>
+    <bcf:citekey order="75" intorder="1">jin2020sample</bcf:citekey>
+    <bcf:citekey order="76" intorder="1">wang2022embed</bcf:citekey>
+    <bcf:citekey order="77" intorder="1">uehara2022provably</bcf:citekey>
+    <bcf:citekey order="78" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="79" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="80" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="81" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="82" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="83" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="84" intorder="1">filar2012competitive</bcf:citekey>
+    <bcf:citekey order="85" intorder="1">jin2022power</bcf:citekey>
+    <bcf:citekey order="85" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="85" intorder="3">xiong22b</bcf:citekey>
+    <bcf:citekey order="86" intorder="1">jin2022power</bcf:citekey>
+    <bcf:citekey order="86" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="86" intorder="3">xiong22b</bcf:citekey>
+    <bcf:citekey order="87" intorder="1">jin2022power</bcf:citekey>
+    <bcf:citekey order="87" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="87" intorder="3">xiong22b</bcf:citekey>
+    <bcf:citekey order="88" intorder="1">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="89" intorder="1">jin2021pessimism</bcf:citekey>
+    <bcf:citekey order="89" intorder="2">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="89" intorder="3">sunwenOffline</bcf:citekey>
+    <bcf:citekey order="90" intorder="1">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="91" intorder="1">cheng2022adversarially</bcf:citekey>
+    <bcf:citekey order="92" intorder="1">todorov2012mujoco</bcf:citekey>
+    <bcf:citekey order="93" intorder="1">yu2020meta</bcf:citekey>
+    <bcf:citekey order="94" intorder="1">kumar2020conservative</bcf:citekey>
+    <bcf:citekey order="95" intorder="1">sutton1999policy</bcf:citekey>
+    <bcf:citekey order="96" intorder="1">rigter2022rambo</bcf:citekey>
+    <bcf:citekey order="96" intorder="2">wu2022bayesian</bcf:citekey>
+    <bcf:citekey order="97" intorder="1">sutton1990integrated</bcf:citekey>
+    <bcf:citekey order="98" intorder="1">haarnoja2018soft</bcf:citekey>
+    <bcf:citekey order="99" intorder="1">rigter2022rambo</bcf:citekey>
+    <bcf:citekey order="100" intorder="1">fujimoto2018addressing</bcf:citekey>
+    <bcf:citekey order="101" intorder="1">janner2019trust</bcf:citekey>
+    <bcf:citekey order="102" intorder="1">fu2020d4rl</bcf:citekey>
+    <bcf:citekey order="103" intorder="1">kostrikovoffline</bcf:citekey>
+    <bcf:citekey order="104" intorder="1">todorov2012mujoco</bcf:citekey>
+    <bcf:citekey order="105" intorder="1">fu2020d4rl</bcf:citekey>
+    <bcf:citekey order="106" intorder="1">chen2021decision</bcf:citekey>
+    <bcf:citekey order="107" intorder="1">fujimoto2021minimalist</bcf:citekey>
+    <bcf:citekey order="108" intorder="1">kostrikovoffline</bcf:citekey>
+    <bcf:citekey order="109" intorder="1">kumar2020conservative</bcf:citekey>
+    <bcf:citekey order="110" intorder="1">chen2021decision</bcf:citekey>
+    <bcf:citekey order="111" intorder="1">fujimoto2018addressing</bcf:citekey>
+    <bcf:citekey order="112" intorder="1">kostrikovoffline</bcf:citekey>
+    <bcf:citekey order="113" intorder="1">kumar2020conservative</bcf:citekey>
+    <bcf:citekey order="114" intorder="1">haarnoja2018soft</bcf:citekey>
+    <bcf:citekey order="115" intorder="1">liu2024rpo</bcf:citekey>
+    <bcf:citekey order="116" intorder="1">christiano2017deep</bcf:citekey>
+    <bcf:citekey order="116" intorder="2">ziegler2019fine</bcf:citekey>
+    <bcf:citekey order="117" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="117" intorder="2">casper2023open</bcf:citekey>
+    <bcf:citekey order="118" intorder="1">gehman2020realtoxicityprompts</bcf:citekey>
+    <bcf:citekey order="118" intorder="2">carlini2021extracting</bcf:citekey>
+    <bcf:citekey order="118" intorder="3">ganguli2022red</bcf:citekey>
+    <bcf:citekey order="119" intorder="1">michaud2020understanding</bcf:citekey>
+    <bcf:citekey order="119" intorder="2">tien2022causal</bcf:citekey>
+    <bcf:citekey order="119" intorder="3">gao2023scaling</bcf:citekey>
+    <bcf:citekey order="120" intorder="1">hong2024orpo</bcf:citekey>
+    <bcf:citekey order="120" intorder="2">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="121" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="122" intorder="1">zhu2024iterative</bcf:citekey>
+    <bcf:citekey order="123" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="124" intorder="1">xu2024dpo</bcf:citekey>
+    <bcf:citekey order="125" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="126" intorder="1">xu2024dpo</bcf:citekey>
+    <bcf:citekey order="127" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="128" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="129" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="130" intorder="1">dpo-mix-7k</bcf:citekey>
+    <bcf:citekey order="131" intorder="1">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="132" intorder="1">christiano2017deep</bcf:citekey>
+    <bcf:citekey order="132" intorder="2">ziegler2019fine</bcf:citekey>
+    <bcf:citekey order="132" intorder="3">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="132" intorder="4">bai2022training</bcf:citekey>
+    <bcf:citekey order="133" intorder="1">achiam2023gpt</bcf:citekey>
+    <bcf:citekey order="134" intorder="1">team2023gemini</bcf:citekey>
+    <bcf:citekey order="135" intorder="1">claude</bcf:citekey>
+    <bcf:citekey order="136" intorder="1">schulman2017proximal</bcf:citekey>
+    <bcf:citekey order="137" intorder="1">engstrom2020implementation</bcf:citekey>
+    <bcf:citekey order="138" intorder="1">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="138" intorder="2">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="139" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="140" intorder="1">liu2023statistical</bcf:citekey>
+    <bcf:citekey order="140" intorder="2">azar2023general</bcf:citekey>
+    <bcf:citekey order="140" intorder="3">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="140" intorder="4">tang2024generalized</bcf:citekey>
+    <bcf:citekey order="140" intorder="5">ji2024towards</bcf:citekey>
+    <bcf:citekey order="140" intorder="6">ye2024theoretical</bcf:citekey>
+    <bcf:citekey order="140" intorder="7">pal2024smaug</bcf:citekey>
+    <bcf:citekey order="140" intorder="8">hong2024orpo</bcf:citekey>
+    <bcf:citekey order="140" intorder="9">rosset2024direct</bcf:citekey>
+    <bcf:citekey order="140" intorder="10">liang2024robust</bcf:citekey>
+    <bcf:citekey order="140" intorder="11">zhang2024negative</bcf:citekey>
+    <bcf:citekey order="140" intorder="12">tajwar2024preference</bcf:citekey>
+    <bcf:citekey order="140" intorder="13">wu2024self</bcf:citekey>
+    <bcf:citekey order="141" intorder="1">pal2024smaug</bcf:citekey>
+    <bcf:citekey order="141" intorder="2">hong2024orpo</bcf:citekey>
+    <bcf:citekey order="142" intorder="1">yue2012k</bcf:citekey>
+    <bcf:citekey order="142" intorder="2">bengs2021preference</bcf:citekey>
+    <bcf:citekey order="142" intorder="3">pacchiano2021dueling</bcf:citekey>
+    <bcf:citekey order="143" intorder="1">pmlr-v162-chen22ag</bcf:citekey>
+    <bcf:citekey order="143" intorder="2">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="143" intorder="3">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="143" intorder="4">zhan2023query</bcf:citekey>
+    <bcf:citekey order="143" intorder="5">wang2024rlhf</bcf:citekey>
+    <bcf:citekey order="143" intorder="6">li2023reinforcement</bcf:citekey>
+    <bcf:citekey order="143" intorder="7">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="143" intorder="8">ye2024theoretical</bcf:citekey>
+    <bcf:citekey order="143" intorder="9">du2024exploration</bcf:citekey>
+    <bcf:citekey order="143" intorder="10">zhong2024dpo</bcf:citekey>
+    <bcf:citekey order="144" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="144" intorder="2">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="144" intorder="3">li2023reinforcement</bcf:citekey>
+    <bcf:citekey order="144" intorder="4">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="144" intorder="5">ye2024theoretical</bcf:citekey>
+    <bcf:citekey order="145" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="145" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="146" intorder="1">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="147" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="147" intorder="2">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="148" intorder="1">ye2024theoretical</bcf:citekey>
+    <bcf:citekey order="149" intorder="1">jin2021pessimism</bcf:citekey>
+    <bcf:citekey order="149" intorder="2">uehara2021pessimistic</bcf:citekey>
+    <bcf:citekey order="149" intorder="3">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="149" intorder="4">xie2021policy</bcf:citekey>
+    <bcf:citekey order="149" intorder="5">rashidinejad2021bridging</bcf:citekey>
+    <bcf:citekey order="149" intorder="6">yin2021towards</bcf:citekey>
+    <bcf:citekey order="149" intorder="7">fu2022offline</bcf:citekey>
+    <bcf:citekey order="149" intorder="8">xiong2022nearly</bcf:citekey>
+    <bcf:citekey order="149" intorder="9">liu2022welfare</bcf:citekey>
+    <bcf:citekey order="149" intorder="10">liu2022learning</bcf:citekey>
+    <bcf:citekey order="149" intorder="11">shi2022pessimistic</bcf:citekey>
+    <bcf:citekey order="149" intorder="12">zhan2022offline</bcf:citekey>
+    <bcf:citekey order="149" intorder="13">lu2022pessimism</bcf:citekey>
+    <bcf:citekey order="149" intorder="14">rashidinejad2022optimal</bcf:citekey>
+    <bcf:citekey order="149" intorder="15">shi2024distributionally</bcf:citekey>
+    <bcf:citekey order="149" intorder="16">blanchet2024double</bcf:citekey>
+    <bcf:citekey order="150" intorder="1">michaud2020understanding</bcf:citekey>
+    <bcf:citekey order="150" intorder="2">tien2022causal</bcf:citekey>
+    <bcf:citekey order="150" intorder="3">gao2023scaling</bcf:citekey>
+    <bcf:citekey order="150" intorder="4">casper2023open</bcf:citekey>
+    <bcf:citekey order="151" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="151" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="151" intorder="3">zhu2024iterative</bcf:citekey>
+    <bcf:citekey order="152" intorder="1">coste2023reward</bcf:citekey>
+    <bcf:citekey order="152" intorder="2">eisenstein2023helping</bcf:citekey>
+    <bcf:citekey order="152" intorder="3">dong2023raft</bcf:citekey>
+    <bcf:citekey order="152" intorder="4">moskovitz2023confronting</bcf:citekey>
+    <bcf:citekey order="152" intorder="5">zhang2024overcoming</bcf:citekey>
+    <bcf:citekey order="152" intorder="6">rita2024countering</bcf:citekey>
+    <bcf:citekey order="152" intorder="7">pal2024smaug</bcf:citekey>
+    <bcf:citekey order="152" intorder="8">hong2024orpo</bcf:citekey>
+    <bcf:citekey order="153" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="153" intorder="2">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="153" intorder="3">zhu2024iterative</bcf:citekey>
+    <bcf:citekey order="154" intorder="1">bradley1952rank</bcf:citekey>
+    <bcf:citekey order="155" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="155" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="156" intorder="1">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="157" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="157" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="158" intorder="1">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="159" intorder="1">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="160" intorder="1">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="161" intorder="1">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="162" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="163" intorder="1">zhang2023mathematical</bcf:citekey>
+    <bcf:citekey order="164" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="165" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="166" intorder="1">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="167" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="167" intorder="2">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="167" intorder="3">ye2024theoretical</bcf:citekey>
+    <bcf:citekey order="168" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="168" intorder="2">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="168" intorder="3">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="169" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="169" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="169" intorder="3">zhu2024iterative</bcf:citekey>
+    <bcf:citekey order="170" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="171" intorder="1">dubois2024length</bcf:citekey>
+    <bcf:citekey order="172" intorder="1">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="173" intorder="1">ding2023enhancing</bcf:citekey>
+    <bcf:citekey order="174" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="175" intorder="1">liu2023makes</bcf:citekey>
+    <bcf:citekey order="176" intorder="1">dpo-mix-7k</bcf:citekey>
+    <bcf:citekey order="177" intorder="1">hong2024orpo</bcf:citekey>
+    <bcf:citekey order="177" intorder="2">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="178" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="179" intorder="1">dubois2024length</bcf:citekey>
+    <bcf:citekey order="180" intorder="1">cobbe2021training</bcf:citekey>
+    <bcf:citekey order="181" intorder="1">clark2018think</bcf:citekey>
+    <bcf:citekey order="182" intorder="1">austin2021program</bcf:citekey>
+    <bcf:citekey order="183" intorder="1">zhang2025reward</bcf:citekey>
+    <bcf:citekey order="184" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="184" intorder="2">azar2023general</bcf:citekey>
+    <bcf:citekey order="184" intorder="3">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="184" intorder="4">ethayarajh2024kto</bcf:citekey>
+    <bcf:citekey order="185" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="186" intorder="1">adler2024nemotron</bcf:citekey>
+    <bcf:citekey order="187" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="188" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="189" intorder="1">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="190" intorder="1">jiang2023mistral</bcf:citekey>
+    <bcf:citekey order="191" intorder="1">yang2024qwen2</bcf:citekey>
+    <bcf:citekey order="192" intorder="1">dubey2024llama</bcf:citekey>
+    <bcf:citekey order="193" intorder="1">team2024gemma</bcf:citekey>
+    <bcf:citekey order="194" intorder="1">wu2024self</bcf:citekey>
+    <bcf:citekey order="195" intorder="1">dubois2024length</bcf:citekey>
+    <bcf:citekey order="196" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="197" intorder="1">li2024crowdsourced</bcf:citekey>
+    <bcf:citekey order="198" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="198" intorder="2">bai2022constitutional</bcf:citekey>
+    <bcf:citekey order="199" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="199" intorder="2">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="200" intorder="1">adler2024nemotron</bcf:citekey>
+    <bcf:citekey order="200" intorder="2">dong2024rlhf</bcf:citekey>
+    <bcf:citekey order="201" intorder="1">xiong2024iterative</bcf:citekey>
+    <bcf:citekey order="201" intorder="2">wu2024self</bcf:citekey>
+    <bcf:citekey order="202" intorder="1">starling2023</bcf:citekey>
+    <bcf:citekey order="202" intorder="2">zhang2024self</bcf:citekey>
+    <bcf:citekey order="203" intorder="1">azar2023general</bcf:citekey>
+    <bcf:citekey order="203" intorder="2">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="203" intorder="3">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="203" intorder="4">ethayarajh2024kto</bcf:citekey>
+    <bcf:citekey order="204" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="205" intorder="1">yang2022rethinking</bcf:citekey>
+    <bcf:citekey order="205" intorder="2">ghosh2019learning</bcf:citekey>
+    <bcf:citekey order="206" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="207" intorder="1">bai2022constitutional</bcf:citekey>
+    <bcf:citekey order="208" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="208" intorder="2">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="208" intorder="3">wang2024far</bcf:citekey>
+    <bcf:citekey order="208" intorder="4">ivison2023camels</bcf:citekey>
+    <bcf:citekey order="208" intorder="5">starling2023</bcf:citekey>
+    <bcf:citekey order="209" intorder="1">guo2024direct</bcf:citekey>
+    <bcf:citekey order="210" intorder="1">bai2022training</bcf:citekey>
+    <bcf:citekey order="210" intorder="2">xu2023some</bcf:citekey>
+    <bcf:citekey order="210" intorder="3">gulcehre2023reinforced</bcf:citekey>
+    <bcf:citekey order="210" intorder="4">snorkelaipair</bcf:citekey>
+    <bcf:citekey order="210" intorder="5">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="210" intorder="6">dong2024rlhf</bcf:citekey>
+    <bcf:citekey order="210" intorder="7">calandriello2024human</bcf:citekey>
+    <bcf:citekey order="210" intorder="8">rosset2024direct</bcf:citekey>
+    <bcf:citekey order="211" intorder="1">zhang2024self</bcf:citekey>
+    <bcf:citekey order="211" intorder="2">cen2024value</bcf:citekey>
+    <bcf:citekey order="211" intorder="3">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="212" intorder="1">schulman2017proximal</bcf:citekey>
+    <bcf:citekey order="212" intorder="2">zheng2023secrets</bcf:citekey>
+    <bcf:citekey order="212" intorder="3">xu2024dpo</bcf:citekey>
+    <bcf:citekey order="213" intorder="1">williams1992simple</bcf:citekey>
+    <bcf:citekey order="213" intorder="2">li2023remax</bcf:citekey>
+    <bcf:citekey order="213" intorder="3">ahmadian2024back</bcf:citekey>
+    <bcf:citekey order="214" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="214" intorder="2">azar2023general</bcf:citekey>
+    <bcf:citekey order="214" intorder="3">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="214" intorder="4">ethayarajh2024kto</bcf:citekey>
+    <bcf:citekey order="214" intorder="5">liu2024provably</bcf:citekey>
+    <bcf:citekey order="215" intorder="1">dong2023steerlm</bcf:citekey>
+    <bcf:citekey order="215" intorder="2">wang2023helpsteer</bcf:citekey>
+    <bcf:citekey order="216" intorder="1">wang2024arithmetic</bcf:citekey>
+    <bcf:citekey order="217" intorder="1">yuan2023scaling</bcf:citekey>
+    <bcf:citekey order="217" intorder="2">dong2023raft</bcf:citekey>
+    <bcf:citekey order="218" intorder="1">wang2023openchat</bcf:citekey>
+    <bcf:citekey order="219" intorder="1">adler2024nemotron</bcf:citekey>
+    <bcf:citekey order="220" intorder="1">chen2024noise</bcf:citekey>
+    <bcf:citekey order="221" intorder="1">cai2023ulma</bcf:citekey>
+    <bcf:citekey order="222" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="223" intorder="1">Tunstall_The_Alignment_Handbook</bcf:citekey>
+    <bcf:citekey order="224" intorder="1">dubois2024length</bcf:citekey>
+    <bcf:citekey order="225" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="226" intorder="1">li2024crowdsourced</bcf:citekey>
+    <bcf:citekey order="227" intorder="1">cobbe2021training</bcf:citekey>
+    <bcf:citekey order="228" intorder="1">rein2023gpqa</bcf:citekey>
+    <bcf:citekey order="229" intorder="1">sprague2023musr</bcf:citekey>
+    <bcf:citekey order="230" intorder="1">lin2021truthfulqa</bcf:citekey>
+    <bcf:citekey order="231" intorder="1">suzgun2022challenging</bcf:citekey>
+    <bcf:citekey order="232" intorder="1">clark2018think</bcf:citekey>
+    <bcf:citekey order="233" intorder="1">askell2021general</bcf:citekey>
+    <bcf:citekey order="233" intorder="2">noukhovitch2024language</bcf:citekey>
+    <bcf:citekey order="233" intorder="3">li2024multi</bcf:citekey>
+    <bcf:citekey order="234" intorder="1">wu2024self</bcf:citekey>
+    <bcf:citekey order="235" intorder="1">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="235" intorder="2">zhang2024self</bcf:citekey>
+    <bcf:citekey order="235" intorder="3">xu2024dpo</bcf:citekey>
+    <bcf:citekey order="236" intorder="1">snorkelaipair</bcf:citekey>
+    <bcf:citekey order="237" intorder="1">jiang2023llm</bcf:citekey>
+    <bcf:citekey order="238" intorder="1">wang2024interpretable</bcf:citekey>
+    <bcf:citekey order="239" intorder="1">lambert2024rewardbench</bcf:citekey>
+    <bcf:citekey order="240" intorder="1">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="241" intorder="1">hong2024orpo</bcf:citekey>
+    <bcf:citekey order="242" intorder="1">xu2024contrastive</bcf:citekey>
+    <bcf:citekey order="243" intorder="1">yuan2024rrhf</bcf:citekey>
+    <bcf:citekey order="244" intorder="1">ethayarajh2024kto</bcf:citekey>
+    <bcf:citekey order="245" intorder="1">azar2023general</bcf:citekey>
+    <bcf:citekey order="246" intorder="1">park2024disentangling</bcf:citekey>
+    <bcf:citekey order="247" intorder="1">meng2024simpo</bcf:citekey>
+    <bcf:citekey order="248" intorder="1">meng2024simpo</bcf:citekey>
+    <bcf:citekey order="249" intorder="1">adler2024nemotron</bcf:citekey>
+    <bcf:citekey order="250" intorder="1">meng2024simpo</bcf:citekey>
+    <bcf:citekey order="251" intorder="1">wang2023openchat</bcf:citekey>
+    <bcf:citekey order="252" intorder="1">wang2024arithmetic</bcf:citekey>
+    <bcf:citekey order="253" intorder="1">dong2023steerlm</bcf:citekey>
+    <bcf:citekey order="254" intorder="1">chen2024noise</bcf:citekey>
+    <bcf:citekey order="255" intorder="1">wang2024arithmetic</bcf:citekey>
+    <bcf:citekey order="256" intorder="1">adler2024nemotron</bcf:citekey>
+    <bcf:citekey order="257" intorder="1">zhang2025selm</bcf:citekey>
+    <bcf:citekey order="258" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="258" intorder="2">bai2022training</bcf:citekey>
+    <bcf:citekey order="258" intorder="3">gao2023scaling</bcf:citekey>
+    <bcf:citekey order="259" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="259" intorder="2">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="259" intorder="3">azar2023general</bcf:citekey>
+    <bcf:citekey order="259" intorder="4">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="260" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="260" intorder="2">tang2024understanding</bcf:citekey>
+    <bcf:citekey order="261" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="261" intorder="2">ivison2023camels</bcf:citekey>
+    <bcf:citekey order="261" intorder="3">starling2023</bcf:citekey>
+    <bcf:citekey order="262" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="262" intorder="2">guo2024direct</bcf:citekey>
+    <bcf:citekey order="263" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="263" intorder="2">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="264" intorder="1">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="265" intorder="1">llama3</bcf:citekey>
+    <bcf:citekey order="266" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="267" intorder="1">jiang2023llm</bcf:citekey>
+    <bcf:citekey order="268" intorder="1">dubois2024length</bcf:citekey>
+    <bcf:citekey order="269" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="270" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="270" intorder="2">kopf2024openassistant</bcf:citekey>
+    <bcf:citekey order="271" intorder="1">liu2024best</bcf:citekey>
+    <bcf:citekey order="272" intorder="1">li2023self</bcf:citekey>
+    <bcf:citekey order="272" intorder="2">wu2023self</bcf:citekey>
+    <bcf:citekey order="272" intorder="3">josifoski2023exploiting</bcf:citekey>
+    <bcf:citekey order="272" intorder="4">alpaca</bcf:citekey>
+    <bcf:citekey order="272" intorder="5">li2024getting</bcf:citekey>
+    <bcf:citekey order="273" intorder="1">gunasekar2023textbooks</bcf:citekey>
+    <bcf:citekey order="273" intorder="2">abdin2024phi</bcf:citekey>
+    <bcf:citekey order="273" intorder="3">li2023textbooks</bcf:citekey>
+    <bcf:citekey order="273" intorder="4">ding2023enhancing</bcf:citekey>
+    <bcf:citekey order="273" intorder="5">peng2023instruction</bcf:citekey>
+    <bcf:citekey order="274" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="274" intorder="2">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="274" intorder="3">wang2024far</bcf:citekey>
+    <bcf:citekey order="274" intorder="4">ivison2023camels</bcf:citekey>
+    <bcf:citekey order="274" intorder="5">starling2023</bcf:citekey>
+    <bcf:citekey order="275" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="275" intorder="2">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="275" intorder="3">azar2023general</bcf:citekey>
+    <bcf:citekey order="276" intorder="1">ouyang2022training</bcf:citekey>
+    <bcf:citekey order="276" intorder="2">guo2024direct</bcf:citekey>
+    <bcf:citekey order="277" intorder="1">bai2022training</bcf:citekey>
+    <bcf:citekey order="277" intorder="2">xu2023some</bcf:citekey>
+    <bcf:citekey order="277" intorder="3">chen2022human</bcf:citekey>
+    <bcf:citekey order="277" intorder="4">gulcehre2023reinforced</bcf:citekey>
+    <bcf:citekey order="277" intorder="5">snorkelaipair</bcf:citekey>
+    <bcf:citekey order="277" intorder="6">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="277" intorder="7">calandriello2024human</bcf:citekey>
+    <bcf:citekey order="277" intorder="8">rosset2024direct</bcf:citekey>
+    <bcf:citekey order="278" intorder="1">yuan2024self</bcf:citekey>
+    <bcf:citekey order="278" intorder="2">yuanzhe2024iterative</bcf:citekey>
+    <bcf:citekey order="278" intorder="3">sun2024principle</bcf:citekey>
+    <bcf:citekey order="278" intorder="4">wang2024enhancing</bcf:citekey>
+    <bcf:citekey order="279" intorder="1">dwaracherla2024efficient</bcf:citekey>
+    <bcf:citekey order="280" intorder="1">dwaracherla2024efficient</bcf:citekey>
+    <bcf:citekey order="281" intorder="1">auer2002using</bcf:citekey>
+    <bcf:citekey order="281" intorder="2">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="281" intorder="3">jin2020provably</bcf:citekey>
+    <bcf:citekey order="281" intorder="4">mehta2023sample</bcf:citekey>
+    <bcf:citekey order="281" intorder="5">das2024provably</bcf:citekey>
+    <bcf:citekey order="282" intorder="1">strens2000bayesian</bcf:citekey>
+    <bcf:citekey order="282" intorder="2">osband2013more</bcf:citekey>
+    <bcf:citekey order="282" intorder="3">osband2023approximate</bcf:citekey>
+    <bcf:citekey order="282" intorder="4">zhang2022conservative</bcf:citekey>
+    <bcf:citekey order="282" intorder="5">li2024hyperagent</bcf:citekey>
+    <bcf:citekey order="283" intorder="1">osband2024epistemic</bcf:citekey>
+    <bcf:citekey order="283" intorder="2">chua2018deep</bcf:citekey>
+    <bcf:citekey order="283" intorder="3">lu2017ensemble</bcf:citekey>
+    <bcf:citekey order="284" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="284" intorder="2">cen2024value</bcf:citekey>
+    <bcf:citekey order="284" intorder="3">liu2024provably</bcf:citekey>
+    <bcf:citekey order="285" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="286" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="286" intorder="2">cen2024value</bcf:citekey>
+    <bcf:citekey order="287" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="288" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="289" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="290" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="290" intorder="2">liu2024maximize</bcf:citekey>
+    <bcf:citekey order="291" intorder="1">elo1978rating</bcf:citekey>
+    <bcf:citekey order="292" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="292" intorder="2">guo2024direct</bcf:citekey>
+    <bcf:citekey order="293" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="293" intorder="2">azar2023general</bcf:citekey>
+    <bcf:citekey order="293" intorder="3">zhao2023slic</bcf:citekey>
+    <bcf:citekey order="293" intorder="4">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="293" intorder="5">ethayarajh2024kto</bcf:citekey>
+    <bcf:citekey order="294" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="295" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="296" intorder="1">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="296" intorder="2">pal2024smaug</bcf:citekey>
+    <bcf:citekey order="296" intorder="3">xu2024dpo</bcf:citekey>
+    <bcf:citekey order="297" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="298" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="299" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="299" intorder="2">liu2024maximize</bcf:citekey>
+    <bcf:citekey order="300" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="301" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="302" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="303" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="304" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="304" intorder="2">liu2024maximize</bcf:citekey>
+    <bcf:citekey order="305" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="306" intorder="1">cui2023ultrafeedback</bcf:citekey>
+    <bcf:citekey order="307" intorder="1">jiang2023llm</bcf:citekey>
+    <bcf:citekey order="308" intorder="1">tunstall2023zephyr</bcf:citekey>
+    <bcf:citekey order="309" intorder="1">llama3</bcf:citekey>
+    <bcf:citekey order="310" intorder="1">dubois2024length</bcf:citekey>
+    <bcf:citekey order="311" intorder="1">zheng2024judging</bcf:citekey>
+    <bcf:citekey order="312" intorder="1">young2024yi</bcf:citekey>
+    <bcf:citekey order="313" intorder="1">chen2024self</bcf:citekey>
+    <bcf:citekey order="314" intorder="1">rosset2024direct</bcf:citekey>
+    <bcf:citekey order="315" intorder="1">wu2024self</bcf:citekey>
+    <bcf:citekey order="316" intorder="1">cobbe2021training</bcf:citekey>
+    <bcf:citekey order="317" intorder="1">zellers2019hellaswag</bcf:citekey>
+    <bcf:citekey order="318" intorder="1">clark2018think</bcf:citekey>
+    <bcf:citekey order="319" intorder="1">lin2021truthfulqa</bcf:citekey>
+    <bcf:citekey order="320" intorder="1">paech2023eq</bcf:citekey>
+    <bcf:citekey order="321" intorder="1">mihaylov2018can</bcf:citekey>
+    <bcf:citekey order="322" intorder="1">askell2021general</bcf:citekey>
+    <bcf:citekey order="322" intorder="2">noukhovitch2024language</bcf:citekey>
+    <bcf:citekey order="322" intorder="3">li2024multi</bcf:citekey>
+    <bcf:citekey order="323" intorder="1">dong2024rlhf</bcf:citekey>
+    <bcf:citekey order="323" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="323" intorder="3">hu2024openrlhf</bcf:citekey>
+    <bcf:citekey order="324" intorder="1">xiong2024mamex</bcf:citekey>
+    <bcf:citekey order="325" intorder="1">vinyals2019grandmaster</bcf:citekey>
+    <bcf:citekey order="325" intorder="2">brown2018superhuman</bcf:citekey>
+    <bcf:citekey order="325" intorder="3">silver2016mastering</bcf:citekey>
+    <bcf:citekey order="326" intorder="1">littman1994markov</bcf:citekey>
+    <bcf:citekey order="327" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="327" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="327" intorder="3">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="327" intorder="4">jin2022power</bcf:citekey>
+    <bcf:citekey order="327" intorder="5">huang2021towards</bcf:citekey>
+    <bcf:citekey order="327" intorder="6">xiong2022self</bcf:citekey>
+    <bcf:citekey order="328" intorder="1">chen2022unified</bcf:citekey>
+    <bcf:citekey order="328" intorder="2">foster2023complexity</bcf:citekey>
+    <bcf:citekey order="329" intorder="1">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="330" intorder="1">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="331" intorder="1">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="332" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="332" intorder="2">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="332" intorder="3">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="332" intorder="4">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="332" intorder="5">liu2023objective</bcf:citekey>
+    <bcf:citekey order="333" intorder="1">liu2023objective</bcf:citekey>
+    <bcf:citekey order="334" intorder="1">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="335" intorder="1">foster2023complexity</bcf:citekey>
+    <bcf:citekey order="335" intorder="2">chen2022unified</bcf:citekey>
+    <bcf:citekey order="336" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="336" intorder="2">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="336" intorder="3">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="337" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="337" intorder="2">jin2022power</bcf:citekey>
+    <bcf:citekey order="337" intorder="3">huang2021towards</bcf:citekey>
+    <bcf:citekey order="338" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="339" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="339" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="340" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="340" intorder="2">jin2022power</bcf:citekey>
+    <bcf:citekey order="340" intorder="3">huang2021towards</bcf:citekey>
+    <bcf:citekey order="341" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="342" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="342" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="343" intorder="1">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="343" intorder="2">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="344" intorder="1">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="344" intorder="2">yuan2022linear</bcf:citekey>
+    <bcf:citekey order="344" intorder="3">cayci2021linear</bcf:citekey>
+    <bcf:citekey order="345" intorder="1">puterman2014markov</bcf:citekey>
+    <bcf:citekey order="346" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="347" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="347" intorder="2">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="347" intorder="3">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="348" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="348" intorder="2">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="348" intorder="3">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="348" intorder="4">xiong2022self</bcf:citekey>
+    <bcf:citekey order="349" intorder="1">xiong2022self</bcf:citekey>
+    <bcf:citekey order="350" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="350" intorder="2">jin2022power</bcf:citekey>
+    <bcf:citekey order="350" intorder="3">huang2021towards</bcf:citekey>
+    <bcf:citekey order="351" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="352" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="352" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="353" intorder="1">liu2023objective</bcf:citekey>
+    <bcf:citekey order="354" intorder="1">sutton2018reinforcement</bcf:citekey>
+    <bcf:citekey order="355" intorder="1">liu2023objective</bcf:citekey>
+    <bcf:citekey order="356" intorder="1">liu2023objective</bcf:citekey>
+    <bcf:citekey order="357" intorder="1">liu2023objective</bcf:citekey>
+    <bcf:citekey order="358" intorder="1">chen2022unified</bcf:citekey>
+    <bcf:citekey order="358" intorder="2">zhan2022decentralized</bcf:citekey>
+    <bcf:citekey order="358" intorder="3">foster2023complexity</bcf:citekey>
+    <bcf:citekey order="359" intorder="1">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="360" intorder="1">liu2023objective</bcf:citekey>
+    <bcf:citekey order="361" intorder="1">hart2000simple</bcf:citekey>
+    <bcf:citekey order="361" intorder="2">anagnostides2022faster</bcf:citekey>
+    <bcf:citekey order="362" intorder="1">cayci2021linear</bcf:citekey>
+    <bcf:citekey order="363" intorder="1">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="364" intorder="1">chen2022unified</bcf:citekey>
+    <bcf:citekey order="364" intorder="2">foster2023complexity</bcf:citekey>
+    <bcf:citekey order="365" intorder="1">liu2023mex</bcf:citekey>
+    <bcf:citekey order="366" intorder="1">liu2024rpo</bcf:citekey>
+    <bcf:citekey order="367" intorder="1">zhang2025reward</bcf:citekey>
+    <bcf:citekey order="368" intorder="1">zhang2025selm</bcf:citekey>
+    <bcf:citekey order="369" intorder="1">xiong2024mamex</bcf:citekey>
+    <bcf:citekey order="370" intorder="1">liu2023mex</bcf:citekey>
+    <bcf:citekey order="371" intorder="1">liu2024rpo</bcf:citekey>
+    <bcf:citekey order="372" intorder="1">zhang2025reward</bcf:citekey>
+    <bcf:citekey order="373" intorder="1">zhang2025selm</bcf:citekey>
+    <bcf:citekey order="374" intorder="1">xiong2024mamex</bcf:citekey>
+    <bcf:citekey order="375" intorder="1">wang2019optimism</bcf:citekey>
+    <bcf:citekey order="375" intorder="2">yang2019sample</bcf:citekey>
+    <bcf:citekey order="375" intorder="3">cai2020provably</bcf:citekey>
+    <bcf:citekey order="375" intorder="4">jin2020provably</bcf:citekey>
+    <bcf:citekey order="375" intorder="5">zanette2020frequentist</bcf:citekey>
+    <bcf:citekey order="375" intorder="6">ayoub2020model</bcf:citekey>
+    <bcf:citekey order="375" intorder="7">yang2020provably</bcf:citekey>
+    <bcf:citekey order="375" intorder="8">modi2020sample</bcf:citekey>
+    <bcf:citekey order="375" intorder="9">zhou2021nearly</bcf:citekey>
+    <bcf:citekey order="375" intorder="10">zhong2023theoretical</bcf:citekey>
+    <bcf:citekey order="375" intorder="11">zanette2020learning</bcf:citekey>
+    <bcf:citekey order="376" intorder="1">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="376" intorder="2">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="376" intorder="3">chen2022general</bcf:citekey>
+    <bcf:citekey order="376" intorder="4">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="376" intorder="5">huang2024statistical</bcf:citekey>
+    <bcf:citekey order="377" intorder="1">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="378" intorder="1">jiang2017contextual</bcf:citekey>
+    <bcf:citekey order="378" intorder="2">sun2019model</bcf:citekey>
+    <bcf:citekey order="379" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="380" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="381" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="382" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="383" intorder="1">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="383" intorder="2">foster2023tight</bcf:citekey>
+    <bcf:citekey order="383" intorder="3">chen2022unified</bcf:citekey>
+    <bcf:citekey order="383" intorder="4">foster2022note</bcf:citekey>
+    <bcf:citekey order="384" intorder="1">chen2022general</bcf:citekey>
+    <bcf:citekey order="385" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="386" intorder="1">xie2022role</bcf:citekey>
+    <bcf:citekey order="387" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="388" intorder="1">r1_kumar1982new</bcf:citekey>
+    <bcf:citekey order="389" intorder="1">r2_liu2020exploration</bcf:citekey>
+    <bcf:citekey order="389" intorder="2">r3_hung2021reward</bcf:citekey>
+    <bcf:citekey order="389" intorder="3">r4_mete2021reward</bcf:citekey>
+    <bcf:citekey order="389" intorder="4">r5_mete2022rbmle</bcf:citekey>
+    <bcf:citekey order="389" intorder="5">r6_mete2022augmented</bcf:citekey>
+    <bcf:citekey order="390" intorder="1">r2_liu2020exploration</bcf:citekey>
+    <bcf:citekey order="391" intorder="1">r3_hung2021reward</bcf:citekey>
+    <bcf:citekey order="392" intorder="1">r4_mete2021reward</bcf:citekey>
+    <bcf:citekey order="393" intorder="1">r5_mete2022rbmle</bcf:citekey>
+    <bcf:citekey order="393" intorder="2">r6_mete2022augmented</bcf:citekey>
+    <bcf:citekey order="394" intorder="1">wu2022bayesian</bcf:citekey>
+    <bcf:citekey order="395" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="395" intorder="2">zhang2024self</bcf:citekey>
+    <bcf:citekey order="395" intorder="3">cen2024value</bcf:citekey>
+    <bcf:citekey order="396" intorder="1">pathak2017curiosity</bcf:citekey>
+    <bcf:citekey order="397" intorder="1">pathak2017curiosity</bcf:citekey>
+    <bcf:citekey order="398" intorder="1">bellemare2016unifying</bcf:citekey>
+    <bcf:citekey order="398" intorder="2">lopes2012exploration</bcf:citekey>
+    <bcf:citekey order="399" intorder="1">houthooft2016vime</bcf:citekey>
+    <bcf:citekey order="399" intorder="2">mohamed2015variational</bcf:citekey>
+    <bcf:citekey order="399" intorder="3">stadie2015incentivizing</bcf:citekey>
+    <bcf:citekey order="400" intorder="1">wiering2008ensemble</bcf:citekey>
+    <bcf:citekey order="400" intorder="2">osband2016deep</bcf:citekey>
+    <bcf:citekey order="400" intorder="3">chen2017ucb</bcf:citekey>
+    <bcf:citekey order="400" intorder="4">lu2017ensemble</bcf:citekey>
+    <bcf:citekey order="400" intorder="5">kurutach2018model</bcf:citekey>
+    <bcf:citekey order="400" intorder="6">chua2018deep</bcf:citekey>
+    <bcf:citekey order="400" intorder="7">lee2021sunrise</bcf:citekey>
+    <bcf:citekey order="401" intorder="1">chen2017ucb</bcf:citekey>
+    <bcf:citekey order="402" intorder="1">zha2021rank</bcf:citekey>
+    <bcf:citekey order="403" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="404" intorder="1">jin2020provably</bcf:citekey>
+    <bcf:citekey order="405" intorder="1">huang2021towards</bcf:citekey>
+    <bcf:citekey order="406" intorder="1">ayoub2020model</bcf:citekey>
+    <bcf:citekey order="406" intorder="2">modi2020sample</bcf:citekey>
+    <bcf:citekey order="406" intorder="3">cai2020provably</bcf:citekey>
+    <bcf:citekey order="407" intorder="1">cai2020provably</bcf:citekey>
+    <bcf:citekey order="408" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="409" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="410" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="410" intorder="2">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="411" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="411" intorder="2">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="412" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="413" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="414" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="415" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="415" intorder="2">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="416" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="417" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="418" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="418" intorder="2">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="419" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="419" intorder="2">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="420" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="421" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="422" intorder="1">xiong22b</bcf:citekey>
+    <bcf:citekey order="423" intorder="1">zhong2022posterior</bcf:citekey>
+    <bcf:citekey order="424" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="425" intorder="1">zhang2022mathematical</bcf:citekey>
+    <bcf:citekey order="426" intorder="1">freedman1975tail</bcf:citekey>
+    <bcf:citekey order="427" intorder="1">abbasi2011improved</bcf:citekey>
+    <bcf:citekey order="428" intorder="1">fujimoto2018addressing</bcf:citekey>
+    <bcf:citekey order="429" intorder="1">janner2019trust</bcf:citekey>
+    <bcf:citekey order="430" intorder="1">kostrikovoffline</bcf:citekey>
+    <bcf:citekey order="431" intorder="1">eysenbach2022mismatched</bcf:citekey>
+    <bcf:citekey order="432" intorder="1">eysenbach2022mismatched</bcf:citekey>
+    <bcf:citekey order="433" intorder="1">eysenbach2022mismatched</bcf:citekey>
+    <bcf:citekey order="434" intorder="1">xu2024dpo</bcf:citekey>
+    <bcf:citekey order="435" intorder="1">taori2023stanford</bcf:citekey>
+    <bcf:citekey order="436" intorder="1">zhou2002covering</bcf:citekey>
+    <bcf:citekey order="437" intorder="1">liu2024maximize</bcf:citekey>
+    <bcf:citekey order="438" intorder="1">fan1953minimax</bcf:citekey>
+    <bcf:citekey order="439" intorder="1">fan1953minimax</bcf:citekey>
+    <bcf:citekey order="440" intorder="1">alignment_handbook2023</bcf:citekey>
+    <bcf:citekey order="441" intorder="1">wang2023large</bcf:citekey>
+    <bcf:citekey order="442" intorder="1">hu2024openrlhf</bcf:citekey>
+    <bcf:citekey order="443" intorder="1">hu2024openrlhf</bcf:citekey>
+    <bcf:citekey order="444" intorder="1">hu2024openrlhf</bcf:citekey>
+    <bcf:citekey order="445" intorder="1">zhou2002covering</bcf:citekey>
+    <bcf:citekey order="446" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="446" intorder="2">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="447" intorder="1">bradley1952rank</bcf:citekey>
+    <bcf:citekey order="448" intorder="1">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="449" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="449" intorder="2">cen2024value</bcf:citekey>
+    <bcf:citekey order="450" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="450" intorder="2">cen2024value</bcf:citekey>
+    <bcf:citekey order="451" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="451" intorder="2">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="451" intorder="3">ye2024theoretical</bcf:citekey>
+    <bcf:citekey order="452" intorder="1">zhu2023principled</bcf:citekey>
+    <bcf:citekey order="452" intorder="2">xiong2023gibbs</bcf:citekey>
+    <bcf:citekey order="452" intorder="3">cen2024value</bcf:citekey>
+    <bcf:citekey order="453" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="453" intorder="2">cen2024value</bcf:citekey>
+    <bcf:citekey order="453" intorder="3">zhan2023provable</bcf:citekey>
+    <bcf:citekey order="453" intorder="4">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="454" intorder="1">yang2022rethinking</bcf:citekey>
+    <bcf:citekey order="454" intorder="2">ghosh2019learning</bcf:citekey>
+    <bcf:citekey order="455" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="456" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="457" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="458" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="459" intorder="1">zhou2002covering</bcf:citekey>
+    <bcf:citekey order="460" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="461" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="462" intorder="1">loshchilov2017decoupled</bcf:citekey>
+    <bcf:citekey order="463" intorder="1">mitchell2023note</bcf:citekey>
+    <bcf:citekey order="464" intorder="1">alignment_handbook2023</bcf:citekey>
+    <bcf:citekey order="465" intorder="1">rafailov2024direct</bcf:citekey>
+    <bcf:citekey order="466" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="467" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="467" intorder="2">liu2024maximize</bcf:citekey>
+    <bcf:citekey order="468" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="469" intorder="1">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="470" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="471" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="472" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="473" intorder="1">abbasi2011improved</bcf:citekey>
+    <bcf:citekey order="473" intorder="2">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="474" intorder="1">zhong2024dpo</bcf:citekey>
+    <bcf:citekey order="474" intorder="2">rafailov2024r</bcf:citekey>
+    <bcf:citekey order="474" intorder="3">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="475" intorder="1">chen2022human</bcf:citekey>
+    <bcf:citekey order="475" intorder="2">wang2023rlhf</bcf:citekey>
+    <bcf:citekey order="476" intorder="1">zhang2006varepsilon</bcf:citekey>
+    <bcf:citekey order="477" intorder="1">agarwal2020flambe</bcf:citekey>
+    <bcf:citekey order="477" intorder="2">liu2024maximize</bcf:citekey>
+    <bcf:citekey order="478" intorder="1">liu2024provably</bcf:citekey>
+    <bcf:citekey order="478" intorder="2">xie2024exploratory</bcf:citekey>
+    <bcf:citekey order="478" intorder="3">cen2024value</bcf:citekey>
+    <bcf:citekey order="479" intorder="1">alignment_handbook2023</bcf:citekey>
+    <bcf:citekey order="480" intorder="1">kim2024sdpo</bcf:citekey>
+    <bcf:citekey order="481" intorder="1">littman1994markov</bcf:citekey>
+    <bcf:citekey order="482" intorder="1">wei2017online</bcf:citekey>
+    <bcf:citekey order="482" intorder="2">zhang2020model</bcf:citekey>
+    <bcf:citekey order="482" intorder="3">xie2020learning</bcf:citekey>
+    <bcf:citekey order="482" intorder="4">bai2020near</bcf:citekey>
+    <bcf:citekey order="482" intorder="5">bai2020provable</bcf:citekey>
+    <bcf:citekey order="482" intorder="6">bai2021sample</bcf:citekey>
+    <bcf:citekey order="482" intorder="7">zhao2021provably</bcf:citekey>
+    <bcf:citekey order="482" intorder="8">huang2021towards</bcf:citekey>
+    <bcf:citekey order="482" intorder="9">jin2022power</bcf:citekey>
+    <bcf:citekey order="482" intorder="10">chen2022unified</bcf:citekey>
+    <bcf:citekey order="482" intorder="11">chen2022almost</bcf:citekey>
+    <bcf:citekey order="483" intorder="1">bai2020provable</bcf:citekey>
+    <bcf:citekey order="484" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="484" intorder="2">chen2022almost</bcf:citekey>
+    <bcf:citekey order="485" intorder="1">huang2021towards</bcf:citekey>
+    <bcf:citekey order="485" intorder="2">jin2022power</bcf:citekey>
+    <bcf:citekey order="485" intorder="3">chen2022unified</bcf:citekey>
+    <bcf:citekey order="486" intorder="1">jin2020sample</bcf:citekey>
+    <bcf:citekey order="486" intorder="2">liu2021sharp</bcf:citekey>
+    <bcf:citekey order="486" intorder="3">tian2021online</bcf:citekey>
+    <bcf:citekey order="486" intorder="4">jin2021v</bcf:citekey>
+    <bcf:citekey order="486" intorder="5">song2021can</bcf:citekey>
+    <bcf:citekey order="486" intorder="6">liu2022sample</bcf:citekey>
+    <bcf:citekey order="486" intorder="7">daskalakis2022complexity</bcf:citekey>
+    <bcf:citekey order="486" intorder="8">zhan2022decentralized</bcf:citekey>
+    <bcf:citekey order="486" intorder="9">cui2023breaking</bcf:citekey>
+    <bcf:citekey order="486" intorder="10">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="487" intorder="1">liu2021sharp</bcf:citekey>
+    <bcf:citekey order="487" intorder="2">tian2021online</bcf:citekey>
+    <bcf:citekey order="487" intorder="3">liu2022sample</bcf:citekey>
+    <bcf:citekey order="488" intorder="1">jin2021v</bcf:citekey>
+    <bcf:citekey order="488" intorder="2">daskalakis2022complexity</bcf:citekey>
+    <bcf:citekey order="488" intorder="3">zhan2022decentralized</bcf:citekey>
+    <bcf:citekey order="488" intorder="4">cui2023breaking</bcf:citekey>
+    <bcf:citekey order="488" intorder="5">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="489" intorder="1">wellman2006methods</bcf:citekey>
+    <bcf:citekey order="490" intorder="1">lanctot2017unified</bcf:citekey>
+    <bcf:citekey order="490" intorder="2">marris2021multi</bcf:citekey>
+    <bcf:citekey order="491" intorder="1">zhan2022decentralized</bcf:citekey>
+    <bcf:citekey order="491" intorder="2">ni2022representation</bcf:citekey>
+    <bcf:citekey order="491" intorder="3">chen2022unified</bcf:citekey>
+    <bcf:citekey order="491" intorder="4">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="491" intorder="5">cui2023breaking</bcf:citekey>
+    <bcf:citekey order="491" intorder="6">foster2023complexity</bcf:citekey>
+    <bcf:citekey order="492" intorder="1">jiang2017contextual</bcf:citekey>
+    <bcf:citekey order="492" intorder="2">sun2019model</bcf:citekey>
+    <bcf:citekey order="492" intorder="3">jin2020provably</bcf:citekey>
+    <bcf:citekey order="492" intorder="4">wang2020reinforcement</bcf:citekey>
+    <bcf:citekey order="492" intorder="5">dann2021provably</bcf:citekey>
+    <bcf:citekey order="492" intorder="6">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="492" intorder="7">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="492" intorder="8">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="492" intorder="9">chen2022abc</bcf:citekey>
+    <bcf:citekey order="492" intorder="10">agarwal2022model</bcf:citekey>
+    <bcf:citekey order="492" intorder="11">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="492" intorder="12">liu2023objective</bcf:citekey>
+    <bcf:citekey order="493" intorder="1">xiong2022self</bcf:citekey>
+    <bcf:citekey order="494" intorder="1">chen2022unified</bcf:citekey>
+    <bcf:citekey order="495" intorder="1">foster2023complexity</bcf:citekey>
+    <bcf:citekey order="496" intorder="1">ni2022representation</bcf:citekey>
+    <bcf:citekey order="497" intorder="1">zhan2022decentralized</bcf:citekey>
+    <bcf:citekey order="497" intorder="2">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="497" intorder="3">cui2023breaking</bcf:citekey>
+    <bcf:citekey order="498" intorder="1">jin2020sample</bcf:citekey>
+    <bcf:citekey order="498" intorder="2">chen2022unified</bcf:citekey>
+    <bcf:citekey order="498" intorder="3">cui2023breaking</bcf:citekey>
+    <bcf:citekey order="498" intorder="4">wang2023breaking</bcf:citekey>
+    <bcf:citekey order="499" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="499" intorder="2">huang2021towards</bcf:citekey>
+    <bcf:citekey order="500" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="501" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="502" intorder="1">jin2020provably</bcf:citekey>
+    <bcf:citekey order="503" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="504" intorder="1">wang2020provably</bcf:citekey>
+    <bcf:citekey order="505" intorder="1">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="506" intorder="1">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="507" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="508" intorder="1">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="509" intorder="1">russo2013eluder</bcf:citekey>
+    <bcf:citekey order="510" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="511" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="512" intorder="1">wang2019optimism</bcf:citekey>
+    <bcf:citekey order="513" intorder="1">du2021bilinear</bcf:citekey>
+    <bcf:citekey order="513" intorder="2">wang2020reinforcement</bcf:citekey>
+    <bcf:citekey order="514" intorder="1">zanette2020learning</bcf:citekey>
+    <bcf:citekey order="514" intorder="2">chen2022abc</bcf:citekey>
+    <bcf:citekey order="515" intorder="1">zanette2021provable</bcf:citekey>
+    <bcf:citekey order="516" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="517" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="518" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="519" intorder="1">chen2022almost</bcf:citekey>
+    <bcf:citekey order="520" intorder="1">xie2020learning</bcf:citekey>
+    <bcf:citekey order="521" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="522" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="523" intorder="1">sun2019model</bcf:citekey>
+    <bcf:citekey order="523" intorder="2">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="524" intorder="1">chen2022almost</bcf:citekey>
+    <bcf:citekey order="525" intorder="1">chen2022almost</bcf:citekey>
+    <bcf:citekey order="526" intorder="1">liu2022partially</bcf:citekey>
+    <bcf:citekey order="527" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="528" intorder="1">dann2021provably</bcf:citekey>
+    <bcf:citekey order="529" intorder="1">xie2021bellman</bcf:citekey>
+    <bcf:citekey order="530" intorder="1">jiang2017contextual</bcf:citekey>
+    <bcf:citekey order="531" intorder="1">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="532" intorder="1">jin2021bellman</bcf:citekey>
+    <bcf:citekey order="533" intorder="1">liu2022partially</bcf:citekey>
+    <bcf:citekey order="533" intorder="2">zhong2022gec</bcf:citekey>
+    <bcf:citekey order="533" intorder="3">zhan2022pac</bcf:citekey>
+    <bcf:citekey order="534" intorder="1">foster2021statistical</bcf:citekey>
+    <bcf:citekey order="535" intorder="1">jin2021v</bcf:citekey>
+    <bcf:citekey order="535" intorder="2">chen2022abc</bcf:citekey>
+    <bcf:citekey order="535" intorder="3">zho

@@ -1,0 +1,91 @@
+\section{Algorithm Framework and Theory for Online RL: Maximize to Explore}\label{sec: alg}
+
+In this section, we propose an algorithm framework, named \textit{\underline{M}aximize to \underline{Ex}plore} (\texttt{MEX}, Algorithm \ref{alg: implicit optimism mdp}), for online RL in MDPs with general function approximations. 
+With a novel single objective, \texttt{MEX} automatically balances the goal of exploration and exploitation in online RL. 
+Since \texttt{MEX} only requires an \emph{unconstrained} maximization procedure, it is friendly to implement in practice.
+
+
+\subsection{Algorithm Design: Maximize to Explore}
+
+We first give a generic algorithm framework and then instantiate it to model-free (Example \ref{exp: model free}) and model-based (Example \ref{exp: model based}) hypotheses respectively.
+
+
+\paragraph{Generic algorithm.} 
+In each episode $k\in[K]$, the agent first estimates a hypothesis $f^k\in\mathcal{H}$ using historical data $\{\mathcal{D}^{s}\}_{s=1}^{k-1}$ by maximizing a composite objective \eqref{eq: implicit optimism mdp}. 
+Specifically, in order to achieve exploiting history knowledge while encouraging exploration, the agent considers a single objective that sums:
+\textbf{(a)} the negative loss $ - L_h^{k-1}(f)$ induced by the hypothesis $f$, which represents the exploitation of the agent’s current knowledge;
+\textbf{(b)} the expected total return of the optimal policy associated with this hypothesis, i.e., $V_{1,f}$, which represents exploration for a higher return. 
+With a tuning parameter $\eta>0$, the agent balances the weight put on the tasks of exploitation and exploration.
+
+Then the agent predicts $\pi^{\ast}$ via the optimal policy associated with the hypothesis $f^k$, i.e., $\pi_{f^k}$.
+Also, the agent executes some exploration policy $\pi_{\exp}(f^k)$ to collect data $\mathcal{D}^k = \{(x_h^k,a_h^k,r_h^k, x_{h+1}^k)\}_{h=1}^H$ and updates the loss function $L_h^k(\cdot)$. 
+The choice of the loss function $L(\cdot)$ varies between model-free and model-based hypotheses, which we specify in the following.
+The choice of the exploration policy $\pi_{\exp}(f^k)$ depends on the specific MDP structure, and we refer to examples in Section \ref{sec: examples mdp} and Appendix \ref{sec: proof examples mdp} for detailed discussions.
+
+We need to highlight that \texttt{MEX} is not a Lagrangian duality of the constrained optimization objectives within data-dependent level-sets proposed by previous works \citep{jin2021bellman, du2021bilinear,chen2022general}.
+In fact, \texttt{MEX} only needs to fix the parameter $\eta$ across each episode $k$. 
+Thus $\eta$ is independent of data and is predetermined,  which contrasts Lagrangian methods that involve an inner loop of optimization for the dual variables. We also remark that we can rewrite \eqref{eq: implicit optimism mdp} as a joint optimization 
+$
+(f,\pi) = \operatornamewithlimits{argsup}_{f\in\mathcal{H},\pi\in\Pi} V_{1,f}^{\pi}(x_1) -\eta \sum_{h=1}^H L_h^{k-1}(f).
+$ 
+When $\eta$ tends to infinity, \texttt{MEX} conincides with the vanilla actor-critic framework \citep{NIPS1999_6449f44a}, where the critic $f$ minimizes the estimation error and the actor $\pi$ conducts greedy policy associated with the critic $f$.
+In the following two parts, we instantiate Algorithm~\ref{alg: implicit optimism mdp} to model-based hypotheses and mode-free hypotheses respectively by specifying the loss function $L_h^k(f)$. 
+
+\begin{algorithm}[t]
+	\caption{Maximize to Explore 
+ (\texttt{MEX})}
+	\label{alg: implicit optimism mdp}
+	\begin{algorithmic}[1]
+	\STATE \textbf{Input}: Hypothesis class $\mathcal{H}$, parameter $\eta>0$.%loss function $\mathcal{L} = \{\mathcal{L}_h\}_{h\in[H]}$, 
+    \FOR{$k=1,\cdots,K$}
+        \STATE Solve $f^k\in\mathcal{H}$ via
+        \begin{align}\label{eq: implicit optimism mdp}
+            f^k = \operatornamewithlimits{argsup}_{f\in\mathcal{H}}\left\{V_{1, f}(x_1) - \eta \cdot  \sum_{h=1}^HL_h^{k-1} (f)\right\}.
+        \end{align}
+        \STATE Execute $\pi_{\exp}(f^k)$ to collect data $\mathcal{D}^k = \{\mathcal{D}_h^k\}_{h\in[H]}$ with $\mathcal{D}_h^k = (x_h^k,a_h^k,r_h^k,x_{h+1}^k)$.
+        \STATE Calculate the loss function $L_h^k(\cdot)$ for each $h\in[H]$ based on historical data $\{\mathcal{D}^s\}_{s\in[k]}$.
+        \STATE Predict the optimal policy via $\pi_{f^k}$.
+    \ENDFOR
+	\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Model-free algorithm.} 
+For model-free hypothesis (Example \ref{exp: model free}), the composite objective \eqref{eq: implicit optimism mdp} becomes
+\begin{align}
+\label{model_free}
+    f^k = \operatornamewithlimits{argsup}_{f\in\mathcal{H}}\left\{\max_{a_1\in\mathcal{A}}Q_{1, f}(x_1,a_1) - \eta \cdot \sum_{h=1}^H   L_h^{k-1}(f)\right\}.
+\end{align}
+Regarding the choice of the loss function, for seek of theoretical analysis, to deal with MDPs with low Bellman eluder dimension \citep{jin2021bellman} and MDPs of bilinear class \citep{du2021bilinear}, we  assume the existence of certain function $l$, which generalizes the notion of Bellman residual.
+
+\begin{assumption}\label{ass: l function}
+    The function $l:\mathcal{H}\times\mathcal{H}_h\times\mathcal{H}_{h+1}\times(\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S})\mapsto\mathbb{R}$ satisfies\footnote{For simplicity we drop the dependence of $l$ on the index $h$ since this makes no confusion. Similar simplifications used later.}: 
+    \begin{enumerate}
+        \item $\mathrm{(Generalized\,\,Bellman\,\,completeness)}$ \citep{zhong2022posterior,chen2022general}. There exists a functional operator $\mathcal{P}_{h}:\mathcal{H}_{h+1}\mapsto\mathcal{H}_{h}$ such that for any $(f',f_h,f_{h+1})\in\mathcal{H}\times\mathcal{H}_h\times\mathcal{H}_{h+1}$ and $\mathcal{D}_h= (x_h,a_h,r_h,x_{h+1})\in\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S}$,
+    \begin{align*}
+        l_{f'}\big((f_{h},f_{h+1});\mathcal{D}_h\big) - l_{f'}\big((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h\big) = \mathbb{E}_{x_{h+1}\sim\mathbb{P}_h(\cdot|x_h,a_h)}\big[l_{f'}\big((f_{h},f_{h+1});\mathcal{D}_h\big)\big],
+    \end{align*}
+    where we require that $\mathcal{P}_hf^{\ast}_{h+1} = f^{\ast}_h$ and that $\mathcal{P}_hf_{h+1}\in\mathcal{H}_h$ for any $f_{h+1}\in\mathcal{H}_{h+1}$ and $h\in[H]$;
+    \item $\mathrm{(Boundedness)}$. It holds that $|l_{f'}((f_h,f_{h+1});\mathcal{D}_h)|\leq B_l$ for some $B_l>0$ and any  $(f',f_h,f_{h+1})\in\mathcal{H}\times\mathcal{H}_h\times\mathcal{H}_{h+1}$ and $\mathcal{D}_h= (x_h,a_h,r_h,x_{h+1})\in\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S}$.
+    \end{enumerate}
+\end{assumption}
+
+Intuitively, the operator $\mathcal{P}_h$ can be considered as a generalization of the Bellman optimality operator \cite{du2021bilinear, chen2022general}.
+We set the choice of $l$ and $\mathcal{P}$ for concrete model-free examples in Section \ref{sec: examples mdp}. 
+We then set the loss function $L_h^{k}$ as an empirical estimation of the generalized squared Bellman error $|\mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^s}((f_{h},f_{h+1}),\mathcal{D}_h^s )]|^2$, given by 
+\begin{align}\label{eq: implicit optimism mdp free based L}
+    L_h^k(f) = \sum_{s=1}^kl_{f^s}\bigl ((f_{h},f_{h+1} );\mathcal{D}_h^s\bigr )^2 - \inf_{f_h'\in\mathcal{H}_h}\sum_{s=1}^kl_{f^s} \bigl ((f_{h}',f_{h+1} );\mathcal{D}_h^s \bigr )^2.
+\end{align}
+We remark that the subtracted infimum term in \eqref{eq: implicit optimism mdp free based L} is for handling the variance terms in the estimation to achieve a fast theoretical rate.
+Similar essential ideas are also adopted by \cite{jin2021bellman, xie2021bellman, dann2021provably, jin2022power, lu2022pessimism, agarwal2022model, zhong2022posterior}.
+
+
+\paragraph{Model-based algorithm.} 
+For model-based hypothesis (Example \ref{exp: model based}), the composite objective \eqref{eq: implicit optimism mdp} becomes
+\begin{align}\label{eq: implicit optimism mdp model based}
+    f^k = \operatornamewithlimits{argsup}_{f\in\mathcal{H}}\left\{\sup_{\pi\in\Pi}V_{1, \mathbb{P}_f}^\pi(x_1) - \eta \cdot \sum_{h=1}^HL_h^{k-1}(f)\right\},
+\end{align}
+which gives a joint optimization over the model $\mathbb{P}_f$ and the policy $\pi$.
+In the model-based algorithm, we choose the loss function $L_h^k$ as the negative log-likelihood loss, defined as 
+\begin{align}\label{eq: implicit optimism mdp model based L}
+    L_h^k(f) = - \sum_{s=1}^k\log\mathbb{P}_{h,f}(x_{h+1}^s|x_h^s,a_h^s).
+\end{align}

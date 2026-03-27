@@ -1,0 +1,346 @@
+\section{Examples of Model-based and Model-free Online RL in MDPs}\label{sec: proof examples mdp}
+
+In this section, we specify Corollaries \ref{cor: regret model free mdp} and \ref{cor: regret model based mdp} to various examples of MDPs with low generalized eluder coefficient (GEC \cite{zhong2022posterior}).
+Sections~\ref{subsec: example model free mdp} and \ref{subsec: example model based mdp} consider model-free hypothesis and model-based hypothesis, respectively. 
+After, we give proof of the generalization guarantees involved in Section \ref{sec: examples mdp}.
+Section~\ref{subsec: proof prop supervised learning model free rl} provides proof of Proposition~\ref{prop: supervised learning model free rl} and Section~\ref{subsec: proof prop supervised learning model based rl} provides proof of Proposition~\ref{prop: supervised learning model based rl}.
+
+
+\subsection{Examples of Model-free Online RL in MDPs}\label{subsec: example model free mdp}
+
+\paragraph{MDPs with low Bellman eluder dimension.}
+
+In this part, we study MDPs with low Bellman eluder (BE) dimension \citep{jin2021bellman}.
+To introduce, we define the notion of $\epsilon$-independence between distributions and the notion of distributional eluder dimension.
+
+\begin{definition}[$\epsilon$-independence between distributions]
+    Let $\mathcal{G}$ be a function class on the space $\mathcal{X}$, and let $\nu, \mu_1, \cdots, \mu_n$ be probability measures on $\mathcal{X}$. 
+    We say $\nu$ is $\epsilon$-independent of $\{\mu_1,\cdots, \mu_n\}$ with respect to $\mathcal{G}$ if there exists a $g \in \mathcal{G}$ such that $\sqrt{\sum_{i=1}^n(\mathbb{E}_{\mu_i}[g])^2} \leq \epsilon$ but $|\mathbb{E}_\nu[g]|>\epsilon$.
+\end{definition}
+
+\begin{definition}[Distributional Eluder (DE) dimension]
+    Let $\mathcal{G}$ be a function class on space $\mathcal{X}$, and let $\Pi$ be a family of probability measures on $\mathcal{X}$. 
+    The distributional eluder dimension $\operatorname{dim}_{\mathrm{DE}}(\mathcal{G}, \Pi, \epsilon)$ is defined as the length of the longest sequence $\{\rho_1, \cdots, \rho_n\} \subset \Pi$ such that there exists $\epsilon^{\prime} \geq \epsilon$ with $\rho_i$ being $\epsilon^{\prime}$-independent of $\{\rho_1, \cdots, \rho_{i-1}\}$ for each $i \in[n]$.
+\end{definition}
+
+The Bellman eluder dimension is based upon the notion of distributional eluder dimsntion. 
+For a model-free hypothesis class $\mathcal{H}$, we the Bellman operator $\mathcal{T}_h$ defined in Section \ref{sec: pre} becomes,
+\begin{align}\label{eq: bellman operator}
+    (\mathcal{T}_hf_{h+1})(x,a) = R_h(x,a)+\mathbb{E}_{x'\sim \mathbb{P}_h(\cdot|x,a)}[V_{h+1,f}(x')],
+\end{align}
+for any $f\in\mathcal{H}$. 
+Then we define the $Q$-type/$V$-type Bellman eluder dimension as the following.
+
+\begin{definition}[$Q$-type Bellman eluder (BE) dimension \citep{jin2021bellman, zhong2022posterior}]
+    We define $(I-\mathcal{T}_h) \mathcal{H}=\{(x, a) \mapsto(f_h-\mathcal{T}_h f_{h+1})(x, a): f \in \mathcal{H}\}$ as the set of Bellman residuals induced by $\mathcal{H}$ at step $h$, and let $\Pi=\{\Pi_h\}_{h=1}^H$ be a collection of $H$ families of probability measure over $\mathcal{S} \times \mathcal{A}$. 
+    The $Q$-type $\epsilon$-Bellman eluder dimension of $\mathcal{H}$ with respect to $\Pi$ is defined as
+    \begin{align*}
+        \operatorname{dim}_{\mathrm{BE}}(\mathcal{H}, \Pi, \epsilon)=\max _{h \in[H]}\left\{\operatorname{dim}_{\mathrm{DE}}\left(\left(I-\mathcal{T}_h\right) \mathcal{H}, \Pi_h, \epsilon\right)\right\}.
+    \end{align*}
+\end{definition}
+
+\begin{definition}[$V$-type Bellman eluder (BE) dimension \citep{jin2021bellman, zhong2022posterior}]
+    We define $(I-\mathcal{T}_h) V_{\mathcal{H}}=\{x \mapsto(f_h-\mathcal{T}_h f_{h+1})(x, \pi_{h,f}(x)) : f \in \mathcal{H}\}$ as the set of $V$-type Bellman residuals induced by $\mathcal{H}$ at step $h$, and let $\Pi=\{\Pi_h\}_{h=1}^H$ be a collection of $H$ families of probability measure over $\mathcal{S}$. 
+    The $V$-type $\epsilon$-Bellman eluder dimension of $\mathcal{H}$ with respect to $\Pi$ is defined as
+    \begin{align*}
+        \operatorname{dim}_{\mathrm{VBE}}(\mathcal{H}, \Pi, \epsilon)=\max_{h \in[H]}\left\{\operatorname{dim}_{\mathrm{DE}}\left(\left(I-\mathcal{T}_h\right) V_{\mathcal{H}}, \Pi_h, \epsilon\right)\right\}.
+    \end{align*}
+\end{definition}
+
+For MDPs with low Bellman eluder dimension, we choose the function $l$ in Assumption \ref{ass: l function} as
+\begin{align}\label{eq: low BE l}
+    l_{f'}\big((f_h,f_{h+1});\mathcal{D}_h\big)=Q_{h,f}(x_h,a_h) - r_h - V_{h+1,f}(x_{h+1}).
+\end{align}
+and we choose the operator $\mathcal{P}_h = \mathcal{T}_h$ defined in \eqref{eq: bellman operator}.
+One can check that such a choice satisfies Assumption \ref{ass: l function}.
+By further choosing the exploration policy as $\pi_{\mathrm{exp}}(f) = \pi_f$ for $Q$-type problems and $\pi_{\exp}(f) = \pi_f\circ_h \mathrm{Unif}(\mathcal{A})$ for $V$-type problems\footnote{The policy $\pi_f\circ_h \mathrm{Unif}(\mathcal{A})$ means that when executing the exploration policy to collect data $\cD_h$ at timestep $h$, the agent first executes policy $\pi_f$ for the first $h-1$ steps and then takes an action uniformly sampled from $\cA$ at timestep $h$.}, we can bound the GEC for MDPs with low BE dimension by the following lemma.
+
+\begin{lemma}[GEC for low Bellman eluder dimension, Lemma 3.16 in \cite{zhong2022posterior}]\label{lem: gec low bellman eluder dimension}
+    Let the discrepancy $\ell$ function be chosen as \eqref{eq: example model free ell} with $l$ defined in \eqref{eq: low BE l}.
+    Define $\Pi_{\mathcal{H}}$ as the distributions induced by following some $f \in \mathcal{H}$ greedily. 
+    For $Q$-type problems, by choosing $\pi_{\mathrm{exp}}(f) = \pi_f$, we have that 
+    \begin{align*}
+        d_{\mathrm{GEC}}(\epsilon) \leq 2 \operatorname{dim}_{\mathrm{BE}}(\mathcal{H}, \Pi_{\mathcal{H}}, \epsilon) H \cdot \log (K),
+    \end{align*}
+    For $V$-type problems, by choosing $\pi_{\exp}(f) = \pi_f\circ_h \mathrm{Unif}(\mathcal{A})$, we have that 
+    \begin{align*}
+        d_{\mathrm{GEC}}(\epsilon) \leq 2 \operatorname{dim}_{\mathrm{VBE}}(\mathcal{H}, \Pi_{\mathcal{H}}, \epsilon) |\mathcal{A}| H \cdot \log (K).
+    \end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem: gec low bellman eluder dimension}]
+    See Lemma 3.16 in \cite{zhong2022posterior} for a detailed proof.
+\end{proof}
+
+
+By combining Lemma \ref{lem: gec low bellman eluder dimension} and Corollary \ref{cor: regret model free mdp}, we can obtain that
+for $Q$-type low Bellman eluder dimension problem, it holds that with probability at least $1-\delta$,
+\begin{align}
+    \mathrm{Regret}(T) \lesssim B_l^2\cdot \sqrt{\operatorname{dim}_{\mathrm{BE}}(\mathcal{H}, \Pi_{\mathcal{H}}, 1/\sqrt{HK}) \cdot \log(HK|\cH|/\delta)\cdot H^2K},
+\end{align}
+and for $V$-type Bellman eluder dimension problem, it holds that with probability at least $1-\delta$,
+\begin{align}
+    \mathrm{Regret}(T) \lesssim B_l^2\cdot \sqrt{\operatorname{dim}_{\mathrm{VBE}}(\mathcal{H}, \Pi_{\mathcal{H}}, 1/\sqrt{HK}) \cdot |\cA|\cdot \log(HK|\cH|/\delta)\cdot H^2K}.%(\log(HK|\mathcal{H}|/\delta) + 2 \operatorname{dim}_{\mathrm{VBE}}(\mathcal{H}, \Pi_{\mathcal{H}}, 1/\sqrt{K}) |\mathcal{A}| \cdot \log (K))H\sqrt{K}.
+\end{align}
+
+
+
+\paragraph{MDPs of bilinear class.}
+
+In this part, we consider MDPs of bilinear class \citep{du2021bilinear}.
+
+\begin{definition}[Bilinear class \citep{du2021bilinear,zhong2022posterior}]\label{def: bilinear}
+    Given an MDP, a model-free hypothesis class $\mathcal{H}$, and a function $l_f: \mathcal{H} \times\mathcal{H}\times(\mathcal{S} \times \mathcal{A} \times \mathbb{R} \times \mathcal{S})  \mapsto \mathbb{R}$, we say the corresponding RL problem is in a bilinear class if there exist functions $W_h: \mathcal{H} \mapsto \mathcal{V}$ and $X_h: \mathcal{H} \mapsto \mathcal{V}$ for some Hilbert space $\mathcal{V}$, such that for all $f,g \in \mathcal{H}$ and $h \in[H]$, we have that
+    \begin{align*}
+        \left|\mathbb{E}_{\pi_f}[Q_{h,f}(x_h, a_h)-R_h(x_h, a_h)-V_{h+1,f}(x_{h+1})]\right| & \leq\left|\langle W_h(f)-W_h(f^{\ast}), X_h(f)\rangle_{\mathcal{V}}\right|, \\
+        \left|\mathbb{E}_{x_h \sim \pi_f, a_h \sim \tilde{\pi}}[l_f(g; \xi_h)]\right| & =\left|\langle W_h(g)-W_h(f^{\ast}), X_h(f)\rangle_{\mathcal{V}}\right|,
+    \end{align*}
+    where $\tilde{\pi}$ is either $\pi_f$ for $Q$-type problems or $\pi_g$ for $V$-type problems.
+    Meanwhile, we make the assumption that $\sup _{f \in \mathcal{H}, h \in[H]}\|W_h(f)\|_2 \leq 1$ and $\sup _{f \in \mathcal{H}, h \in[H]}\|X_h(f)\|_2 \leq 1$.
+\end{definition}
+
+For MDPs of bilinear class, we choose the function $l$ as the function introduced in the definition of bilinear class.
+By choosing the exploration policy as $\pi_{\mathrm{exp}}(f) = \pi_f$ for $Q$-type problems and $\pi_{\exp}(f) = \pi_f\circ_h \mathrm{Unif}(\mathcal{A})$ for $V$-type problems, we can bound the generalized eluder coefficient for MDPs of bilinear class using the following lemma.
+To simplify the notation, we define $\mathcal{X}_h=\{X_h(f): f \in \mathcal{H}\}\subseteq\mathcal{V}$ and $\mathcal{X}=\{\mathcal{X}_h: h \in[H]\}$. 
+
+
+\begin{lemma}[GEC for bilinear class, Lemma 3.22 in \cite{zhong2022posterior}]\label{lem: gec bilinear class}
+    Let the discrepancy $\ell$ function be chosen as \eqref{eq: example model free ell} with $l$ defined in Definition \ref{def: bilinear}.
+    Define the maximum information gain $\gamma_K(\epsilon, \mathcal{X})$ as 
+    \begin{align*}
+        \gamma_K(\epsilon, \mathcal{X})=\sum_{h=1}^H\max_{x_1, \cdots, x_K \in \mathcal{X}_h} \log \operatorname{det}\Bigg(\mathcal{I}(\cdot)+\frac{1}{\epsilon} \sum_{s=1}^K x_s \langle x_s,\cdot\rangle_{\mathcal{V}}\Bigg)
+    \end{align*}
+    with $\mathcal{I}$ being the identity mapping.
+    Then for $Q$-type problems, choosing $\pi_{\mathrm{exp}}(f) = \pi_f$, we have that 
+    \begin{align*}
+        d_{\mathrm{GEC}}(\epsilon) \leq 2 \gamma_K(\epsilon,\mathcal{X}).
+    \end{align*}
+    For $V$-type problems, by choosing $\pi_{\exp}(f) = \pi_f\circ_h \mathrm{Unif}(\mathcal{A})$, we have that 
+    \begin{align*}
+        d_{\mathrm{GEC}}(\epsilon) \leq 2|\mathcal{A}|\gamma_K(\epsilon,\mathcal{X}).
+    \end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem: gec low bellman eluder dimension}]
+    See Lemma 3.22 in \cite{zhong2022posterior} for a detailed proof.
+\end{proof}
+
+
+By combining Lemma \ref{lem: gec bilinear class} and Corollary \ref{cor: regret model free mdp}, we know that
+For $Q$-type bilinear class problem, it holds that with probability at least $1-\delta$,
+\begin{align}
+    \mathrm{Regret}(T) \lesssim \sqrt{\gamma_K(1/\sqrt{HK},\mathcal{X}) \cdot \log(HK|\mathcal{H}|/\delta)\cdot HK},
+\end{align}
+and for $V$-type bilinear class problem, it holds that with probability at least $1-\delta$,
+\begin{align}
+    \mathrm{Regret}(T) \lesssim \sqrt{\gamma_K(1/\sqrt{HK},\mathcal{X}) \cdot|\cA|\cdot  \log(HK|\mathcal{H}|/\delta)\cdot HK}.
+\end{align}
+
+
+
+\subsection{Examples of Model-based Online RL in MDPs}\label{subsec: example model based mdp}
+
+\textbf{MDPs with low witness rank.} 
+We consider the example of MDPs with low witness rank \citep{sun2019model, agarwal2022model}. 
+To introduce, we define the function class $\mathcal{V} = \{\upsilon:\mathcal{S}\times\mathcal{A}\times\mathcal{S}\mapsto[0,1]\}$.
+
+\begin{definition}[Q-type/V-type witness rank \citep{sun2019model, agarwal2022model}] An MDP is called of witness rank $d$ if for any two models $f,f'\in\mathcal{H}$, there exists mappings $X_h:\mathcal{H}\mapsto\mathbb{R}^d$ and $W_h:\mathcal{H}\mapsto\mathbb{R}^d$ for each timestep $h$ such that,
+\begin{align*}
+    \max_{\upsilon\in\mathcal{V}}\mathbb{E}_{x_h\sim \pi_f,a_h\sim \tilde{\pi}}\left[\left(\mathbb{E}_{x'\sim \mathbb{P}_{h,f'}(\cdot|x_h,a_h)} - \mathbb{E}_{x'\sim \mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h)}\right)[\upsilon(x_h,a_h,x')]\right] &\geq \langle W_h(f'),X_h(f)\rangle,\\
+    \kappa_{\mathrm{wit}}\cdot\mathbb{E}_{x_h\sim \pi_f,a_h\sim \tilde{\pi}}\left[\left(\mathbb{E}_{x'\sim \mathbb{P}_{h,f'}(\cdot|x_h,a_h)} - \mathbb{E}_{x'\sim \mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h)}\right)[V_{h+1,f'}(x')]\right] &\leq \langle W_h(f'),X_h(f)\rangle,
+\end{align*}
+where $\tilde{\pi}$ is either $\pi_f$ for $Q$-type problems or $\pi_{f'}$ for $V$-type problems and $\kappa_{\mathrm{wit}}\in(0,1]$ is a constant. 
+Also, we let $\sup_{f\in\mathcal{H},h\in[H]}\|W_h(f)\|\leq 1$ and  $\sup_{f\in\mathcal{H},h\in[H]}\|X_h(f)\|\leq 1$.
+\end{definition}
+
+By choosing the exploration policy as $\pi_{\mathrm{exp}}(f) = \pi_f$ for $Q$-type problems and $\pi_{\exp}(f) = \pi_f\circ_h \mathrm{Unif}(\mathcal{A})$ for $V$-type problems, we can bound the generalized eluder coefficient by the following lemma.
+
+\begin{lemma}[GEC for low witness rank, Lemma 3.22 in \cite{zhong2022posterior}]\label{lem: gec low witness rank}
+    Let the discrepancy function $\ell$ be chosen as \eqref{eq: example model based ell}. For $Q$-type problems, by choosing $\pi_{\mathrm{exp}}(f) = \pi_f$, we have that 
+    \begin{align*}
+        d_{\mathrm{GEC}}(\epsilon) \leq 4dH\cdot\log(1+K/(\epsilon \kappa^2_{\mathrm{wit}})) / \kappa^2_{\mathrm{wit}}.
+    \end{align*}
+    For $V$-type problems, by choosing $\pi_{\exp}(f) = \pi_f\circ_h \mathrm{Unif}(\mathcal{A})$, we have that
+    \begin{align*}
+         d_{\mathrm{GEC}}(\epsilon) \leq 4d|\mathcal{A}|H\cdot\log(1+K/(\epsilon \kappa^2_{\mathrm{wit}})) / \kappa^2_{\mathrm{wit}}.
+    \end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem: gec low witness rank}]
+    See Lemma 3.22 in \cite{zhong2022posterior} for a detailed proof.
+\end{proof}
+
+By combining Lemma \ref{lem: gec low witness rank} and Corollary \ref{cor: regret model based mdp}, we know that
+For $Q$-type low witness rank problem, it holds that with probability at least $1-\delta$,
+\begin{align}
+    \mathrm{Regret}(K) \lesssim \sqrt{4dH^2K\cdot\log(H|\mathcal{H}|/\delta)\cdot\log(1+H^{1/2}K^{3/2}/ \kappa^2_{\mathrm{wit}}) / \kappa^2_{\mathrm{wit}}},
+\end{align}
+and for $V$-type low witness rank problem, it holds that with probability at least $1-\delta$,
+\begin{align}
+    \mathrm{Regret}(K) \lesssim \sqrt{4d|\mathcal{A}|H^2K\cdot\log(H|\mathcal{H}|/\delta)\cdot\log(1+H^{1/2}K^{3/2}/ \kappa^2_{\mathrm{wit}}) / \kappa^2_{\mathrm{wit}}}.
+\end{align}
+
+
+\subsection{Proof of Proposition \ref{prop: supervised learning model free rl}}\label{subsec: proof prop supervised learning model free rl}
+
+\begin{proof}[Proof of Proposition \ref{prop: supervised learning model free rl}]
+    To prove Proposition \ref{prop: supervised learning model free rl}, we define the random variables $X_{h,f}^k$ as 
+    \begin{align}\label{eq: proof supervised learning model free rl 0}
+        X_{h,f}^k = l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)^2 - l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k)^2,
+    \end{align}
+    for any $f\in\mathcal{H}$, where the operator $\mathcal{P}_h$ is introduced in Assumption \ref{ass: l function}.
+    We first show that $X_{h,f}^k$ is an unbiased estimator of the discrepancy function $\ell_{f^k}(f)$.
+    Consider that
+    \begin{align}
+        l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)^2& = \left(l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k) - l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k) + l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k)\right)^2\notag \\
+        &= \left(\mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)] + l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k) \right)^2 \notag\\
+         &= \left(\mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\right)^2 + l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k)^2 \notag\\
+        &\qquad + 2 \mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\cdot l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k),\label{eq: proof supervised learning model free rl 1}
+    \end{align}
+    where in the second equality we apply the generalized Bellman completeness condition in Assumption \ref{ass: l function}.
+    By the generalized Bellman completeness condition again, we also have that in \eqref{eq: proof supervised learning model free rl 1},
+    \begin{align}
+        &\mathbb{E}_{x^k_{h+1}\sim \mathbb{P}_h(\cdot|x_h^k,a_h^k)}\left[\mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\cdot l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k) \right]\notag\\
+        &\qquad =\mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\cdot \mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1});\mathcal{D}_h^k) ]\notag\\
+        &\qquad =\mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\notag\\
+        &\qquad\qquad \cdot \mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}\left[l_{f^k}((f_h,f_{h+1});\mathcal{D}_h^k) - \mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\right] \notag\\
+        &\qquad = 0.\label{eq: proof supervised learning model free rl 2}
+    \end{align}
+    Thus by combining \eqref{eq: proof supervised learning model free rl 1} and \eqref{eq: proof supervised learning model free rl 2}, we can derive that 
+    \begin{align}
+        &\mathbb{E}_{x^k_{h+1}\sim \mathbb{P}_h(\cdot|x_h^k,a_h^k)}[X_{h,f}^k] = \left(\mathbb{E}_{x_{h+1}^k\sim\mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_{h},f_{h+1});\mathcal{D}_h^k)]\right)^2 = \ell_{f^k}(f;\mathcal{D}_h^k),
+    \end{align}
+    Now for each timestep $h$, we define a filtration $\{\mathcal{F}_{h,k}\}_{k=1}^K$, with
+    \begin{align}\label{eq: filtration model free mdp}
+        \mathcal{F}_{h,k} = \sigma\left(\bigcup_{s=1}^{k}\bigcup_{h=1}^H\mathcal{D}_h^s\right),
+    \end{align}
+    where $\mathcal{D}_h^s = \{x_h^s,a_h^s,r_h^s,x_{h+1}^s\}$. 
+    From previous arguments, we can derive that 
+    \begin{align}\label{eq: proof supervised learning model free rl 2+}
+        \mathbb{E}[X_{h,f}^k|\mathcal{F}_{h,k-1}] = \mathbb{E}\left[\mathbb{E}_{x^k_{h+1}\sim \mathbb{P}_h(\cdot|x_h^k,a_h^k)}[X_{h,f^k}] \middle| \mathcal{F}_{h,k-1}\right] = \mathbb{E}_{\xi_h\sim \pi_{\exp}(f^k)}[ \ell_{f^k}(f;\xi_h)].
+    \end{align}
+    and that
+    \begin{align}\label{eq: proof supervised learning model free rl 2++}
+        \mathbb{V}[X_{h,f}^k|\mathcal{F}_{h,k-1}] \leq \mathbb{E}[(X_{h,f}^k)^2|\mathcal{F}_{h,k-1}] \leq 4B_l^2\mathbb{E}[X_{h,f}^k|\mathcal{F}_{h,k-1}] = 4B_l^2\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^k)}[ \ell_{f^k}(f;\xi_h)],
+    \end{align}
+    where $B_l$ is the upper bound of $l$ defined in Assumption \ref{ass: l function}.
+    By applying Lemma \ref{lem: freedman}, \eqref{eq: proof supervised learning model free rl 2+}, and \eqref{eq: proof supervised learning model free rl 2++}, we can obtain that with probability at least $1-\delta$, for any $(h,k)\in[H]\times[K]$, $(f_h,f_{h+1})\in\mathcal{H}_h\times\mathcal{H}_{h+1}$\footnote{Here $l_{f^s}((f_h,f_{h+1});\cD_h^s)$ and $\ell_{f^s}(f;\xi_h)$ depend on $f$ only through $(f_h, f_{h+1})$.},
+    \begin{align}\label{eq: proof supervised learning model free rl 3}
+        \left|\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^s)}[ \ell_{f^s}(f;\xi_h)] - \sum_{s=1}^{k-1}X_{h,f}^s\right| \lesssim \frac{1}{2}\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^s)}[ \ell_{f^s}(f;\xi_h)] +  8B_l^2\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta).
+    \end{align}
+    Rearranging terms in \eqref{eq: proof supervised learning model free rl 3}, we can further obtain that 
+    \begin{align}\label{eq: proof supervised learning model free rl 4}
+        - \sum_{s=1}^{k-1}X_{h,f}^s \lesssim -\frac{1}{2}\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^s)}[ \ell_{f^s}(f;\xi_h)] +  8B_l^2\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta).
+    \end{align}
+    Meanwhile, by the definition of $X_{h,f}^k$ in \eqref{eq: proof supervised learning model free rl 0} and the loss function $L$ in \eqref{eq: implicit optimism mdp free based L}, we have that 
+    \begin{align}\label{eq: proof supervised learning model free rl 5}
+        \sum_{s=1}^{k-1}X_{h,f}^s &= \sum_{s=1}^{k-1}l_{f^s}((f_{h},f_{h+1}),\mathcal{D}_h^s)^2 -\sum_{s=1}^{k-1}l_{f^k}((\mathcal{P}_hf_{h+1},f_{h+1}),\mathcal{D}_h^s)^2\notag\\
+        &\leq \sum_{s=1}^{k-1} l_{f^s}((f_{h},f_{h+1}),\mathcal{D}_h^s)^2 - \inf_{f^{\prime}_h\in\mathcal{F}} \sum_{s=1}^{k-1} l_{f^s} ((f^{\prime}_h,f_{h+1}),\mathcal{D}_h^s)^2\notag\\
+        &=L_h^{k-1}(f).
+    \end{align}
+    Thus by \eqref{eq: proof supervised learning model free rl 4} and \eqref{eq: proof supervised learning model free rl 5}, we can derive that with probability at least $1-\delta$, for any $f\in\mathcal{H}$, $k\in[K]$,
+    \begin{align}\label{eq: proof supervised learning model free rl 6}
+        -\sum_{h=1}^HL_h^{k-1}(f) \lesssim -\frac{1}{2}\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^s)}[ \ell_{f^s}(f;\xi_h)] +  8HB_l^2\log\left(HK/\delta\right) + 16B_l^2\log(|\mathcal{H}|).
+    \end{align}
+    Finally, we deal with the term $L_h^{k-1}(f^{\ast})$. 
+    To this end, we invoke the following lemma.
+
+    \begin{lemma} \label{lem: f star model free mdp}
+        With probability at least $1-\delta$, it holds that for each $k\in[K]$,
+        \begin{align*}
+            \sum_{h=1}^HL^{k-1}_h(f^{\ast}) \lesssim 8HB_l^2\log\left(HK|\mathcal{H}|/\delta\right) + 16B_l^2\log(|\mathcal{H}|).
+        \end{align*}
+    \end{lemma}
+    
+    \begin{proof}[Proof of Lemma \ref{lem: f star model free mdp}]
+        To prove Lemma \ref{lem: f star model free mdp}, we define the random variables $W_{h,f}^k$ as 
+        \begin{align*}
+            W_{h,f}^k = l_{f^k}((f_h,f_{h+1}^{\ast});\mathcal{D}_h^k)^2 - l_{f^k}((f_h^{\ast},f_{h+1}^{\ast});\mathcal{D}_h^k)^2.
+        \end{align*}
+        Using the same argument as 
+        \eqref{eq: proof supervised learning model free rl 1} and \eqref{eq: proof supervised learning model free rl 2}, together with the condition $\mathcal{P}_{h}f^{\ast}_{h+1} = f_h^{\ast}$ in Assumption~\ref{ass: l function}, we can show that 
+        \begin{align}
+            \mathbb{E}_{x_{h+1}^k\sim \mathbb{P}_h(\cdot|x_h^k,a_h^k)}[W_{h,f}^k] = \left( \mathbb{E}_{x_{h+1}^k\sim \mathbb{P}_h(\cdot|x_h^k,a_h^k)}[l_{f^k}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2.
+        \end{align}
+        Under the filtration $\{\mathcal{F}_{h,k}\}_{k=1}^K$ defined in the proof of Proposition \ref{prop: supervised learning model free rl}, i.e, \eqref{eq: filtration model free mdp}, one can derive that 
+        \begin{align}
+            \mathbb{E}[W_{h,f}^k|\mathcal{F}_{h,k-1}] &= \mathbb{E}\left[\mathbb{E}_{x^k_{h+1}\sim \mathbb{P}_h(\cdot|x_h^k,a_h^k)}[W_{h,f^k}] \middle| \mathcal{F}_{h,k-1}\right] \notag \\
+            &= \mathbb{E}_{\mathcal{D}_h\sim \pi_{\exp}(f^k)}\left[\left( \mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^k}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2\right],\label{eq: proof supervised learning model free rl star 2+}
+        \end{align}
+        and that
+        \begin{align}
+        \mathbb{V}[W_{h,f}^k|\mathcal{F}_{h,k-1}] &  \leq 4B_l^2\mathbb{E}[X_{h,f}^k|\mathcal{F}_{h,k-1}] \notag \\
+        &= 4B_l^2\mathbb{E}_{\mathcal{D}_h\sim \pi_{\exp}(f^k)}\left[\left( \mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^k}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2\right].\label{eq: proof supervised learning model free rl star 2++}
+    \end{align}
+    By applying Lemma \ref{lem: freedman}, \eqref{eq: proof supervised learning model free rl star 2+}, and \eqref{eq: proof supervised learning model free rl star 2++}, we obtain that with probability at least $1-\delta$, for any $(h,k)\in[H]\times[K]$ and $(f_h, f_{h+1})\in\mathcal{H}_h\times\mathcal{H}_{h+1}$, 
+    \begin{align*}
+        &\left|\sum_{s=1}^{k-1}W_{h,f}^s - \sum_{s=1}^{k-1}\mathbb{E}_{\mathcal{D}_h\sim \pi_{\exp}(f^k)}\left[\left( \mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^s}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2\right]\right| \lesssim 4B_l^2\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta)\notag \\
+        & \qquad +\sqrt{\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta)\cdot \sum_{s=1}^{k-1}\mathbb{E}_{\mathcal{D}_h\sim \pi_{\exp}(f^s)}\left[\left( \mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^k}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2\right]}.
+    \end{align*}
+    Rearranging terms, we have that with probability at least $1-\delta$, for any $f\in\mathcal{H}$, $(h,k)\in[H]\times[K]$,
+    \begin{align*}
+        -\sum_{s=1}^{k-1}W_{h,f}^s &\lesssim 4B_l^2\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta) - \sum_{s=1}^{k-1}\mathbb{E}_{\mathcal{D}_h\sim \pi_{\exp}(f^s)}\left[\left( \mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^s}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2\right] \\
+        &\qquad + \sqrt{\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta)\cdot \sum_{s=1}^{k-1}\mathbb{E}_{\mathcal{D}_h\sim \pi_{\exp}(f^s)}\left[\left( \mathbb{E}_{x_{h+1}\sim \mathbb{P}_h(\cdot|x_h,a_h)}[l_{f^s}((f_h,f_{h+1}^{\ast});\mathcal{D}_h)]\right)^2\right]} \\
+        & \lesssim 8B_l^2\log(HK|\mathcal{H}_h||\mathcal{H}_{h+1}|/\delta),
+    \end{align*}
+    where in the second inequality we use the inequality $-x^2 + ax \leq a^2/4$.
+    Thus, with probability at least $1-\delta$, for any $k\in[K]$, it holds that
+    \begin{align*}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) 
+         &= \sum_{h=1}^H\left(\sum_{s=1}^{k-1}  l_{f^k}((f_h^{\ast},f_{h+1}^{\ast});\mathcal{D}_h^s)^2 - \inf_{f_h\in\mathcal{H}_h} \sum_{s=1}^{k-1}l_{f^k}((f_h,f_{h+1}^{\ast});\mathcal{D}_h^s)^2 \right) \\
+         & =\sum_{h=1}^H\sup_{f_h\in\mathcal{H}_h}\sum_{s=1}^{k-1}  -W_{h,f}^s  \lesssim 8HB_l^2\log(HK/\delta) + 16B_l^2\log(|\mathcal{H}|).
+    \end{align*}
+    This finishes the proof of Lemma \ref{lem: f star model free mdp}.
+    \end{proof}
+
+    Finally, combining \eqref{eq: proof supervised learning model free rl 6} and Lemma \ref{lem: f star model free mdp}, with probability at least $1-\delta$, for any $f\in\mathcal{H}$, $k\in[K]$,
+    \begin{align*}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) \lesssim -\frac{1}{2}\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\exp}(f^s)}[ \ell_{f^s}(f;\xi_h)] +  16HB_l^2\log(HK/\delta) + 32B_l^2\log(|\mathcal{H}|).
+    \end{align*}
+    This finishes the proof of Proposition \ref{prop: supervised learning model free rl}.
+\end{proof}
+
+
+\subsection{Proof of Proposition \ref{prop: supervised learning model based rl}}\label{subsec: proof prop supervised learning model based rl}
+
+\begin{proof}[Proof of Proposition \ref{prop: supervised learning model based rl}]
+    For notational simplicity, given $f\in\mathcal{H}$, we denote the random variables $X_{h,f}^k$ as 
+    \begin{align}\label{eq: X model-based}
+        X_{h,f}^{k} = \log\left(\frac{\mathbb{P}_{h,f^{\ast}}(x_{h+1}^k|x_h^k,a_h^k)}{\mathbb{P}_{h,f}(x_{h+1}^k|x_h^k,a_h^k)}\right).
+    \end{align}
+    Then by the definition of $L_h^k$ in \eqref{eq: implicit optimism mdp model based L}, we have that,
+    \begin{align}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) = -\sum_{h=1}^H\sum_{s=1}^{k-1}X_{h,f}^s.
+    \end{align}
+    Now we define a filtration $\{\mathcal{F}_{h,k}\}_{k=1}^K$ for each step $h\in[H]$ with 
+    \begin{align}
+        \mathcal{F}_{h,k} = \sigma\left(\bigcup_{s=1}^k\bigcup_{h=1}^H\mathcal{D}_h^s\right).
+    \end{align}
+    Then by \eqref{eq: X model-based} we know that $X_{h,f}^k\in\mathcal{F}_{h,k}$ for any $(h,k)\in[H]\times[K]$.
+    Therefore, by applying Lemma \ref{lem: concentration}, we have that with probability at least $1-\delta$, for any $(h,k)\in[H]\times[K]$ and $f_h\in\mathcal{H}_h$,
+    \begin{align}\label{eq: proof model based supervised concentration}
+         -\frac{1}{2}\sum_{s=1}^{k-1}X_{h,f}^s \leq \sum_{s=1}^{k-1}\log\mathbb{E}\left[\exp\left\{-\frac{1}{2}X_{h,f}^s \right\}\middle| \mathcal{F}_{s-1}\right] + \log(H|\mathcal{H}_h|/\delta).
+    \end{align}
+    Meanwhile, we can calculate that in \eqref{eq: proof model based supervised concentration}, the conditional expectation equals to
+    \begin{align}
+        \mathbb{E}\left[\exp\left\{-\frac{1}{2}X_{h,f}^s\right\} \middle| \mathcal{F}_{s-1}\right]& = \mathbb{E}\left[\sqrt{\frac{\mathbb{P}_{h,f}(x_{h+1}^s|x_h^s,a_h^s)}{\mathbb{P}_{h,f^{\ast}}(x_{h+1}^s|x_h^s,a_h^s)}} \middle| \mathcal{F}_{s-1}\right] \notag\\
+        &= \mathbb{E}_{(x_h^s,a_h^s)\sim \pi_{\mathrm{exp}}(f^s),x_{h+1}^s\sim \mathbb{P}_{h,f^{\ast}}(\cdot|x_h^s,a_h^s)}\left[\sqrt{\frac{\mathbb{P}_{h,f}(x_{h+1}^s|x_h^s,a_h^s)}{\mathbb{P}_{h,f^{\ast}}(x_{h+1}^s|x_h^s,a_h^s)}}\right] \notag\\
+        & = \mathbb{E}_{(x_h^s,a_h^s)\sim \pi_{\mathrm{exp}}(f^s)}\left[\int_{\mathcal{S}}\sqrt{\mathbb{P}_{h,f}(x_{h+1}^s|x_h^s,a_h^s)\cdot\mathbb{P}_{h,f^{\ast}}(x_{h+1}^s|x_h^s,a_h^s)}\mathrm{d}x_{h+1}^s\right]\notag\\
+        & = 1 - \frac{1}{2}\mathbb{E}_{(x_h^s,a_h^s)\sim \pi_{\mathrm{exp}}(f^s)}\left[\int_{\mathcal{S}}\left(\sqrt{\mathbb{P}_{h,f}(x_{h+1}^s|x_h^s,a_h^s)} - \sqrt{\mathbb{P}_{h,f^{\ast}}(x_{h+1}^s|x_h^s,a_h^s)}\right)^2\mathrm{d}x_{h+1}^s\right]\notag\\
+        & = 1 - \mathbb{E}_{(x_h^s,a_h^s)\sim \pi_{\mathrm{exp}}(f^s)}\Big[D_{\mathrm{H}}^2(\mathbb{P}_{h,f^{\ast}}(\cdot|x_h^s,a_h^s)\|\mathbb{P}_{h,f}(\cdot|x_h^s,a_h^s))\Big],\label{eq: proof model based supervised DH}
+    \end{align}
+    where the first equality uses the definition of $X_{h,f}^s$ in \eqref{eq: X model-based}, the second equality is due to the fact that $\xi^s_h\sim \pi^s$ and $\pi^s\in\mathcal{F}_{s-1}$, and the last equality uses the definition of Hellinger distance $D_{\mathrm{H}}$.
+    Thus by combining \eqref{eq: proof model based supervised concentration} and \eqref{eq: proof model based supervised DH}, we can derive that 
+    \begin{align*}
+        -\frac{1}{2}\sum_{s=1}^{k-1}X_{h,f}^s &\leq \sum_{s=1}^{k-1} \mathbb{E}\left[\exp\left\{-\frac{1}{2}X_{h,f}^s\right\} \middle| \mathcal{F}_{s-1}\right] -1 + \log(H|\mathcal{H}_h|/\delta) \notag\\
+        &  = - \sum_{s=1}^{k-1}\mathbb{E}_{(x_h^s,a_h^s)\sim \pi_{\mathrm{exp}}(f^s)}\left[D_{\mathrm{H}}^2(\mathbb{P}_{h,f^{\ast}}(\cdot|x_h^s,a_h^s)\|\mathbb{P}_{h,f}(\cdot|x_h^s,a_h^s))\right] + \log(H|\mathcal{H}_h|/\delta), \notag
+    \end{align*}
+    where in the first inequality we use the fact that $\log(x)\leq x-1$.
+    Finally, by plugging in the definition of $X_{h,f}^s$, summing over $h\in[H]$, we have that with probability at least $1-\delta$, for any $f\in\mathcal{H}$, any $k\in[K]$, it holds that
+    \begin{align}
+        &\sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) = -\sum_{h=1}^H\sum_{s=1}^{k-1}X_{h,f}^s\notag\\ 
+        & \qquad \leq -2\sum_{h=1}^H\sum_{s=1}^{k-1} \mathbb{E}_{(x_h^s,a_h^s)\sim \pi_{\mathrm{exp}}(f^s)}\left[D_{\mathrm{H}}^2(\mathbb{P}_{h,f^{\ast}}(\cdot|x_h^s,a_h^s)\|\mathbb{P}_{h,f}(\cdot|x_h^s,a_h^s))\right] + 2H\log(H/\delta) + 2\log(|\mathcal{H}|), \notag\\
+        &\qquad = - 2\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\mathrm{exp}}(f^s)}[\ell_{f^s}(f;\xi_h)] + 2H\log(H/\delta) + 2\log(|\mathcal{H}|).
+    \end{align}
+    This finishes the proof of Proposition \ref{prop: supervised learning model based rl}.
+\end{proof}

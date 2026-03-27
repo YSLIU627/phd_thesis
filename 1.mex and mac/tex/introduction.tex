@@ -1,0 +1,229 @@
+\section{Introduction}
+
+% \begin{itemize}
+% \item The main ingredients of RL is (a) estimation and (b) planning. Estimation means we estimate the true hypothesis (MDP model or value function) from data. Planning means we extract the optimal policy estimate from the estimated hypothesis. 
+
+% \item Estimation is based on either online or offline data. 
+% \item To make sure estimation is accurate, the data should have enough coverage over the state-action space so that we can learn the optimal policy. This brings the major challenges for online and offline settings. 
+% \item In online setting, the coverage issue necessitates exploration -- how to collect data with improved coverage. 
+% \item In offline setting where we learn from a given dataset, the issue is how to learn $\pi^*$ with limited coverage. 
+
+% \item The existing research on these two areas are two sides of the same coin. In online RL, optimism is proposed as a principled method for exploration. Explain the idea. 
+% \item In offline RL, the corresponding idea is pessimism. Explain the idea. 
+
+% \item These methods are only computationally efficient under tabular and linear settings. But with general function approximation, they are computationally intractable. Why? 
+
+% \item Then mention there are a few works specifically focus on online setting. With theoretical guarantees. 
+
+% \item Then talk about empirical implementations of exploration and pessimism methods. Note that they don't have theoretical guarantee
+
+% \item Bring to our question: With general function approximation, can we design a sample-efficient and easy-to-implement RL framework that address the challenge of data coverage in a  principled manner?
+
+% \item Introduce MEX in detail
+% \item Show that the ideas can readily be generalized to offline setting
+% \item We also extend MEX to multi-agent RL, to zero-sum Markov games.
+% \item We also have deep RL experiments in both online and offline settings. 
+
+    
+% \end{itemize}
+
+
+%{\color{red}
+ 
+
+At the heart of reinforcement learning (RL) lies the interplay between two fundamental components: \textit{estimation} and \textit{planning}. In our context, \textit{estimation} refers to the process of inferring the true underlying hypothesis—whether it is the Markov decision process (MDP) model or the value function of the MDP—from data, while \textit{planning} is concerned with extracting the optimal policy based on the estimated hypothesis. In both online and offline settings, accurate estimation critically depends on having sufficient \emph{data coverage} over the state-action space. In the online setting, this coverage deficiency necessitates deliberate \textit{exploration} strategies to gather informative data. In contrast, the offline setting poses the challenge of learning a near-optimal policy from a fixed dataset that might offer only limited coverage.
+
+In online RL, a widely adopted approach to address the exploration challenge is to inject \textit{optimism} into the decision-making process. Optimism-based methods construct high-probability confidence intervals for the unknown quantities and select actions that appear most promising under these optimistic estimates. Conversely, in offline RL—where the dataset is predetermined and often lacks comprehensive coverage—a complementary principle, \textit{pessimism}, is employed. In this case, the algorithm intentionally penalizes actions or policies that might appear overly favorable due to insufficient data support, thereby mitigating the risk of exploiting unreliable estimates.
+
+
+The existing research on these two fronts, optimism for online RL and pessimism for offline RL, represents two sides of the same coin. In the online setting, numerous works have demonstrated that optimism—implemented via constrained optimization over data-dependent level sets \citep{jin2021bellman, du2021bilinear, foster2021statistical} or sophisticated posterior sampling procedures \citep{dann2021provably, agarwal2022model, zhong2022posterior}—can lead to algorithms with provable sublinear regret in tabular and linear MDPs \citep{azar2017minimax, jin2020provably, cai2020provably, zhou2021nearly}. Similarly, in offline RL, recent studies have harnessed the idea of pessimism to counteract the distributional shift caused by limited data coverage \citep{jiangnanOffline, xie2021bellman, kumar2020conservative, pessimismRl-Jinchi, PessFQI, PessOfflinPOLICY, PessOfflinPOLICY2, importanceofpess, liu2022learning, sunwenOffline, cheng2022adversarially}. However, while these approaches perform well in settings with tabular or linear structures, they become computationally intractable when extended to \emph{general function approximation}, where one does not explicitly impose parametric structures of the MDP model or the value function of the MDP. The core challenges arise from the need to solve complex constrained optimization problems or to sample from high-dimensional, intricately structured posterior distributions—tasks that are prohibitive in practice. 
+Moreover, in spite of these theoretical algorithms analyzed for the online setup under general function approximation, many successful empirical implementations for online exploration—such as ensemble methods \citep{wiering2008ensemble, osband2016deep, chen2017ucb, lu2017ensemble, kurutach2018model, chua2018deep, lee2021sunrise} and intrinsic reward techniques \citep{haarnoja2018off, aubret2019survey, burda2018exploration, bellemare2016unifying, choi2018contingency, pathak2017curiosity}—lack comprehensive theoretical underpinning.
+In light of these limitations, a natural question arises:
+\begin{center} \emph{Under general function approximation, can we design a sample-efficient and easy-to-implement RL framework that addresses the challenge of data coverage in a principled manner?} \end{center}
+
+
+
+To address these challenges, we propose a novel framework that unifies estimation and planning through a single, unconstrained optimization objective for both online and offline RL settings while effectively handling the challenge of data coverage.
+In the online setting, we introduce \underline{M}aximize to \underline{Ex}plore (\texttt{MEX}), an easy-to-implement framework that integrates estimation and planning into a single maximization objective while encouraging exploration of the environment. By maximizing a weighted combination of the estimated total return and a measure of estimation accuracy with respect to the policy and model estimator, \texttt{MEX} automatically balances the exploration-exploitation trade-off, which is the key to solving the data coverage issue in the online setting without resorting to constrained optimization or sampling. Furthermore, our framework \texttt{MEX} readily generalizes to more complex scenarios, including multi-agent RL such as two-player zero-sum Markov games.
+
+Extending the core ideas of \texttt{MEX} to the offline setting, we design an easy-to-implement framework \underline{Ma}ximin to \underline{C}onserve (\texttt{MAC}) that solves a single and unconstrained optimization objective to learn from a fixed dataset conservatively. Specifically, via solving the maximization 
+ of a weighted sum of the estimated total return and a measure of estimation accuracy with respect to the policy and model estimator, \texttt{MAC}  naturally handles the trade-off between exploitation and being conservative in the face of uncertainty due to limited data, which is the key to solving the data coverage issue in the offline setting. Therefore, our provided frameworks \texttt{MEX} and \texttt{MAC} bridge optimism (to encourage exploration of the environment) in online RL and pessimism (to be conservative of the fixed dataset) in offline RL in a unified optimization perspective.
+
+We emphasize that the objectives of our frameworks are not derived from the Lagrangian duality of the constrained optimization objective within data-dependent level sets \citep{jin2021bellman, du2021bilinear, chen2022general, xie2021bellman}. This distinction arises from the fact that the coefficient of the weighted sum remains fixed, rendering it data-independent and predetermined. Unlike the Lagrangian duality approach, our frameworks, \texttt{MEX} and \texttt{MAC}, do not require an inner optimization loop for dual variables, thereby avoiding the complexities associated with additional optimization procedures. Furthermore, \texttt{MEX} and \texttt{MAC} are well-suited for implementation with neural networks and do not rely on sampling or ensemble methods.
+
+In the theory part, we prove that the online version of our framework (\texttt{MEX})  achieves a sublinear  $\tilde{\cO}(\texttt{Poly}(H)d_{\text{GEC}}^{1/2}(1/\sqrt{HK})K^{1/2})$ online regret under mild structural assumptions and is thus provably  sample-efficient. 
+Here $K$ is the number of episodes, $H$ is the horizon length, and $d_{\text{GEC}}(\cdot)$ is the \emph{\underline{G}eneralized \underline{E}luder \underline{C}oefficient} (GEC) \citep{zhong2022posterior} that characterizes the complexity of learning the underlying MDP using general function approximations in the online setting. 
+Because the class of low-GEC MDPs includes almost all known theoretically tractable MDP instances, our result can be tailored to a multitude of specific settings with either a model-free or  a model-based hypothesis, such as MDPs with low Bellman eluder dimension \citep{jin2021bellman}, MDPs of bilinear class \citep{du2021bilinear}, and MDPs with low witness rank \citep{sun2019model}.
+Thanks to the flexibility of the \texttt{MEX} framework, we further extend it to online RL in two-player zero-sum Markov games (MGs), for which we also generalize the definition of GEC to two-player zero-sum MGs and establish the similar sample efficiency guarantee with general function approximations. 
+For the offline setup, we prove that the offline version of our framework (\texttt{MAC}) can attain global convergence with a rate of $\tilde{\mathcal{O}}(n^{-1/2})$ with respect to dataset size $n$ under a \emph{partial coverage assumption} of the offline dataset. 
+This means that the algorithm only requires the offline dataset to cover the trajectories induced by the optimal policy, a minimal assumption required for sample-efficient offline RL.
+
+
+Moving beyond theory and into practice, we adapt famous RL baselines such as \texttt{TD3} \citep{fujimoto2018addressing} and \texttt{MBPO} \citep{janner2019trust} to implement the practical version of \texttt{MEX} in the online RL setting. In the offline RL setting, we modify the \texttt{IQL}\citep{kostrikovoffline} baseline to implement the practical version of \texttt{MAC}. In both online and offline settings of various MuJoCo environments \citep{todorov2012mujoco}, experimental results show that
+our framework outperforms baselines with a stable margin.  Compared with other exploratory or conservative deep RL algorithms, our framework enjoys low
+computational overhead and easy implementation while maintaining a solid theoretical guarantee.
+
+\iffalse
+\subsection{Main Contributions }
+
+We summarize our main contributions as follows:
+\begin{enumerate}
+    \item \textbf{Sample-efficient Unified Framework for Online RL.} We introduce \texttt{MEX}, an easy-to-implement online RL framework that integrates estimation and planning into a single maximization objective. By maximizing a weighted combination of the estimated total return and a measure of estimation accuracy, \texttt{MEX} automatically balances the exploration-exploitation trade-off. Our theoretical analysis shows that \texttt{MEX} is sample-efficient under general function approximations, overcoming the computational challenges encountered by traditional optimism-based methods.  %Under mild structural assumptions, we prove that \texttt{MEX} achieves a sublinear regret (Theorem~\ref{thm:reg}) of 
+        %\begin{align*}
+            %\tilde{\cO}\Big(\texttt{Poly}(H)\cdot d_{\text{GEC}}(1/\sqrt{HK})^{\frac{1}{2}}\cdot K^{\frac{1}{2}}\Big)
+        %\end{align*}
+        %with general function approximators, and thus is sample-efficient. 
+        %Here $K$ denotes the number of episodes, $\texttt{Poly}(H)$ is a polynomial term in horizon length $H$ which is specified in Section \ref{sec: examples mdp}, $d_{\text{GEC}}(\cdot)$ is the Generalized Eluder Coefficient (GEC) \citep{zhong2022posterior} of the underlying MDP.
+    
+    \item \textbf{Bridging Online and Offline RL.} Recognizing that data coverage is a central challenge in both online and offline RL, we extend the core ideas of \texttt{MEX} to the offline setting, leading to the design of a corresponding framework that leverages pessimism to counteract limited data support. This unified perspective establishes a conceptual bridge between exploration (via optimism) and the distributional shift issues inherent in offline RL (via pessimism). We also prove that the offline version of our framework— \texttt{MAC} — can also achieve optimal global convergence with the partial coverage condition under general function approximations.
+    
+    \item \textbf{Extensions to Multi-Agent Settings.} Beyond single-agent MDPs, we extend the \texttt{MEX} framework to accommodate multi-agent RL scenarios, including two-player zero-sum Markov games. Our approach generalizes the key ideas to this setting, resulting in provably efficient algorithms that handle the inherent challenges of multi-agent interactions.
+    
+    \item \textbf{Empirical Validation.} We complement our theoretical contributions with extensive deep RL experiments in both online and offline environments. Our empirical results on benchmark tasks demonstrate that the proposed \texttt{MEX} and \texttt{MAC} methods not only achieve superior sample efficiency but also offer a computationally efficient and easily implementable solution compared to existing exploration and pessimism-based methods.
+\end{enumerate}%}
+\fi
+\iffalse
+The crux of online reinforcement learning (RL) lies in maintaining a balance between i) exploiting the current knowledge of the agent about the environment and ii) exploring the unfamiliar parts of the environment \citep{sutton2018reinforcement}. 
+To fulfill this, agents in existing provably sample-efficient online RL algorithms predominantly undertake three tasks: 
+i) \emph{estimate} a hypothesis using historical data to encapsulate their understanding of the environment; 
+ii) perform \emph{planning} based on the estimated hypothesis to exploit their current knowledge; 
+iii) further \emph{explore} the unknown environment via carefully designed exploration strategies.
+
+There exists a long line of research on integrating the aforementioned three components harmoniously to find the optimal policy in a sample-efficient manner. 
+From a theoretical perspective, the goal is to minimize the notion of \emph{online regret}, which measures the cumulative suboptimality gap of the policies learned during online learning. 
+It has already been well studied that one can design both \emph{statistically} and \emph{computationally} efficient algorithms (e.g., the upper confidence bound (UCB) algorithm, \cite{azar2017minimax, jin2020provably, cai2020provably, zhou2021nearly}) to achieve sublinear online regret for tabular and linear Markov decision processes (MDPs). 
+However, when it comes to MDPs with general function approximations, most of the existing works involve impractical algorithmic components to incentivize exploration. 
+More specifically, agents need to solve constrained optimization problems within data-dependent level-sets \citep{jin2021bellman, du2021bilinear, foster2021statistical}, or sample from complicated 
+posterior distributions over the space of hypotheses 
+\citep{dann2021provably, agarwal2022model, zhong2022posterior}, both of which pose considerable  challenges for implementation. 
+From a practical perspective, a prevalent approach in deep RL for  balancing exploration and exploitation is to use an ensemble of neural networks 
+\citep{wiering2008ensemble,osband2016deep,chen2017ucb,lu2017ensemble,kurutach2018model,chua2018deep,lee2021sunrise}, which serves as an empirical approximation of the UCB method. 
+However, such an ensemble method suffers from high computational cost and lacks a theoretical guarantee when the underlying MDP is neither linear nor tabular. 
+As for other deep RL algorithms for exploration \citep{haarnoja2018off,aubret2019survey,burda2018exploration,bellemare2016unifying,choi2018contingency}, such as the curiosity-driven method \citep{pathak2017curiosity}, it also remains unknown in theory whether they are provably sample-efficient in the context of general function approximations.
+
+Hence, in this paper, we are aimed at tackling these issues and
+answering the following question: 
+\begin{center}
+    \emph{Under general function approximation, can we design a sample-efficient and \\ easy-to-implement RL framework to 
+    trade off between exploration and exploitation? }
+\end{center}
+Towards this goal, we propose an easy-to-implement RL framework, \textit{\underline{M}aximize to \underline{Ex}plore} (\texttt{MEX}), as an affirmative answer to above question. 
+In order to strike a balance between exploration and exploitation, \texttt{MEX} propose to maximize a weighted sum of two objectives: 
+\textcolor{blue}{\bf (a)} the optimal expected total return associated with a given hypothesis, 
+and \textcolor{blue}{\bf (b)} the negative estimation error of that hypothesis.
+Consequently, \texttt{MEX} naturally combines planning and estimation components in just one single objective.
+By choosing the hypothesis that maximizes the weighted sum and executing the optimal policy with respect to the chosen hypothesis, \texttt{MEX} automatically balances between exploration and exploitation.
+
+We highlight that the objective of \texttt{MEX} is \emph{not} obtained through the Lagrangian duality of the constrained optimization objective within data-dependent level-sets \citep{jin2021bellman, du2021bilinear,chen2022general}.
+This is because the coefficient of the weighted sum, which remains fixed, is data-independent and predetermined for all the episodes. 
+Contrary to the Lagrangian duality, \texttt{MEX} does not necessitate an inner loop of optimization for the dual variables, thereby circumventing the complications associated with minimax optimization.
+As a maximization-only framework, \texttt{MEX} is friendly to implementations with neural networks and does not rely on sampling or ensemble.
+
+In the theory part, we prove that \texttt{MEX} achieves a sublinear  $\tilde{\cO}(\texttt{Poly}(H)\cdot d_{\text{GEC}}^{1/2}(1/\sqrt{HK})\cdot K^{1/2})$ regret under mild structural assumptions and is thus sample-efficient. 
+Here $K$ is the number of episodes, $H$ is the horizon length, and $d_{\text{GEC}}(\cdot)$ is the \textbf{\underline{G}eneralized \underline{E}luder \underline{C}oefficient} (GEC) \citep{zhong2022posterior} that characterizes the complexity of learning the underlying MDP using general function approximations in the online setting. 
+Because the class of low-GEC MDPs includes almost all known theoretically tractable MDP instances, our result can be tailored to a multitude of specific settings with either a model-free or  a model-based hypothesis, such as MDPs with low Bellman eluder dimension \citep{jin2021bellman}, MDPs of bilinear class \citep{du2021bilinear}, and MDPs with low witness rank \citep{sun2019model}.
+Finally, we remark that as the low-GEC class also contains many tractable Partially Observable MDP (POMDP) classes \citep{zhong2022posterior}, \texttt{MEX} can also be applied to these POMDPs, which we leave as future works.
+
+
+Going further, in this work, we also explore and demonstrate the applicability and the benefit of the idea of the \texttt{MEX} framework in other fundamental problem setups of RL.
+Specifically, we extend the design idea of \texttt{MEX} to: (i) online RL in two-player zero-sum Markov games (MGs), for which we also generalize the definition of GEC to two-player zero-sum MGs and establish its provable sample-efficiency; and (ii) offline RL in Markov decision processes with only \emph{partial coverage data}, for which we establish the corresponding suboptimality of the offline learned policy. 
+Both of the new algorithms for the corresponding setup are coped with general function approximations and does not involve constrained optimization procedures or sampling methods, contrasting with previous works.
+Please refer to related works (Section~\ref{subsec: related works}) for more discussions on the prior arts for these problem setups.
+Notably, for offline RL, the proposed algorithm handles a different challenge of distributional shift due to a fixed offline dataset with limited coverage. 
+This also showcases the flexibility of the idea of the \texttt{MEX} framework.
+
+Finally, moving beyond theory and into practice, we adapt famous RL baselines \texttt{TD3} \citep{fujimoto2018addressing} and \texttt{MBPO} \citep{janner2019trust} to design practical versions of \texttt{MEX} in model-free and model-based fashion, respectively. 
+On various MuJoCo environments \citep{todorov2012mujoco} with sparse rewards, experimental results show that \texttt{MEX} outperforms baselines steadily and significantly. Compared with other deep RL algorithms, \texttt{MEX} has low computational overhead and easy implementation while maintaining a theoretical guarantee.
+
+\subsection{Main Contributions} 
+
+We conclude our main contributions from the following four perspectives.
+\vspace{1mm}
+\begin{enumerate}
+    \item (\texttt{MEX}: new framework for online RL in MDPs). We propose an easy-to-implement online RL algorithm framework, \emph{Maximize to Explore} (\texttt{MEX}), that \emph{unconstrainedly} maximizes a single objective to fuse estimation and planning, automatically trading off between exploration and exploitation. 
+        Under mild structural assumptions, we prove that \texttt{MEX} achieves a sublinear regret (Theorem~\ref{thm:reg}) of 
+        \begin{align*}
+            \tilde{\cO}\Big(\texttt{Poly}(H)\cdot d_{\text{GEC}}(1/\sqrt{HK})^{\frac{1}{2}}\cdot K^{\frac{1}{2}}\Big)
+        \end{align*}
+        with general function approximators, and thus is sample-efficient. 
+        Here $K$ denotes the number of episodes, $\texttt{Poly}(H)$ is a polynomial term in horizon length $H$ which is specified in Section \ref{sec: examples mdp}, $d_{\text{GEC}}(\cdot)$ is the Generalized Eluder Coefficient (GEC) \citep{zhong2022posterior} of the underlying MDP.
+    We instantiate the generic \texttt{MEX} framework to solve several model-free and model-based MDP instances and establish corresponding theoretical results. 
+    \item (\texttt{MEX-MG}: online RL for two-player zero-sum MGs).
+        Beyond single-agent MDPs, we further extend the \texttt{MEX} framework to online RL with two-player zero-sum MGs and propose another algorithm framework named \texttt{MEX-MG}.
+        We extend the definition of GEC to handle the multi-agency of the MGs (Assumption~\ref{ass: gec mg}) and establish a sublinear regret of \texttt{MEX-MG} as (Theorem~\ref{thm: reg mg}) 
+        \begin{align*}
+            \tilde{\cO}\Big(\texttt{Poly}(H)\cdot d_{\text{TGEC}}(1/\sqrt{HK})^{\frac{1}{2}}\cdot K^{\frac{1}{2}}\Big),
+        \end{align*}
+        where $d_{\mathrm{TGEC}}(\cdot)$ is the new complexity measure that we propose for two-player zero sum MGs. 
+        It incorporates linear and linear mixture MGs as special cases.
+    \item (\texttt{MAC} : new framework for offline RL in MDPs). The spirit of the design of \texttt{MEX} for orchestrating different RL algorithm components under general function approximations is further applicable to offline learning. 
+    We propose \emph{Maximize to Optimize} (\texttt{MAC} ), an offline RL framework under general function approximation and only partial coverage data.
+    The \texttt{MAC}  algorithm uses only unconstrained optimization objective and achieves the following suboptimality bound (Theorem~\ref{thm: offline}),
+    \begin{align}
+        \widetilde{\cO}\left( C_{\mathrm{cov}}^{\star}\cdot \texttt{Poly}(H) \cdot n^{-\frac{1}{2}} \right),
+    \end{align}
+    where $C_{\mathrm{cov}}^{\star}$ denotes the partial coverage coefficient that characterizes how well the offline data covers the trajectories of the optimal policy (Assumption~\ref{ass: partial coverage}), and $n$ denotes the size of the offline dataset. 
+    It is worth mentioning that \texttt{MAC}  is the first algorithm to achieve the $\widetilde{\cO}(n^{-\frac{1}{2}})$ statistical rate for offline RL with general function approximations without constrained optimization. See Section~\ref{subsec: related works} for more discussions.
+    \item (Deep RL experiments). We design deep RL implementations of \texttt{MEX} in both model-free and model-based styles. 
+        Experiments on various MuJoCo environments with sparse rewards demonstrate the effectiveness of the \texttt{MEX} framework. 
+\end{enumerate}
+\fi
+
+\subsection{Related Works}\label{subsec: related works}
+
+Our work is broadly related to the literature of provably sample efficient RL with function approximations. 
+We discuss the most relevant works here and refer to Appendix~\ref{subsec: related contd} for more discussion.
+
+
+\iffalse 
+\citet{jin2021bellman} consider the eluder dimension of the class of Bellman residual associated with the RL problems, which captures more solvable problems (low Bellman eluder (BE) dimension). Another line of works focuses on the low-rank structures of the problems, including the model-free case \citep{jiang@2017} and the model-based case \citep{sun2019model}. The bilinear class captures more MDP models with low-rank structures with a flexible choice of discrepancy function class \citep{du2021bilinear}. However, it is known that neither BE nor bilinear class captures each other. 
+\citet{dann2021provably} first consider eluder-coefficient-type complexity measure on the Q-type model-free RL. It was later extended by \citet{zhong2022posterior} to cover all the above-known solvable problems in both model-free and model-based manners. \citet{foster2021statistical, foster2023tight, chen2022unified, foster2022note} study another notion of complexity measure, the decision-estimation coefficient (DEC), which also unifies the BE dimension and bilinear class and is appealing due to the matching lower bound in some decision-making problems but may not be applied to the classical optimism-based or sampling-based methods due to the presence of a minimax subroutine in the definition. \citet{chen2022general} study Admissible Bellman Characterization
+(ABC) class to generalize BE. They also extend the GOLF algorithm \citep{jin2021bellman} and the Bellman completeness in model-free RL by considering more general (vector-form) discrepancy loss functions and obtaining sharper bounds in some problems. 
+\citet{xie2022role} connect the online RL with the coverage condition in the offline RL, and also study the GOLF algorithm proposed in \citet{jin2021bellman}. 
+\fi
+
+\paragraph{Algorithmic design for sample-efficient online RL with function approximation.} 
+The most prominent approach in this area is based on the principle of ``Optimism in the Face of Uncertainty'' (OFU), which dates back to \citet{auer2002finite}, including both the point-wise optimism \citep{jin2020provably} and global optimism \citep{jin2021bellman, du2021bilinear}. \citet{jiang2017contextual} propose an elimination-based algorithm with optimism in model-free RL and is extended to model-based RL by \cite{sun2019model}. The model-based counterpart (Optimistic Maximum Likelihood Estimation (OMLE)) is studied in \citet{liu2022partially, chen2022unified}. 
+Specifically, these algorithms explicitly maintain a confidence set that contains the ground truth with high probability and conducts a constrained optimization step to select the most optimistic hypothesis in the confidence set. 
+The other line of works studies another powerful algorithmic framework based on posterior sampling. These works mainly follow the idea of the ``feel-good'' modification of the Thompson sampling algorithm \citep{thompson1933likelihood} proposed in \citet{zhang2022feel}. 
+These algorithms start from some prior distribution over the hypothesis space and update the posterior distribution according to the collected samples but with certain optimistic modifications in either the prior or the loglikelihood function.
+Then the hypothesis for each iteration is sampled from the posterior and guides data collection. 
+In particular, \citet{dann2021provably} study the model-free Q-type problem, and \citet{agarwal2022model} study the model-based problems, but under different notions of complexity measures.
+\citet{zhong2022posterior} further utilize the idea in \citet{zhang2022feel} and extend the posterior sampling algorithm in \citet{dann2021provably} to be a unified sampling-based framework to solve both model-free and model-based RL problems, which is also shown to apply to the more challenging partially observable setting. 
+In addition to the OFU-based algorithm and the sampling-based framework, \citet{foster2021statistical} propose the Estimation-to-Decisions (E2D) algorithm, which can solve problems with low Decision-Estimation Coefficient (DEC) but requires solving a complicated minimax subroutine to fit in the framework of DEC. 
+See more discussions on sample-efficient online RL in Appendix~\ref{subsec: related contd}.
+
+
+
+\paragraph{Algorithm design for sample efficient offline RL with function approximation.}
+
+Our work is related to a rich line of works that leverage the principle of ``pessimism'' to solve the distributional shift issue in the offline RL setting \citep{jiangnanOffline,xie2021bellman,jiangnanOffline3,kumar2020conservative,pessimismRl-Jinchi,PessFQI,PessOfflinPOLICY,PessOfflinPOLICY2,importanceofpess,liu2022learning,sunwenOffline,cheng2022adversarially,huang2022tiered,luo2023reward}. 
+The importance of pessimism in offline RL is characterized by \cite{importanceofpess,LowerboundOfflineRL} through discussing the lower bound of offline RL when the dataset has no restriction.  
+\cite{PessFQI} propose a pessimistic variant of fitted Q-learning algorithm \citep{uniform4} achieving the optimal policy within
+a restricted class of policies without assuming the dataset to be well-explored. 
+\cite{pessimismRl-Jinchi} propose a provably efficient algorithm with the spirit of pessimism to solve offline RL with linear function approximation, under no coverage assumption on the dataset. \cite{JiangnanOffline2} propose a refined pessimistic estimate for the linear function approximation setting and obtain a tighter suboptimality in $d$ compared with \cite{pessimismRl-Jinchi}.
+\cite{sunwenOffline} analyze the constrained pessimistic policy optimization with general function approximation and with the partial coverage assumption of the dataset. \cite{xie2021bellman} and \cite{cheng2022adversarially} study how to solve an unconstrained optimization objective for offline RL with general function approximation and prove the converge rate $\tilde{\mathcal{O}}(n^{-1/5})$ and $\tilde{\mathcal{O}}(n^{-1/3})$, respectively. 
+We remark that our work establishes the fast rate convergence guarantee $\tilde{\mathcal{O}}(n^{-1/2})$ for the first time with partial coverage assumption on the dataset and general function approximation when considering the unconstrained optimization objective. 
+
+
+
+
+\paragraph{Two-player zero-sum Markov game.} 
+There have been numerous works on designing provably sample-efficient algorithms for zero-sum Markov games (MGs). 
+In the tabular case, \citet{bai2020near,bai2020provable,liu2020sharp} propose algorithms with regret guarantees polynomial in the number of states and actions. 
+\citet{xie2020learning, chen2021almost} then study the MGs in the linear function approximation case and design algorithms with a $\tilde{\cO}(\text{poly}(d, H) \sqrt{K})$ regret, where $d$ is the dimension of the linear features. 
+These approaches are later extended to general function approximations by \citet{jin2021power, huang2021towards, xiong22b}, where the former two works studied OFU-based algorithms and the last one studied posterior sampling. 
+
+\subsection{Notations and Outlines}
+For a measurable space $\mathcal{X}$, we use $\Delta(\mathcal{X})$ to denote the set of probability measure on $\mathcal{X}$. 
+For an integer  $n\in\mathbb{N}$, we use $[n]$ to denote the set $\{1,\cdots,n\}$.
+For a random variable $X$, we use $\mathbb{E}[X]$ and $\mathbb{V}[X]$ to denote its expectation and variance respectively.
+For two probability densities on $\mathcal{X}$, we denote their Hellinger distance $D_{\mathrm{H}}$ as $ D_{\mathrm{H}}^2(p\|q) = \frac{1}{2}\int_{\mathcal{X}}(\sqrt{p(x)} - \sqrt{q(x)})^2\mathrm{d}x$.
+For two functions $f(x)$ and $g(x)$, we denote $f\lesssim g$ if there is a constant $C$ such that $f(x)\leq C\cdot g(x)$ for any $x$.
+
+The paper is organized as follows. 
+In Section \ref{sec: pre}, we introduce the basics of online RL in MDPs, where we also define the settings for general function approximations. 
+In Section \ref{sec: alg}, we propose the \texttt{MEX} framework, and we provide detailed theoretical analysis for \texttt{MEX} in Section \ref{sec: theory}.
+In Section~\ref{sec: offline}, we extend the idea of \texttt{MEX} to design another framework \texttt{MAC} for offline RL in MDPs.
+In Section \ref{sec: experiments} and \ref{sec: experiments_offline}, we conduct deep RL experiments to demonstrate the effectiveness of \texttt{MEX} and \texttt{MAC} in various MuJoCo environments, respectively.
+Due to space limitation, we extend the algorithm and the theory of \texttt{MEX} to two-player zero-sum MGs in Appendix \ref{sec: mg}.

@@ -1,0 +1,67 @@
+\section{Experiments for Offline RL}\label{sec: experiments_offline}
+In this section, we evaluate our offline RL framework (\texttt{MAC}) through two key research questions:
+\begin{enumerate}
+    \item Does \texttt{MAC}  outperform existing offline reinforcement learning approaches?
+    \item How does \texttt{MAC}  perform across different offline dataset qualities?
+\end{enumerate}
+
+We conduct experiments on the D4RL benchmark~\citep{fu2020d4rl}, which provides standardized offline RL datasets across various domains and dataset qualities. All experiments use the normalized score metric from D4RL, averaged over three random seeds.
+
+
+\subsection{Implementation Details}
+
+Our practical \texttt{MAC}  implementation incorporates the following two key modifications inspired by \texttt{IQL}~\citep{kostrikovoffline}:
+    (1) {Expectile Loss} for estimating the state value function, which improves robustness to distributional shift.
+    (2)  {Exponential Advantage Weighting} for policy learning, acting as an entropy regularizer to constrain policy updates within the dataset support.
+% Inspired by \texttt{IQL}, We adopt two key modifications to the original \texttt{MAC}  with equation~\ref{eq: offline model free}: 1. We use the quantile loss instead of the original TD loss for value learning. This helps the value function to be more robust to the distributional shift. 2. We use the exponential loss for policy learning. This can be seen as a form of entropy regularization, which helps the policy to be conservative and more constrained within the support of the dataset.
+Similar to \texttt{IQL}, \texttt{MAC} alternatively update the estimated state value function $V$, estimated state-action function $Q$, and the policy $\pi$, which are parameterized by deep neural networks $\psi$, $\theta$, and $\phi$, respectively. 
+Building on the model-free version of the maximin optimization objective in Algorithm \ref{alg: offline} (\texttt{MAC}) with respect to both the policy and the estimated state-action function, the practical implementation of \texttt{MAC} performs the following alternative updates:
+\begin{align}\label{eq:offline_model_free_practical}
+    \min_\psi L_V(\psi) &=  \min_\psi\mathbb{E}_{(s,a) \sim \mathcal{D}} \left[ L_2^{\tau}(Q_{\hat{\theta}}(s,a) - V_{\psi}(s)) \right], \\
+    \min_\theta L_Q(\theta) &=  \min_\theta\mathbb{E}_{(s,a,s') \sim \mathcal{D}} \left[ (r(s,a) + \gamma V_{\psi}(s') - Q_{\theta}(s,a))^2 \right]  + \eta \cdot \mathbb{E}_{s \sim \mathcal{D}, a \sim\pi_\phi} [Q_{\theta}(s,a)],\label{eq:offline_Q} \\
+   \max_\phi L_{\pi}(\phi) &=  \max_\phi\mathbb{E}_{(s,a) \sim \mathcal{D}} \left[ \exp\left(\beta \left(Q_{\hat{\theta}}(s,a) - V_{\psi}(s)\right)\right) \log \pi_{\phi}(a|s) \right],
+\end{align}
+where $L_2^{\tau}(u) = |\tau - \mathbb{I}(u<0)| u^2$ is the $\tau$-expectile loss and $Q_{\hat{\theta}}$ denotes the historical copy of the estimated state-action function $Q_\theta$. The key difference between \texttt{MAC} and \texttt{IQL} is the new term $\eta \cdot \mathbb{E}_{s \sim \mathcal{D}, a \sim\pi_\phi} [Q_{\theta}(s,a)]$ in \eqref{eq:offline_Q}, which trades off between the exploitation of the fixed dataset $\cD$ to minimize the estimation loss and the conservative estimation of the state-action value function $Q_{\theta}$.
+
+\subsection{Experimental Setup}\label{sec: experimental_setup}
+
+We evaluate the effectiveness of \texttt{MAC}  by assessing its performance in standard locomotion tasks within the MuJoCo \citep{todorov2012mujoco} environment, where we use datasets~\citep{fu2020d4rl} as the offline datasets. We evaluate the performance accross three classical tasks: halfcheetah, walker2d and hopper and three dataset quality: medium, medium-replay, and medium-expert. We report the results averaged over three random seeds. We use the same hyperparameters as \texttt{IQL} for the value function and policy learning for a fair comparison. For more details, please refer to Appendix~\ref{app_exp_setting}.
+
+
+\subsection{Experimental Results}
+
+
+\paragraph{Answer to Question 1: Does \texttt{MAC}  outperform existing offline reinforcement learning approaches?} We compare the performance of \texttt{MAC}  with the following baselines: 10\% \texttt{BC}, \texttt{DT}~\citep{chen2021decision}, \texttt{TD3}+\texttt{BC}~\citep{fujimoto2021minimalist}, \texttt{IQL}~\citep{kostrikovoffline}, and \texttt{CQL}~\citep{kumar2020conservative}. Here, 10\% \texttt{BC} refers to the baseline method that conducts behavior cloning on the subset of the datast with top 10\% returns. \texttt{DT} ~\citep{chen2021decision} is a method that use transformers as the backbone of policies.   \texttt{TD3}+\texttt{BC} is a minimalist approach that adds behavior cloning constraint to the online \texttt{TD3}~\citep{fujimoto2018addressing} method. \texttt{IQL}~\citep{kostrikovoffline} employs an implicit Q-learning objective to learn a conservative state-action function. \texttt{CQL}~\citep{kumar2020conservative} adds an penalty term on the state-action value function to learn a conservative state-action value function. The results are shown in Table~\ref{tab:results_offline}. 
+Our method outperforms the baseline methods on 5 of 9 tasks and achieves significantly higher total (average) return across these tasks. 
+
+
+\paragraph{Answer to Question 2: How does \texttt{MAC}  perform in the presence of different qualities of the data set?} We evaluate the performance of \texttt{MAC}  on different dataset qualities as shown in Table~\ref{tab:results_offline}. The ``medium'' dataset is generated by first training a policy online using Soft Actor-Critic~\citep{haarnoja2018soft}, early-stopping the training, and collecting 1M samples from this partially-trained policy. The ``medium-replay'' dataset consists of recording all samples in the replay buffer observed during training until the policy reaches the ``medium'' level of performance. Datasets similar to these three have been used in prior work, but in order to evaluate algorithms on mixtures of policies, we further introduce a ``medium-expert'' dataset by mixing equal amounts of expert demonstrations and suboptimal data, generated via a partially trained policy or by unrolling a uniform-at-random policy. Our method outperforms the baselines under most of the dataset qualities, and performs especially well with medium to high quality dataset (e.g. medium-expert).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of \texttt{IQL}, \texttt{CQL}, and our method on D4RL tasks. Our method significantly outperforms baseline methods.}
+    \label{tab:results_offline}
+    \begin{tabular}{l|cccccc}
+    \toprule
+    \textbf{Environment}                   & \textbf{10\% \texttt{BC}} & \textbf{\texttt{DT}} & \textbf{\texttt{TD3}+\texttt{BC}} & \textbf{\texttt{IQL}} & \textbf{\texttt{CQL}} & \textbf{\texttt{MAC} (Ours)} \\
+    \midrule
+    halfcheetah-medium-expert-v2   & 92.9  & 86.8  & 90.7   & 86.7  & 91.6  & $\bm{93.4}$  \\
+    halfcheetah-medium-v2          & 42.5  & 42.6  & $\bm{48.3}$   & 47.4  & 44.0  & 47.4  \\
+    halfcheetah-medium-replay-v2   & 40.6  & 36.6  & 44.6   & 44.2  & $\bm{45.5}$  & 44.5  \\
+    hopper-medium-expert-v2        & $\bm{110.9}$ & 107.6 & 98.0   & 91.5  & 105.4 & 104.6 \\
+    hopper-medium-v2               & 56.9  & 67.6  & 59.3   & 66.3  & 58.5  & $\bm{71.5}$  \\
+    hopper-medium-replay-v2        & 75.9  & 82.7  & 60.9   & 94.7  & 95.0  & $\bm{102.3}$ \\
+    walker2d-medium-expert-v2      & 109.0 & 108.1 & $\bm{110.1}$  & $\bm{109.6}$ & 108.8 & $\bm{109.6}$ \\
+    walker2d-medium-v2             & 75.0  & 74.0  & $\bm{83.7}$   & 78.3  & 72.5  & 79.7  \\
+    walker2d-medium-replay-v2      & 62.5  & 66.6  & $\bm{81.8}$   & 73.9  & 77.2  & $\bm{82.0}$  \\
+    \midrule
+    \textbf{Total Return}                 & 666.2 & 672.6 & 677.4  & 692.6 & 698.5 & $\bm{735.0}$ \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+
+
+
+In summary, \texttt{MAC} surpasses baselines significantly despite simple algorithmic design. Also, \texttt{MAC} exhibits superior performance across different dataset qualities, suggesting that it effectively handles diverse offline data distributions.
+Thus, \texttt{MAC} is shown to be a simple but effective solution to solve the data coverage issue in offline RL, which achieves a balanced exploitation-pessimism tradeoff.

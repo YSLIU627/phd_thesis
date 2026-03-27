@@ -1,0 +1,20 @@
+\section{Method}
+With the above motivation, we propose to augment the data by conditioning the preference pairs on the reward values. Specifically, we define the goal-conditioned reward $r_g(x, y) = \1\bigl(g=r(x, y)\bigr)$ as a function of the reward value $r$ given by the judge model. The objective of the reward-conditioned policy $\pi(y\mid x ; g)$ is to minimize the absolute difference between the goal reward $g$ and the response quality $r(x, y)$, which is equivalent to maximizing the goal-conditioned reward $r_g(x, y)$, i.e.,
+\#\label{eq_obj}
+\min_\pi\EE_{g, x\sim\mathcal{D}_N, y\sim\pi(\cdot\mid x ; g)}\bigl[|r(x, y) - g|\bigr] = \max_\pi\EE_{g, x\sim\mathcal{D}, y\sim\pi(\cdot\mid x ; g)}\bigl[r_g(x, y)\bigr].
+\#
+
+To optimize the RHS of Equation \eqref{eq_obj}, we first observe that $r_g(x, y)=1$ only when the goal reward equals the actual reward $r(x, y)$ of the prompt $x$ and response $y$. Therefore, for each preference pair ${x^i, y_w^i, r_w^i, y_l^i, r_l^i}$ in $\mathcal{D}_N$, the non-zero goal $r_g$
+
+construct preference pairs under the goals of . 
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figs/illu.pdf}
+  \caption{Construction of the reward-augmented preference data.}
+    \label{fig_illu}
+\end{figure*}
+
+As illustrated in Figure \ref{fig_illu}, for each preference pair with index $i$ in $\mathcal{D}_N$, we can set two goals that correspond to the reward values of the chosen response $y_w^i$ and the rejected response $y_l^i$. Specifically, under the first goal of $g=y_w^i$, the relabeled rewards are $r_g(x, y_w^i)=1$ and $r_g(x, y_l^i)=0$. The chosen and rejected responses are thus the same, except that the preference is ranked by conditioning on $g=y_w^i$. Similarly, under the second goal of $g=y_l^i$, the relabeled rewards are $r_g(x, y_l^i)=1$ and $r_g(x, y_w^i)=0$. Thus, the chosen and rejected responses are now $y_w^i$ and $y_l^i$, respectively. By generating preference pairs conditioned on the goal reward of the chosen and rejected responses for each data, we obtain reward-augmented data of size $2N$. Finally, we can leverage any direct alignment algorithms, such as DPO \citep{rafailov2024direct}, on the new reward-augmented data.
+
+In this work, we implement the reward-conditioned policy $\pi(y\mid x ; g)$ as the LLM with a system prompt (or a prefix before the user prompt $x$ if system prompts are not supported by the LLM) such as ``generate responses of score $g$". At inference time, the LLM is conditioned on the highest possible reward value, e.g., $g=10$, to generate the responses.

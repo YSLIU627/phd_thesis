@@ -1,0 +1,35 @@
+\section{Further Discussions}
+
+In this section, we make several further discussions on the RPO algorithm and its theory
+
+
+\paragraph{Discussions on the partial coverage assumption (Assumption~\ref{as: coverage}).}
+
+A sufficient condition to make this partial coverage condition (Assumption~\ref{as: coverage}) hold is that the distribution of the offline dataset, which is $\mu_\mathcal{D}$, can well cover the joint distribution of $(a^1, a^0)\sim (\pi, \pi^{\mathrm{base}})$. Here to discuss focus on $\pi^{\mathrm{base}} = \pi^{\mathrm{chosen}}$ as we adopted in the experiment part.
+
+First, we clarify that the offline dataset distribution $\mu_\mathcal{D}$ is not simply $(a^1, a^0)\sim(\pi^{\mathrm{unchosen}}, \pi^{\mathrm{chosen}})$, since according to our definition (see Section~\ref{sec: preliminaries}) whether $a^1$ or $a^0$ is chosen is random and is determined by $y \in{0, 1}$ obeying the BT model. 
+Thus, $(a^1, a^0)\sim \mu_\mathcal{D}$ can be interpreted as a mixture of $(\pi^{\mathrm{unchosen}}, \pi^{\mathrm{chosen}})$ and $(\pi^{\mathrm{chosen}}, \pi^{\mathrm{unchosen}})$. 
+This mixture probability would not be too small as long as the quality of $(a^1, a^0)$ does not vary too much, i.e., both of them are possible to be chosen, which is the case in practice. 
+As a result, in the offline data distribution $(a^1,a^0)\sim \mu_{\mathcal{D}}$, both $a^1$ and $a^0$ partly comes from the chosen distribution $\pi^{\mathrm{chosen}}$.
+
+Then in order for $\mu_\mathcal{D}$ to cover the joint distribution of $(a^1, a^0)\sim (\pi, \pi^{\mathrm{base}})$, it suffices to argue that $\pi^{\mathrm{chosen}}$ can cover the target policy $\pi$, which is then reduced back to the traditional coverage condition.
+Thus our assumption essentially requires that $\pi^{\mathrm{chosen}}$ well covers and only needs to cover the target policy $\pi$. This coincides with the spirit of the minimal data assumption in offline RL theory, i.e., the so-called partial coverage condition.
+
+
+\paragraph{On the relationship between observed chosen probability and reward overoptimization.}
+First, we note that the actions and their chosen probabilities can be interpreted as a proxy of analyzing the underlying (estimated) reward model $\widehat{r}$  due to the representation $\pi_{\widehat{r}}(a|x)\propto\pi^{\mathrm{ref}}(a|x)\exp(\beta^{-1}\widehat{r}(x,a))$. Analyzing the (log) probabilities of the actions can be utilized to detect the mitigation of over-optimization, because according to the representation, an overestimated reward of a poor action would result in a higher probability of choosing this action, and would also cause a decay in the probability of choosing other better actions (since the probabilities are normalized to $1$).
+
+To further showcase the ability of RPO to address overoptimization (through the lense of probability), consider the following theoretical example with only one state and three actions \citep{xu2024dpo} where we can track everything clearly. It has three actions ${a, b, c}$ with $R^\star(a) = 1, R^\star(b)=0.5,R^\star(c)=0$. The reference policy $\pi^{\mathrm{ref}}(a)=\pi^{\mathrm{ref}}(b)=0.4, \pi^{\mathrm{ref}}(c)=0.1$, and the dataset consists of one data point $\mathcal{D} = (a,b,1)$ (meaning action $a$ is preferred in the data). Then an ideally solved DPO objective would be $\pi_{\mathrm{DPO}}$ as long as $\pi^{\mathrm{DPO}}(b)=0$, and the value of $\pi^{\mathrm{DPO}}(a)$ can be arbitrarily chosen in $[0,1]$. Thus a possible solution to DPO would be $\pi^{\mathrm{DPO}}(a)=0.5,\pi^{\mathrm{DPO}}(b)=0$, and by the normalizing condition $\pi^{\mathrm{DPO}}(c)=0.5$, which is undesirable since the action $c$ has reward $R^{\star}(c)=0$. In contrast, solving the RPO objective would additionally require the maximization of $\pi_{\mathrm{RPO}}(a)$ due to the SFT regularization term, and thus the solution is shifted towards $\pi_{\mathrm{RPO}}(a)=1, \pi_{\mathrm{RPO}}(b)=\pi_{\mathrm{RPO}}(c)=0$, which is better than the DPO policy. Thus, RPO is able to prevent overoptimization towards poor actions that are less covered by the dataset (action $c$ here), therefore resulting in a better policy.
+
+\paragraph{About the relationships and distinctions between PTX loss in \citep{taori2023stanford} and the SFT loss of RPO.}
+
+The original PTX loss is an imitation loss calculated on the pretraining data. 
+In contrast, the SFT loss in the RPO objective is an imitation loss calculated on the RLHF dataset. 
+In more specific, our experiments use this SFT loss to imitate the chosen responses in the RLHF dataset. 
+Thus the relationship is that they are both imitation loss which aims to mimic certain data distribution. 
+The distinction is that they are calculated on different data sources. 
+The SFT loss in the RPO objective naturally comes from our theoretical algorithm and provably serves as an important regularization term to mitigate overoptimization in offline RLHF.
+
+\paragraph{About the computational complexity of the SFT loss gradient.} 
+According to the paragraph \textbf{Practical implementation} in Section~\ref{sec: experiment}, RPO adds an additional SFT loss (the log probability of the chosen labels in the preference dataset) on the original DPO loss, where we highlight that the SFT loss is actually an intermediate quantity in the calculation of the DPO loss. 
+Therefore, our proposed method does not incur any additional computation overhead compared with the vanilla DPO. 

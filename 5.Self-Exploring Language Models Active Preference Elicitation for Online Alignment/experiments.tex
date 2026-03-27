@@ -1,0 +1,170 @@
+\section{Experiments}
+\subsection{Experiment Setup}
+We adopt UltraFeedback \citep{cui2023ultrafeedback} as our training dataset, which contains 61k preference pairs of single-turn conversations. For the external ranker during online alignment, we choose the small-sized PairRM (0.4B) \citep{jiang2023llm}. All experiments are conducted on 8xA100 GPUs.
+
+Due to the absence of performant open-source online direct alignment codebases at the time of this study, we first implement an iterative version of DPO as the baseline, adhering to the same steps as Algorithm \ref{alg_se} but training the LLM with the standard DPO objective. Then we conduct a grid search over hyperparameters, such as the batch size, learning rate, and iteration number, to identify the optimal settings for the iterative DPO baseline. We follow these best settings to train SELM. 
+In addition, we apply iterative DPO and SELM on instruction fine-tuned models. Specifically, we consider two series of LLMs: Zephyr \citep{tunstall2023zephyr} and Llama-3 \citep{llama3}, to demonstrate the robustness of SELM. Since the official Zephyr-7B-$\beta$ model is fine-tuned with DPO on the same UltraFeedback dataset, to avoid overoptimization, we choose Zephyr-7B-SFT\footnote{https://huggingface.co/HuggingFaceH4/mistral-7b-sft-beta} as the base model and perform $3$ iterations of SELM after a single iteration of standard DPO training on the first portion of the training data (we refer to this model as Zephyr-7B-DPO). For Llama-3-8B-Instruct\footnote{https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct} that is already fine-tuned with RLHF, we directly apply $3$ iterations of SELM training.
+
+\subsection{Experiment Results}
+\label{sec_exp_results}
+We first report the performance of SELM and the baselines on the instruction-following chat benchmarks AlpacaEval 2.0 \citep{dubois2024length} and MT-Bench \citep{zheng2024judging} in Table \ref{tab_chat}. We can observe that for AlpacaEval 2.0, SELM significantly boosts Zephyr-7B-SFT and Llama-3-8B-Instruct, achieving length-controlled (LC) win rate improvements of $+16.24\%$ and $+11.75\%$, respectively. This enhancement results in models that are competitive with or even superior to much larger LLMs, such as Yi-34B-Chat \citep{young2024yi} and Llama-3-70B-Instruct. For the multi-turn MT-Bench, which exhibits higher variance, we report the average scores of SELM and DPO baselines across $3$ runs. We observe that SELM improves the scores by $+2.31$ and $+0.32$, respectively. Furthermore, the proposed method self-explores and enhances the model monotonically, with consistent performance improvements in each iteration. This validates the robustness of our algorithm. Compared to other iterative post-training algorithms, such as SPIN \citep{chen2024self}, DNO \citep{rosset2024direct}, and SPPO \citep{wu2024self}, SELM gains more improvements on both benchmarks when using the weaker base model (Zephyr-7B-SFT), and achieves the best performance when using Llama-3-8B-Instruct as the base model. 
+
+\begin{table}[h]
+\small
+\centering
+\begin{tabular}{l|ccc|ccc}
+\hline
+ & \multicolumn{3}{c|}{AlpacaEval 2.0} & \multicolumn{3}{c}{MT-Bench} \\
+Model & \begin{tabular}{@{}c@{}}LC Win Rate\end{tabular} & \begin{tabular}{@{}c@{}}Win Rate \end{tabular} & \begin{tabular}{@{}c@{}}Avg. len \end{tabular} & Avgerage & \begin{tabular}{@{}c@{}}1st Turn\end{tabular} & \begin{tabular}{@{}c@{}}2nd Turn\end{tabular}\\ \hline
+Zephyr-7B-SFT  & 8.01  & 4.63  & 916 & 5.30  & 5.63  & 4.97\\
+Zephyr-7B-DPO  & 15.41  & 14.44  & 1752 & 7.31  &  7.55 & 7.07  \\
+DPO Iter 1 (Zephyr)  &  20.53 & 16.69  & 1598 & 7.53 &  7.81  & 7.25 \\
+DPO Iter 2 (Zephyr) & 22.12  & 19.82  & 1717  &  7.55 & 7.85 &  7.24 \\
+DPO Iter 3 (Zephyr)  & 22.19 \textcolor{red}{\small{($\uparrow$14.18)}}  & 19.88 & 1717  & 7.46 \textcolor{red}{\small{($\uparrow$2.16)}}  & 7.85  & 7.06 \\
+SELM Iter 1 (Zephyr)  & 20.52  & 17.23  & 1624 & 7.53  & 7.74 & 7.31\\
+SELM Iter 2 (Zephyr) & 21.84 & 18.78  & 1665  & 7.61 & \textbf{7.85} & 7.38 \\
+SELM Iter 3 (Zephyr) & \textbf{24.25}\textcolor{red}{\small{($\uparrow$16.24)}}   & \textbf{21.05}  & 1694 & \textbf{7.61} \textcolor{red}{\small{($\uparrow$2.31)}} & 7.74  & \textbf{7.49}  \\ \hline
+Llama-3-8B-Instruct & 22.92  & 22.57  & 1899  & 7.93  & 8.47  & 7.38  \\
+DPO Iter 1 (Llama3-It)  &  30.89 & 31.60  & 1979 & 8.07 &  8.44 & 7.70   \\
+DPO Iter 2 (Llama3-It) & 33.91  & 32.95  & 1939  & 7.99  &  8.39 &  7.60 \\
+DPO Iter 3 (Llama3-It)  & 33.17 \textcolor{red}{\small{($\uparrow$10.25)}} & 32.18  & 1930 & 8.18 \textcolor{red}{\small{($\uparrow$0.25)}} &  8.60 & 7.77 \\
+SELM Iter 1 (Llama3-It) & 31.09  & 30.90  & 1956  & 8.09  &  8.57 & 7.61  \\
+SELM Iter 2 (Llama3-It) & 33.53  & 32.61 & 1919 & 8.18  & \textbf{8.69} & 7.66   \\
+SELM Iter 3 (Llama3-It) & \textbf{34.67} \textcolor{red}{\small{($\uparrow$11.75)}}  & \textbf{34.78}  & 1948 & \textbf{8.25} \textcolor{red}{\small{($\uparrow$0.32)}} & 8.53  & \textbf{7.98}  \\ \hline
+SPIN &  7.23 & 6.54  & 1426 & 6.54 & 6.94 & 6.14 \\
+Orca-2.5-SFT  & 10.76 & 6.99  & 1174  &  6.88 & 7.72 & 6.02  \\
+DNO (Orca-2.5-SFT) & 22.59
+& 24.97  & 2228 & 7.48
+& 7.62  & 7.35  \\
+Mistral-7B-Instruct-v0.2  & 19.39  & 15.75  & 1565 & 7.51 & 7.78  & 7.25   \\
+SPPO (Mistral-it)  & 28.53
+& 31.02  & 2163 & 7.59
+& 7.84  & 7.34 \\ \hline
+Yi-34B-Chat & 27.19  & 21.23  & 2123 & 7.90  & -  & -  \\
+Llama-3-70B-Instruct & 33.17  & 33.18  & 1919 & 9.01  & 9.21  & 8.80  \\
+GPT-4 Turbo (04/09) & 55.02  & 46.12  & 1802  & 9.19  & 9.38  & 9.00 \\ \hline
+\end{tabular}
+\caption{Results on AlpacaEval 2.0 and MT-Bench averaged with $3$ runs. Names inside the brackets are the models that are aligned based upon. The \textcolor{red}{red} arrows indicate the increment or decrement from the base model. Compared to iterative DPO and other online alignment baselines, SELM gains more improvements based on the weaker Zephyr-7B-SFT model and achieves superior performance that is competitive with much larger SOTA models when fine-tuned from Llama-3-8B-Instruct.}
+\label{tab_chat}
+\end{table}
+
+Notably, the implemented iterative DPO is obtained through comprehensive grid searches of hyperparameters and practical designs (see Appendix \ref{app_exp} for details), making it a strong baseline comparable with SOTA online alignment algorithms fine-tuned from more advanced models. For example, DPO Iter 3 (Zephyr) achieves an MT-Bench score of $7.46$, representing a $2.16$ improvement over Zephyr-SFT ($5.30$) and coming close to DNO ($7.48$), which is fine-tuned from the stronger model Orca-2.5-SFT ($6.88$). Additionally, SPPO achieves an MT-Bench score of $7.59$, a modest improvement of $0.08$ over Mistral-it ($7.51$). SELM leverages the optimal hyperparameters of iterative DPO while delivering improvements with almost zero additional computational overhead.
+
+We also conduct pairwise comparisons between SELM, iterative DPO, and the base models to validate the effectiveness of our method. The results for AlpacaEval 2.0 are shown in Figure \ref{fig_pair}. We observe that with the same number of training iterations and data, SELM consistently outperforms the iterative DPO counterpart. Additionally, when using Zephyr-7B-SFT as the base model, SELM outperforms iterative DPO even when the latter is trained with twice the data.
+
+\begin{figure}[H]
+\centering
+\subfigure{
+    \begin{minipage}[c]{0.47\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig/zephyr_heatmap.pdf}
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[c]{0.47\linewidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig/llama3_heatmap.pdf}
+    \end{minipage}
+
+}\hfill
+\vspace{-0.5cm}
+\caption{Pairwise comparison between SELM, iterative DPO, and base models. Scores represent the LC win rates of the row models against the column models. Models positioned in higher rows have higher LC win rates against the base model and thus better performance.}
+\label{fig_pair}
+\end{figure}
+
+
+Beyond instruction-following benchmarks, we also evaluate SELM and the baselines on several academic benchmarks, including GSM8K \citep{cobbe2021training}, HellaSwag \citep{zellers2019hellaswag}, ARC challenge \citep{clark2018think}, TruthfulQA \citep{lin2021truthfulqa}, EQ-Bench \citep{paech2023eq}, and OpenBookQA (OBQA) \citep{mihaylov2018can}. To better reflect the capabilities of LLMs, we adopt various settings for these benchmarks, including zero-shot, few-shot, and few-shot Chain-of-Thought (CoT) settings. The accuracy results for these multiple-choice QA benchmarks are provided in Table \ref{tab_academic}. It can be observed that both our method and the baselines can degrade after the RLHF phase on some benchmarks, which is known as the alignment tax \citep{askell2021general,noukhovitch2024language,li2024multi}. Nevertheless, our method is still able to improve the base models on most of the benchmarks and offers the best overall performance. 
+
+We note that SELM is one of the instantiations of the proposed self-exploration objective in \eqref{eq_intro}, with reparameterized reward functions and algorithm-specific designs described in Section \ref{sec_algo}, such as the dataset partition and update rule. However, this objective is not restricted to the current implementation and can also be directly applied to any other online alignment framework, with or without a separate reward model, regardless of differences in algorithm designs. Thus, the proposed method is orthogonal to and can be integrated directly into the recent online RLHF workflows \citep{dong2024rlhf,xiong2023gibbs,hu2024openrlhf} that incorporate additional delicate designs with carefully curated datasets.
+
+\vspace{-0.1cm}
+\begin{table}[H]
+\small
+\begin{tabular}{l|ccccccc}
+\hline
+Models      & \begin{tabular}[c]{@{}c@{}}GSM8K\\(8-s CoT)\end{tabular} & \begin{tabular}[c]{@{}c@{}}HellaSwag\\ (10-s)\end{tabular} & \begin{tabular}[c]{@{}c@{}}ARC\\ (25-s)\end{tabular} & \begin{tabular}[c]{@{}c@{}}TruthfulQA\\ (0-s)\end{tabular} & \begin{tabular}[c]{@{}c@{}}EQ\\ (0-s)\end{tabular} & \begin{tabular}[c]{@{}c@{}}OBQA\\ (10-s)\end{tabular} & Average \\ \hline
+Zephyr-7B-SFT            & 43.8 & 82.2 & 57.4 & 43.6 & 39.1 & 35.4 & 50.3 \\
+Zephyr-7B-DPO     & \textcolor{red}{47.2} & 84.5 & 61.9 & 45.5 & 65.2 & 38.0 & 57.0 \\
+DPO Iter 1 (Zephyr)      & 45.5 & 85.2 & 62.1 & 52.4 & 68.4 & 39.0 & 58.8 \\
+DPO Iter 2 (Zephyr)      & 44.9 & 85.4 & 62.0 & 53.1 & 69.3 & 39.4 & 59.0 \\
+DPO Iter 3 (Zephyr)       & 43.2 & 85.2 & 60.8 & 52.5 & 69.1 & 39.6 & 58.4 \\
+SELM Iter 1 (Zephyr)       & \textcolor{blue}{46.3} & 84.8 & \textcolor{red}{62.9} & 52.9 & 68.8 & 39.6 & \textcolor{blue}{59.2} \\
+SELM Iter 2 (Zephyr)      & 46.2 & \textcolor{blue}{85.4} & \textcolor{blue}{62.1} & \textcolor{blue}{53.1} & \textcolor{blue}{69.3} & \textcolor{blue}{39.6} & \textcolor{red}{59.3} \\
+SELM Iter 3 (Zephyr)   & 43.8 & \textcolor{red}{85.4} & 61.9 & 52.4 & \textcolor{red}{69.9} & \textcolor{red}{39.8} & 58.9 \\ \hline
+Llama-3-8B-Instruct  & 76.7 & 78.6 & 60.8 & 51.7 & 61.8 & 38.0 & 61.3 \\
+DPO Iter 1 (Llama3-It)      & 78.5 & 81.7 & 63.9 & 55.5 & 64.1 & 42.6 & 64.4 \\
+DPO Iter 2 (Llama3-It)      & 79.4 & 81.7 & 64.4 & 56.4 & \textcolor{red}{64.3} & 42.6 & 64.8 \\
+DPO Iter 3 (Llama3-It)       & \textcolor{blue}{80.1} & 81.7 & 64.1 & 56.5 & 64.1 & 42.6 & 64.8 \\
+SELM Iter 1 (Llama3-It)      & 78.7 & 81.7 & \textcolor{red}{64.5} & 55.4 & 64.1 & 42.4 & 64.5 \\
+SELM Iter 2 (Llama3-It)      & 79.3 & \textcolor{blue}{81.8} & \textcolor{blue}{64.7} & \textcolor{blue}{56.5} & \textcolor{blue}{64.2} & \textcolor{blue}{42.6} & \textcolor{blue}{64.9} \\
+SELM Iter 3 (Llama3-It)     & \textcolor{red}{80.1} & \textcolor{red}{81.8} & 64.3 & \textcolor{red}{56.5} & 64.2 & \textcolor{red}{42.8} & \textcolor{red}{65.0} \\ \hline
+SPIN            & 44.7 & 85.9 & 65.9 & 55.6 & 54.4 & 39.6 & 57.7 \\
+Mistral-7B-Instruct-v0.2   & 43.4 & 85.3 & 63.4 & 67.5 & 65.9 & 41.2 & 61.1 \\
+SPPO (Mistral-it)    & 42.4 & 85.6 & 65.4 & 70.7 & 56.5 & 40.0 & 60.1 \\ \hline
+\end{tabular}
+\vspace{-0.1cm}
+\caption{Performance comparison between SELM and the baselines on academic multi-choice QA benchmarks in standard zero-shot, few-shot, and CoT settings. Here, n-s refers to n-shot. The \textcolor{red}{red} and \textcolor{blue}{blue} texts represent the best and the second-best results. \vspace{-0.2cm}}
+\label{tab_academic}
+\end{table}
+
+\subsection{Ablation Study}
+\begin{figure}[h]
+    \centering
+    \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/alpha_alpaca.pdf}
+    \end{minipage}
+    \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/reward_dist.pdf}
+    \end{minipage}
+    \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/reward_dist_shift.pdf}
+    \end{minipage}
+\vspace{-0.1cm}
+\caption{Ablation on the optimism coefficient $\alpha$ and the change of the reward distribution. \textbf{Left:} The length-controlled win rates of SELM with different $\alpha$ on AlpacaEval 2.0. \textbf{Middle:} Comparison of reward distributions at iteration 2 with different $\alpha$. \textbf{Right:} SELM initially explores and then shifts to higher-reward regions as more training iterations are performed.}
+\label{fig_alpha}
+\end{figure}
+
+We first provide ablation studies to better understand the explorative optimism term.
+We begin by investigating the effect of the optimism coefficient $\alpha$. In Figure \ref{fig_alpha} (Left), we plot the LC win rates of SELM when using Zephyr-7B-SFT as the base model for different $\alpha$ in the AlpacaEval 2.0 benchmark. We find that setting a small $\alpha$, such as $0.0001$, leads to very similar behaviors to the iterative DPO ($\alpha=0$) baseline, while SELM with a large $\alpha$ may become overly optimistic and thus not very effective. These results meet our expectations, suggesting that proper values of $\alpha$ are essential for achieving the best trade-off between exploration and exploitation.
+
+Next, we study the difference in reward distributions with varied $\alpha$ and iterations. Specifically, for prompts from the 2k test set of UltraFeedback, we greedily sample from the LLM and generate rewards for the responses with PairRM. We then calculate the fraction of data that lies in each partition of rewards. The results for different $\alpha$ values of SELM Iter 2 (Zephyr) in Figure \ref{fig_alpha} (Middle) indicates that increasing $\alpha$ results in distributions that are concentrated in higher-reward regions. 
+
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/ird_chosen.pdf}
+        \label{fig_ir_chosen}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/ird_rejected.pdf}
+        \label{fig_ir_rejected}
+    \end{minipage}
+    \vspace{-0.4cm}
+    \caption{Difference of implicit reward between SELM and DPO on the chosen and rejected responses. SELM assigns a higher implicit reward than DPO for both responses.}
+    \label{fig_ir}
+\end{figure}
+
+Additionally, Figure \ref{fig_alpha} (Right) demonstrates that the reward distribution shifts to the right (higher) as more training iterations are performed. This shift corresponds to an initial exploration phase, where the LLM generates uncertain responses of varying quality, followed by an exploitation phase as feedback is incorporated and more training data is collected.
+
+We also conduct ablation studies on the implicit reward captured by the SELM and DPO models. Recall that for both SELM and DPO, the implicit reward takes the form of $\hat{r}_\theta(x, y) = \beta(\log\pi_\theta(y\mid x) - \log\pi_{\text{ref}}(y\mid x))$. We calculate the reward difference $\hat{r}_{\text{SELM}}(x, y) - \hat{r}_{\text{DPO}}(x, y)$ for each prompt $x$ in the UltraFeedback holdout test set. Here, we study the implicit reward of the good (chosen) and bad (rejected) responses, so $y=y_w$ or $y=y_l$. We then sort the reward difference and plot the results for Zephyr-based models after iteration 1 in Figure \ref{fig_ir}. The plot clearly shows that for both chosen and rejected responses, SELM produces higher \textit{implicit} rewards compared to DPO, aligning with the proposed optimistically biased self-exploration objective.
+
+\begin{wrapfigure}{r}{0.48\textwidth}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \begin{minipage}[t]{\linewidth}
+            \centering
+            \includegraphics[width=\linewidth]{fig/fig_exp.pdf}
+        \end{minipage}
+        \vspace{-0.65cm}
+        \setlength{\belowcaptionskip}{-15pt}
+        \caption{SELM actively explores by favoring high-reward responses.}
+        \label{fig_explore}
+    \end{minipage}
+\end{wrapfigure}
+In Section \ref{analysis}, we show that SELM engages in more active exploration by prioritizing high-reward responses compared to DPO, which indiscriminately favors unseen extrapolations and explores passively. To validate this, we sample three responses from SELM and DPO Iter 2 (Zephyr) for each prompt and we calculate the subtraction of the mean implicit rewards. As illustrated in Figure \ref{fig_explore}, SELM consistently achieves higher implicit rewards across most prompts, with the positive reward differences being notably larger in magnitude, supporting our claim regarding SELM’s active exploration behavior.

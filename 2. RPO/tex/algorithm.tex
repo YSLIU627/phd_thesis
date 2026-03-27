@@ -1,0 +1,174 @@
+\section{A Theory-motivated Objective}\label{sec: theory-motivated objective}
+
+
+Our method seeks to find the best policy $\widehat{\pi}$ against an \emph{adversarially} chosen reward model $\widehat{r}_{\mathrm{adv}}$ that minimizes a weighted sum of its expected value and the maximum likelihood estimation (MLE) loss.
+Intuitively, such a reward model can prevent the overoptimization issue by taking its own value into account when minimizing the MLE loss. 
+Since the reward value is also minimized when minimizing the sum, this method prevents the misleadingly high reward caused by the uncertainty due to finite data.
+Formally, given two hyperparameters $\beta, \eta>0$ and a ``baseline policy'' $\pi^{\mathrm{base}}$, we define
+\begin{align}
+    T_{\beta, \eta}^{\mathrm{adv}}(\pi) = \min_{r\in \mathcal{R}}\left\{\eta\cdot\mathbb{E}_{\substack{x\sim d_0, a^1\sim\pi(\cdot|x),\\ a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[r(x,a^1) - r(x,a^0) -\beta\cdot \mathrm{KL}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big] +  {\cL}_{\cD}(r)\right\},
+\end{align}
+where the loss function $\cL_{\cD}(\cdot)$ is the average negative log-likelihood function of the BT model \eqref{eq: bt model} (and here it becomes the cross-entropy loss) over the preference dataset $\cD$, defined as 
+\begin{align}\label{eq: L D}
+    \cL_{\cD}(r) = -\widehat{\EE}_{\cD}\bigg[y_i \log \big(\sigma\big(r(x_i,a^1_i) - r(x_i,a^0_i)\big)\big) + (1-y_i)\log \big(\sigma\big(r(x_i,a^0_i) - r(x_i,a^1_i)\big)\big)\bigg].
+\end{align}
+As we can see, $T_{\beta, \eta}^{\mathrm{adv}}(\pi)$ is the minimum value of a weighted sum of the MLE loss and the expected reward value of $\pi$, but with two important modifications that we explain in the following.
+
+\emph{Firstly}, we subtract another expected reward of certain policy $\pi^{\mathrm{base}}$. 
+This is because the BT model \eqref{eq: bt model} essentially only uses the reward differences to define the preference probabilities. 
+As a result, the data can only reveal information of the differences between the true reward $r^{\star}$ of different responses \citep{zhan2023provable}. 
+Accordingly, we subtract a baseline expected reward value to match this observation. 
+The choice of the baseline policy is discussed in the theory part (Section~\ref{sec: theory}) and experiments (Section~\ref{sec: experiment}).
+
+\emph{Secondly}, we subtract a KL divergence between $\pi$ and $\pi^{\mathrm{ref}}$ from the expected reward, weighted by the coefficient $\beta>0$.  
+Such a term is for practical considerations that would be explained in Sections~\ref{sec: practical algorithm} and \ref{subsec: minimax}. 
+We note that the KL regularized reward is commonly adopted in RLHF practice to ensure the learned policy is not far away from the reference policy \citep{ouyang2022training, xiong2023gibbs}.
+
+
+
+\begin{algorithm}[t]
+	\caption{Theoretical Algorithm: Maximin Objective}
+	\label{alg0}
+	\begin{algorithmic}[1]
+	\STATE \textbf{Input}: Preference dataset $\mathcal{D}$, parameters $\beta,\eta>0$, reference policy $\pi^{\mathrm{ref}}$, baseline policy $\pi^{\mathrm{base}}$. 
+    \STATE \textbf{Output}: Policy $\widehat{\pi}$ given by \eqref{eq: target max min} with the cross-entropy loss function $\cL_{\cD}$ defined in \eqref{eq: L D}.
+	\end{algorithmic}
+\end{algorithm}
+
+
+Finally, the overall algorithm design (Algorithm~\ref{alg0}) is to output the policy that maximizes $T_{\beta, \eta}^{\mathrm{adv}}(\pi)$, i.e., $\widehat{\pi} \in \argmax_{\pi\in\Pi}T_{\beta, \eta}^{\mathrm{adv}}(\pi)$, which gives the following theoretical target: 
+\begin{tcolorbox}[ams align, colback=orange!5, boxrule=0.15mm]
+    \!\!\!\!\!\!\!\!\widehat{\pi}\in \argmax_{\pi\in\Pi}\,\min_{r\in \mathcal{R}}\left\{\eta\cdot\mathbb{E}_{\substack{x\sim d_0, a^1\sim\pi(\cdot|x),\\ a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[r(x,a^1) - r(x,a^0) -\beta \cdot\mathrm{KL}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big] +  {\cL}_{\cD}(r)\right\}.\label{eq: target max min}
+\end{tcolorbox} 
+Given the form of \eqref{eq: target max min}, we name it the \textcolor{orange!70}{\emph{maximin}} objective in the sequel. 
+Upon seeing \eqref{eq: target max min}, one might be arguing that such a theory-motivated objective seems hard to implement in practice. 
+Nevertheless, in the coming Section~\ref{sec: practical algorithm}, we demonstrate that the maximin objective \eqref{eq: target max min} adopts an easy-to-implement equivalent form, allowing us to design a practical algorithm for aligning LLMs.
+
+
+
+\begin{remark}[Comparison with \cite{zhan2023provable}]
+    We remark that in the work of \cite{zhan2023provable}, they also mentioned a maximin object similar to \eqref{eq: target max min} for offline preference-based RL as a complementary to their theoretical algorithm. 
+    However, the sample complexity of the maximin algorithm they presented is unknown. 
+    Furthermore, our objective \eqref{eq: target max min} features another KL-regularization term, which is essential for the proposal of our new practical algorithm design for aligning LLM in Section~\ref{sec: practical algorithm}.
+\end{remark}
+
+
+\begin{remark}[Comparison with \cite{xiong2023gibbs}]
+    Another theoretical work on RLHF \citep{xiong2023gibbs} explicitly models the KL-regularization between the target policy and the reference policy in the learning objective, referred to as the KL-regularized contextual bandit.
+    This means that their metric becomes the KL-regularized expected reward.
+    In contrast, here we put the KL-regularization as a component of our algorithm design, but we still keep the metric as the expected reward \eqref{eq: value function}. 
+    Therefore our theory in Section~\ref{subsec: sample complexity} directly reveals how the learned policy performs in terms of the expected reward compared to any given target policy.
+\end{remark}
+
+
+
+\section{An Equivalent and Implementation-friendly Objective}\label{sec: practical algorithm}
+
+In this section, we propose another \emph{minimax}-style objective that is equivalent to the maximin objective \eqref{eq: target max min}. 
+Based on the minimax objective, we propose a new LLM aligning algorithm called \underline{R}egularized  \underline{P}reference \underline{O}ptimization (RPO). 
+It draws inspirations from the reparametrization technique originated in Direct Preference Optimization (DPO) \citep{rafailov2024direct} and goes beyond to further address the overoptimization issue in offline RLHF by incorprating an SFT loss as an explicit adversarial regularizer.
+
+
+
+\paragraph{An equivalent minimax objective.}
+If the reward model class $\mathcal{R}$ satisfies certain regularity conditions, which we discuss in detail in Section~\ref{subsec: minimax}, the minimax theorem holds: solving the \textcolor{orange!70}{\emph{maximin}} objective \eqref{eq: target max min} is \emph{equivalent} to solving a \textcolor{purple!60}{\emph{minimax}} target, given by
+\begin{align}\label{eq: target min max}
+    \min_{r\in \mathcal{R}}\,\max_{\pi\in\Pi}\left\{\eta\cdot \mathbb{E}_{\substack{x\sim d_0, a^1\sim\pi(\cdot|x),\\ a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[r(x,a^1) - r(x,a^0) -\beta \cdot \mathrm{KL}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big] +  {\cL}_{\cD}(r)\right\}.
+\end{align}
+Such a minimax formulation \eqref{eq: target min max} is the starting point of our practical algorithm. 
+The magic of \eqref{eq: target min max} is that the inner maximization problem adopts a closed form solution, which further simplifies such an objective. 
+To see this, note that given any reward model $r\in\cR$, the inner problem is equivalent to 
+\begin{align}
+    \max_{\pi\in\Pi}\bigg\{\mathbb{E}_{x\sim d_0, a\sim\pi(\cdot|x)}\Big[r(x,a) -\beta\cdot \mathrm{KL}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big]\bigg\}.\label{eq: kl-regularized reward}
+\end{align}
+It has been well established that the policy that maximizes the KL-regularized expected reward \eqref{eq: kl-regularized reward} has a closed form solution. 
+Due to its importance, we present it as the following lemma.
+\begin{lemma}[Oracle optimal KL-regularized policy]\label{lem: optimal policy}
+    Given any reward model $r\in\mathcal{R}$, the optimal policy $\pi_r$ to the maximization problem \eqref{eq: kl-regularized reward} is given by 
+\begin{align}
+    % \argmax_{\pi:\cX\mapsto\Delta(\cA)} \mathbb{E}_{x\sim d_0,a\sim \pi(\cdot|x)}\left[r(x,a) - \beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\right]
+    \pi_r(\cdot|x)= \frac{1}{Z_r(x)}\cdot \pi^{\mathrm{ref}}(\cdot|x)\cdot \exp\left(\beta^{-1} r(x,\cdot)\right),\,\, Z_r(x) = \int_{a\in\cA} \exp\left(\beta^{-1} r(x,a)\right)\mathrm{d}\pi^{\mathrm{ref}}(a|x),
+\end{align}
+and correspondingly the optimal value of \eqref{eq: kl-regularized reward} is given by $\eqref{eq: kl-regularized reward} =  \mathbb{E}_{x\sim d_0}[\beta\cdot \log(Z_r(x))]$.
+\end{lemma}
+
+
+\begin{proof}[Proof of Lemma~\ref{lem: optimal policy}]
+    This follows directly from Proposition 7.16 and Theorem 15.3 of \cite{zhang2023mathematical}.
+\end{proof}
+
+Specifically, by Lemma~\ref{lem: optimal policy}, 
+we can solve the inner maximization problem in \eqref{eq: 
+target min max} and obtain that
+\begin{align}
+    \eqref{eq: target min max} = \min_{r\in \mathcal{R}}\bigg\{\eta\cdot \mathbb{E}_{\substack{x\sim d_0,  a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[ - r(x,a^0) + \beta\cdot\log\left(Z_r(x)\right)\Big] +  {\cL}_{\cD}(r)\bigg\}.
+\end{align}
+Furthermore, from Lemma~\ref{lem: optimal policy}, one immediately see that given any reward model $r\in\mathcal{R}$, we can reparameterize it via its corresponding optimal KL-regularized policy $\pi_r$ \citep{rafailov2024direct}, that is,
+\begin{align}
+    r(x,\cdot) = \beta\cdot\log\left(\frac{\pi_r(\cdot|x)}{\pi^{\mathrm{ref}}(\cdot|x)}\right) + \beta\cdot\log (Z_r(x)).\label{eq: reparametrize}
+\end{align}
+Taking \eqref{eq: reparametrize} back into \eqref{eq: target min max}, we are able to further simplify it as
+\begin{align}
+    \!\!\!\!\!\!\!\!\!\!\eqref{eq: target min max} 
+     = \min_{r\in \mathcal{R}}\bigg\{\eta\cdot\mathbb{E}_{\substack{x\sim d_0, a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[ -\beta\cdot\log(\pi_r(a^0|x))\Big] +  {\cL}_{\cD}\left(\beta\cdot\log\left(\frac{\pi_r(\cdot|\cdot)}{\pi^{\mathrm{ref}}(\cdot|\cdot)}\right)\right)\bigg\}.\label{eq: target min max theory final}
+\end{align}
+Thanks to the KL-regularization term in the original minimax objective \eqref{eq: target min max} (or equivalently, the maximin objective \eqref{eq: target max min}), we have the following theorem. 
+It theoretically shows that the policy $\pi_{\widehat{r}}$ associated with the reward model $\widehat{r}$ solving \eqref{eq: target min max theory final} also solves the maximin target \eqref{eq: target max min} of the theoretical algorithm (Algorithm~\ref{alg0}) that enjoys finite-sample convergence guarantees.
+
+\begin{theorem}[Equivalence between \textcolor{orange!70}{\emph{maximin}} and \textcolor{purple!60}{\emph{minimax}} algorithm (informal)]\label{prop: equivalence informal}
+    Under certain regularity assumptions on $\cR$ and given $\eta,\beta>0$, solving the minimax objective \eqref{eq: target min max} via \eqref{eq: target min max theory final}, i.e., 
+    \begin{align}
+        \widehat{r} = \argmin_{r\in\cR}\bigg\{\eta\cdot\mathbb{E}_{\substack{x\sim d_0, a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[ -\beta\cdot\log(\pi_r(a^0|x))\Big] +  {\cL}_{\cD}\left(\beta\cdot\log\left(\frac{\pi_r(\cdot|\cdot)}{\pi^{\mathrm{ref}}(\cdot|\cdot)}\right)\right)\bigg\}, 
+    \end{align}
+    then the corresponding optimal KL-regularized policy $\pi_{\widehat{r}}$ also solves the maximin objective \eqref{eq: target max min}.
+\end{theorem}
+
+\begin{proof}[Proof of Proposition~\ref{prop: equivalence informal}]
+    Please see Section~\ref{subsec: minimax} for a formal statement and proof of Theorem~\ref{prop: equivalence informal}.
+\end{proof}
+
+
+
+\begin{algorithm}[t]
+	\caption{Practical Algorithm: \underline{R}egularized \underline{P}reference \underline{O}ptimization (RPO)}
+	\label{alg1}
+	\begin{algorithmic}[1]
+	\STATE \textbf{Input}: Preference dataset $\mathcal{D}$, parameters $\beta,\eta>0$, reference policy $\pi^{\mathrm{ref}}$, baseline policy $\pi^{\mathrm{base}}$.
+    \STATE \textbf{Output}: Policy $\pi_{\widehat{\theta}}$ obtained by optimizing objective \eqref{eq: RPO}.
+	\end{algorithmic}
+\end{algorithm}
+
+
+
+\noindent
+\textbf{Regularized Preference Optimization.} 
+Target \eqref{eq: target min max theory final} gives a quite simple objective to use in practice! 
+Since \eqref{eq: target min max theory final} depends on $r\in\cR$ only through its corresponding optimal policy $\pi_r$, we formulate a minimization objective over a parameterized policy $\pi_{\theta}$, i.e., the LLM to be aligned, and directly optimize the parameters $\theta\in\Theta$.
+More formally, the new RLHF objective becomes 
+\begin{tcolorbox}[ams align, colback=pink!10, boxrule=0.15mm]
+    \!\!\!\!\min_{\theta\in\Theta}\Bigg\{\cL_{\mathrm{RPO}}(\theta):=\eta\beta\cdot\underbrace{\mathbb{E}_{\substack{x\sim d_0, a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[ -\log(\pi_{\theta}(a^0|x))\Big]}_{\displaystyle{\text{\textcolor{purple!55}{\text{Imitation (SFT) loss}}}}} +  
+    \underbrace{\cL_{\cD}\left(\beta\cdot\log\left(\frac{\pi_{\theta}(\cdot|\cdot)}{\pi^{\mathrm{ref}}(\cdot|\cdot)}\right)\right)}_{\displaystyle\text{\textcolor{blue!55}{\text{Preference opt. loss}}}}\Bigg\}.\label{eq: RPO}
+\end{tcolorbox}
+In \eqref{eq: RPO}, the second term coincides with the objective of DPO algorithm \citep{rafailov2024direct} which optimizes the policy towards maximizing the underlying true reward, and the first term stands for a regularization term weighted by $\eta\cdot\beta$ which \emph{explicitly} regularizes the policy to imitate the baseline policy. 
+Therefore, we name the resulting algorithm as Regularized Preference Optimization (RPO). 
+We summarize it abstractly in Algorithm~\ref{alg1}. 
+As for DPO, implementing RPO does not require to maintain a reward model $r$. 
+Thus it is computationally more friendly compared to reward-based algorithms.
+
+\paragraph{How does RPO improve DPO?} 
+We illustrate the effect of the imitation loss by analyzing the gradient of the RPO target $\cL_{\mathrm{RPO}}(\theta)$ in \eqref{eq: RPO}. 
+Notice that by \eqref{eq: RPO} we have
+\begin{align}
+    \vspace{-2mm}
+    \nabla_\theta \cL_{\mathrm{RPO}}(\theta)& = \eta\beta\cdot\underbrace{\mathbb{E}_{\substack{x\sim d_0, a^0\sim \pi^{\mathrm{base}}(\cdot|x)}}\Big[ -\nabla_\theta \log(\pi_{\theta}(a^0|x))\Big]}_{\text{increase the alignment with the baseline policy}} 
+    +\underbrace{\nabla_\theta {\cL}_{\mathrm{DPO}}(\theta)}_{\text{decrease the DPO Loss}},\label{eq: gradient rpo}
+\end{align}
+where the derivative of the DPO loss $\nabla_\theta {\cL}_{\mathrm{DPO}}(\theta)$ is given by the following,
+\begin{align}
+\nabla_\theta {\cL}_{\mathrm{DPO}}(\theta) = - \widehat{\mathbb{E}}_{\mathcal{D}}\bigg[\underbrace{\beta\cdot\sigma\big(\widehat{r}_\theta(x, a_{\mathrm{rej}})-\widehat{r}_\theta(x, a_{\mathrm{cho}})\big)}_{\text{gradient weight}}\!\cdot \Big(\nabla_\theta \log \pi_{\theta}(a_{\mathrm{cho}} | x)-\nabla_\theta \log \pi_{\theta}(a_{\mathrm{rej}} |x)\Big)\bigg].
+\end{align}
+For simplicity we denote $\widehat r_\theta(x,a) = \beta\cdot \log(\pi_\theta(a|x))/\log(\pi^\mathrm{ref}(a|x))$, and denote $a_{\mathrm{cho}}$ for the chosen response and $a_{\mathrm{rej}}$ for the rejected response.
+Intuitively, RPO \eqref{eq: RPO} modifies the \textbf{gradient direction} of DPO to ensure the alignment with the baseline policy $\pi^\text{base}$, and the hyper-parameter $\eta$ controls the power of alignment.
+% Generally, one can set a higher $\eta$ if the preference dataset contains more noisy labels. 
+In comparison, the hyper-parameter $\beta$ in DPO only controls the \textbf{gradient weight} when increasing the likelihood of $a_{\mathrm{cho}}$ and decreasing the likelihood $a_{\mathrm{rej}}$. 
+In this perspective, the hyper-parameter $\beta$ only changes the scale of the gradient instead of the direction. By introducing $\eta$, we stabilize the training and reduce the side-effect of uncertain labels in data to prevent overoptimization.

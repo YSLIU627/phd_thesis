@@ -1,0 +1,181 @@
+\section{Theoretical Analysis}\label{sec: theory}
+
+In this section, we present theoretical analysis of our proposed algorithms (Algorithm~\ref{alg0} and Algorithm~\ref{alg1}). 
+In Section~\ref{subsec: sample complexity}, we first establish a finite-sample complexity result for the theoretical algorithm (Algorithm~\ref{alg0}) that adopts maximin objective \eqref{eq: target max min}.
+In Section~\ref{subsec: minimax}, we formally provide an equivalence result between the maximin objective \eqref{eq: target max min} and the minimax objective \eqref{eq: target min max} that we use in practice, based on which we further obtain the sample complexity guarantee of our practical algorithm design (Algorithm~\ref{alg1}).
+In Section~\ref{subsec: generalization}, we further extend our theory to guarantee the performance on new prompt distributions.
+
+Through this theory section, we assume that the space of prompts and responses are compact subsets of high-dimensional spaces, that is, $\cX\subseteq\mathbb{R}^{d_\cX}$ and $\cA\subseteq\mathbb{R}^{d_{\cA}}$ for some $d_\cX, d_\cA\in\mathbb{N}_+$, and $\cX$ and $\cA$ are compact (closed and bounded). 
+We take the policy class $\Pi$ as \eqref{eq: policy class}, that is,  
+\begin{align}
+    \Pi = \Big\{\pi:\cX\mapsto\Delta(\cA)\,\Big|\, \mathrm{Supp}(\pi(\cdot|x))\subseteq\mathrm{Supp}(\pi^{\mathrm{ref}}(\cdot|x)),\,\,\forall x\in\cX\Big\}.\label{eq: policy class theory}
+\end{align}
+
+
+\subsection{Establishing the Sample Complexity of Maximin Objective (Algorithm~\ref{alg0})}\label{subsec: sample complexity}
+
+
+We first make the following two assumptions for the sample complexity analysis of Algorithm~\ref{alg0}. 
+
+
+\begin{assumption}[True reward model]\label{as: regularity}
+    We assume that the true reward model $r^{\star}\in\cR$, and for any $r\in\cR$ and $(x,a)\in\cX\times\cA$, it holds that $r(x,a)\in[0,R]$.
+\end{assumption}
+
+\begin{assumption}[Partial coverage coefficient \citep{zhan2023provable}]\label{as: coverage}
+    Given a policy $\pi\in\Pi$, the coverage coefficient of the offline dataset distribution $\mu_{\cD}$ w.r.t. reward model class $\cR$, policy $\pi$, and the baseline policy $\pi^{\mathrm{base}}$, denoted by $C_{\mu_{\cD}}(\cR; \pi, \pi^{\mathrm{base}})$, is defined as 
+    \begin{align}
+        \max\left\{0, \sup_{r\in\cR}\frac{\mathbb{E}_{x\sim d_0,a^1\sim \pi(\cdot|x),a^0\sim \pi^{\mathrm{base}}(\cdot|x)}\big[(r^{\star}(x,a^1) -r^{\star}(x,a^0)) - (r(x,a^1) -r(x,a^0))\big]}{\sqrt{\mathbb{E}_{(x,a^1,a^0)\sim \mu_{\cD}}\left[\big|(r^{\star}(x,a^1) -r^{\star}(x,a^0)) - (r(x,a^1) -r(x,a^0))\big|^2\right]}}\right\}.
+    \end{align}
+    We assume that $C_{\mu_{\cD}}(\cR; \pi, \pi^{\mathrm{base}})<+\infty$ for the policy $\pi$ to compete. 
+\end{assumption}
+
+Assumption~\ref{as: regularity} is standard in sample complexity analysis \citep{zhu2023principled, zhan2023provable, ye2024theoretical}. 
+Assumption~\ref{as: coverage} characterizes how well the dataset $\cD$ covers the policy $\pi$ to compete. 
+Intuitively, this can be understood from the fact that $C_{\mu_{\cD}}(\cR; \pi, \pi^{\mathrm{base}})$ is upper bounded by the density ratio 
+$$C_{\mu_{\cD}}(\cR; \pi, \pi^{\mathrm{base}})\leq \left\|\frac{d_0\otimes \pi\otimes \pi^{\mathrm{base}}}{\mu_{\cD}}\right\|_{\infty} = \sup_{(x,a^1,a^0)\in\cS\times\cA\times\cA}\frac{d_0(x)\pi(a^1|x)\pi^{\mathrm{base}}(a^0|x)}{\mu_{\cD}(x,a^1,a^0)}.$$
+In order for Algorithm~\ref{alg0} to achieve provable sample efficiency, we only require that $\cD$ covers the target policy $\pi$, a weak partial coverage style assumption for the sample complexity analysis \citep{zhu2023principled, zhan2023provable, xiong2023gibbs}.
+To illustrate it, when calling back to Figure~\ref{fig: 1}, the data distribution therein well covers those nearly optimal responses under $r^{\star}$, but does not sufficiently cover the responses with low $r^{\star}$.
+
+Under such a partial coverage data condition,
+however, the human preference of responses $a\in\cA$ that are not well covered by the dataset $\cD$ can be poorly estimated, misguiding the policy $\widehat{\pi}$ to behave suboptimally if it is overoptimized (recall Figure~\ref{fig: 1}).
+Fortunately, the following theorem shows that Algorithm~\ref{alg0} provably mitigates the overoptimization issue and achieves a finite-sample convergence of the suboptimality gap \eqref{eq: gap}.
+
+
+\begin{theorem}[Suboptimality of Algorithm~\ref{alg0}]\label{thm:main}
+    Taking the policy class $\Pi$ as \eqref{eq: policy class}, supposing that Assumptions \ref{as: regularity} and \ref{as: coverage} hold, and assuming that the reward model class $\cR$ has a finite $\varepsilon$-covering number under $\|\cdot\|_{\infty}$-norm $\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})<+\infty$ with $\varepsilon = (6\cdot(1+e^R)\cdot N)^{-1}$.
+    Setting 
+    \begin{align*}
+       \eta =  \frac{1}{(1+\exp(R))^{2}}\cdot\sqrt{\frac{24\cdot\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}{N}},\quad \beta = \frac{1}{\sqrt{N}}
+    \end{align*} 
+    in Algorithm~\ref{alg0}. 
+    Then the output policy $\widehat \pi$ of Algorithm~\ref{alg0} satisfies that with probability at least $1-\delta$,
+    % \begin{align*}
+    %     \mathrm{Gap}_{\beta}^{\pi^{\star}}(\widehat{\pi})\leq \frac{\sqrt{6}\cdot C_{\mathrm{ref}}^{\pi^{\star}}\cdot\big(1+\exp(R)\big)^2}{2}\cdot \sqrt{\frac{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}{N}},
+    % \end{align*}
+    \begin{align}
+        \mathrm{Gap}^\pi(\widehat{\pi})\leq \frac{\sqrt{6}\cdot\big(1+\exp(R)\big)^2\cdot \Big(\big(C_{\mu_{\cD}}(\cR; \pi, \pi^{\mathrm{base}})\big)^2+1\Big) \cdot \iota + 4 \cdot \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big) \Big]}{4\sqrt{N}},
+    \end{align}
+    where $\iota =  \sqrt{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}$ with $\varepsilon = (6\cdot(1+e^R)\cdot N)^{-1}$.
+    Here, $N$ denotes the number of preference pairs in $\cD$, $R$ denotes the upper bound of the reward models, and the partial coverage coefficient $C_{\mu_{\cD}}(\cR; \pi, \pi^{\mathrm{base}})$ is defined in Assumption~\ref{as: coverage}.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    Please refer to Appendix~\ref{subsec: proof main} for a detailed proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}[Choice of the baseline policy $\pi^{\mathrm{base}}$]
+    As is indicated by Assumption~\ref{as: coverage}, the least requirement is that $\pi^{\mathrm{base}}$ can be covered by the offline data distribution.
+    For example, we can take $\pi^{\mathrm{base}}$ as the distribution of the preferred responses in the dataset.
+    In this case, the SFT loss in the RPO objective explicitly regularizes the LLM to imitate the preferred responses.
+    We choose this baseline policy in our experiments (Section~\ref{sec: experiment}). \label{remark:baseline}
+\end{remark}
+
+
+
+
+\subsection{Equivalence between Maximin and Minimax Objectives}\label{subsec: minimax}
+
+In this section, we formally show that under certain regularity assumptions, the theoretical target (maximin objective \eqref{eq: target max min}) and the target for practical algorithm design (minimax objective \eqref{eq: target min max}) are equivalent.
+This can naturally extend the sample complexity of Algorithm~\ref{alg0} (Section~\ref{subsec: sample complexity}) to that of minimax-based algorithms in Section~\ref{sec: practical algorithm}, providing the theoretical guarantee for our practical algorithm design (RPO).
+
+First, for notational simplicity, we denote the optimization target we investigate in Sections~\ref{sec: theory-motivated objective} and \ref{sec: practical algorithm} as 
+\begin{align}
+    \phi(\pi, r):= \eta\cdot\mathbb{E}_{x\sim d_0, a^1\sim\pi(\cdot|x), a^0\sim \pi^{\mathrm{ref}}(\cdot|x)}\Big[r(x,a^1) - r(x,a^0) -\beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big] +  {\cL}_{\cD}(r),\label{eq: phi theory}
+\end{align}
+for any $(\pi,r)\in\Pi\times\cR$.
+Our result relies on the following assumptions on the reward model class $\cR$.
+\begin{assumption}[Regularity of reward model class]\label{ass: regularity}
+    We assume the following things on the reward model class $\cR$: (i) the space $\mathcal{R}$ is a compact topological space; (ii) the function $\phi$ in \eqref{eq: phi theory} is convex-like on $\mathcal{R}$, that is, for any $r_1,r_2\in\mathcal{R}$ and  $\alpha\in[0,1]$, there exists $r_3\in\mathcal{R}$ such that 
+    \begin{align}
+        \phi(\pi,r_3)\leq \alpha\cdot\phi(\pi,r_1)+(1-\alpha)\cdot\phi(\pi,r_2),\quad \forall \pi\in\Pi,\label{eq: convex-like phi}
+    \end{align}
+\end{assumption}
+
+We note that by the definition, the convex-like property \eqref{eq: convex-like phi} not only depends on the function $\phi$, but also depends on the reward model class $\mathcal{R}$. 
+As a special case, if $\mathcal{R}$ is convex, e.g., a linear model class \citep{zhu2023principled, xiong2023gibbs, zhu2024iterative} or more general the Lipschitz continuous model class $\cR$, we can directly obtain that the function $\phi(\pi,\cdot)$ is \emph{convex} over $\mathcal{R}$ (since the dependence on $r\in\cR$ is linear terms plus a convex loss $\cL_{\cD}$ of $r\in\cR$), which implies the convex-like property \eqref{eq: convex-like phi}.
+
+Under Assumption~\ref{ass: regularity}, it holds that (Lemma~\ref{prop: equivalence})
+\begin{align}
+    \max_{\pi\in\Pi}\,\min_{r\in \mathcal{R}}\phi(\pi,r) = \min_{r\in \mathcal{R}}\,\max_{\pi\in\Pi}\phi(\pi,r).\label{eq: minimax}
+\end{align}
+Furthermore, thanks to the KL-divergence regularization in $\phi$ which intuitively makes $\phi$ ``strongly concave" over the policy $\pi$, \eqref{eq: minimax} can gives us the following stronger result.
+
+\begin{theorem}[Formal statement of Theorem~\ref{prop: equivalence informal}]\label{thm: equivalence formal}
+    For the policy class $\Pi$ defined in \eqref{eq: policy class theory} and the reward model class $\cR$ satisfying Assumption~\ref{ass: regularity}, consider the following policy defined as
+    \begin{align}   \pi_{\widehat{r}}\in\argmax_{\pi\in\Pi}\phi(\widehat{r},\pi),\quad where\quad  \widehat{r} \in \argmin_{r\in \cR}\,\max_{\pi\in\Pi}\phi(\pi, r).\label{eq: equivalent formal 1}
+    \end{align}
+    Then the policy $\pi_{\widehat{r}}$ also satisfies the maximin objective \eqref{eq: target max min} of Algorithm~\ref{alg0}, that is, 
+    \begin{align}
+        \pi_{\widehat{r}} \in \argmax_{\pi\in\Pi}\,\min_{r\in\cR} \phi(\pi,r).
+    \end{align}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm: equivalence formal}]
+    Please refer for Appendix~\ref{subsec: proof equivalence formal} for a detailed proof of Proposition~\ref{thm: equivalence formal}.
+\end{proof}
+
+Theorem~\ref{thm: equivalence formal} shows that the optimal KL-regularized policy associated with the reward model solving the minimax objective \eqref{eq: target max min} also solves the maximin target for the policy (i.e., objective \eqref{eq: target min max} of Algorithm~\ref{alg0}). 
+This further allows us to extend our theoretical guarantee of Algorithm~\ref{alg0} (Section~\ref{subsec: sample complexity}) to that of minimax-based algorithms,  justifying our practical algorithm design in Section~\ref{sec: practical algorithm}. 
+
+
+\begin{corollary}[Suboptimality of minimax-based algorithm]\label{cor: subopt rdpo}
+    Take the policy class $\Pi$ in \eqref{eq: policy class theory} and the reward model class satisfying Assumption~\ref{ass: regularity}.
+    Given any given policy $\pi$ to compete, if Assumption~\ref{as: coverage} holds for $\pi$, then under the same choice of $\eta$ and $\beta$ as in Theorem~\ref{thm:main}, 
+    the policy $\pi_{\widehat{r}}$ defined in \eqref{eq: equivalent formal 1} satisfies that 
+    \begin{align}
+        \mathrm{Gap}^{\pi}(\pi_{\widehat{r}}) \leq \widetilde{\cO}\left(1/\sqrt{N}\right).
+    \end{align}
+    with probability at least $1-\delta$, where $\widetilde{\cO}(\cdot)$ hides the same factors as shown in Theorem~\ref{thm:main} for Algorithm~\ref{alg0}.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor: subopt rdpo}]
+    This is a direct corollary of Theorem~\ref{thm:main} and Theorem~\ref{thm: equivalence formal}.
+\end{proof}
+
+
+\subsection{Generalization to New Prompt Distributions}\label{subsec: generalization}
+
+In this section, we further generalize our previous theoretical analysis to guarantee the performance of the proposed algorithm on new prompt distributions different from the data or training distribution. 
+Specifically, we would like to consider a new prompt distribution $d_1(\cdot)\in\Delta(\cX)$ that is different from $d_0$. 
+This corresponds to testing the learned policy on a new set of prompts with a different distribution than the training prompts.
+
+The following corollary demonstrates that, as long as the new prompt distribution $d_1$ is well covered by the distribution $d_0$, we still have a finite-sample convergence guarantee. 
+
+\begin{corollary}[Generalization to new prompt distributions]\label{cor: context generalization}
+    Under the same setups as in Corollary~\ref{cor: subopt rdpo}, we consider the policy to compete as the optimal policy $\pi^{\star}\in\Pi$, that is, $\pi^{\star} = \argmax_{\pi\in\Pi}\mathbb{E}_{a\sim \pi(\cdot|x)}[r^{\star}(x,a)]$ for any $x\in\cX$.
+    Assume that the density ratio between the prompt distributions $d_1$ and $d_0$ are bounded, i.e., 
+    \begin{align}
+        C_{\infty}(d_0, d_1):=\sup_{x\in\cX}\,\frac{d_1(x)}{d_0(x)} < + \infty.\label{eq:coverage_x}
+    \end{align}
+    Then the following bound holds, for the policy $\pi_{\widehat{r}}$ (see Corollary~\ref{cor: subopt rdpo}), with probability at least $1-\delta$, 
+    \begin{align}
+        \mathbb{E}_{x\sim d_1, a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{x\sim d_1, a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)] \leq \widetilde{\cO}\left(\frac{C_{\infty}(d_0, d_1)}{\sqrt{N}}\right),
+    \end{align}
+    where $\widetilde{\cO}(\cdot)$ hides the same factors as shown in Theorem~\ref{thm:main} for Algorithm~\ref{alg0}.
+\end{corollary}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor: context generalization}]
+    Please refer to Appendix~\ref{sec: proof generalization} for a detailed proof of Corollary~\ref{cor: context generalization}.
+\end{proof}
+
+In our experiments (Section~\ref{sec: experiment}), we evaluate the performance of RPO-trained LLMs (trained using the Ultrafeedback Dataset) on two standard benchmarks, MT-Bench and AlpacaEval 2.0 (with a different prompt distribution than Ultrafeedback), which demonstrates the capability of RPO to adapt to new prompt distributions, as is indicated by the above Corollary~\ref{cor: context generalization}.
+
+A key requirement of Corollary~\ref{cor: context generalization} is that the training prompt distribution well covers the new prompt distribution.
+In the following, we use Principle Component Analysis (PCA) analysis to illustrate the prompt distribution of these two benchmarks as well as the training data.
+We use \texttt{text-embedding-ada-002} provided by OpenAI to extract the embeddings of the prompts in the training dataset, MT-bench, and AlpacaEval 2.0, for the two models we train in experiments (the beta series and the gemma series).
+Here, each embedding is a vector with a length of 1536. 
+For each model, we use Singular Value Decomposition (SVD) on the matrix stacked by the embeddings of the training dataset and obtain the first two PCA axises $v_1$ and $v_2$. Here, unit vectors $v_1$ and $v_2$ have a length of  1536  and correspond to the first largest and the second largest singular value in SVD, respectively. Then, for each embedding $e$ in the training dataset, MT-Bench, and AlpacaEval 2.0, we use $(\langle e, v_1\rangle, \langle e, v_2\rangle)$ as the coordinate to draw a 2D scatter plot in Figures \ref{fig:pca-beta} and \ref{fig:pca_gema}. 
+Results show that \eqref{eq:coverage_x} in Corollary \ref{cor: context generalization} approximately holds for both beta and gemma series on MT-Bench and AlpacaEval 2.0, which suggests the desired performance of RPO on these two benchmarks given by Corollary~\ref{cor: context generalization}. 
+
+\begin{figure}[H]
+\begin{minipage}{0.48\textwidth}\centering
+       \includegraphics[width = 0.8\linewidth]{ArXiv_New/fig/PCA_beta.pdf}
+    \caption{PCA of the embeddings of prompts in the training dataset of the beta series (Ultrafeedback), MT-Bench, and AlpacaEval 2.0. }\label{fig:pca-beta}
+\end{minipage}\hspace{0.5cm}
+\begin{minipage}{0.48\textwidth} 
+\includegraphics[width = 0.8\linewidth]{ArXiv_New/fig/PCA_gemma.pdf}
+       \caption{PCA of the embeddings of prompts in the training dataset of the gemma series (Argilla-DPO-Mix-7K), MT-Bench, and AlpacaEval 2.0. }\label{fig:pca_gema}
+\end{minipage}
+\end{figure}

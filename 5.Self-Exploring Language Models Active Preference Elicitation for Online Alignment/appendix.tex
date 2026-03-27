@@ -1,0 +1,175 @@
+\section{Derivations in Section \ref{sec_der}}
+\label{derivation_1}
+We begin by deriving \eqref{final_obj}. The solution for the inner-level optimization problem of \eqref{our_obj} is as follows:
+\#\label{eq_app}
+\max_\pi \mathcal{F}(\pi; r) &= \max_\pi\EE_{\substack{x\sim\mathcal{D}_t, y\sim\pi(\cdot\mid x)\\ y'\sim\pi_{\text{ref}}(\cdot\mid x)}}\Bigl[r(x, y) - r(x, y')\Bigr] - \beta\mathbb{D}_{\text{KL}}(\pi \,|| \,\pi_{\text{ref}})\notag\\
+&= \EE_{x\sim\mathcal{D}_t}\Bigl[\beta\log\EE_{y\sim\pi_{\text{ref}}(\cdot\mid x)}\bigl[\exp(r(x, y) / \beta)\bigr]\Bigr] - \EE_{x\sim\mathcal{D}_t, y'\sim\pi_{\text{ref}}(\cdot\mid x)}\bigl[r(x, y')\bigr]
+\#
+
+When the reward $r$ is reparameterized by $\hat{r}_\theta (x, y) = \beta(\log\pi_\theta(y\mid x) - \log\pi_{\text{ref}}(y\mid x))$, we have that the first term in \eqref{eq_app} is $0$. The bilevel objective \eqref{our_obj} then becomes
+\$
+\max_r  -\mathcal{L}_{\text{lr}}(r; \mathcal{D}_t) - \alpha\EE_{x\sim\mathcal{D}, y'\sim\pi_{\text{ref}}(\cdot\mid x)}\bigl[r(x, y')\bigr].
+\$
+
+By reparameterizing the reward with the LLM, we obtain the desired results in \eqref{final_obj}.
+
+Then we provide the derivation of \eqref{eq_grad}. We primarily consider the gradient of the newly incorporated term $\EE_{x\sim\mathcal{D}, y\sim\pi_{\text{ref}}(\cdot\mid x)}[\log\pi_\theta(y\mid x)]$. Specifically, we have
+\$
+\nabla_\theta\EE_{x\sim\mathcal{D}, y\sim\pi_{\text{ref}}(\cdot\mid x)}\bigl[\log\pi_\theta(y\mid x)\bigr] &= \EE_{x\sim\mathcal{D}}\Bigl[\sum_y\pi_{\text{ref}}(y\mid x)\nabla_\theta\log\pi_\theta(y\mid x)\Bigr]\\
+&= \EE_{x\sim\mathcal{D}, y\sim\pi_\theta}\Bigl[\frac{\pi_{\text{ref}}(y\mid x)}{\pi_\theta(y\mid x)}\nabla_\theta\log\pi_\theta(y\mid x)\Bigr]\\
+&= \EE_{x\sim\mathcal{D}, y\sim\pi_\theta}\Bigl[\exp\bigl(-\hat{r}_\theta(x. y) / \beta\bigr)\nabla_\theta\log\pi_\theta(y\mid x)\Bigr].
+\$
+
+For the derivation of the DPO gradient $\nabla_\theta\mathcal{L}_{\text{DPO}}(\pi_\theta; \mathcal{D}_t)$, we refer the readers to \cite{rafailov2024direct}.
+
+
+\section{Proof of Theorem \ref{thm}}
+\label{proof_indis}
+\begin{proof}[Proof of Theorem \ref{thm}]
+The solution to the KL-constrained reward minimization objective \eqref{eq_pi_rho} is
+\$
+\pi^{\min}_\rho(y\mid x) = \pi_{\rho}(y\mid x)\exp\bigl(-\hat{r}_\rho(x, y) / \beta\bigr) / Z(x),
+\$
+where $Z(x) = \sum_y\pi_\rho(y\mid x)\exp(-\hat{r}_\rho(x, y)/\beta) = 1$. Then we have $\pi^{\min}_\rho(y\mid x) = \pi_{\text{ref}}(y\mid x)$,
+i.e., the reference policy $\pi_{\text{ref}}$ achieves the lowest implicit reward reparameterized by any $\rho$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:regret}}
+We use the reduction technique from \cite{xie2024exploratory} to connect the sample complexity of SELM to that of existing RL algorithms \citep{zhong2022gec, liu2024maximize}. We restate the proof technique from \cite{xie2024exploratory} for completeness. We emphasize that it is not a novel contribution of the present work. It is worth noting that the theoretical version of the self-exploration mechanism (Algorithm~\ref{alg_se_theory}) is a bit different from the practical one used in the numerical experiments and is closer to the proposed algorithm in \cite{xie2024exploratory}.
+
+We present the following theoretical version of the proposed self-exploration algorithm. The key modification in Algorithm \ref{alg_se} lies in its pragmatic strategy for constructing the chosen and rejected responses. Despite this adjustment, the core principles of leveraging the self-exploration objective during online alignment remain the same.
+\label{proof_thm}
+\begin{algorithm}[H]
+\caption{Self-Exploring Language Models (SELM; Theoretical Version)}
+\begin{algorithmic}[1]\label{alg_se_theory}
+\REQUIRE Reference model $\pi_{\text{ref}}$, preference dataset $\mathcal{D}_0 = \emptyset$, prompt distribution $\nu$, online iterations $T$, optimism coefficient $\alpha$, $\pi_0 = \pi_{\text{ref}}$.
+\FOR{iteration $t = 1, 2, \ldots, T$}
+\STATE Sample $x_t \sim \nu$, $y_t^1 \sim \pi_{t-1}(\cdot \mid x)$, $y_t^2 \sim \pi_{\mathrm{ref}}(\cdot \mid x)$.
+\STATE Update the preference data $\cD_t = \cD_{t-1} \cup \{(x_t, y_t^1, y_t^2)\}$
+\STATE Train the LLM $\pi_{t} = \argmax_{\pi} \{ -\mathcal{L}_{\text{DPO}}(\pi; \mathcal{D}_t) - \alpha \cdot \EE_{x\sim\nu} \EE_{y \sim \pi_{\mathrm{ref}}(\cdot \mid x)}[\log\pi(y \mid x)]\}$, let $\pi_{\text{ref}}=\pi_{t}$.
+\ENDFOR 
+\end{algorithmic}
+\end{algorithm}
+
+\begin{definition}[Preference-based GEC] \label{def:pgec}
+    For the function class $\Pi$, we define the preference-based GEC (PGEC) as the smallest $d_{\mathrm{GPEC}}$ as
+    \small
+    \$
+    & \sum_{t = 1}^T \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi_t)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi_t(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi_t(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right] \notag \\
+& \le \sqrt{d_{\mathrm{PGEC}} \sum_{t = 1}^T \sum_{\tau = 1}^{t - 1} \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi^\tau)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^\tau(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi^\tau(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right]^2 }  \\
+& \qquad + 4\sqrt{ d_{\mathrm{PGEC}} T} .
+    \$
+\end{definition}
+
+The definition of PGEC is a preference-based version of Generalized Eluder Coefficient (GEC) proposed by \citep{zhong2022gec}. Intuitively, both PGEC and GEC establish a crucial connection between \emph{prediction error} and \emph{in-sample estimation error}, effectively transforming regret minimization into an online estimation problem. For a comprehensive explanation and in-depth discussion, readers are directed to \citet{zhong2022gec}. A slight difference is that the PGEC here is defined with respect to the policy class, while the GEC in \citet{zhong2022gec} is defined with respect to the model or value class. These can be connected if we regard the implicit reward class $\log (\pi/\pi_{\mathrm{ref}})$ as the model or value class. As an important example, if we consider the log-linear function class $\Pi = \{\pi_\theta: \pi_\theta(y \mid x) \propto \exp( \langle \phi(x, y), \theta \rangle /\beta )\}$, we can show that $d_{\mathrm{PGEC}} = \tilde{O}(d)$ by the elliptical potential lemma \citep{abbasi2011improved,zhong2022gec}. Another remark is that here the PGEC is defined in the bandit formulation, and it can be naturally extended to the token-wise MDP formulation \citep{zhong2024dpo,rafailov2024r,xie2024exploratory} and further connects to the eluder dimension in the context of preference-based MDPs \citep{chen2022human,wang2023rlhf}. Specifically, if we regard the generation process of LLMs as token-level MDPs where the generation of each token serves as one step, the learning objective is maximizing
+\$
+\cJ(\pi) = \EE_{x \sim \nu, \tau \sim \pi} \left[ r(\tau) - \beta \log \frac{\pi(\tau \given x)}{\pi_{\mathrm{ref}}(\tau \given x)} \right].
+\$
+Here $\tau$ is the full trajectory starting from $x$. We can similarly define the PGEC (Definition~\ref{def:pgec}) for token-wise MDPs by replacing the response $y, y'$ in the bandit formulation with the trajectories $\tau, \tau'$ in the token-wise MDP formulation. We have the following informal theorem:
+\begin{theorem}[Regret for MDP Formulation (informal)]
+    With proper parameter choice, it holds with probability at least $1 - \delta$ that
+    \$
+    \mathcal{R}(T) &\lesssim \sqrt{d_{\mathrm{PGEC}} \cdot \exp(2V_{\max}) \cdot T \cdot \log (|\Pi|/\delta)},
+    \$
+    where $V_{\max}$ is a bounded coefficient for toekn-wise MDPs, similar to the one described in Assumption~\ref{assumption:policy:class}.
+\end{theorem}
+
+\subsection{Proof of Theorem \ref{thm:regret}}
+
+\begin{proof}[Proof of Theorem \ref{thm:regret}]
+We first decompose the regret as
+{\small
+\$
+\mathcal{R}(T) & = \sum_{t = 1}^T [\cJ(\pi^*) - \cJ(\pi_t)] \\
+& = \sum_{t = 1}^T \left( \EE_{x \sim \nu, y \sim \pi^*(\cdot \mid x)}\left[r(x, y) - \beta \log \frac{\pi^*(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)}\right] - \EE_{x \sim \nu, y \sim \pi_t(\cdot \mid x)}\left[r(x, y) - \beta \log \frac{\pi_t(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)}\right] \right)\\
+& = \sum_{t = 1}^T \left( \EE_{x \sim \nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)}\left[r(x, y) - \beta \log \frac{\pi^*(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)}\right] - \EE_{x \sim \nu, y \sim \pi_t(\cdot \mid x)}\left[r(x, y) - \beta \log \frac{\pi_t(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)}\right] \right),
+\$}
+where the last line uses the fact that 
+\# \label{eq:closed:form}
+r(x, y) - \beta \log \frac{\pi^*(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)} = \beta \cdot \log Z_r(x), 
+\#
+which is independent of the response $y$. Rearranging the above regret decomposition, we have
+{\small
+\# \label{eq:220}
+\mathcal{R}(T) & = \sum_{t = 1}^T \left( \EE_{x \sim \nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)}\left[r(x, y) - \beta \log \frac{\pi^*(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)}\right] - \EE_{x \sim \nu, y \sim \pi_t(\cdot \mid x)}\left[r(x, y) - \beta \log \frac{\pi_t(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)}\right] \right) \notag \\
+& = \sum_{t = 1}^T \EE_{x \sim \nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)} \left[ \beta \log \frac{\pi_t(y \mid x)}{\pi^*(y \mid x)} \right]    \notag \\
+& \qquad + \sum_{t = 1}^T \EE_{x \sim \nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x), y' \sim \pi_t(\cdot \mid x)} \left[ r(x, y) - \beta \log \frac{\pi_t(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - r(x, y') + \beta \log \frac{\pi_t(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right] \notag \\
+& = \sum_{t = 1}^T \EE_{x \sim \nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)} \left[ \beta \log \frac{\pi_t(y \mid x)}{\pi^*(y \mid x)} \right]    \notag \\
+& \qquad + \beta \sum_{t = 1}^T \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi_t)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi_t(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi_t(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right], 
+\#}
+where the last line uses \eqref{eq:closed:form}.
+By the definition of PGEC in Definition~\ref{def:pgec}, we have
+{
+\small
+\# \label{eq:221}
+& \sum_{t = 1}^T \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi_t)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi_t(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi_t(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right] \notag \\
+& \le \sqrt{d_{\mathrm{PGEC}} \sum_{t = 1}^T \sum_{\tau = 1}^{t - 1} \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi^\tau)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^\tau(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi^\tau(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right]^2 } \notag \\ 
+& \qquad + 4 \sqrt{d_{\mathrm{PGEC}} T} \notag \\
+& \le \frac{d_{\mathrm{PGEC}}}{4\eta} + \eta \sum_{t = 1}^T \sum_{\tau = 1}^{t - 1} \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi^\tau)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^\tau(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi^\tau(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right]^2, \notag \\
+& \qquad + 4 \sqrt{d_{\mathrm{PGEC}} T},
+\#}
+where the last inequality follows from the fact that $\sqrt{xy} \le x/(4\eta) + \eta y$ for any $x, y, \eta > 0$.
+
+By the updating rule of $\pi_{t + 1} = \argmax_{\pi} \{ -\mathcal{L}_{\text{DPO}}(\pi; \mathcal{D}_t) - \alpha \cdot \EE_{x\sim\nu} \EE_{y \sim \pi_{\mathrm{ref}}(\cdot \mid x)}[\log\pi(y \mid x)]\}$, we have
+\$
+ & -\mathcal{L}_{\text{DPO}}(\pi_{t}; \mathcal{D}_{t-1}) - \alpha \cdot \EE_{x\sim\nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)} [\log\pi_{t}(y \mid x)] \\
+ & \qquad \ge  -\mathcal{L}_{\text{DPO}}(\pi^*; \mathcal{D}_{t-1}) - \alpha \cdot \EE_{x\sim\nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)}[\log\pi^*(y \mid x)],
+\$
+which equivalents to that
+\# \label{eq:222}
+\EE_{x\sim\nu, y \sim \pi_{\mathrm{ref}}(\cdot \mid x)} \left[ \beta \log \frac{\pi_t(y \mid x)}{\pi^*(y \mid x)} \right] \le \frac{\beta}{\alpha} \cdot \left( \cL_{\mathrm{DPO}}(\pi^*; \cD_{t-1}) - \cL_{\mathrm{DPO}}(\pi_t; \cD_{t-1}) \right). 
+\#
+We upper bound the right handsise of \eqref{eq:222} via the following lemma.
+\begin{lemma}[Concentration] \label{lemma:concentration}
+For any $t \in [T]$ and $0 < \delta < 1$, it holds with probability $1- \delta$ that
+{\small
+\$
+& \cL_{\mathrm{DPO}}(\pi^*; \cD_{t-1}) - \cL_{\mathrm{DPO}}(\pi_t; \cD_{t-1}) \\
+& \lesssim -\frac{2}{\exp(4R_{\max})} \cdot \sum_{\tau = 1}^{t - 1} \EE_{(x, y, y') \sim (\nu, \pi_{\mathrm{ref}}, \pi^\tau)} \left[  \log \frac{\pi^*(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^\tau(y \given x)}{\pi_{\mathrm{ref}}(y \given x)} - \log \frac{\pi^*(y' \given x)}{\pi_{\mathrm{ref}}(y' \given x)} +  \log \frac{\pi^\tau(y' \mid x)}{\pi_{\mathrm{ref}}(y' \mid x)} \right]^2 \\
+&  \qquad + \log(|\Pi|/\delta).
+\$}
+\end{lemma}
+
+\begin{proof}
+    The proof of this lemma follows the standard MLE analysis \citep{zhang2006varepsilon} and its application for standard reward-based RL \citep{agarwal2020flambe,liu2024maximize}. Recent works \citep{liu2024provably,xie2024exploratory,cen2024value} also applies this result for RLHF. For brevity, we omit the detailed proof here and direct readers to these related works for the proof.
+\end{proof}
+
+Combining \eqref{eq:220}, \eqref{eq:221}, \eqref{eq:222}, and Lemma~\ref{lemma:concentration}, together with the parameter choice $\alpha = 2/(\eta \exp(4R_{\max}))$, we obtain
+\$
+\cR(T) &\lesssim \frac{\beta T d_{\mathrm{PGEC}}}{\eta} + \beta \eta \cdot {\exp(4R_{\max})} \log (|\Pi|/\delta) + 4 \sqrt{d_{\mathrm{PGEC}} T} \\
+& \lesssim \sqrt{d_{\mathrm{PGEC}} \cdot \exp(2R_{\max}) \cdot T \cdot \log (|\Pi|/\delta)},
+\$
+where the last line follows from the fact that $\eta = \sqrt{T d_{\mathrm{PGEC}}/(\exp(4R_{\max}) \log(|\Pi|/\delta)) }$. Therefore, we finish the proof of Theorem~\ref{thm:regret}.
+\end{proof}
+
+\section{Experiment Setup}
+\label{app_exp}
+In experiments, we use the Alignment Handbook \citep{alignment_handbook2023} framework as our codebase. We find the best hyperparameter settings for the strong iterative DPO baseline by conducting a grid search over the iteration number, batch size, learning rate, and label update rule. The results for the Zephyr-based models are shown in Figure \ref{fig_grid}. Specifically, we find that using the same amount of data, updating the model too many iterations can lead to instability. So we set the iteration number to $3$ for Llama3-It-based and Zephyr-based models (excluding the first iteration of DPO training). Besides, we observe that choosing different batch sizes has a large effect on the models' performance and the optimal batch size heavily depends on the model architecture. In experiments, we set the batch size to $256$ and $128$ for the Zephyr-based and Llama3-It-based models, respectively. For the learning rate, we consider three design choices: cyclic learning rate with constant cycle amplitude, linearly decayed cycle amplitude, and decayed cycle amplitude at the last iteration. We find that a decaying cycle amplitude performs better than constant amplitudes in general. Thus, for Zephyr-based models, we set the learning to $5e-7$ for the first three iterations and $1e-7$ for the last iteration. In each iteration, the warmup ratio is $0.1$. For Llama3-It-based models, we use a linearly decayed learning rate from $5e-7$ to $1e-7$ within $3$ iterations with the same warmup ratio. We also test two update ways for the preference data. One is to rank $y_w, y_l, y_{\text{ref}}$ and keep the best and worst responses in the updated dataset, which is the setting that is described in the main paper. The other is to compare $y_w$ and $y_{\text{ref}}$ and replace the chosen or rejected response by $y_{\text{ref}}$ based on the comparison result. We find that the former design performs better than the latter. We also compared with stepwise DPO \citep{kim2024sdpo}, which updates the reference model at each iteration but uses the original dataset instead of the updated one. This demonstrates that exploring and collecting new data is necessary.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/ablation_iters.pdf}
+    \end{minipage}
+    \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/ablation_bs.pdf}
+    \end{minipage}
+        \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/ablation_lr.pdf}
+    \end{minipage}
+    \begin{minipage}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/ablation_labelupdate.pdf}
+    \end{minipage}
+    \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig/ablation_datasetupdate.pdf}
+    \end{minipage}
+\caption{Ablation of the iterative DPO baseline. We conduct a grid search over the iteration number, batch size, learning rate, and designs of the dataset update rule.}
+\label{fig_grid}
+\end{figure}
+
+For the proposed SELM method, we follow the above hyperparameter settings for a fair comparison. The optimism coefficient $\alpha$ is searched over $0.005$, $0.001$, $0.0005$, and $0.0001$ and is selected based on the average external reward on the holdout test set of UltraFeedback. We set $\alpha = 0.001$ for Zephyr-based SELM and $\alpha=0.0001$ for Llama3-It-based SELM. For training SELM based on other models, we recommend setting $\alpha = 0.005$ or $0.001$ as it shows minimal sensitivity to variations.

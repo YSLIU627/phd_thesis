@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage{mystyle}
+\usepackage{fullpage}
+% If accepted, instead use the following line for the camera-ready submission:
+%\usepackage[accepted]{icml2023}
+
+% For theorems and such
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+
+\usepackage{color}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{titletoc}
+\usepackage{pdfpages}
+% 1\usepackage[capitalize,noabbrev]{cleveref}
+
+% \Crefname{ALC@unique}{Line}{Lines}
+% \newcounter{myalg}
+% \AtBeginEnvironment{algorithmic}{\refstepcounter{myalg}}
+% \makeatletter
+% \@addtoreset{ALC@unique}{myalg}
+% \makeatother
+%\usepackage[noabbrev,capitalize,nameinlink]{cleveref}
+
+%\usepackage{algpseudocode}
+\usepackage{hyperref,etoolbox}
+\hypersetup{hidelinks}
+\hypersetup{
+colorlinks=true,
+linkcolor=blue,
+citecolor=blue
+}
+% \makeatletter
+% \patchcmd{\ALG@step}{\addtocounter{ALG@line}{1}}{\refstepcounter{ALG@line}}{}{}
+% \newcommand{\ALG@lineautorefname}{Line}
+% \makeatother
+
+% \newcommand{\algorithmautorefname}{Algorithm}
+
+
+
+%\newcommand{\compilehidecomments}{false}
+\newcommand{\Pa}{\boldsymbol{\it Pa}}
+\newcommand{\pa}{\boldsymbol{\it pa}}
+\newcommand{\Ch}{\boldsymbol{\it Ch}}
+\newcommand{\ch}{\boldsymbol{\it ch}}
+
+\newcommand{\doi}{{\it do}}
+\newcommand{\pdf}{{\it pdf}}
+
+\newcommand{\Sphere}{{\it Sphere}}
+
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\bOne}{\mathbbm{1}}
+
+\newcommand{\bbvarepsilon}{\boldsymbol{\varepsilon}}
+
+
+\def\##1\#{\begin{align}#1\end{align}}
+\def\$#1\${\begin{align*}#1\end{align*}}
+
+
+
+
+
+\newcommand{\ttheta}{\tilde{\theta}}
+\newcommand{\tR}{\tilde{R}}
+\newcommand{\tP}{\tilde{P}}
+\newcommand{\tQ}{\tilde{Q}}
+\newcommand{\tY}{\tilde{Y}}
+\newcommand{\tZ}{\tilde{Z}}
+
+\newcommand{\hP}{\hat{P}}
+\newcommand{\hZ}{\hat{Z}}
+
+\newcommand{\vg}{\vec{g}}
+\newcommand{\vx}{\vec{x}}
+\newcommand{\vzero}{\vec{0}}
+\newcommand{\vtheta}{\vec{\theta}}
+
+
+
+
+
+
+%----- blackboard bold fonts-----%
+% \newcommand{\AAA}{\mathbb{A}}
+% \newcommand{\BB}{\mathbb{B}}
+% \newcommand{\CC}{\mathbb{C}}
+% \newcommand{\DD}{\mathbb{D}}
+% \newcommand{\EE}{\mathbb{E}}
+% \newcommand{\FF}{\mathbb{F}}
+% \newcommand{\GG}{\mathbb{G}}
+% \newcommand{\HH}{\mathbb{H}}
+% \newcommand{\II}{\mathbb{I}}
+% \newcommand{\JJ}{\mathbb{J}}
+% \newcommand{\KK}{\mathbb{K}}
+% \newcommand{\LL}{\mathbb{L}}
+% \newcommand{\MM}{\mathbb{M}}
+% \newcommand{\NN}{\mathbb{N}}
+
+\usepackage{thm-restate}
+
+\usepackage{xcolor}
+% if you use cleveref..
+%\usepackage[capitalize,noabbrev]{cleveref}
+
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2023}
+
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+%     \usepackage[final]{neurips_2023}
+
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2023}
+
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac} 
+\usepackage{enumitem}% compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{subfigure}
+
+\usepackage{titletoc}
+\allowdisplaybreaks[4]
+\usepackage{booktabs} % for professional tables
+\usepackage{caption}
+\theoremstyle{plain}
+
+% \newtheorem{proposition}[theorem]{Proposition}
+% \newtheorem{lemma}[theorem]{Lemma}
+% \newtheorem{corollary}[theorem]{Corollary}
+% \theoremstyle{definition}
+% \newtheorem{definition}[theorem]{Definition}
+% \newtheorem{assumption}[theorem]{Assumption}
+% \theoremstyle{remark}
+% \newtheorem{remark}[theorem]{Remark}
+% \theoremstyle{definition}
+% \newtheorem{example}[theorem]{Example}
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+%\usepackage{mystyle}
+%\usepackage{fullpage}
+
+%\renewcommand{\baselinestretch}{1.1}
+\usepackage{ifthen}
+\newcommand{\compilehidecomments}{true}
+\ifthenelse{ \equal{\compilehidecomments}{false} }{
+	\newcommand{\nuoya}[1]{}
+	\newcommand{\zhuoran}[1]{}
+	\newcommand{\zhaoran}[1]{}
+        \newcommand{\zhihan}[1]{}
+}{
+\newcommand{\nuoya}[1]{{\color{purple}[\text{Nuoya:} #1]}}
+\newcommand{\zhuoran}[1]{{\color{red}[\text{zhuoran:} #1]}}
+\newcommand{\zhihan}[1]{{\color{yellow} [\text{Zhihan:} #1]}}
+\newcommand{\zhaoran}[1]{{\color{blue}[\text{zhaoran:} #1]}}
+}
+
+
+
+\newcommand{\compilefullversion}{true}%SHOW short version
+\ifthenelse{\equal{\compilefullversion}{false}}{%
+	\newcommand{\OnlyInFull}[1]{}
+	\newcommand{\OnlyInShort}[1]{#1}
+}{%
+	\newcommand{\OnlyInFull}[1]{#1}%
+	\newcommand{\OnlyInShort}[1]{}%
+}%
+
+\let\hat\widehat
+\let\tilde\widetilde
+\let\check\widecheck
+\def\baselinestretch{0.98}
+\usepackage{color,xcolor}
+\usepackage{colortbl}
+\usepackage{bbm}
+%\usepackage{refcheck}
+\usepackage{tcolorbox}
+
+
+
+\def\GEC{\mathrm{GEC}}
+\def\gen{\mathrm{gen}}
+\def\mbo{\mathbf{1}}
+\def\algmdp{TS for MDPs }
+\def\reg{\mathrm{Reg}}
+\def\psr{\mathrm{PSR}}
+\def\rank{\mathrm{rank}}
+\def\nb{N_{\mathrm{batch}}}
+\def\XXX{{\red{XXX}}}
+\def\dummy{\mathrm{dummy}}
+\def\Tr{\mathrm{Tr}}
+ \def\conf{\mathrm{conf}}
+\def\gen{\mathrm{gen}}
+
+\definecolor{red1}{HTML}{f47983}
+\definecolor{blue1}{HTML}{3eede7}
+\definecolor{yellow1}{HTML}{f5dd6f}
+\newcommand\CoAuthorMark{\footnotemark[\arabic{footnote}]}
+\title{\LARGE Sample-Efficient Multi-Agent RL: An Optimization Perspective}
+\author{Nuoya Xiong\thanks{Equal contribution}~\thanks{IIIS, Tsinghua University. Email: \texttt{xiongny20@mails.tsinghua.edu.cn}} \qquad Zhihan Liu$^*$\thanks{Northwestern University. Email: \texttt{zhihanliu2027@u.northwestern.edu}}\qquad Zhaoran Wang\thanks{Northwestern University. Email: \texttt{zhaoranwang@gmail.com}} \qquad  Zhuoran Yang\thanks{Yale University. Email: \texttt{zhuoran.yang@yale.edu}}  }
+\date{}
+\begin{document}
+\maketitle
+\begin{sloppypar}
+\begin{abstract}
+    We study multi-agent reinforcement learning (MARL) for the general-sum Markov Games (MGs) under the general function approximation. 
+    In order to find the minimum assumption for sample-efficient learning, we introduce a novel complexity measure called the Multi-Agent Decoupling Coefficient (MADC) for general-sum MGs. Using this measure, we propose the first unified algorithmic framework that ensures sample efficiency in learning Nash Equilibrium, Coarse Correlated Equilibrium, and Correlated Equilibrium for both model-based and model-free MARL problems with low MADC. We also show that our algorithm provides comparable sublinear regret to the existing works. Moreover, our algorithm combines an equilibrium-solving oracle with a single objective optimization subprocedure that solves for the regularized payoff of each deterministic joint policy, which avoids solving constrained optimization problems within data-dependent constraints \citep{jin2020sample, wang2023breaking} or executing sampling procedures with complex multi-objective optimization problems \citep{foster2023complexity}, thus being more amenable to empirical implementation. %\nuoya{I change this sentence.}
+\end{abstract}
+\newpage
+\begin{Large} \textbf{Contents}\end{Large}
+
+\begin{large} \startcontents
+\printcontents{}{1}{}\end{large}
+\newpage
+%\input{abs.tex}
+
+% \newpage
+% {
+%   \hypersetup{linkcolor=black,anchorcolor=blue,
+% citecolor=blue,filecolor=blue,urlcolor=blue}
+%   \tableofcontents
+% }
+% \newpage
+
+\input{intro.tex}
+\input{model}
+
+\input{alg}
+\input{relationship}
+\input{example}
+\input{conclusion}
+%\section*{Acknowledgements}
+
+
+% \bibliographystyle{ims}
+% \bibliography{iclr2024_conference}
+\input{main.bbl}
+\OnlyInFull{
+\newpage
+\appendix
+\input{appendix2}
+}
+
+
+\end{sloppypar}
+\end{document}

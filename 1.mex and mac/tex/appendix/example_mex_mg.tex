@@ -1,0 +1,166 @@
+\subsection{Examples of MEX-MG Framework}\label{subsec: example mg}
+
+\subsubsection{Model-free online RL in Two-player Zero-sum Markov Games}
+
+In this subsection, we specify \texttt{MEX-MG} (Algorithm \ref{alg: implicit optimism mg}) for model-free hypothesis class (Example~\ref{exp: model free mg}).
+In specific, we choose the discrepancy functions $\ell$ and $\ell_\mu$ as, given $\xi_h = (x_h,a_h,b_h,r_h,x_{h+1})$, 
+\begin{align}
+    \ell_{f'}(f;\xi_h) &= \Big(Q_{h,f}(x_h,a_h,b_h) - r_h - \mathbb{E}_{x_{h+1}\sim\mathbb{P}_h(\cdot|x_h,a_h,b_h)}[V_{h+1,f}(x_{h+1})]\Big)^2, \label{eq: example model free ell mg 1} \\
+    \ell_{f',\mu}(g;\xi_h) &= \Big(Q_{h,g}(x_h,a_h,b_h) - r_h - \mathbb{E}_{x_{h+1}\sim\mathbb{P}_h(\cdot|x_h,a_h,b_h)}[V_{h+1,g}^{\mu,\dagger}(x_{h+1})]\Big)^2.\label{eq: example model free ell mg 2} 
+\end{align}
+By \eqref{eq: example model free ell mg 1} and \eqref{eq: example model free ell mg 2}, both $\ell_{f'}$ and $\ell_{f',\mu}$ do not depend on the input $f'$.
+In the following, we check and specify Assumption \ref{ass: gec mg} and Condition \ref{ass: supervised learning mg} in Section \ref{subsec: theory mg} for model-free hypothesis class.
+
+\begin{prop}[Generalization: model-free RL]\label{prop: supervised learning model free rl mg}
+    We assume that $\mathcal{H}$ is finite, i.e., $|\mathcal{H}|<+\infty$. Then with probability at least $1-\delta$, for any $k\in[K]$ and $f, g\in\mathcal{H}$, it holds simultaneously that 
+    \begin{align}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) &\lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{f^s}(f;\xi_h)] + HB_f^2\log(HK/\delta) + B_f^2\log(|\mathcal{H}|), \notag\\
+        \sum_{h=1}^HL_{h,\mu^k}^{k-1}(Q^{\mu^k,\dagger}) - L_{h,\mu^k}^{k-1}(g) &\lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{g^s,\mu^k}(g;\xi_h)] + HB_f^2\log(HK/\delta) + B_f^2\log(|\mathcal{H}|), \notag
+    \end{align}
+    where $L$, $L_{\mu}$, $\ell$, and $\ell_{\mu}$ are defined in \eqref{eq: implicit optimism mg model free L 1}, \eqref{eq: implicit optimism mg model free L 2}, \eqref{eq: example model free ell mg 1}, and \eqref{eq: example model free ell mg 2}, respectively.
+\end{prop}
+
+\begin{proof}[Proof of Proposition \ref{prop: supervised learning model free rl mg}]
+    See Appendix \ref{subsec: proof prop supervised learning model free rl mg} for a detailed proof.
+\end{proof}
+
+Proposition \ref{prop: supervised learning model free rl mg} specifies Condition \ref{ass: supervised learning mg} for abstract model-free hypothesis.
+Now given a two-player zero-sum MG with TGEC $d_{\mathrm{TGEC}}$, we have the following corollary of Theorem \ref{thm: reg mg}.
+
+\begin{corollary}[Online regret of \texttt{MEX-MG}: model-free hypothesis]\label{cor: regret model free mg}
+    Given a two-player zero-sum MG with two-player generalized eluder coefficient $d_{\mathrm{TGEC}}(\cdot)$ and a finite model-free hypothesis class $\mathcal{H}$ satisfying Assumptions \ref{ass: realizability mg} and \ref{ass: completeness mg}, by setting 
+    \begin{align}
+        \eta = \sqrt{\frac{d_{\mathrm{TGEC}}(1/\sqrt{HK})}{( H\log(HK/\delta)+ \log(|\mathcal{H}|))\cdot B_f^2\cdot K}},
+    \end{align}
+    then the regret of Algorithm \ref{alg: implicit optimism mg} after $K$ episodes is upper bounded by
+    \begin{align}
+        \mathrm{Regret}(T)&\lesssim  B_f\cdot \sqrt{d_{\mathrm{TGEC}}(1/\sqrt{HK})\cdot (H\log(HK/\delta)+ \log(|\mathcal{H}|))\cdot K},\label{eq: regret model free mg 1}
+    \end{align}
+    with probability at least $1-\delta$. Here $B$ is specified in Assumption \ref{ass: completeness mg}.
+\end{corollary}
+
+\paragraph*{Linear two-player zero-sum Markov game.}
+Next, we introduce the linear two-player zero-sum MG \citep{xie2020learning} as a concrete model-free example, for which we can explicitly specify its TGEC. 
+Linear MG is a natural extension of linear MDPs \citep{jin2020provably} to the two-player zero-sum MG setting, whose reward and transition kernels are modeled by linear functions. 
+
+\begin{definition}[Linear two-player zero-sum Markov game]\label{def: linear MG}
+    A d-dimensional two-player zero-sum linear Markov game satisfies that $r_h(x,a,b) = \phi_h(x,a,b)^\top\alpha_h$ and $\mathbb{P}_h(x^{\prime} \mid x, a, b)=\phi_h(x, a, b)^{\top} \psi_h^\star(x^{\prime})$ for some known feature mapping $\phi_h(x, a, b) \in \mathbb{R}^d$  and some unknown vector $\alpha_h\in\mathbb{R}^d$ and some unknown function $\psi_h(x') \in\mathbb{R}^d$ satisfying $\|\phi_h(x, a, b)\|_2 \leq 1$ and $\max\{\|\alpha_h\|_2,\|\psi^{\star}_h(x')\|_2\}\leq\sqrt{d}$ for any $(x, a, b, x', h) \in \mathcal{S} \times \mathcal{A} \times \mathcal{B}\times\cS\times[H]$.  
+\end{definition}
+
+Linear two-player zero-sum MG covers the tabular two-player zero-sum MG as a special case.
+For a linear two-player zero-sum MG, we choose the model-free hypothesis class as, for each $h\in[H]$, 
+ \begin{align}\label{eq: hypothesis linear mg}
+     \mathcal{H}_h=\Big\{\phi_h(\cdot, \cdot, \cdot)^{\top} \theta_h:\left\|\theta_h\right\|_2 \leq(H+1-h) \sqrt{d}\Big\}.
+ \end{align}
+The following proposition gives the TGEC of a linear two-player zero-sum MG with hypothesis class \eqref{eq: hypothesis linear mg}.
+
+\begin{prop}[TGEC of linear two-player zero-sum MG]\label{prop: tgec linear mg}
+ For a linear two-player zero-sum MG, with model-free hypothesis \eqref{eq: hypothesis linear mg}, it holds that
+\begin{align} \label{prop: linear MG1}
+    d_{\mathrm{TGEC}}(1/\sqrt{HK})\lesssim dH\log(HK),\quad \log \big(\mathcal{N}(\mathcal{H},1/K, \|\cdot\|_{\infty})\big) \lesssim  dH\log(dK),
+\end{align}
+where $\mathcal{N}(\mathcal{H},1/K, \|\cdot\|_{\infty})$ denotes the $1/K$-covering number of $\cH$ under $\|\cdot\|_{\infty}$-norm.
+\end{prop}
+
+\begin{proof}[Proof of Proposition \ref{prop: tgec linear mg}]
+  See Appendix \ref{app:linear MG1} for a detailed proof. 
+\end{proof}
+
+As proved by \citet{huang2021towards}, a linear two-player zero-sum MG with model-free hypothesis class \eqref{eq: hypothesis linear mg} also satisfies the realizability and completeness assumptions (Assumptions \ref{ass: realizability mg} and \ref{ass: completeness mg}, with $B_f=H$). 
+Thus we can specify Theorem \ref{thm: reg mg} for linear two-player zero-sum MGs as follows.
+
+\begin{corollary}[Online regret of \texttt{MEX-MG}: linear two-player zero-sum MG] \label{cor: linear MG}
+By setting $\eta = \tilde{\Theta}(\sqrt{1/H^3K})$, the regret of Algorithm \ref{alg: implicit optimism mg} for linear two-player zero-sum MG after $K$ episodes is upper bounded by
+\begin{align}
+     \mathrm{Regret}_{\mathrm{MG}}(K)\lesssim dH^{2}K^{1/2}\log(HKd/\delta),\notag
+\end{align}
+with probability at least $1-\delta$, where $d$ is the dimension of the  linear two-player zero-sum MG. \end{corollary}
+
+\begin{proof}[Proof of Corollary \ref{cor: linear MG}]
+    Using Corollary \ref{cor: regret model free mg}, Proposition \ref{prop: tgec linear mg}, and a covering number argument.
+\end{proof}
+
+
+\subsubsection{Model-based online RL in Two-player Zero-sum Markov Games}
+
+In this subsection, we specify Algorithm \ref{alg: implicit optimism mg} for model-based hypothesis class $\mathcal{H}$ (Example \ref{exp: model based mg}).
+In specific, we choose the discrepancy function $\ell$ as the Hellinger distance. 
+Given data $\xi_h = (x_h,a_h, b_h ,x_{h+1})$, we let
+\begin{align}\label{eq: example model based ell mg}
+    \ell_{f'}(f;\xi_h) = \ell_{f',\mu}(f;\xi_h) =  D_{\mathrm{H}}^2(\mathbb{P}_{h,f}(\cdot|x_h,a_h, b_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h, b_h)),
+\end{align}
+where $D_{\mathrm{H}}(\cdot\|\cdot)$ denotes the Hellinger distance.
+We note that due to \eqref{eq: example model based ell mg}, the discrepancy function $\ell$ does not depend on the input $f'\in\mathcal{H}$ and the max-player policy $\mu$.
+In the following, we check and specify Assumption \ref{ass: gec mg} and Condition \ref{ass: supervised learning mg} in Section \ref{subsec: theory mg} for model-based hypothesis classes.
+
+
+\begin{prop}[Generalization: model-based RL]\label{prop: supervised learning model based rl mg}
+    We assume that $\mathcal{H}$ is finite, i.e., $|\mathcal{H}|<+\infty$. Then with probability at least $1-\delta$, for any $k\in[K]$, $f\in\mathcal{H}$, it holds that 
+    \begin{align}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) \lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{f^s}(f;\xi_h)] + H\log(H/\delta) + \log(|\mathcal{H}|),  \notag
+    \end{align}
+    where $L$ and $\ell$ are defined in \eqref{eq: implicit optimism mg model based L} and \eqref{eq: example model based ell mg} respectively.
+\end{prop}
+
+\begin{proof}[Proof of Proposition \ref{prop: supervised learning model based rl mg}]
+    This proposition follows from the same proof of Proposition \ref{prop: supervised learning model based rl}. 
+\end{proof}
+
+Since $L_h^k = L_{h,\mu}^k$ and $\ell_f = \ell_{f,\mu}$, Proposition \ref{prop: supervised learning model based rl mg} means that Condition \ref{ass: supervised learning mg} holds.
+Now given a two-player zero-sum MG with TGEC $d_{\mathrm{TGEC}}$, we have the following corollary of Theorem~\ref{thm: reg mg}.
+
+\begin{corollary}[Online regret of \texttt{MEX-MG}: model-based hypothesis]\label{cor: regret model based mg}
+    Given a two-player zero-sum MG with two-player generalized eluder coefficient $d_{\mathrm{TGEC}}(\cdot)$ and a finite model-based hypothesis class $\mathcal{H}$ with $f^{\ast}\in\cH$, by setting 
+    \begin{align}
+        \eta = \sqrt{\frac{d_{\mathrm{TGEC}}(1/\sqrt{HK})}{ (H\log(HK/\delta)+\log(|\mathcal{H}|))\cdot K}},
+    \end{align}
+    then the regret of Algorithm \ref{alg: implicit optimism mg} after $K$ episodes is upper bounded by
+    \begin{align}
+        \mathrm{Regret}(T)&\lesssim  \sqrt{d_{\mathrm{TGEC}}(1/\sqrt{HK})\cdot (H\log(HK/\delta)+\log(|\mathcal{H}|))\cdot K},\label{eq: regret model based mg 1}
+    \end{align}
+    with probability at least $1-\delta$. 
+\end{corollary}
+
+\paragraph*{Linear mixture two-player zero-sum Markov game.}
+Next, we introduce the linear mixture two-player zero-sum MG as a concrete model-based example, for which we can explicitly specify its TGEC. 
+Linear mixture MG is a natural extension of linear mixture MDPs \citep{ayoub2020model,modi2020sample,cai2020provably} to the two-player zero-sum MG setting, whose transition kernels are modeled by linear kernels.
+But just as the single-agent setting, the linear mixture MG and the linear MG (Definition \ref{def: linear MG}) do not cover each other as special cases \citep{cai2020provably}.
+
+
+\begin{definition}[Linear mixture two-player zero-sum Markov game]\label{def: linear mixture MG}
+    A d-dimensional two-player zero-sum linear mixture Markov game satisfies that $\mathbb{P}_h(x^{\prime} \mid x, a, b)=\phi_h(x, a, b, x')^{\top} \theta_h^{\star}$ for some known feature mapping $\phi_h(x, a, b,x') \in \mathbb{R}^d$  and  some unknown vector $\theta_h^{\star}\in\mathbb{R}^d$ satisfying $\|\phi_h(x, a, b,x')\|_2 \leq 1$ and $\|\theta_h\|_2\leq\sqrt{d}$ for any $(x, a, b, x', h) \in \mathcal{S} \times \mathcal{A} \times \mathcal{B}\times\cS\times[H]$.  
+\end{definition}
+
+Linear mixture two-player zero-sum MG also covers the tabular two-player zero-sum MG as a special case.
+For a linear mixture two-player zero-sum MG, we choose the model-based hypothesis class as, for each $h$,
+ \begin{align}\label{eq: hypothesis linear mixture mg}
+     \mathcal{H}_h=\Big\{\phi_h(\cdot, \cdot, \cdot,\cdot)^{\top} \theta_h:\left\|\theta_h\right\|_2 \leq \sqrt{d}\Big\}.
+ \end{align}
+
+The following proposition gives the TGEC of a linear mixture two-player zero-sum MG.
+
+\begin{prop}[TGEC of linear mixture two-player zero-sum MG]\label{prop: tgec linear mixture mg}
+ For a linear mixture two-player zero-sum MG, with model-free hypothesis \eqref{eq: hypothesis linear mg}, it holds that
+\begin{align} \label{prop: linear mixture MG1}
+    d_{\mathrm{TGEC}}(1/\sqrt{HK})\lesssim dH^3\log(HK),\quad \log \big(\mathcal{N}(\mathcal{H},1/K, \|\cdot\|_{\infty})\big) \lesssim dH\log(dK).
+\end{align}
+where $\mathcal{N}(\mathcal{H},1/K, \|\cdot\|_{\infty})$ denotes the $1/K$-covering number of $\cH$ under $\|\cdot\|_{\infty}$-norm.
+\end{prop}
+
+\begin{proof}[Proof of Proposition \ref{prop: tgec linear mixture mg}]
+  See Appendix \ref{app: linear mixture two-player zero-sum MG} for a detailed proof. 
+\end{proof}
+
+Then we can specify Theorem \ref{thm: reg mg} for linear mixture two-player zero-sum MGs as follows.
+
+\begin{corollary}[Online regret of \texttt{MEX-MG}: linear mixture two-player zero-sum MG] \label{cor: linear mixture MG}
+By setting $\eta= \tilde{\Theta}(\sqrt{H/K})$, the regret of Algorithm \ref{alg: implicit optimism mg} for linear mixture two-player zero-sum MG after $K$ episodes is upper bounded by
+\begin{align}
+     \mathrm{Regret}_{\mathrm{MG}}(K)\lesssim dH^{2}K^{1/2}\log(HKd/\delta),\notag
+\end{align}
+with probability at least $1-\delta$, where $d$ is the dimension of the linear mixture two-player zero-sum MG. 
+\end{corollary}
+
+\begin{proof}[Proof of Corollary \ref{cor: linear mixture MG}]
+    Using Corollary \ref{cor: regret model based mg}, Proposition \ref{prop: tgec linear mixture mg}, and a covering number argument.
+\end{proof}

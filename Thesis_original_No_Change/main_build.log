@@ -1,0 +1,5310 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.9)  5 MAR 2026 00:39
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2022-06-01> patch level 5
+L3 programming layer <2022-08-30>
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@chapter=\count186
+\c@section=\count187
+\c@subsection=\count188
+\c@subsubsection=\count189
+\c@paragraph=\count190
+\c@subparagraph=\count191
+\c@figure=\count192
+\c@table=\count193
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen138
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks16
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2020/10/05 v1.2a Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen139
+\Gin@req@width=\dimen140
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count194
+\Gm@cntv=\count195
+\c@Gm@tempcnt=\count196
+\Gm@bindingoffset=\dimen141
+\Gm@wd@mp=\dimen142
+\Gm@odd@mp=\dimen143
+\Gm@even@mp=\dimen144
+\Gm@layoutwidth=\dimen145
+\Gm@layoutheight=\dimen146
+\Gm@layouthoffset=\dimen147
+\Gm@layoutvoffset=\dimen148
+\Gm@dimlist=\toks17
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2011/12/19 v6.7a set line spacing
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2021/07/05 v2.14 Sectioning titles
+\ttl@box=\box51
+\beforetitleunit=\skip49
+\aftertitleunit=\skip50
+\ttl@plus=\dimen149
+\ttl@minus=\dimen150
+\ttl@toksa=\toks18
+\titlewidth=\dimen151
+\titlewidthlast=\dimen152
+\titlewidthfirst=\dimen153
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tocloft/tocloft.sty
+Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
+Package tocloft Info: The document has chapter divisions on input line 51.
+\cftparskip=\skip51
+\cftbeforetoctitleskip=\skip52
+\cftaftertoctitleskip=\skip53
+\cftbeforepartskip=\skip54
+\cftpartnumwidth=\skip55
+\cftpartindent=\skip56
+\cftbeforechapskip=\skip57
+\cftchapindent=\skip58
+\cftchapnumwidth=\skip59
+\cftbeforesecskip=\skip60
+\cftsecindent=\skip61
+\cftsecnumwidth=\skip62
+\cftbeforesubsecskip=\skip63
+\cftsubsecindent=\skip64
+\cftsubsecnumwidth=\skip65
+\cftbeforesubsubsecskip=\skip66
+\cftsubsubsecindent=\skip67
+\cftsubsubsecnumwidth=\skip68
+\cftbeforeparaskip=\skip69
+\cftparaindent=\skip70
+\cftparanumwidth=\skip71
+\cftbeforesubparaskip=\skip72
+\cftsubparaindent=\skip73
+\cftsubparanumwidth=\skip74
+\cftbeforeloftitleskip=\skip75
+\cftafterloftitleskip=\skip76
+\cftbeforefigskip=\skip77
+\cftfigindent=\skip78
+\cftfignumwidth=\skip79
+\c@lofdepth=\count197
+\c@lotdepth=\count198
+\cftbeforelottitleskip=\skip80
+\cftafterlottitleskip=\skip81
+\cftbeforetabskip=\skip82
+\cfttabindent=\skip83
+\cfttabnumwidth=\skip84
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2022-06-20 v7.00s Hypertext links for LaTeX
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2019/12/15 v1.18 Key value parser (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2022-05-17 v2.50 Cross-referencing by name of section
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count199
+)
+\@linkdim=\dimen154
+\Hy@linkcounter=\count266
+\Hy@pagecounter=\count267
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2022-06-20 v7.00s Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count268
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2022-06-20 v7.00s Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `bookmarks' set `true' on input line 4045.
+Package hyperref Info: Hyper figures OFF on input line 4162.
+Package hyperref Info: Link nesting OFF on input line 4167.
+Package hyperref Info: Hyper index ON on input line 4170.
+Package hyperref Info: Plain pages OFF on input line 4177.
+Package hyperref Info: Backreferencing OFF on input line 4182.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4408.
+\c@Hy@tempcnt=\count269
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4746.
+\XeTeXLinkMargin=\dimen155
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count270
+\Field@Width=\dimen156
+\Fld@charsize=\dimen157
+Package hyperref Info: Hyper figures OFF on input line 6024.
+Package hyperref Info: Link nesting OFF on input line 6029.
+Package hyperref Info: Hyper index ON on input line 6032.
+Package hyperref Info: backreferencing OFF on input line 6039.
+Package hyperref Info: Link coloring OFF on input line 6044.
+Package hyperref Info: Link coloring with OCG OFF on input line 6049.
+Package hyperref Info: PDF/A mode OFF on input line 6054.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count271
+\c@Item=\count272
+\c@Hfootnote=\count273
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2022-06-20 v7.00s Hyperref driver for pdfTeX
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count274
+\c@bookmark@seq@number=\count275
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip85
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/appendix/appendix.sty
+Package: appendix 2020/02/08 v1.2c extra appendix facilities
+\c@@pps=\count276
+\c@@ppsavesec=\count277
+\c@@ppsaveapp=\count278
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics/rotating.sty
+Package: rotating 2016/08/11 v2.16d rotated objects in LaTeX
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+\c@r@tfl@t=\count279
+\rotFPtop=\skip86
+\rotFPbot=\skip87
+\rot@float@box=\box52
+\rot@mess@toks=\toks19
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box53
+\UL@hyphenbox=\box54
+\UL@skip=\skip88
+\UL@hook=\toks20
+\UL@height=\dimen158
+\UL@pe=\count280
+\UL@pixel=\dimen159
+\ULC@box=\box55
+Package: ulem 2019/11/18
+\ULdepth=\dimen160
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/chemformula/chemformula.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks21
+\pgfutil@tempdima=\dimen161
+\pgfutil@tempdimb=\dimen162
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfutil-common-list
+s.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box56
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2021/05/15 v3.1.9a (3.1.9a)
+))
+Package: pgf 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks22
+\pgfkeys@temptoks=\toks23
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfkeysfiltered.cod
+e.tex
+\pgfkeys@tmptoks=\toks24
+))
+\pgf@x=\dimen163
+\pgf@y=\dimen164
+\pgf@xa=\dimen165
+\pgf@ya=\dimen166
+\pgf@xb=\dimen167
+\pgf@yb=\dimen168
+\pgf@xc=\dimen169
+\pgf@yc=\dimen170
+\pgf@xd=\dimen171
+\pgf@yd=\dimen172
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count281
+\c@pgf@countb=\count282
+\c@pgf@countc=\count283
+\c@pgf@countd=\count284
+\t@pgf@toka=\toks25
+\t@pgf@tokb=\toks26
+\t@pgf@tokc=\toks27
+\pgf@sys@id@count=\count285
+ (c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2021/05/15 v3.1.9a (3.1.9a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf
+.def
+File: pgfsys-common-pdf.def 2021/05/15 v3.1.9a (3.1.9a)
+)))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.co
+de.tex
+File: pgfsyssoftpath.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfsyssoftpath@smallbuffer@items=\count286
+\pgfsyssoftpath@bigbuffer@items=\count287
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.co
+de.tex
+File: pgfsysprotocol.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen173
+\pgfmath@count=\count288
+\pgfmath@box=\box57
+\pgfmath@toks=\toks28
+\pgfmath@stack@operand=\toks29
+\pgfmath@stack@operation=\toks30
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.te
+x
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.c
+ode.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigono
+metric.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.
+code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compari
+son.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.co
+de.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.c
+ode.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.co
+de.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integer
+arithmetics.code.tex)))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count289
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code
+.tex
+File: pgfcorepoints.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@picminx=\dimen174
+\pgf@picmaxx=\dimen175
+\pgf@picminy=\dimen176
+\pgf@picmaxy=\dimen177
+\pgf@pathminx=\dimen178
+\pgf@pathmaxx=\dimen179
+\pgf@pathminy=\dimen180
+\pgf@pathmaxy=\dimen181
+\pgf@xx=\dimen182
+\pgf@xy=\dimen183
+\pgf@yx=\dimen184
+\pgf@yy=\dimen185
+\pgf@zx=\dimen186
+\pgf@zy=\dimen187
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstru
+ct.code.tex
+File: pgfcorepathconstruct.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@path@lastx=\dimen188
+\pgf@path@lasty=\dimen189
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.c
+ode.tex
+File: pgfcorepathusage.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@shorten@end@additional=\dimen190
+\pgf@shorten@start@additional=\dimen191
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code
+.tex
+File: pgfcorescopes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfpic=\box58
+\pgf@hbox=\box59
+\pgf@layerbox@main=\box60
+\pgf@picture@serial@count=\count290
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstat
+e.code.tex
+File: pgfcoregraphicstate.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgflinewidth=\dimen192
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformat
+ions.code.tex
+File: pgfcoretransformations.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@pt@x=\dimen193
+\pgf@pt@y=\dimen194
+\pgf@pt@temp=\dimen195
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.
+tex
+File: pgfcorequick.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.cod
+e.tex
+File: pgfcoreobjects.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocess
+ing.code.tex
+File: pgfcorepathprocessing.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code
+.tex
+File: pgfcorearrows.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfarrowsep=\dimen196
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.
+tex
+File: pgfcoreshade.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@max=\dimen197
+\pgf@sys@shading@range@num=\count291
+\pgf@shadingcount=\count292
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.
+tex
+File: pgfcoreimage.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.co
+de.tex
+File: pgfcoreexternal.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfexternal@startupbox=\box61
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code
+.tex
+File: pgfcorelayers.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparenc
+y.code.tex
+File: pgfcoretransparency.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.co
+de.tex
+File: pgfcorepatterns.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.te
+x
+File: pgfcorerdf.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.
+tex
+File: pgfmoduleshapes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfnodeparttextbox=\box62
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.te
+x
+File: pgfmoduleplot.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0
+-65.sty
+Package: pgfcomp-version-0-65 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@nodesepstart=\dimen198
+\pgf@nodesepend=\dimen199
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1
+-18.sty
+Package: pgfcomp-version-1-18 2021/05/15 v3.1.9a (3.1.9a)
+)) (c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)
+\pgffor@iter=\dimen256
+\pgffor@skip=\dimen257
+\pgffor@stack=\toks31
+\pgffor@toks=\toks32
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.
+tex
+Package: tikz 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandl
+ers.code.tex
+File: pgflibraryplothandlers.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@plot@mark@count=\count293
+\pgfplotmarksize=\dimen258
+)
+\tikz@lastx=\dimen259
+\tikz@lasty=\dimen260
+\tikz@lastxsaved=\dimen261
+\tikz@lastysaved=\dimen262
+\tikz@lastmovetox=\dimen263
+\tikz@lastmovetoy=\dimen264
+\tikzleveldistance=\dimen265
+\tikzsiblingdistance=\dimen266
+\tikz@figbox=\box63
+\tikz@figbox@bg=\box64
+\tikz@tempbox=\box65
+\tikz@tempbox@bg=\box66
+\tikztreelevel=\count294
+\tikznumberofchildren=\count295
+\tikznumberofcurrentchild=\count296
+\tikz@fig@count=\count297
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.
+tex
+File: pgfmodulematrix.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfmatrixcurrentrow=\count298
+\pgfmatrixcurrentcolumn=\count299
+\pgf@matrix@numberofcolumns=\count300
+)
+\tikz@expandcount=\count301
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2022/04/08 v2.17n AMS math features
+\@mathmargin=\skip89
+
+For additional information on amsmath, use the `?' option.
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks33
+\ex@=\dimen267
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen268
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count302
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count303
+\leftroot@=\count304
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count305
+\DOTSCASE@=\count306
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box67
+\strutbox@=\box68
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen269
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count307
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count308
+\dotsspace@=\muskip17
+\c@parentequation=\count309
+\dspbrk@lvl=\count310
+\tag@help=\toks34
+\row@=\count311
+\column@=\count312
+\maxfields@=\count313
+\andhelp@=\toks35
+\eqnshift@=\dimen270
+\alignsep@=\dimen271
+\tagshift@=\dimen272
+\tagwidth@=\dimen273
+\totwidth@=\dimen274
+\lineht@=\dimen275
+\@envbody=\toks36
+\multlinegap=\skip90
+\multlinetaggap=\skip91
+\mathdisplay@stack=\toks37
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/l3packages/xfrac/xfrac.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2022-08-30 L3 programming layer (loader) 
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2022-08-30 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count314
+\l__pdf_internal_box=\box69
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+Package: l3keys2e 2022-06-22 LaTeX2e option processing using LaTeX3 keys
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2022-06-22 L3 Experimental document command parser
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty
+Package: xtemplate 2022-06-22 L3 Experimental prototype document functions
+\l__xtemplate_tmp_dim=\dimen276
+\l__xtemplate_tmp_int=\count315
+\l__xtemplate_tmp_muskip=\muskip18
+\l__xtemplate_tmp_skip=\skip92
+)
+Package: xfrac 2022-06-22 L3 Experimental split-level fractions
+\l__xfrac_slash_box=\box70
+\l__xfrac_tmp_box=\box71
+\l__xfrac_denominator_bot_sep_dim=\dimen277
+\l__xfrac_numerator_bot_sep_dim=\dimen278
+\l__xfrac_numerator_top_sep_dim=\dimen279
+\l__xfrac_slash_left_sep_dim=\dimen280
+\l__xfrac_slash_right_sep_dim=\dimen281
+\l__xfrac_slash_left_muskip=\muskip19
+\l__xfrac_slash_right_muskip=\muskip20
+
+Package xtemplate Info: Declaring object type 'xfrac' taking 3 argument(s) on
+(xtemplate)             line 80.
+
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/units/nicefrac.sty
+Package: nicefrac 1998/08/04 v0.9b Nice fractions
+\L@UnitsRaiseDisplaystyle=\skip93
+\L@UnitsRaiseTextstyle=\skip94
+\L@UnitsRaiseScriptstyle=\skip95
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.me
+ta.code.tex
+File: pgflibraryarrows.meta.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgfarrowinset=\dimen282
+\pgfarrowlength=\dimen283
+\pgfarrowwidth=\dimen284
+\pgfarrowlinewidth=\dimen285
+)
+Package: chemformula 2022/01/23 v4.17 typeset chemical compounds and reactions 
+(CN)
+\l__chemformula_tmpa_dim=\dimen286
+\l__chemformula_tmpb_dim=\dimen287
+\l__chemformula_tmpc_dim=\dimen288
+\l__chemformula_tmpa_int=\count316
+\l__chemformula_tmpb_int=\count317
+\l__chemformula_tmpc_int=\count318
+\l__chemformula_tmpa_box=\box72
+\l__chemformula_tmpb_box=\box73
+\l__chemformula_arrow_length_dim=\dimen289
+\l__chemformula_arrow_label_height_dim=\dimen290
+\l__chemformula_arrow_label_offset_dim=\dimen291
+\l__chemformula_arrow_minimum_length_dim=\dimen292
+\l__chemformula_arrow_shortage_dim=\dimen293
+\l__chemformula_arrow_offset_dim=\dimen294
+\l__chemformula_arrow_yshift_dim=\dimen295
+\l__chemformula_radical_radius_dim=\dimen296
+\l__chemformula_radical_hshift_dim=\dimen297
+\l__chemformula_radical_vshift_dim=\dimen298
+\l__chemformula_radical_space_dim=\dimen299
+\l__chemformula_arrow_head_dim=\dimen300
+\l__chemformula_name_dim=\dimen301
+\l__chemformula_adduct_space_dim=\dimen302
+\l__chemformula_charge_shift_dim=\dimen303
+\l__chemformula_subscript_shift_dim=\dimen304
+\l__chemformula_superscript_shift_dim=\dimen305
+\l__chemformula_subscript_dim=\dimen306
+\l__chemformula_superscript_dim=\dimen307
+\l__chemformula_bond_dim=\dimen308
+\l__chemformula_bond_space_dim=\dimen309
+\l__chemformula_elspec_pair_distance_dim=\dimen310
+\l__chemformula_elspec_pair_line_length_dim=\dimen311
+\l__chemformula_elspec_pair_width_dim=\dimen312
+\l__chemformula_kroegervink_positive_radius_dim=\dimen313
+\l__chemformula_kroegervink_positive_hshift_dim=\dimen314
+\l__chemformula_kroegervink_positive_vshift_dim=\dimen315
+\l__chemformula_kroegervink_positive_space_dim=\dimen316
+\l__chemformula_stoich_space_skip=\skip96
+\l__chemformula_math_space_skip=\skip97
+\l__chemformula_additions_symbol_space_skip=\skip98
+\l__chemformula_count_tokens_int=\count319
+\g__chemformula_lewis_int=\count320
+\l__chemformula_arrow_arg_i_box=\box74
+\l__chemformula_arrow_arg_ii_box=\box75
+\l__chemformula_superscript_box=\box76
+\l__chemformula_subscript_box=\box77
+\l__chemformula_plus_space_skip=\skip99
+\l__chemformula_minus_space_skip=\skip100
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2022-09-07 v3.1.7 A comprehensive (SI) units package
+\l__siunitx_angle_tmp_dim=\dimen317
+\l__siunitx_angle_marker_box=\box78
+\l__siunitx_angle_unit_box=\box79
+\l__siunitx_compound_count_int=\count321
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count322
+))
+\l__siunitx_number_exponent_fixed_int=\count323
+\l__siunitx_number_min_decimal_int=\count324
+\l__siunitx_number_min_integer_int=\count325
+\l__siunitx_number_round_precision_int=\count326
+\l__siunitx_number_group_first_int=\count327
+\l__siunitx_number_group_size_int=\count328
+\l__siunitx_number_group_minimum_int=\count329
+\l__siunitx_table_tmp_box=\box80
+\l__siunitx_table_tmp_dim=\dimen318
+\l__siunitx_table_column_width_dim=\dimen319
+\l__siunitx_table_integer_box=\box81
+\l__siunitx_table_decimal_box=\box82
+\l__siunitx_table_before_box=\box83
+\l__siunitx_table_after_box=\box84
+\l__siunitx_table_before_dim=\dimen320
+\l__siunitx_table_carry_dim=\dimen321
+\l__siunitx_unit_tmp_int=\count330
+\l__siunitx_unit_position_int=\count331
+\l__siunitx_unit_total_int=\count332
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tools/array.sty
+Package: array 2022/03/10 v2.5f Tabular extension package (FMi)
+\col@sep=\dimen322
+\ar@mcellbox=\box85
+\extrarowheight=\dimen323
+\NC@list=\toks38
+\extratabsurround=\skip101
+\backup@length=\skip102
+\ar@cellbox=\box86
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks39
+\thm@bodyfont=\toks40
+\thm@headfont=\toks41
+\thm@notefont=\toks42
+\thm@headpunct=\toks43
+\thm@preskip=\skip103
+\thm@postskip=\skip104
+\thm@headsep=\skip105
+\dth@everypar=\toks44
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2022/06/29 v1.29 mathematical typesetting tools
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2017/05/25 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count333
+\calc@Bcount=\count334
+\calc@Adimen=\dimen324
+\calc@Bdimen=\dimen325
+\calc@Askip=\skip106
+\calc@Bskip=\skip107
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count335
+\calc@Cskip=\skip108
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count336
+\l_MT_multwidth_dim=\dimen326
+\origjot=\skip109
+\l_MT_shortvdotswithinadjustabove_dim=\dimen327
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen328
+\l_MT_above_intertext_sep=\dimen329
+\l_MT_below_intertext_sep=\dimen330
+\l_MT_above_shortintertext_sep=\dimen331
+\l_MT_below_shortintertext_sep=\dimen332
+\xmathstrut@box=\box87
+\xmathstrut@dim=\dimen333
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2022/01/05 v1.2f Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup6
+\symboldletters=\mathgroup7
+\symboldsymbols=\mathgroup8
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen334
+\lightrulewidth=\dimen335
+\cmidrulewidth=\dimen336
+\belowrulesep=\dimen337
+\belowbottomsep=\dimen338
+\aboverulesep=\dimen339
+\abovetopsep=\dimen340
+\cmidrulesep=\dimen341
+\cmidrulekern=\dimen342
+\defaultaddspace=\dimen343
+\@cmidla=\count337
+\@cmidlb=\count338
+\@aboverulesep=\dimen344
+\@belowrulesep=\dimen345
+\@thisruleclass=\count339
+\@lastruleclass=\count340
+\@thisrulewidth=\dimen346
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/makecell/makecell.sty
+Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
+\rotheadsize=\dimen347
+\c@nlinenum=\count341
+\TeXr@lab=\toks45
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/subfig/subfig.sty
+Package: subfig 2005/06/28 ver: 1.3 subfig package
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2022/03/01 v3.6b Customizing captions (AR)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
+\caption@tempdima=\dimen348
+\captionmargin=\dimen349
+\caption@leftmargin=\dimen350
+\caption@rightmargin=\dimen351
+\caption@width=\dimen352
+\caption@indent=\dimen353
+\caption@parindent=\dimen354
+\caption@hangindent=\dimen355
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count342
+\c@continuedfloat=\count343
+Package caption Info: hyperref package is loaded.
+Package caption Info: rotating package is loaded.
+)
+\c@KVtest=\count344
+\sf@farskip=\skip110
+\sf@captopadj=\dimen356
+\sf@capskip=\skip111
+\sf@nearskip=\skip112
+\c@subfigure=\count345
+\c@subfigure@save=\count346
+\c@subtable=\count347
+\c@subtable@save=\count348
+\sf@top=\skip113
+\sf@bottom=\skip114
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/algorithms/algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count349
+\float@exts=\toks46
+\float@box=\box88
+\@float@everytoks=\toks47
+\@floatcapt=\box89
+)
+\@float@every@algorithm=\toks48
+\c@algorithm=\count350
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/algorithms/algorithmic.sty
+Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
+\c@ALC@unique=\count351
+\c@ALC@line=\count352
+\c@ALC@rem=\count353
+\c@ALC@depth=\count354
+\ALC@tlm=\skip115
+\algorithmicindent=\skip116
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/doublestroke/dsfont.sty
+Package: dsfont 1995/08/01 v0.1 Double stroke roman fonts
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/bbm-macros/bbm.sty
+Package: bbm 1999/03/15 V 1.2 provides fonts for set symbols - TH
+LaTeX Font Info:    Overwriting math alphabet `\mathbbm' in version `bold'
+(Font)                  U/bbm/m/n --> U/bbm/bx/n on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathbbmss' in version `bold'
+(Font)                  U/bbmss/m/n --> U/bbmss/bx/n on input line 35.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip117
+\enit@outerparindent=\dimen357
+\enit@toks=\toks49
+\enit@inbox=\box90
+\enit@count@id=\count355
+\enitdp@description=\count356
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen358
+\WF@size=\dimen359
+\c@WF@wrappedlines=\count357
+\WF@box=\box91
+\WF@everypar=\toks50
+Package: wrapfig 2003/01/31  v 3.6
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count358
+\lst@gtempboxa=\box92
+\lst@token=\toks51
+\lst@length=\count359
+\lst@currlwidth=\dimen360
+\lst@column=\count360
+\lst@pos=\count361
+\lst@lostspace=\dimen361
+\lst@width=\dimen362
+\lst@newlines=\count362
+\lst@lineno=\count363
+\lst@maxwidth=\dimen363
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2020/03/24 1.8d (Carsten Heinz)
+\c@lstnumber=\count364
+\lst@skipnumbers=\count365
+\lst@framebox=\box93
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2020/03/24 1.8d listings configuration
+))
+Package: listings 2020/03/24 1.8d (Carsten Heinz)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2022/06/06 4.5 verbatim text (tvz,hv)
+\FV@CodeLineNo=\count366
+\FV@InFile=\read3
+\FV@TabBox=\box94
+\c@FancyVerbLine=\count367
+\FV@StepNumber=\count368
+\FV@OutFile=\write4
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thm-restate.sty
+Package: thm-restate 2022/06/01 v0.73
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thmtools.sty
+Package: thmtools 2022/06/01 v0.73
+\thmt@toks=\toks52
+\c@thmt@dummyctr=\count369
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thm-patch.sty
+Package: thm-patch 2022/06/01 v0.73
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/parseargs.sty
+Package: parseargs 2022/06/01 v0.73
+\@parsespec=\toks53
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thm-kv.sty
+Package: thm-kv 2022/06/01 v0.73
+Package thm-kv Info: Theorem names will be uppercased on input line 42.
+Package thm-kv Info: kvsetkeys patch (v1.16 or later) on input line 158.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thm-autoref.sty
+Package: thm-autoref 2022/06/01 v0.73
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/aliasctr.sty
+Package: aliasctr 2022/06/01 v0.73
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thm-listof.sty
+Package: thm-listof 2022/06/01 v0.73
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/thmtools/thm-amsthm.sty
+Package: thm-amsthm 2022/06/01 v0.73
+\thmt@style@headstyle=\toks54
+)))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2022/06/24 version 5.1.1 text color boxes
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2020-07-07 v1.5u LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks55
+\verbatim@line=\toks56
+\verbatim@in@stream=\read4
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box95
+\tcb@upperbox=\box96
+\tcb@lowerbox=\box97
+\tcb@phantombox=\box98
+\c@tcbbreakpart=\count370
+\c@tcblayer=\count371
+\c@tcolorbox@number=\count372
+\tcb@temp=\box99
+\tcb@temp=\box100
+\tcb@temp=\box101
+\tcb@temp=\box102
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '5.1.1'
+\c@tcbrastercolumn=\count373
+\c@tcbrasterrow=\count374
+\c@tcbrasternum=\count375
+\c@tcbraster=\count376
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '5.1.1'
+\tcb@waterbox=\box103
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '5.1.1'
+)) (c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '5.1.1'
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/oberdiek/pdfcol.sty
+Package: pdfcol 2019/12/29 v1.6 Handle new color stacks for pdfTeX (HO)
+)
+Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
+\tcb@testbox=\box104
+\tcb@totalupperbox=\box105
+\tcb@totallowerbox=\box106
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '5.1.1'
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '5.1.1'
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '5.1.1'
+\tcbfitdim=\dimen364
+\tcb@lowerfitdim=\dimen365
+\tcb@upperfitdim=\dimen366
+\tcb@cur@hbadness=\count377
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '5.1.1'
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '5.1.1'
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '5.1.1'
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '5.1.1'
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2019/11/08 v1.0c unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+))
+\c@tcblisting=\count378
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/listingsutf8/listingsutf8.sty
+Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '5.1.1'
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '5.1.1'
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '5.1.1'
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.c
+ode.tex
+File: pgflibraryfadings.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+)))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '5.1.1'
+)) (c:/Tools/texlive/2022/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks57
+\t@pgfplots@tokb=\toks58
+\t@pgfplots@tokc=\toks59
+\pgfplots@tmpa=\dimen367
+\c@pgfplots@coordindex=\count379
+\c@pgfplots@scanlineindex=\count380
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.c
+ode.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.cod
+e.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotso
+ldpgfsupp_loader.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.
+tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.t
+ex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsli
+ststructure.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsli
+ststructureext.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsar
+ray.code.tex
+\c@pgfplotsarray@tmp=\count381
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsma
+trix.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstablesh
+ared.code.tex
+\c@pgfplotstable@counta=\count382
+\t@pgfplotstable@a=\toks60
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsde
+que.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code
+.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data
+.code.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.c
+ode.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.
+surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count383
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.s
+urfshading.pgfsys-pdftex.def)))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.co
+de.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.
+tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.cod
+e.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.cod
+e.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.
+code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.co
+de.tex)))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.te
+x)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.
+code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.
+tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.te
+x)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibrarydecorations.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.
+code.tex
+\pgfdecoratedcompleteddistance=\dimen368
+\pgfdecoratedremainingdistance=\dimen369
+\pgfdecoratedinputsegmentcompleteddistance=\dimen370
+\pgfdecoratedinputsegmentremainingdistance=\dimen371
+\pgf@decorate@distancetomove=\dimen372
+\pgf@decorate@repeatstate=\count384
+\pgfdecorationsegmentamplitude=\dimen373
+\pgfdecorationsegmentlength=\dimen374
+)
+\tikz@lib@dec@box=\box107
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibrarydecorations.pathmorphing.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibr
+arydecorations.pathmorphing.code.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibrarydecorations.pathreplacing.code.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibr
+arydecorations.pathreplacing.code.tex))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots
+.contourlua.code.tex)
+\pgfplots@numplots=\count385
+\pgfplots@xmin@reg=\dimen375
+\pgfplots@xmax@reg=\dimen376
+\pgfplots@ymin@reg=\dimen377
+\pgfplots@ymax@reg=\dimen378
+\pgfplots@zmin@reg=\dimen379
+\pgfplots@zmax@reg=\dimen380
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks
+.code.tex
+File: pgflibraryplotmarks.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+))) (./undertilde.sty
+Package: undertilde 2000/08/08 v1.0 Tilde under a math object
+\knuthian@fdfive=\skip118
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibrarypatterns.code.tex
+File: tikzlibrarypatterns.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibrarypatterns.
+code.tex
+File: pgflibrarypatterns.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/
+tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.co
+de.tex
+File: pgflibraryarrows.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\arrowsize=\dimen381
+)) (c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2022/07/12 v3.18b programmable bibliographies (PK/MW)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count386
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+))
+\c@tabx@nest=\count387
+\c@listtotal=\count388
+\c@listcount=\count389
+\c@liststart=\count390
+\c@liststop=\count391
+\c@citecount=\count392
+\c@citetotal=\count393
+\c@multicitecount=\count394
+\c@multicitetotal=\count395
+\c@instcount=\count396
+\c@maxnames=\count397
+\c@minnames=\count398
+\c@maxitems=\count399
+\c@minitems=\count400
+\c@citecounter=\count401
+\c@maxcitecounter=\count402
+\c@savedcitecounter=\count403
+\c@uniquelist=\count404
+\c@uniquename=\count405
+\c@refsection=\count406
+\c@refsegment=\count407
+\c@maxextratitle=\count408
+\c@maxextratitleyear=\count409
+\c@maxextraname=\count410
+\c@maxextradate=\count411
+\c@maxextraalpha=\count412
+\c@abbrvpenalty=\count413
+\c@highnamepenalty=\count414
+\c@lownamepenalty=\count415
+\c@maxparens=\count416
+\c@parenlevel=\count417
+\blx@tempcnta=\count418
+\blx@tempcntb=\count419
+\blx@tempcntc=\count420
+\c@blx@maxsection=\count421
+\blx@maxsegment@0=\count422
+\blx@notetype=\count423
+\blx@parenlevel@text=\count424
+\blx@parenlevel@foot=\count425
+\blx@sectionciteorder@0=\count426
+\blx@sectionciteorderinternal@0=\count427
+\blx@entrysetcounter=\count428
+\blx@biblioinstance=\count429
+\labelnumberwidth=\skip119
+\labelalphawidth=\skip120
+\biblabelsep=\skip121
+\bibitemsep=\skip122
+\bibnamesep=\skip123
+\bibinitsep=\skip124
+\bibparsep=\skip125
+\bibhang=\skip126
+\blx@bcfin=\read5
+\blx@bcfout=\write5
+\blx@langwohyphens=\language87
+\c@mincomprange=\count430
+\c@maxcomprange=\count431
+\c@mincompwidth=\count432
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2022/07/12 v3.18b biblatex localization (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'ieee.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count433
+\c@savedafterword=\count434
+\c@annotator=\count435
+\c@savedannotator=\count436
+\c@author=\count437
+\c@savedauthor=\count438
+\c@bookauthor=\count439
+\c@savedbookauthor=\count440
+\c@commentator=\count441
+\c@savedcommentator=\count442
+\c@editor=\count443
+\c@savededitor=\count444
+\c@editora=\count445
+\c@savededitora=\count446
+\c@editorb=\count447
+\c@savededitorb=\count448
+\c@editorc=\count449
+\c@savededitorc=\count450
+\c@foreword=\count451
+\c@savedforeword=\count452
+\c@holder=\count453
+\c@savedholder=\count454
+\c@introduction=\count455
+\c@savedintroduction=\count456
+\c@namea=\count457
+\c@savednamea=\count458
+\c@nameb=\count459
+\c@savednameb=\count460
+\c@namec=\count461
+\c@savednamec=\count462
+\c@translator=\count463
+\c@savedtranslator=\count464
+\c@shortauthor=\count465
+\c@savedshortauthor=\count466
+\c@shorteditor=\count467
+\c@savedshorteditor=\count468
+\c@labelname=\count469
+\c@savedlabelname=\count470
+\c@institution=\count471
+\c@savedinstitution=\count472
+\c@lista=\count473
+\c@savedlista=\count474
+\c@listb=\count475
+\c@savedlistb=\count476
+\c@listc=\count477
+\c@savedlistc=\count478
+\c@listd=\count479
+\c@savedlistd=\count480
+\c@liste=\count481
+\c@savedliste=\count482
+\c@listf=\count483
+\c@savedlistf=\count484
+\c@location=\count485
+\c@savedlocation=\count486
+\c@organization=\count487
+\c@savedorganization=\count488
+\c@origlocation=\count489
+\c@savedoriglocation=\count490
+\c@origpublisher=\count491
+\c@savedorigpublisher=\count492
+\c@publisher=\count493
+\c@savedpublisher=\count494
+\c@language=\count495
+\c@savedlanguage=\count496
+\c@origlanguage=\count497
+\c@savedoriglanguage=\count498
+\c@pageref=\count499
+\c@savedpageref=\count500
+\shorthandwidth=\skip127
+\shortjournalwidth=\skip128
+\shortserieswidth=\skip129
+\shorttitlewidth=\skip130
+\shortauthorwidth=\skip131
+\shorteditorwidth=\skip132
+\locallabelnumberwidth=\skip133
+\locallabelalphawidth=\skip134
+\localshorthandwidth=\skip135
+\localshortjournalwidth=\skip136
+\localshortserieswidth=\skip137
+\localshorttitlewidth=\skip138
+\localshortauthorwidth=\skip139
+\localshorteditorwidth=\skip140
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2022/07/12 v3.18b biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2022/07/12 v3.18b biblatex compatibility (PK/MW)
+\c@textcitecount=\count501
+\c@textcitetotal=\count502
+\c@textcitemaxnames=\count503
+\c@biburlbigbreakpenalty=\count504
+\c@biburlbreakpenalty=\count505
+\c@biburlnumpenalty=\count506
+\c@biburlucpenalty=\count507
+\c@biburllcpenalty=\count508
+\biburlbigskip=\muskip21
+\biburlnumskip=\muskip22
+\biburlucskip=\muskip23
+\biburllcskip=\muskip24
+\c@smartand=\count509
+)
+Package biblatex Info: Trying to load natbib compatibility...
+Package biblatex Info: ... file 'blx-natbib.def' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/blx-natbib.def
+File: blx-natbib.def 2022/07/12 v3.18b biblatex compatibility (PK/MW)
+Package biblatex Info: Delimiter 'nameyeardelim' in context '' already defined,
+ overwriting.
+)
+Package biblatex Info: Trying to load bibliography style 'ieee'...
+Package biblatex Info: ... file 'ieee.bbx' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex-ieee/ieee.bbx
+File: ieee.bbx 2021/12/06 v1.3f biblatex bibliography style
+Package biblatex Info: Trying to load bibliography style 'numeric-comp'...
+Package biblatex Info: ... file 'numeric-comp.bbx' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/bbx/numeric-comp.bbx
+File: numeric-comp.bbx 2022/07/12 v3.18b biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2022/07/12 v3.18b biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2022/07/12 v3.18b biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count510
+\c@bbx:relatedtotal=\count511
+))))
+Package biblatex Info: Trying to load citation style 'ieee'...
+Package biblatex Info: ... file 'ieee.cbx' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex-ieee/ieee.cbx
+File: ieee.cbx 2021/12/06 v1.3f biblatex citation style
+Package biblatex Info: Trying to load citation style 'numeric-comp'...
+Package biblatex Info: ... file 'numeric-comp.cbx' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/cbx/numeric-comp.cbx
+File: numeric-comp.cbx 2022/07/12 v3.18b biblatex citation style (PK/MW)
+\c@cbx@tempcnta=\count512
+\c@cbx@tempcntb=\count513
+\c@cbx@tempcntc=\count514
+\c@cbx@tempcntd=\count515
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\cites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Document encoding is UTF8 ....
+Package biblatex Info: ... and expl3
+(biblatex)             2022-08-30 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+Package: blx-case-expl3 2022/07/12 v3.18b expl3 case changing code for biblatex
+
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/base/glossaries.sty
+Package: glossaries 2021/11/01 v4.49 (NLCT)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(c:/Tools/texlive/2022/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks61
+\XKV@tempa@toks=\toks62
+)
+\XKV@depth=\count516
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/mfirstuc/mfirstuc.sty
+Package: mfirstuc 2021/10/15 v2.07 (NLCT)
+\@glsmfirst=\toks63
+\@glsmrest=\toks64
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/textcase/textcase.sty
+Package: textcase 2022/07/10 v1.03 Text only upper/lower case changing (DPC)
+Package textcase Info: Defining Legacy names on input line 20.
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/xfor/xfor.sty
+Package: xfor 2009/02/05 v1.05 (NLCT)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/datatool/datatool-base.sty
+Package: datatool-base 2019/09/27 v2.32 (NLCT)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/substr/substr.sty
+Package: substr 2009/10/20 v1.2 Handle substrings
+\c@su@anzahl=\count517
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/datatool/datatool-fp.sty
+Package: datatool-fp 2019/09/27 v2.32 (NLCT)
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp.sty
+Package: fp 1995/04/02
+
+`Fixed Point Package', Version 0.8, April 2, 1995 (C) Michael Mehlich
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/defpattern.sty
+Package: defpattern 1994/10/12
+\actioncount=\count518
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-basic.sty
+Package: fp-basic 1996/05/13
+\FP@xs=\count519
+\FP@xia=\count520
+\FP@xib=\count521
+\FP@xfa=\count522
+\FP@xfb=\count523
+\FP@rega=\count524
+\FP@regb=\count525
+\FP@regs=\count526
+\FP@times=\count527
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-addons.sty
+Package: fp-addons 1995/03/15
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-snap.sty
+Package: fp-snap 1995/04/05
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-exp.sty
+Package: fp-exp 1995/04/03
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-trigo.sty
+Package: fp-trigo 1995/04/14
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-pas.sty
+Package: fp-pas 1994/08/29
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-random.sty
+Package: fp-random 1995/02/23
+\FPseed=\count528
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-eqn.sty
+Package: fp-eqn 1995/04/03
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-upn.sty
+Package: fp-upn 1996/10/21
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fp/fp-eval.sty
+Package: fp-eval 1995/04/03
+)))
+\@dtl@toks=\toks65
+\@dtl@tmpcount=\count529
+\dtl@tmplength=\skip141
+\dtl@sortresult=\count530
+\@dtl@numgrpsepcount=\count531
+\@dtl@datatype=\count532
+\dtl@codeA=\count533
+\dtl@codeB=\count534
+\@dtl@foreach@level=\count535
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/base/glossaries-compatib
+le-307.sty
+Package: glossaries-compatible-307 2021/11/01 v4.49 (NLCT)
+)
+\gls@level=\count536
+\@gls@tmpb=\toks66
+\gls@tmplen=\skip142
+\glskeylisttok=\toks67
+\glslabeltok=\toks68
+\glsshorttok=\toks69
+\glslongtok=\toks70
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/styles/glossary-hypernav
+.sty
+Package: glossary-hypernav 2021/11/01 v4.49 (NLCT)
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/styles/glossary-list.sty
+Package: glossary-list 2021/11/01 v4.49 (NLCT)
+\glslistdottedwidth=\skip143
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/styles/glossary-long.sty
+Package: glossary-long 2021/11/01 v4.49 (NLCT)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2021-09-01 v4.17 Multi-page Table package (DPC)
+\LTleft=\skip144
+\LTright=\skip145
+\LTpre=\skip146
+\LTpost=\skip147
+\LTchunksize=\count537
+\LTcapwidth=\dimen382
+\LT@head=\box108
+\LT@firsthead=\box109
+\LT@foot=\box110
+\LT@lastfoot=\box111
+\LT@gbox=\box112
+\LT@cols=\count538
+\LT@rows=\count539
+\c@LT@tables=\count540
+\c@LT@chunks=\count541
+\LT@p@ftn=\toks71
+)
+\glsdescwidth=\skip148
+\glspagelistwidth=\skip149
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/styles/glossary-super.st
+y
+Package: glossary-super 2021/11/01 v4.49 (NLCT)
+ (c:/Tools/texlive/2022/texmf-dist/tex/latex/supertabular/supertabular.sty
+Package: supertabular 2020/02/02 v4.1g the supertabular environment
+\c@tracingst=\count542
+\ST@wd=\dimen383
+\ST@rightskip=\skip150
+\ST@leftskip=\skip151
+\ST@parfillskip=\skip152
+\ST@pageleft=\dimen384
+\ST@headht=\dimen385
+\ST@tailht=\dimen386
+\ST@pagesofar=\dimen387
+\ST@pboxht=\dimen388
+\ST@lineht=\dimen389
+\ST@prevht=\dimen390
+\ST@toadd=\dimen391
+\ST@dimen=\dimen392
+\ST@pbox=\box113
+))
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/glossaries/styles/glossary-tree.sty
+Package: glossary-tree 2021/11/01 v4.49 (NLCT)
+\glstreeindent=\skip153
+))
+\glswrite=\write6
+\glo@main@file=\write7
+\openout7 = `main_build.glo'.
+
+Package glossaries Info: Writing glossary file main_build.glo on input line 47.
+
+\glo@acronym@file=\write8
+\openout8 = `main_build.acn'.
+
+Package glossaries Info: Writing glossary file main_build.acn on input line 47.
+
+ (c:/Tools/texlive/2022/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip154
+\multirow@cntb=\count543
+\multirow@dima=\skip155
+\bigstrutjot=\dimen393
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/newfloat/newfloat.sty
+Package: newfloat 2019/09/02 v1.1l Defining new floating environments (AR)
+Package newfloat Info: Unsupported document class, or \@chapter 
+(newfloat)             was already redefined by another package.
+Package newfloat Info: \@chapter = macro:->\def \Hy@next {\Hy@MakeCurrentHrefAu
+to {\Hy@chapapp *}\Hy@raisedlink {\hyper@anchorstart {\@currentHref }\hyper@anc
+horend }}\ifnum \c@secnumdepth >\m@ne \ltx@IfUndefined {if@mainmatter}\iftrue {
+\csname if@mainmatter\endcsname }\let \Hy@next \relax \fi \fi \Hy@next \Hy@org@
+chapter .
+Package newfloat Info: \Hy@org@chapter = macro:[#1]#2->\NR@gettitle {#1}\NR@cha
+pter [{#1}]{#2}.
+Package newfloat Info: `rotating' package detected.
+Package newfloat Info: `wrapfig' package detected.
+)
+Package newfloat Info: New float `suppfigure' with options `name={Figure S}, fi
+leext=lof' on input line 52.
+\c@suppfigure=\count544
+Package newfloat Info: float type `suppfigure'=8 on input line 52.
+Package newfloat Info: \newfloat@ext@lof is already defined on input line 52.
+Package newfloat Info: New float `supptable' with options `name={Table S}, file
+ext=lot' on input line 53.
+\c@supptable=\count545
+Package newfloat Info: float type `supptable'=16 on input line 53.
+Package newfloat Info: \newfloat@ext@lot is already defined on input line 53.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2022/05/18 v4.0.3 Extensive control of page headers and foote
+rs
+\f@nch@headwidth=\skip156
+\f@nch@O@elh=\skip157
+\f@nch@O@erh=\skip158
+\f@nch@O@olh=\skip159
+\f@nch@O@orh=\skip160
+\f@nch@O@elf=\skip161
+\f@nch@O@erf=\skip162
+\f@nch@O@olf=\skip163
+\f@nch@O@orf=\skip164
+)
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/tocvsec2/tocvsec2.sty
+Package: tocvsec2 2014/03/10 v1.3a variable ToC section entries
+\c@max@tocdepth=\count546
+\c@max@secnumdepth=\count547
+)
+(./paper_macros.tex
+\c@theorem=\count548
+\c@property=\count549
+)
+\c@prop=\count550
+Package translations Info: No language package found. I am going to use `englis
+h' as default language. on input line 146.
+\@quotelevel=\count551
+\@quotereset=\count552
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 1
+46.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+) (./main_build.aux
+
+LaTeX Warning: Label `subsec: related works' multiply defined.
+
+
+LaTeX Warning: Label `sec: theory' multiply defined.
+
+
+LaTeX Warning: Label `lem: concentration' multiply defined.
+
+
+LaTeX Warning: Label `thm:main' multiply defined.
+
+
+LaTeX Warning: Label `eq: bt model' multiply defined.
+
+
+LaTeX Warning: Label `eq: value function' multiply defined.
+
+
+LaTeX Warning: Label `eq: policy class' multiply defined.
+
+
+LaTeX Warning: Label `eq: gap' multiply defined.
+
+
+LaTeX Warning: Label `as: regularity' multiply defined.
+
+
+LaTeX Warning: Label `as: coverage' multiply defined.
+
+
+LaTeX Warning: Label `thm:main' multiply defined.
+
+
+LaTeX Warning: Label `eq: equivalent formal 1' multiply defined.
+
+
+LaTeX Warning: Label `lem: optimal policy' multiply defined.
+
+
+LaTeX Warning: Label `eq: kl-regularized reward' multiply defined.
+
+
+LaTeX Warning: Label `eq: reparametrize' multiply defined.
+
+
+LaTeX Warning: Label `eq:minimax-3' multiply defined.
+
+
+LaTeX Warning: Label `eq: equivalent formal 1' multiply defined.
+
+
+LaTeX Warning: Label `eq: gap proof' multiply defined.
+
+
+LaTeX Warning: Label `eq: term a' multiply defined.
+
+
+LaTeX Warning: Label `eq: term b' multiply defined.
+
+
+LaTeX Warning: Label `eq: proof combine' multiply defined.
+
+
+LaTeX Warning: Label `eq: tv calculation' multiply defined.
+
+
+LaTeX Warning: Label `eq: mle difference' multiply defined.
+
+
+LaTeX Warning: Label `eq: reward difference' multiply defined.
+
+
+LaTeX Warning: Label `lem: concentration' multiply defined.
+
+
+LaTeX Warning: Label `lem: sigmoid' multiply defined.
+
+
+LaTeX Warning: Label `tab_academic' multiply defined.
+
+
+LaTeX Warning: Label `lemma:concentration' multiply defined.
+
+)
+\openout1 = `main_build.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+ (c:/Tools/texlive/2022/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count553
+\scratchdimen=\dimen394
+\scratchbox=\box114
+\nofMPsegments=\count554
+\nofMParguments=\count555
+\everyMPshowfont=\toks72
+\MPscratchCnt=\count556
+\MPscratchDim=\dimen395
+\MPnumerator=\count557
+\makeMPintoPDFobject=\count558
+\everyMPtoPDFconversion=\toks73
+) (c:/Tools/texlive/2022/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: letterpaper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: includehead includefoot heightrounded 
+* h-part:(L,W,R)=(72.26999pt, 469.75502pt, 72.26999pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=469.75502pt
+* \textheight=577.5pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=0.0pt
+* \headheight=14.5pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=44.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package hyperref Info: Link coloring OFF on input line 146.
+(./main_build.out) (./main_build.out)
+\@outlinefile=\write9
+\openout9 = `main_build.out'.
+
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/translations/translations-basic-dic
+tionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 146.
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: subfig package v1.3 is loaded.
+Package caption Info: float package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: supertabular package is loaded.
+Package caption Info: wrapfig package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\c@lstlisting=\count559
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks74
+\inpenc@posthook=\toks75
+)
+
+Package pgfplots Warning: running in backwards compatibility mode (unsuitable t
+ick labels; missing features). Consider writing \pgfplotsset{compat=1.18} into 
+your preamble.
+ on input line 146.
+
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2022/07/12 v3.18b biblatex localization (PK/MW)
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+\openout5 = `main_build.bcf'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'main_build.bbl' found.
+
+(./main_build.bbl)
+Package biblatex Info: Reference section=0 on input line 146.
+Package biblatex Info: Reference segment=0 on input line 146.
+ (./main_build.glsdefs)
+Package newfloat Info: Trying Plan B...
+Package newfloat Info: `float' package detected.
+ (./titlePage.tex [1
+
+\openout6 = `main_build.ist'.
+
+{c:/Tools/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]) (./copyr
+ight.tex
+LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 5
+.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)) (./abstract.tex
+[2]) (./acknowledgements.tex [3
+
+] [4
+
+]) (./preface.tex) (./abbreviations.tex)
+(./glossary.tex
+\@gls@deffile=\write10
+\openout10 = `main_build.glsdefs'.
+
+)
+No file main_build.gls.
+(./nomenclature.tex) [5
+
+] (./main_build.toc [6
+
+] [7]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 5
+7.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+) [8] [9] [10]
+[11] [12] [13] [14] [15])
+\tf@toc=\write11
+\openout11 = `main_build.toc'.
+
+ [16] (./main_build.lof [17
+
+
+] [18])
+\tf@lof=\write12
+\openout12 = `main_build.lof'.
+
+ [19]
+(./main_build.lot
+Overfull \hbox (70.02449pt too wide) in paragraph at lines 9--9
+ [][] [][]\OT1/ptm/m/n/12 Results on MT-Bench scores and Al-pacaE-val 2.0. \OT1
+/pcr/m/n/12 zephyr\OT1/ptm/m/n/12 -\OT1/pcr/m/n/12 beta-7b \OT1/ptm/m/n/12 and 
+\OT1/pcr/m/n/12 zephyr-gemma-7b 
+ []
+
+[20
+
+
+]
+Overfull \hbox (10.8985pt too wide) in paragraph at lines 19--19
+ [][] [][]\OT1/ptm/m/n/12 Performance com-par-i-son be-tween the LLMs af-ter DP
+O on Ul-tra-Feed-back, on reward- 
+ []
+
+[21])
+\tf@lot=\write13
+\openout13 = `main_build.lot'.
+
+ [22] (./chapter1.tex
+Chapter 1.
+Package newfloat Info: Setting Plan B file extension to `lof'... on input line 
+1.
+[23
+
+
+
+] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33]) (./chapter2.tex
+[34]
+Chapter 2.
+(../1.mex and mac/tex/introduction.tex [35
+
+] [36] [37] [38] [39] [40])
+(../1.mex and mac/tex/preliminaries.tex [41]
+Overfull \hbox (15.67818pt too wide) detected at line 14
+[]
+ []
+
+
+Overfull \hbox (23.33632pt too wide) detected at line 20
+[]
+ []
+
+[42] [43] [44]
+Package hyperref Info: bookmark level for unknown example defaults to 0 on inpu
+t line 73.
+
+Overfull \hbox (24.44247pt too wide) in paragraph at lines 78--79
+[]\OT1/ptm/m/n/12 we de-note cor-re-spond-ing state-value func-tion $\OML/cmm/m
+/it/12 V[] \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 V[]\OMS/cmsy/m/
+n/12 g[]$ \OT1/ptm/m/n/12 with $\OML/cmm/m/it/12 V[]\OT1/cmr/m/n/12 (\OMS/cmsy/
+m/n/12 ^^A\OT1/cmr/m/n/12 ) = [][] \OML/cmm/m/it/12 Q[]\OT1/cmr/m/n/12 (\OMS/cm
+sy/m/n/12 ^^A\OML/cmm/m/it/12 ; a\OT1/cmr/m/n/12 )$\OT1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (68.01503pt too wide) in paragraph at lines 78--79
+\OT1/ptm/m/n/12 and we de-note the cor-re-spond-ing op-ti-mal pol-icy by $\OML/
+cmm/m/it/12 ^^Y[] \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 ^^Y[]\OM
+S/cmsy/m/n/12 g[]$ \OT1/ptm/m/n/12 with $\OML/cmm/m/it/12 ^^Y[]\OT1/cmr/m/n/12 
+(\OMS/cmsy/m/n/12 ^^A\OT1/cmr/m/n/12 ) = [] [][] \OML/cmm/m/it/12 Q[]\OT1/cmr/m
+/n/12 (\OMS/cmsy/m/n/12 ^^A\OML/cmm/m/it/12 ; a\OT1/cmr/m/n/12 )$\OT1/ptm/m/n/1
+2 . 
+ []
+
+[45]) (../1.mex and mac/tex/algorithm.tex [46]
+Overfull \hbox (16.2629pt too wide) in paragraph at lines 20--24
+\OT1/ptm/m/n/12 Also, the agent ex-e-cutes some ex-plo-ration pol-icy $\OML/cmm
+/m/it/12 ^^Y[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 f[]\OT1/cmr/m/n/12 )$ \OT1/ptm/
+m/n/12 to col-lect data $\OMS/cmsy/m/n/12 D[] \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/1
+2 f\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x[]; a[]; r[]; x[]\OT1/cmr/m/n/12 )\OMS/cm
+sy/m/n/12 g[]$
+ []
+
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 36.
+[47]
+Package hyperref Info: bookmark level for unknown assumption defaults to 0 on i
+nput line 60.
+ [48]
+Overfull \hbox (18.38481pt too wide) in paragraph at lines 68--69
+[]$[]$\OT1/ptm/m/n/12 . It holds that $\OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 l[]\O
+T1/cmr/m/n/12 ((\OML/cmm/m/it/12 f[]; f[]\OT1/cmr/m/n/12 ); \OMS/cmsy/m/n/12 D[
+]\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 j ^^T \OML/cmm/m/it/12 B[]$ \OT1/ptm/m/n/12 
+for some $\OML/cmm/m/it/12 B[] > \OT1/cmr/m/n/12 0$ \OT1/ptm/m/n/12 and any $\O
+T1/cmr/m/n/12 (\OML/cmm/m/it/12 f[]; f[]; f[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12
+ 2
+ []
+
+) (../1.mex and mac/tex/theory.tex [49]
+Overfull \hbox (14.1306pt too wide) in paragraph at lines 15--20
+\OT1/ptm/m/n/12 on-line RL. In-spired by Zhong, Xiong, Zheng, \OT1/ptm/m/it/12 
+et al. \OT1/ptm/m/n/12 [[]10[]], we re-quire the MDP to have low $[]$\OT1/ptm/b
+/n/12 eneralized
+ []
+
+[50]
+Package hyperref Info: bookmark level for unknown condition defaults to 0 on in
+put line 44.
+Package hyperref Info: bookmark level for unknown theorem defaults to 0 on inpu
+t line 56.
+ [51]) (../1.mex and mac/tex/examples.tex [52]
+Package hyperref Info: bookmark level for unknown prop defaults to 0 on input l
+ine 20.
+ [53]
+Package hyperref Info: bookmark level for unknown corollary defaults to 0 on in
+put line 36.
+ [54] [55])
+(../1.mex and mac/tex/mg.tex [56] [57] [58] [59]
+pdfTeX warning (ext4): destination with the same identifier (name{example.1}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.98     F
+          or the model-free setting, $\mathcal{H}$ contains approximators of...
+[60]
+pdfTeX warning (ext4): destination with the same identifier (name{example.2}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.112     F
+           or the model-based setting, $\mathcal{H}$ contains approximators ...
+[61] [62] [63] [64] [65]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.3}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.225     W
+           e make the following realizability assumptions for the model-free...
+[66]
+Overfull \hbox (1.89882pt too wide) in paragraph at lines 255--256
+\OT1/ptm/m/n/12 an $\OML/cmm/m/it/12 ^^O > \OT1/cmr/m/n/12 0$\OT1/ptm/m/n/12 , 
+there ex-ists a fi-nite $\OML/cmm/m/it/12 d\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^
+O\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 2 \U/msb/m/n/12 R[]$\OT1/ptm/m/n/12 , such 
+that for any se-quence of hy-pothe-ses $\OMS/cmsy/m/n/12 f\OT1/cmr/m/n/12 (\OML
+/cmm/m/it/12 f[]; g[]\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 g[] ^^Z
+ []
+
+
+Overfull \hbox (13.8445pt too wide) detected at line 259
+[]
+ []
+
+
+Overfull \hbox (26.54709pt too wide) detected at line 264
+[]
+ []
+
+[67] [68]) (../1.mex and mac/tex/offline.tex [69] [70] [71]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.78 W
+      e make the following realizability assumptions for the model-free and ...
+
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.88     F
+          or model-free hypothesis (Example \ref{exp: model free}), we assum...
+
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.3}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.96 W
+      e assume that the offline data distribution $\mu = \{\mu_h\}_{h\in[H]}$,
+[72]) (../1.mex and mac/tex/exp.tex [73]
+Overfull \hbox (13.10707pt too wide) in paragraph at lines 4--5
+[]\OT1/ptm/m/n/12 Does \OT1/pcr/m/n/12 MEX \OT1/ptm/m/n/12 out-per-form ex-ist-
+ing model-free and model-based re-in-force-ment learn-ing ap-proaches,
+ []
+
+[74] [75] [76]
+<../1.mex and mac//figs/mf/hopper_vel_sparse.pdf, id=2240, 412.84236pt x 303.53
+4pt>
+File: ../1.mex and mac//figs/mf/hopper_vel_sparse.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/hopper_vel_sparse.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/hopper_vel_sparse.pdf  used 
+on input line 75.
+(pdftex.def)             Requested size: 140.92793pt x 103.61702pt.
+<../1.mex and mac//figs/mf/walker_vel_sparse.pdf, id=2241, 412.84236pt x 303.53
+4pt>
+File: ../1.mex and mac//figs/mf/walker_vel_sparse.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/walker_vel_sparse.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/walker_vel_sparse.pdf  used 
+on input line 81.
+(pdftex.def)             Requested size: 140.92793pt x 103.61702pt.
+<../1.mex and mac//figs/mf/cheetah_vel_sparse.pdf, id=2242, 412.84236pt x 303.5
+34pt>
+File: ../1.mex and mac//figs/mf/cheetah_vel_sparse.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/cheetah_vel_sparse.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/cheetah_vel_sparse.pdf  used
+ on input line 87.
+(pdftex.def)             Requested size: 140.92793pt x 103.61702pt.
+<../1.mex and mac//figs/mf/ant_goal_sparse.pdf, id=2243, 412.84236pt x 303.534p
+t>
+File: ../1.mex and mac//figs/mf/ant_goal_sparse.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/ant_goal_sparse.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/ant_goal_sparse.pdf  used on
+ input line 93.
+(pdftex.def)             Requested size: 140.92793pt x 103.61702pt.
+<../1.mex and mac//figs/mf/Hopper_v3.pdf, id=2244, 412.84236pt x 303.534pt>
+File: ../1.mex and mac//figs/mf/Hopper_v3.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/Hopper_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/Hopper_v3.pdf  used on input
+ line 99.
+(pdftex.def)             Requested size: 140.92793pt x 103.61702pt.
+<../1.mex and mac//figs/mf/Walker2d_v3.pdf, id=2245, 413.74576pt x 303.534pt>
+File: ../1.mex and mac//figs/mf/Walker2d_v3.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/Walker2d_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/Walker2d_v3.pdf  used on inp
+ut line 105.
+(pdftex.def)             Requested size: 140.92793pt x 103.39008pt.
+<../1.mex and mac//figs/mf/HalfCheetah_v3.pdf, id=2246, 413.74576pt x 303.534pt
+>
+File: ../1.mex and mac//figs/mf/HalfCheetah_v3.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/HalfCheetah_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/HalfCheetah_v3.pdf  used on 
+input line 111.
+(pdftex.def)             Requested size: 140.92793pt x 103.39008pt.
+<../1.mex and mac//figs/mf/Ant_v3.pdf, id=2247, 413.74576pt x 303.534pt>
+File: ../1.mex and mac//figs/mf/Ant_v3.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mf/Ant_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/Ant_v3.pdf  used on input li
+ne 117.
+(pdftex.def)             Requested size: 140.92793pt x 103.39008pt.
+
+Overfull \hbox (699.66844pt too wide) in paragraph at lines 75--119
+ [][][][][][][][][][][][][][][][] 
+ []
+
+<../1.mex and mac//figs/mb/mb_hopper_vel.pdf, id=2248, 412.84236pt x 305.34076p
+t>
+File: ../1.mex and mac//figs/mb/mb_hopper_vel.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_hopper_vel.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_hopper_vel.pdf  used on i
+nput line 138.
+(pdftex.def)             Requested size: 140.92793pt x 104.2338pt.
+<../1.mex and mac//figs/mb/mb_walker_vel.pdf, id=2249, 411.939pt x 305.34076pt>
+
+File: ../1.mex and mac//figs/mb/mb_walker_vel.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_walker_vel.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_walker_vel.pdf  used on i
+nput line 144.
+(pdftex.def)             Requested size: 140.92793pt x 104.45744pt.
+<../1.mex and mac//figs/mb/mb_cheetah_vel.pdf, id=2250, 413.74576pt x 305.34076
+pt>
+File: ../1.mex and mac//figs/mb/mb_cheetah_vel.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_cheetah_vel.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_cheetah_vel.pdf  used on 
+input line 150.
+(pdftex.def)             Requested size: 140.92793pt x 104.00551pt.
+<../1.mex and mac//figs/mb/mb_ant_vel.pdf, id=2251, 411.939pt x 305.34076pt>
+File: ../1.mex and mac//figs/mb/mb_ant_vel.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_ant_vel.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_ant_vel.pdf  used on inpu
+t line 156.
+(pdftex.def)             Requested size: 140.92793pt x 104.45744pt.
+<../1.mex and mac//figs/mb/mb_hopper.pdf, id=2252, 413.74576pt x 305.34076pt>
+File: ../1.mex and mac//figs/mb/mb_hopper.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_hopper.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_hopper.pdf  used on input
+ line 162.
+(pdftex.def)             Requested size: 140.92793pt x 104.00551pt.
+<../1.mex and mac//figs/mb/mb_walker.pdf, id=2253, 412.84236pt x 305.34076pt>
+File: ../1.mex and mac//figs/mb/mb_walker.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_walker.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_walker.pdf  used on input
+ line 168.
+(pdftex.def)             Requested size: 140.92793pt x 104.2338pt.
+<../1.mex and mac//figs/mb/mb_halfc.pdf, id=2254, 411.939pt x 305.34076pt>
+File: ../1.mex and mac//figs/mb/mb_halfc.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_halfc.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_halfc.pdf  used on input 
+line 174.
+(pdftex.def)             Requested size: 140.92793pt x 104.45744pt.
+<../1.mex and mac//figs/mb/mb_ant.pdf, id=2255, 412.84236pt x 305.34076pt>
+File: ../1.mex and mac//figs/mb/mb_ant.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/mb_ant.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/mb_ant.pdf  used on input li
+ne 180.
+(pdftex.def)             Requested size: 140.92793pt x 104.2338pt.
+
+Overfull \hbox (699.66844pt too wide) in paragraph at lines 138--182
+ [][][][][][][][][][][][][][][][] 
+ []
+
+[77 <../1.mex and mac//figs/mf/hopper_vel_sparse.pdf> <../1.mex and mac//figs/m
+f/walker_vel_sparse.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/walker_vel_sparse.
+pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <../1.mex and mac//figs/mf/cheetah_vel_sparse.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/cheetah_vel_sparse
+.pdf): PDF inclusion: multiple pdfs with page group included in a single page
+> <../1.mex and mac//figs/mf/ant_goal_sparse.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/ant_goal_sparse.pd
+f): PDF inclusion: multiple pdfs with page group included in a single page
+> <../1.mex and mac//figs/mf/Hopper_v3.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/Hopper_v3.pdf): PD
+F inclusion: multiple pdfs with page group included in a single page
+> <../1.mex and mac//figs/mf/Walker2d_v3.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/Walker2d_v3.pdf): 
+PDF inclusion: multiple pdfs with page group included in a single page
+> <../1.mex and mac//figs/mf/HalfCheetah_v3.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/HalfCheetah_v3.pdf
+): PDF inclusion: multiple pdfs with page group included in a single page
+> <../1.mex and mac//figs/mf/Ant_v3.pdf
+
+pdfTeX warning: pdflatex.exe (file ../1.mex and mac//figs/mf/Ant_v3.pdf): PDF i
+nclusion: multiple pdfs with page group included in a single page
+>] [78 <../1.mex and mac//figs/mb/mb_hopper_vel.pdf> <../1.mex and mac//figs/mb
+/mb_walker_vel.pdf> <../1.mex and mac//figs/mb/mb_cheetah_vel.pdf> <../1.mex an
+d mac//figs/mb/mb_ant_vel.pdf> <../1.mex and mac//figs/mb/mb_hopper.pdf> <../1.
+mex and mac//figs/mb/mb_walker.pdf> <../1.mex and mac//figs/mb/mb_halfc.pdf> <.
+./1.mex and mac//figs/mb/mb_ant.pdf>]
+<../1.mex and mac//figs/mf/eta_ablation/Hopper_v3.pdf, id=2800, 657.2822pt x 42
+9.97237pt>
+File: ../1.mex and mac//figs/mf/eta_ablation/Hopper_v3.pdf Graphic file (type p
+df)
+<use ../1.mex and mac//figs/mf/eta_ablation/Hopper_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/eta_ablation/Hopper_v3.pdf  
+used on input line 217.
+(pdftex.def)             Requested size: 211.38832pt x 138.28285pt.
+<../1.mex and mac//figs/mf/eta_ablation/Ant_v3.pdf, id=2801, 657.2822pt x 429.9
+7237pt>
+File: ../1.mex and mac//figs/mf/eta_ablation/Ant_v3.pdf Graphic file (type pdf)
+
+<use ../1.mex and mac//figs/mf/eta_ablation/Ant_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/eta_ablation/Ant_v3.pdf  use
+d on input line 223.
+(pdftex.def)             Requested size: 211.38832pt x 138.28285pt.
+ [79 <../1.mex and mac//figs/mf/eta_ablation/Hopper_v3.pdf> <../1.mex and mac//
+figs/mf/eta_ablation/Ant_v3.pdf>]
+<../1.mex and mac//figs/mf/cql_ablation/HalfCheetah_v3.pdf, id=2846, 666.45459p
+t x 429.97237pt>
+File: ../1.mex and mac//figs/mf/cql_ablation/HalfCheetah_v3.pdf Graphic file (t
+ype pdf)
+<use ../1.mex and mac//figs/mf/cql_ablation/HalfCheetah_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/cql_ablation/HalfCheetah_v3.
+pdf  used on input line 292.
+(pdftex.def)             Requested size: 211.38832pt x 136.3802pt.
+<../1.mex and mac//figs/mf/cql_ablation/Walker2d_v3.pdf, id=2847, 657.2822pt x 
+429.97237pt>
+File: ../1.mex and mac//figs/mf/cql_ablation/Walker2d_v3.pdf Graphic file (type
+ pdf)
+<use ../1.mex and mac//figs/mf/cql_ablation/Walker2d_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/cql_ablation/Walker2d_v3.pdf
+  used on input line 298.
+(pdftex.def)             Requested size: 211.38832pt x 138.28285pt.
+<../1.mex and mac//figs/mf/cql_ablation/Ant_v3.pdf, id=2848, 657.2822pt x 429.9
+7237pt>
+File: ../1.mex and mac//figs/mf/cql_ablation/Ant_v3.pdf Graphic file (type pdf)
+
+<use ../1.mex and mac//figs/mf/cql_ablation/Ant_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/cql_ablation/Ant_v3.pdf  use
+d on input line 304.
+(pdftex.def)             Requested size: 211.38832pt x 138.28285pt.
+<../1.mex and mac//figs/mf/cql_ablation/Hopper_v3.pdf, id=2849, 657.2822pt x 42
+9.97237pt>
+File: ../1.mex and mac//figs/mf/cql_ablation/Hopper_v3.pdf Graphic file (type p
+df)
+<use ../1.mex and mac//figs/mf/cql_ablation/Hopper_v3.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mf/cql_ablation/Hopper_v3.pdf  
+used on input line 310.
+(pdftex.def)             Requested size: 211.38832pt x 138.28285pt.
+
+Overfull \hbox (393.79826pt too wide) in paragraph at lines 292--312
+ [][][][][][][][] 
+ []
+
+) (../1.mex and mac/tex/offline_exp.tex [80 <../1.mex and mac//figs/mf/cql_abla
+tion/HalfCheetah_v3.pdf> <../1.mex and mac//figs/mf/cql_ablation/Walker2d_v3.pd
+f> <../1.mex and mac//figs/mf/cql_ablation/Ant_v3.pdf> <../1.mex and mac//figs/
+mf/cql_ablation/Hopper_v3.pdf>] [81] [82]) (../1.mex and mac/tex/conclusion.tex
+[83])) (./chapter3.tex [84]
+Chapter 3.
+
+Overfull \hbox (10.6726pt too wide) in paragraph at lines 8--9
+\OT1/ptm/m/n/12 Building on the op-ti-miza-tion per-spec-tive from Chap-ter []2
+[], this pa-per de-vel-ops a the-o-ret-i-cally grounded
+ []
+
+(../2. RPO/tex/introduction.tex [85
+
+] [86]
+<../2. RPO//NeurIPS_2024/fig/RPO_Figure.pdf, id=2989, 1027.84pt x 770.88pt>
+File: ../2. RPO//NeurIPS_2024/fig/RPO_Figure.pdf Graphic file (type pdf)
+<use ../2. RPO//NeurIPS_2024/fig/RPO_Figure.pdf>
+Package pdftex.def Info: ../2. RPO//NeurIPS_2024/fig/RPO_Figure.pdf  used on in
+put line 54.
+(pdftex.def)             Requested size: 155.32993pt x 116.49875pt.
+
+Overfull \hbox (9.70703pt too wide) in paragraph at lines 54--55
+ [] 
+ []
+
+<../2. RPO//fig/training_stat.pdf, id=2990, 707.15738pt x 548.04707pt>
+File: ../2. RPO//fig/training_stat.pdf Graphic file (type pdf)
+<use ../2. RPO//fig/training_stat.pdf>
+Package pdftex.def Info: ../2. RPO//fig/training_stat.pdf  used on input line 6
+0.
+(pdftex.def)             Requested size: 133.41174pt x 103.39322pt.
+
+Overfull \hbox (11.09985pt too wide) in paragraph at lines 64--64
+[]\OT1/ptm/m/n/10 (a)|| 
+ []
+
+[87 <../2. RPO//NeurIPS_2024/fig/RPO_Figure.pdf> <../2. RPO//fig/training_stat.
+pdf>]
+Overfull \hbox (38.5534pt too wide) in paragraph at lines 104--109
+[]\OT1/ptm/m/n/12 In this regime, we es-tab-lish the finite-sample sub-op-ti-ma
+l-ity gap of Al-go-rithm []4[] as $[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 C[][]\OT
+1/cmr/m/n/12 )$
+ []
+
+[88]
+Overfull \hbox (13.95042pt too wide) in paragraph at lines 134--139
+[] [] \OT1/ptm/b/n/12 Em-pir-i-cal eval-u-a-tions.[] \OT1/ptm/m/n/12 Fol-low-in
+g the train-ing setup of two se-ries of re-leased chat mod-els \OT1/pcr/m/n/12 
+Zephyr\OT1/ptm/m/n/12 -
+ []
+
+) (../2. RPO/tex/related_works.tex [89] [90] [91])
+(../2. RPO/tex/preliminaries.tex [92] [93]) (../2. RPO/tex/algorithm.tex
+[94] [95]
+Overfull \hbox (18.03992pt too wide) detected at line 42
+[]
+ []
+
+Package hyperref Info: bookmark level for unknown remark defaults to 0 on input
+ line 49.
+[96] [97]
+Package hyperref Info: bookmark level for unknown lemma defaults to 0 on input 
+line 86.
+ [98] [99] [100]) (../2. RPO/tex/theory.tex [101]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.22     W
+          e assume that the true reward model $r^{\star}\in\cR$, and for any...
+
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.26     G
+          iven a policy $\pi\in\Pi$, the coverage coefficient of the offline...
+[102]
+Overfull \hbox (17.46912pt too wide) detected at line 58
+[]
+ []
+
+[103]
+Overfull \hbox (3.15372pt too wide) detected at line 85
+[]
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.5}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.89     W
+          e assume the following things on the reward model class $\cR$: (i)...
+[104] [105]
+pdfTeX warning (ext4): destination with the same identifier (name{corollary.7})
+ has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.123     T
+           ake the policy class $\Pi$ in \eqref{eq: policy class theory} and...
+[106]
+Overfull \hbox (70.31891pt too wide) in paragraph at lines 146--148
+\OT1/ptm/m/n/12 lary []7[], we con-sider the pol-icy to com-pete as the op-ti-m
+al pol-icy $\OML/cmm/m/it/12 ^^Y[] \OMS/cmsy/m/n/12 2 \OT1/cmr/m/n/12 ^^E$\OT1/
+ptm/m/n/12 , that is, $\OML/cmm/m/it/12 ^^Y[] \OT1/cmr/m/n/12 = [][] \U/msb/m/n
+/12 E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 r[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x
+; a\OT1/cmr/m/n/12 )]$
+ []
+
+[107]
+<../2. RPO//ArXiv_New/fig/PCA_beta.pdf, id=3486, 646.5499pt x 529.44485pt>
+File: ../2. RPO//ArXiv_New/fig/PCA_beta.pdf Graphic file (type pdf)
+<use ../2. RPO//ArXiv_New/fig/PCA_beta.pdf>
+Package pdftex.def Info: ../2. RPO//ArXiv_New/fig/PCA_beta.pdf  used on input l
+ine 174.
+(pdftex.def)             Requested size: 180.385pt x 147.71036pt.
+<../2. RPO//ArXiv_New/fig/PCA_gemma.pdf, id=3487, 646.5499pt x 529.44485pt>
+File: ../2. RPO//ArXiv_New/fig/PCA_gemma.pdf Graphic file (type pdf)
+<use ../2. RPO//ArXiv_New/fig/PCA_gemma.pdf>
+Package pdftex.def Info: ../2. RPO//ArXiv_New/fig/PCA_gemma.pdf  used on input 
+line 178.
+(pdftex.def)             Requested size: 180.385pt x 147.71036pt.
+
+Underfull \hbox (badness 1142) in paragraph at lines 179--179
+\OT1/ptm/m/n/12 (Argilla-DPO-Mix-7K), MT-Bench, and Al-
+ []
+
+) (../2. RPO/tex/experiment.tex [108 <../2. RPO//ArXiv_New/fig/PCA_beta.pdf> <.
+./2. RPO//ArXiv_New/fig/PCA_gemma.pdf>] [109] [110]
+<../2. RPO//fig/training_stat_gemma.pdf, id=3628, 707.15738pt x 548.04707pt>
+File: ../2. RPO//fig/training_stat_gemma.pdf Graphic file (type pdf)
+<use ../2. RPO//fig/training_stat_gemma.pdf>
+Package pdftex.def Info: ../2. RPO//fig/training_stat_gemma.pdf  used on input 
+line 47.
+(pdftex.def)             Requested size: 150.32504pt x 116.49818pt.
+
+Underfull \hbox (badness 1817) in paragraph at lines 48--48
+[]\OT1/ptm/m/n/12 Figure 3.4: |Log prob-a-bil-ity
+ []
+
+<../2. RPO//fig/test_pair_beta.pdf, id=3629, 445.97684pt x 336.70697pt>
+File: ../2. RPO//fig/test_pair_beta.pdf Graphic file (type pdf)
+<use ../2. RPO//fig/test_pair_beta.pdf>
+Package pdftex.def Info: ../2. RPO//fig/test_pair_beta.pdf  used on input line 
+51.
+(pdftex.def)             Requested size: 150.32504pt x 113.4924pt.
+<../2. RPO//fig/test_pair_gemma.pdf, id=3630, 445.97684pt x 336.70697pt>
+File: ../2. RPO//fig/test_pair_gemma.pdf Graphic file (type pdf)
+<use ../2. RPO//fig/test_pair_gemma.pdf>
+Package pdftex.def Info: ../2. RPO//fig/test_pair_gemma.pdf  used on input line
+ 56.
+(pdftex.def)             Requested size: 150.32504pt x 113.4924pt.
+
+Underfull \hbox (badness 3029) in paragraph at lines 57--57
+[]\OT1/ptm/m/n/12 Figure 3.6: |Pair-wise an-no-
+ []
+
+
+Underfull \hbox (badness 1960) in paragraph at lines 57--57
+\OT1/ptm/m/n/12 ta-tions (by GPT-4) on RPO
+ []
+
+[111 <../2. RPO//fig/training_stat_gemma.pdf> <../2. RPO//fig/test_pair_beta.pd
+f> <../2. RPO//fig/test_pair_gemma.pdf>]
+Underfull \hbox (badness 1584) in paragraph at lines 87--87
+[]\OT1/ptm/m/n/12 Table 3.2: |Re-sults on MT-Bench scores and Al-pacaE-val 2.0.
+ \OT1/pcr/m/n/12 zephyr\OT1/ptm/m/n/12 -\OT1/pcr/m/n/12 beta-7b \OT1/ptm/m/n/12
+ and
+ []
+
+[112]) (../2. RPO/tex/conclusions.tex)) (./chapter4.tex [113]
+Chapter 4.
+
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/intro.tex [114
+
+])
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/background.tex [115]
+LaTeX Font Info:    Trying to load font information for U+dsrom on input line 5
+.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/doublestroke/Udsrom.fd
+File: Udsrom.fd 1995/08/01 v0.1 Double stroke roman font definitions
+) [116])
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/analysis.tex [117] [118]
+Underfull \hbox (badness 6078) in paragraph at lines 31--31
+\OT1/ptm/m/n/12 de-ter-min-is-ti-cally gen-er-ates $\OML/cmm/m/it/12 y[]$\OT1/p
+tm/m/n/12 . Reward-
+ []
+
+)
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/method.tex [119]
+Overfull \hbox (3.73683pt too wide) in paragraph at lines 2--7
+\OT1/ptm/m/n/12 With the above mo-ti-va-tion, we pro-pose a data re-la-bel-ing 
+method that con-structs a reward-augmented
+ []
+
+[120]
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/illu.pdf, id=3779, 1728.4575pt x 401.5pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/illu.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/illu.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/illu.pdf  used on input line 19.
+(pdftex.def)             Requested size: 469.75502pt x 109.1171pt.
+ [121 <../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_
+rebuttal//figs/illu.pdf>] [122])
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/related_work.tex [123])
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/experiments.tex [124] [125]
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/lcwr.pdf, id=3922, 722.7pt x 505.89pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/lcwr.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/lcwr.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/lcwr.pdf  used on input line 21.
+(pdftex.def)             Requested size: 187.89914pt x 131.52829pt.
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/wr.pdf, id=3923, 722.7pt x 505.89pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/wr.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/wr.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/wr.pdf  used on input line 21.
+(pdftex.def)             Requested size: 187.89914pt x 131.52829pt.
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/mtb.pdf, id=3924, 722.7pt x 505.89pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/mtb.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/mtb.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/mtb.pdf  used on input line 28.
+(pdftex.def)             Requested size: 187.89914pt x 131.52829pt.
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/arena.pdf, id=3925, 722.7pt x 505.89pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/arena.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/arena.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/arena.pdf  used on input line 35.
+(pdftex.def)             Requested size: 187.89914pt x 131.52829pt.
+
+Overfull \hbox (309.45525pt too wide) in paragraph at lines 21--38
+ [][][][][][] 
+ []
+
+[126 <../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/lcwr.pdf> <../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/wr.pdf> <../3.Reward_Augmented_Data_Enhances_D
+irect_Preference_Alignment_of_LLMs_rebuttal//figs/mtb.pdf> <../3.Reward_Augment
+ed_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal//figs/arena.pdf>]
+[127]
+Underfull \hbox (badness 10000) in paragraph at lines 97--110
+\OT1/ptm/m/n/12 Instruct
+ []
+
+[128] [129]
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/logp.pdf, id=4169, 442.65375pt x 326.21875pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/logp.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/logp.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/logp.pdf  used on input line 136.
+(pdftex.def)             Requested size: 166.76102pt x 122.89917pt.
+ [130 <../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_
+rebuttal//figs/logp.pdf>] [131]
+<../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al//figs/new_compare.pdf, id=4274, 656.44551pt x 426.27695pt>
+File: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_r
+ebuttal//figs/new_compare.pdf Graphic file (type pdf)
+<use ../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_re
+buttal//figs/new_compare.pdf>
+Package pdftex.def Info: ../3.Reward_Augmented_Data_Enhances_Direct_Preference_
+Alignment_of_LLMs_rebuttal//figs/new_compare.pdf  used on input line 207.
+(pdftex.def)             Requested size: 166.76102pt x 108.28615pt.
+
+Overfull \hbox (10.42416pt too wide) in paragraph at lines 215--224
+ [][] 
+ []
+
+)
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/conclusion.tex [132])) [133 <../3.Reward_Augmented_Data_Enhances_Direct_Pref
+erence_Alignment_of_LLMs_rebuttal//figs/new_compare.pdf>] (./chapter5.tex
+[134]
+Chapter 5.
+
+(../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment/intro.tex [135
+
+]
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/urm_illu.pdf, id=4361, 228.855pt x 144.54pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/urm_illu.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/urm_illu.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/urm_illu.pdf  used on input line 14.
+(pdftex.def)             Requested size: 234.8775pt x 148.34851pt.
+ [136])
+(../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment/related_work.tex [137 <../5.Self-Exploring Language Models Active Pref
+erence Elicitation for Online Alignment//fig/urm_illu.pdf>] [138])
+(../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment/analysis.tex [139] [140] [141]
+Overfull \hbox (9.90234pt too wide) in paragraph at lines 36--37
+\OT1/ptm/m/n/12 pol-icy $\OML/cmm/m/it/12 ^^Y[]$\OT1/ptm/m/n/12 , we in-tro-duc
+e two mod-i-fi-ca-tions: (1) re-plac-ing the op-ti-mistic bias term $[][] \U/ms
+b/m/n/12 E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 r\OT1/cmr/m/n/12 (\OML/cmm/m/it/1
+2 x; y\OT1/cmr/m/n/12 )]$
+ []
+
+[142] [143] [144] [145]
+Overfull \hbox (1.44067pt too wide) in paragraph at lines 85--87
+[]\OT1/ptm/m/n/12 Next, we demon-strate that SELM mit-i-gates this is-sue by pe
+r-form-ing guided ex-plo-ration. Specif-
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.1}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.88 F
+      or any $\rho\in\Theta$ in the policy parameter space, let $\hat{r}_\rh...
+[146]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.112     W
+           e assume access to a policy class $\Pi$ containing the optimal po...
+
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.3}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.122 U
+       nder Assumption~\ref{assumption:policy:class}, let $\eta = \sqrt{T d_...
+
+Overfull \hbox (49.43457pt too wide) in paragraph at lines 122--125
+[][]\OT1/ptm/b/n/12 Theorem 5.5.3. []\OT1/ptm/m/n/12 Un-der As-sump-tion []2[],
+ let $\OML/cmm/m/it/12 ^^Q \OT1/cmr/m/n/12 = []$\OT1/ptm/m/n/12 , $\OML/cmm/m/i
+t/12  \OT1/cmr/m/n/12 = 2\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^
+^Q []\OT1/cmr/m/n/12 (4\OML/cmm/m/it/12 R[]\OT1/cmr/m/n/12 ))$\OT1/ptm/m/n/12 ,
+
+ []
+
+[147])
+(../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment/experiments.tex [148] [149] [150]
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/zephyr_heatmap.pdf, id=4625, 751.8966pt x 695.11874pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/zephyr_heatmap.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/zephyr_heatmap.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/zephyr_heatmap.pdf  used on input line 62
+.
+(pdftex.def)             Requested size: 220.78543pt x 204.11426pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/llama3_heatmap.pdf, id=4626, 706.85332pt x 672.5971pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/llama3_heatmap.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/llama3_heatmap.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/llama3_heatmap.pdf  used on input line 69
+.
+(pdftex.def)             Requested size: 220.78543pt x 210.08345pt.
+ [151 <../5.Self-Exploring Language Models Active Preference Elicitation for On
+line Alignment//fig/zephyr_heatmap.pdf> <../5.Self-Exploring Language Models Ac
+tive Preference Elicitation for Online Alignment//fig/llama3_heatmap.pdf>] [152
+]
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/alpha_alpaca.pdf, id=4728, 582.42906pt x 460.23819pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/alpha_alpaca.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/alpha_alpaca.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/alpha_alpaca.pdf  used on input line 115.
+
+(pdftex.def)             Requested size: 150.32504pt x 118.78828pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/reward_dist.pdf, id=4729, 583.7308pt x 460.23819pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/reward_dist.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/reward_dist.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/reward_dist.pdf  used on input line 119.
+(pdftex.def)             Requested size: 150.32504pt x 118.52142pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/reward_dist_shift.pdf, id=4730, 590.1297pt x 460.23819pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/reward_dist_shift.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/reward_dist_shift.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/reward_dist_shift.pdf  used on input line
+ 123.
+(pdftex.def)             Requested size: 150.32504pt x 117.23628pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[153]
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ird_chosen.pdf, id=4737, 566.89807pt x 315.69818pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ird_chosen.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ird_chosen.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ird_chosen.pdf  used on input line 139.
+(pdftex.def)             Requested size: 225.4804pt x 125.56409pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ird_rejected.pdf, id=4738, 566.89807pt x 315.69818pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ird_rejected.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ird_rejected.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ird_rejected.pdf  used on input line 145.
+
+(pdftex.def)             Requested size: 225.4804pt x 125.56409pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[154 <../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/alpha_alpaca.pdf> <../5.Self-Exploring Language Models Activ
+e Preference Elicitation for Online Alignment//fig/reward_dist.pdf> <../5.Self-
+Exploring Language Models Active Preference Elicitation for Online Alignment//f
+ig/reward_dist_shift.pdf>]
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/fig_exp.pdf, id=4878, 554.07pt x 300.12125pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/fig_exp.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/fig_exp.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/fig_exp.pdf  used on input line 162.
+(pdftex.def)             Requested size: 225.4804pt x 122.13461pt.
+)
+(../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment/conclusion.tex [155 <../5.Self-Exploring Language Models Active Prefer
+ence Elicitation for Online Alignment//fig/ird_chosen.pdf> <../5.Self-Exploring
+ Language Models Active Preference Elicitation for Online Alignment//fig/ird_re
+jected.pdf> <../5.Self-Exploring Language Models Active Preference Elicitation 
+for Online Alignment//fig/fig_exp.pdf>])) [156] (./chapter6.tex [157]
+Chapter 6.
+(../4.multi_agent_mex/intro.tex [158
+
+] [159] [160] [161] [162])
+(../4.multi_agent_mex/model.tex [163] [164]
+Package hyperref Info: bookmark level for unknown definition defaults to 0 on i
+nput line 92.
+ [165]
+Overfull \hbox (34.75165pt too wide) in paragraph at lines 206--209
+\OML/cmm/m/it/12 Q[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s; a\OT1/cmr/m/n/12 )$ \O
+T1/ptm/m/n/12 re-spec-tively. We have the Bell-man equa-tion $\OML/cmm/m/it/12 
+Q[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s; a\OT1/cmr/m/n/12 ) = \OML/cmm/m/it/12 r
+[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s; a\OT1/cmr/m/n/12 ) + \U/msb/m/n/12 E[]\O
+T1/cmr/m/n/12 [\OML/cmm/m/it/12 V[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s[]\OT1/cm
+r/m/n/12 )]$\OT1/ptm/m/n/12 . 
+ []
+
+
+Overfull \hbox (36.10945pt too wide) in paragraph at lines 214--222
+\OT1/ptm/b/n/12 Model-Free Func-tion Ap-prox-i-ma-tion \OT1/ptm/m/n/12 In the m
+odel-free set-ting, we let $\OMS/cmsy/m/n/12 F \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/
+12 
+[]F[] \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 
+[]\OT1/cmr/m/n/12 (\OMS/cmsy/m/n/12 
+[]F[]\OT1/cmr/m/n/12 )$
+ []
+
+[166]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.3}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.248 F
+       or the model-based setting, we assume the true transition model $f^*$...
+[167] [168]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.5}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.321     W
+           e assume that the MADC of the general-sum  MG of interest is fini...
+) (../4.multi_agent_mex/alg.tex [169]
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 2
+1.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/ot1phv.fd
+File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
+) [170] [171]
+[172] [173]
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.1}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.284     L
+           et the discrepancy function $\ell^{(i),s}$  in \eqref{eq:MADC} be...
+[174]
+Overfull \hbox (59.23369pt too wide) in paragraph at lines 288--293
+\OT1/ptm/m/n/12 quan-ti-fies the com-plex-ity of the hy-poth-e-sis class $\OMS/
+cmsy/m/n/12 F$\OT1/ptm/m/n/12 . In par-tic-u-lar, we have $\OT1/cmr/m/n/12 ^^G[
+] = \OML/cmm/m/it/12 R[] []\OT1/cmr/m/n/12 ([][] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m
+/n/12 (1\OML/cmm/m/it/12 =K\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^A
+ []
+
+) (../4.multi_agent_mex/relationship.tex) (../4.multi_agent_mex/example.tex)
+(../4.multi_agent_mex/conclusion.tex)) [175] (./conclusion.tex [176]
+Chapter 7.
+[177
+
+] [178] [179] [180] [181]) [182] [183
+
+]
+Overfull \hbox (6.22089pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 force-ment learn-ing,'' \OT1/ptm/m/it/12 Ad-vances in Neu-ral I
+n-for-ma-tion Pro-cess-ing Sys-tems\OT1/ptm/m/n/12 , vol. 33, pp. 1179{
+ []
+
+[184] [185]
+Overfull \hbox (14.91287pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 efficient func-tion ap-prox-i-ma-tion in re-in-force-ment learn
+-ing,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2209.15634\OT1/ptm/m/n/12 ,
+ []
+
+[186]
+Overfull \hbox (3.22752pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 efficient of-fline and on-line re-in-force-ment learn-ing,'' \O
+T1/ptm/m/it/12 arXiv preprint arXiv:2106.04895\OT1/ptm/m/n/12 , 2021. 
+ []
+
+[187]
+
+Package biblatex Warning: Month out of range
+(biblatex)                at entry 'xiong22b' on input line 354.
+
+[188]
+Overfull \hbox (4.13718pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 Rep-re-sen-ta-tion learn-ing with prov-able sam-ple ef-fi-cienc
+y,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2205.13476\OT1/ptm/m/n/12 ,
+ []
+
+[189]
+Overfull \hbox (10.23698pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 se-quence mod-el-ing,'' \OT1/ptm/m/it/12 Ad-vances in neu-ral i
+n-for-ma-tion pro-cess-ing sys-tems\OT1/ptm/m/n/12 , vol. 34, pp. 15 084{
+ []
+
+[190]
+Overfull \hbox (18.24828pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 force-ment learn-ing with the decision-estimation co-ef-fi-cien
+t,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2211.14250\OT1/ptm/m/n/12 ,
+ []
+
+[191] [192]
+Overfull \hbox (17.97281pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 ward misiden-ti-fi-ca-tion in preference-based re-ward learn-in
+g,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2204.06601\OT1/ptm/m/n/12 ,
+ []
+
+[193]
+Overfull \hbox (33.10617pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 J. Achiam, S. Adler, S. Agar-wal, \OT1/ptm/m/it/12 et al.\OT1
+/ptm/m/n/12 , ``Gpt-4 tech-ni-cal re-port,'' \OT1/ptm/m/it/12 arXiv preprint ar
+Xiv:2303.08774\OT1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (10.09343pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 Anthropic, ``In-tro-duc-ing claude,'' \OT1/ptm/m/it/12 https:
+//www.anthropic.com/news/introducing-claude\OT1/ptm/m/n/12 , 2023. 
+ []
+
+[194]
+Overfull \hbox (1.22525pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 feed-back: A prov-able kl-constrained frame-work for rlhf,'' \O
+T1/ptm/m/it/12 arXiv preprint arXiv:2312.11456\OT1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (31.90547pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 from hu-man feed-back un-der gen-eral kl-regularized pref-er-en
+ce,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2402.07314\OT1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (0.3572pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 ure modes of pref-er-ence op-ti-mi-sa-tion with dpo-positive,''
+ \OT1/ptm/m/it/12 arXiv preprint arXiv:2402.13228\OT1/ptm/m/n/12 ,
+ []
+
+
+Package biblatex Warning: Month out of range
+(biblatex)                at entry 'pmlr-v162-chen22ag' on input line 354.
+
+[195]
+Overfull \hbox (40.45135pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 miza-tion in rlhf: The-o-ret-i-cal in-sights on ef-fi-cient dat
+a uti-liza-tion,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2402.10342\OT1/ptm/m/n
+/12 ,
+ []
+
+
+Overfull \hbox (36.825pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 with gen-eral func-tion ap-prox-i-ma-tion via aug-mented la-gra
+ngian,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2211.00716\OT1/ptm/m/n/12 ,
+ []
+
+[196] [197] [198]
+Overfull \hbox (7.5117pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 L. Tun-stall, E. Beech-ing, N. Lam-bert, \OT1/ptm/m/it/12 et 
+al.\OT1/ptm/m/n/12 , \OT1/ptm/m/it/12 The align-ment hand-book\OT1/ptm/m/n/12 ,
+ []$\OT1/pcr/m/n/12 https : / / github .
+ []
+
+
+Overfull \hbox (15.64763pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 A. Q. Jiang, A. Sablay-rolles, A. Men-sch, \OT1/ptm/m/it/12 e
+t al.\OT1/ptm/m/n/12 , ``Mis-tral 7b,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2
+310.06825\OT1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (7.55887pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 A. Yang, B. Yang, B. Hui, \OT1/ptm/m/it/12 et al.\OT1/ptm/m/n
+/12 , ``Qwen2 tech-ni-cal re-port,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2407
+.10671\OT1/ptm/m/n/12 ,
+ []
+
+[199]
+Overfull \hbox (10.90526pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 ploratory pref-er-ence op-ti-miza-tion: Har-ness-ing im-plicit 
+q*-approximation for sample-efficient
+ []
+
+[200]
+Overfull \hbox (7.64302pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 Z. Wang, Y. Dong, J. Zeng, \OT1/ptm/m/it/12 et al.\OT1/ptm/m/
+n/12 , ``Help-steer: Multi-attribute help-ful-ness dataset for steerlm,''
+ []
+
+
+Overfull \hbox (41.49274pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 align-ment with demon-stra-tion and point-wise hu-man pref-er-e
+nce,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2312.02554\OT1/ptm/m/n/12 ,
+ []
+
+[201]
+Overfull \hbox (5.79584pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 objective re-ward mod-el-ing and mixture-of-experts,'' \OT1/ptm
+/m/it/12 arXiv preprint arXiv:2406.12845\OT1/ptm/m/n/12 , 2024. 
+ []
+
+[202] [203] [204]
+Overfull \hbox (28.77327pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 re-in-force-ment learn-ing frame-work for com-plex en-vi-ron-me
+nts,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2402.10228\OT1/ptm/m/n/12 ,
+ []
+
+[205]
+Overfull \hbox (7.8927pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 de-cen-tral-ized multi-agent rl with func-tion ap-prox-i-ma-tio
+n,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2302.06606\OT1/ptm/m/n/12 ,
+ []
+
+[206] [207]
+Overfull \hbox (48.09314pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 in markov games with in-de-pen-dent lin-ear func-tion ap-prox-i
+-ma-tion,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2302.03673\OT1/ptm/m/n/12 ,
+ []
+
+[208]
+Overfull \hbox (14.91287pt too wide) in paragraph at lines 354--354
+\OT1/ptm/m/n/12 efficient func-tion ap-prox-i-ma-tion in re-in-force-ment learn
+-ing,'' \OT1/ptm/m/it/12 arXiv preprint arXiv:2209.15634\OT1/ptm/m/n/12 ,
+ []
+
+
+Overfull \hbox (0.27992pt too wide) in paragraph at lines 354--354
+[]\OT1/ptm/m/n/12 A. Karag-ulyan, ``Sam-pling with the langevin monte-carlo,'' 
+Ph.D. dis-ser-ta-tion, In-sti-tut poly-
+ []
+
+(./appendix.tex (./approvalPage.tex [209]
+Underfull \hbox (badness 10000) in paragraph at lines 94--97
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 98--101
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--105
+
+ []
+
+) [210
+
+]
+Appendix A.
+(../1.mex and mac/tex/appendix/related_works_contd.tex [211
+
+] [212])
+(../1.mex and mac/tex/appendix/example_mex_mg.tex [213]
+Overfull \hbox (2.52122pt too wide) detected at line 19
+[]
+ []
+
+[214]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.47     A
+           d-dimensional two-player zero-sum linear Markov game satisfies th...
+
+Overfull \hbox (15.82062pt too wide) in paragraph at lines 47--48
+\OT1/ptm/m/n/12 lin-ear Markov game sat-is-fies that $\OML/cmm/m/it/12 r[]\OT1/
+cmr/m/n/12 (\OML/cmm/m/it/12 x; a; b\OT1/cmr/m/n/12 ) = \OML/cmm/m/it/12 ^^^[]\
+OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; a; b\OT1/cmr/m/n/12 )[]\OML/cmm/m/it/12 []
+$ \OT1/ptm/m/n/12 and $\U/msb/m/n/12 P[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x[] \
+OMS/cmsy/m/n/12 j \OML/cmm/m/it/12 x; a; b\OT1/cmr/m/n/12 ) = \OML/cmm/m/it/12 
+^^^[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; a; b\OT1/cmr/m/n/12 )[]\OML/cmm/m/it/
+12  []\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x[]\OT1/cmr/m/n/12 )$
+ []
+
+[215]
+Overfull \hbox (27.60114pt too wide) in paragraph at lines 73--74
+[][]\OT1/ptm/b/n/12 Corollary 3 \OT1/ptm/m/n/12 (On-line re-gret of \OT1/pcr/m/
+n/12 MEX-MG\OT1/ptm/m/n/12 : lin-ear two--player ze-ro--sum MG)\OT1/ptm/b/n/12 
+. []\OT1/ptm/m/n/12 By set-ting $\OML/cmm/m/it/12 ^^Q \OT1/cmr/m/n/12 = []([])$
+\OT1/ptm/m/n/12 ,
+ []
+
+[216] [217]
+Overfull \hbox (50.13535pt too wide) in paragraph at lines 131--132
+\OT1/ptm/m/n/12 known fea-ture map-ping $\OML/cmm/m/it/12 ^^^[]\OT1/cmr/m/n/12 
+(\OML/cmm/m/it/12 x; a; b; x[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 2 \U/msb/m/n/1
+2 R[]$ \OT1/ptm/m/n/12 and some un-known vec-tor $\OML/cmm/m/it/12 ^^R[] \OMS/c
+msy/m/n/12 2 \U/msb/m/n/12 R[]$ \OT1/ptm/m/n/12 sat-is-fy-ing $\OMS/cmsy/m/n/12
+ k\OML/cmm/m/it/12 ^^^[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; a; b; x[]\OT1/cmr/
+m/n/12 )\OMS/cmsy/m/n/12 k[] ^^T
+ []
+
+[218]
+pdfTeX warning (ext4): destination with the same identifier (name{corollary.6})
+ has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.157 B
+       y setting $\eta= \tilde{\Theta}(\sqrt{H/K})$, the regret of Algorithm...
+) (../1.mex and mac/tex/appendix/proof_main.tex [219]
+Overfull \hbox (2.046pt too wide) detected at line 28
+[]
+ []
+
+[220]
+Overfull \hbox (12.9086pt too wide) detected at line 53
+[]
+ []
+
+[221] [222]
+Overfull \hbox (30.60431pt too wide) detected at line 90
+[]
+ []
+
+
+Overfull \hbox (12.7734pt too wide) detected at line 97
+[]
+ []
+
+
+Overfull \hbox (12.80742pt too wide) detected at line 102
+[]
+ []
+
+[223]
+Overfull \hbox (41.94995pt too wide) detected at line 124
+[]
+ []
+
+
+Overfull \hbox (21.19693pt too wide) detected at line 131
+[]
+ []
+
+[224]
+Overfull \hbox (9.57037pt too wide) detected at line 136
+[]
+ []
+
+[225] [226]
+Overfull \hbox (10.26785pt too wide) detected at line 196
+[]
+ []
+
+[227]
+Overfull \hbox (52.44495pt too wide) detected at line 236
+[]
+ []
+
+[228] [229]) (../1.mex and mac/tex/appendix/proof_mdp_example.tex [230]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.17     L
+          et $\mathcal{G}$ be a function class on the space $\mathcal{X}$, a...
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.22     L
+          et $\mathcal{G}$ be a function class on space $\mathcal{X}$, and l...
+[231]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.4}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.43     W
+          e define $(I-\mathcal{T}_h) V_{\mathcal{H}}=\{x \mapsto(f_h-\mathc...
+[232] [233] [234] [235]
+Overfull \hbox (6.22437pt too wide) detected at line 199
+[]
+ []
+
+[236] [237]
+Overfull \hbox (29.77339pt too wide) detected at line 230
+[]
+ []
+
+[238] [239]
+Overfull \hbox (29.21701pt too wide) detected at line 279
+[]
+ []
+
+
+Overfull \hbox (36.94905pt too wide) detected at line 285
+[]
+ []
+
+[240]
+Overfull \hbox (29.35788pt too wide) detected at line 299
+[]
+ []
+
+[241]
+Overfull \hbox (70.5949pt too wide) detected at line 331
+[]
+ []
+
+[242]
+Overfull \hbox (24.70947pt too wide) detected at line 344
+[]
+ []
+
+) (../1.mex and mac/tex/appendix/proof_mg_example.tex
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.6 ...max-player] \label{lem: decomposition max}L
+                                                  et $\mu=\mu_f$ and $\nu$ b...
+[243] [244]
+Overfull \hbox (2.33994pt too wide) in paragraph at lines 54--56
+[]\OT1/ptm/m/n/12 We prove this re-sult fol-low-ing a sim-i-lar pro-ce-dure as 
+in the proof of Lemma
+ []
+
+[245]
+Overfull \hbox (92.31847pt too wide) detected at line 90
+[]
+ []
+
+[246]
+Overfull \hbox (66.14278pt too wide) detected at line 100
+[]
+ []
+
+
+Overfull \hbox (24.33476pt too wide) detected at line 111
+[][]
+ []
+
+[247]
+Overfull \hbox (70.95802pt too wide) detected at line 121
+[]
+ []
+
+
+Overfull \hbox (62.84567pt too wide) detected at line 128
+[]
+ []
+
+[248] [249]
+Overfull \hbox (36.87206pt too wide) detected at line 178
+[]
+ []
+
+
+Overfull \hbox (7.10698pt too wide) detected at line 185
+[]
+ []
+
+[250] [251]
+Overfull \hbox (54.69571pt too wide) detected at line 237
+[]
+ []
+
+[252] [253]
+Overfull \hbox (6.69133pt too wide) detected at line 285
+[]
+ []
+
+[254]
+Overfull \hbox (7.48517pt too wide) detected at line 300
+[]
+ []
+
+[255]
+Overfull \hbox (29.34355pt too wide) detected at line 319
+[]
+ []
+
+
+Overfull \hbox (58.82907pt too wide) detected at line 331
+[]
+ []
+
+[256] [257]
+Overfull \hbox (26.91618pt too wide) detected at line 373
+[]
+ []
+
+
+Overfull \hbox (34.53853pt too wide) detected at line 379
+[]
+ []
+
+[258]
+Overfull \hbox (57.08072pt too wide) detected at line 393
+[]
+ []
+
+) (../1.mex and mac/tex/appendix/proof_offline.tex [259]
+Overfull \hbox (10.26785pt too wide) detected at line 24
+[]
+ []
+
+[260]
+Overfull \hbox (49.5712pt too wide) detected at line 56
+[]
+ []
+
+[261]) (../1.mex and mac/tex/appendix/technical.tex
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.4     F
+         or a sequence of real-valued random variables $\{X_t\}_{t\leq T}$ a...
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.2}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.16     L
+          et $\{X_t\}_{t \leq T}$ be a real-valued martingale difference seq...
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.3}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.29   L
+        et $\{x_s\}_{s\in[K]}$ be a sequence of vectors with $x_s\in\mathcal...
+[262]
+Underfull \hbox (badness 3792) in paragraph at lines 81--81
+[]\OT1/ptm/m/n/12 Table A.1: |Hyper-parameters sheet of
+ []
+
+
+Underfull \hbox (badness 3792) in paragraph at lines 110--110
+[]\OT1/ptm/m/n/12 Table A.2: |Hyper-parameters sheet of
+ []
+
+[263] [264]
+<../1.mex and mac//figs/mb/gridworld_env.pdf, id=6479, 363.3575pt x 362.35374pt
+>
+File: ../1.mex and mac//figs/mb/gridworld_env.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/gridworld_env.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/gridworld_env.pdf  used on i
+nput line 146.
+(pdftex.def)             Requested size: 178.5036pt x 178.0138pt.
+<../1.mex and mac//figs/mb/gridworld.pdf, id=6482, 433.62pt x 325.215pt>
+File: ../1.mex and mac//figs/mb/gridworld.pdf Graphic file (type pdf)
+<use ../1.mex and mac//figs/mb/gridworld.pdf>
+Package pdftex.def Info: ../1.mex and mac//figs/mb/gridworld.pdf  used on input
+ line 152.
+(pdftex.def)             Requested size: 258.36668pt x 193.78569pt.
+) (../2. RPO/tex/appendix/discussions.tex
+Overfull \hbox (11.22095pt too wide) in paragraph at lines 10--14
+[]\OT1/ptm/m/n/12 First, we clar-ify that the of-fline dataset dis-tri-bu-tion 
+$\OML/cmm/m/it/12 ^^V[]$ \OT1/ptm/m/n/12 is not sim-ply $\OT1/cmr/m/n/12 (\OML/
+cmm/m/it/12 a[]; a[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^X \OT1/cmr/m/n/12 (\OM
+L/cmm/m/it/12 ^^Y[]; ^^Y[]\OT1/cmr/m/n/12 )$\OT1/ptm/m/n/12 ,
+ []
+
+[265]
+Overfull \hbox (6.51018pt too wide) in paragraph at lines 20--21
+[] [] \OT1/ptm/b/n/12 On the re-la-tion-ship be-tween ob-served cho-sen prob-a-
+bil-ity and re-ward overop-ti-miza-tion.[] \OT1/ptm/m/n/12 First,
+ []
+
+
+Overfull \hbox (13.97308pt too wide) in paragraph at lines 20--21
+\OT1/ptm/m/n/12 un-der-ly-ing (es-ti-mated) re-ward model $[]$ due to the rep-r
+e-sen-ta-tion $\OML/cmm/m/it/12 ^^Y[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 a\OMS/cm
+sy/m/n/12 j\OML/cmm/m/it/12 x\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 / \OML/cmm/m/it
+/12 ^^Y[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 a\OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 
+x\OT1/cmr/m/n/12 ) [](\OML/cmm/m/it/12 ^^L[][]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12
+ x; a\OT1/cmr/m/n/12 ))$\OT1/ptm/m/n/12 .
+ []
+
+[266 <../1.mex and mac//figs/mb/gridworld_env.pdf> <../1.mex and mac//figs/mb/g
+ridworld.pdf>] [267]) (../2. RPO/tex/appendix/proofs.tex [268]
+Overfull \hbox (24.85732pt too wide) detected at line 34
+[]
+ []
+
+[269]
+Overfull \hbox (50.9288pt too wide) detected at line 40
+[]
+ []
+
+
+Overfull \hbox (22.14368pt too wide) detected at line 45
+[]
+ []
+
+
+Overfull \hbox (45.83914pt too wide) detected at line 61
+[]
+ []
+
+[270]
+Overfull \hbox (11.63664pt too wide) detected at line 72
+[]
+ []
+
+[271]
+Overfull \hbox (55.66571pt too wide) detected at line 82
+[]
+ []
+
+[272]
+Overfull \hbox (47.11063pt too wide) detected at line 106
+[]
+ []
+
+[273]
+Overfull \hbox (20.36597pt too wide) detected at line 131
+[]
+ []
+
+[274]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.150     C
+           onsider the MLE loss \eqref{eq: L D} and define the approximation...
+[275] [276]
+Overfull \hbox (10.71124pt too wide) detected at line 195
+[]
+ []
+
+[277]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.2}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.226     F
+           or any real numbers $z_1,z_2\in[-R,R]$, it holds that [278])
+(../2. RPO/tex/appendix/details.tex [279] [280]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.57     F
+          or the policy class $\Pi$ defined in \eqref{eq: policy class} and ...
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.2}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.73     L
+          et $\cX$ be a nonempty set (not necessarily topologized) and $\cY$...
+[281]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.3}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.91     C
+          onsider the function $\phi$ defined as [282])
+(../2. RPO/tex/appendix/proof_generalization.tex [283])
+(../2. RPO/tex/appendix/training_details.tex [284]
+LaTeX Font Info:    Trying to load font information for OMS+ptm on input line 4
+2.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/omsptm.fd
+File: omsptm.fd 
+)
+LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <12> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 42.
+ [285]
+LaTeX Font Info:    Trying to load font information for OML+ptm on input line 5
+3.
+
+(c:/Tools/texlive/2022/texmf-dist/tex/latex/psnfss/omlptm.fd
+File: omlptm.fd 
+)
+LaTeX Font Info:    Font shape `OML/ptm/m/n' in size <12> not available
+(Font)              Font shape `OML/cmm/m/it' tried instead on input line 53.
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--56
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 57--61
+
+ []
+
+[286] [287]
+Overfull \hbox (17.41472pt too wide) in paragraph at lines 131--158
+\OT1/ptm/m/n/12 loss reg-u-lar-izer is av-er-aged by the num-ber of to-kens of 
+the cho-sen la-bels, that is, $\OT1/cmr/m/n/12 ([] \OML/cmm/m/it/12 ^^Y[]\OT1/c
+mr/m/n/12 (\OML/cmm/m/it/12 a[]\OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 x\OT1/cmr/m/n
+/12 ))\OML/cmm/m/it/12 =\OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 a[]\OMS/cmsy/m/n/12 
+j$\OT1/ptm/m/n/12 .
+ []
+
+[288]
+Underfull \hbox (badness 2221) in paragraph at lines 201--201
+[]\OT1/ptm/m/n/12 Table A.9: |The re-sults on GSM8K, ARC, and MBPP. Here, \OT1/
+pcr/m/n/12 zephyr-gemma-7b \OT1/ptm/m/n/12 is
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 201--201
+\OT1/ptm/m/n/12 the of-fi-cially re-leased mod-els trained by DPO and Ref. de-n
+otes the ref-er-ence model
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+)
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/append_theory.tex [289] [290] [291] [292]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.116     W
+           e assume that the true goal-conditioned reward model $R^{\star}\i...
+[293]
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.121     W
+           e assume that the reward model class $\cR$, prompt space $\mathca...
+
+pdfTeX warning (ext4): destination with the same identifier (name{assumption.3}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.126     G
+           iven the optimal policy $\pi^\star\in\Pi$, the coverage coefficie...
+[294]
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.4}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.162     T
+           aking the policy class $\Pi$ as \eqref{eq: policy class}, supposi...
+[295] [296]
+Overfull \hbox (30.8979pt too wide) detected at line 231
+[]
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.5}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.234     G
+           iven any reward model $R\in\mathcal{R}$, the optimal policy $\pi_...
+[297]
+Overfull \hbox (4.88408pt too wide) detected at line 253
+[]
+ []
+
+[298]
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.6}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.271      F
+            or the policy class $\Pi$ defined in \eqref{eq: policy class} an...
+
+Overfull \hbox (9.48154pt too wide) in paragraph at lines 285--291
+[] [] \OT1/ptm/b/n/12 Sub-op-ti-mal-ity De-com-po-si-tion.[] \OT1/ptm/m/n/12 By
+ the def-i-ni-tions of the op-ti-miza-tion ob-jec-tive $\OML/cmm/m/it/12 ^^^\OT
+1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^Y; R\OT1/cmr/m/n/12 )$ \OT1/ptm/m/n/12 in []
+ []
+
+
+Overfull \hbox (41.50624pt too wide) detected at line 299
+[]
+ []
+
+[299]
+Overfull \hbox (30.99222pt too wide) detected at line 304
+[]
+ []
+
+
+Overfull \hbox (44.74117pt too wide) detected at line 308
+[]
+ []
+
+
+Overfull \hbox (55.39471pt too wide) detected at line 325
+[]
+ []
+
+[300]
+Overfull \hbox (41.47731pt too wide) detected at line 337
+[]
+ []
+
+
+Overfull \hbox (2.08435pt too wide) detected at line 348
+[]
+ []
+
+[301] [302]
+Overfull \hbox (27.67561pt too wide) detected at line 394
+[]
+ []
+
+[303] [304]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.7}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.424     C
+           onsider the negative log-likelihood loss in \eqref{eq:mle-loss} a...
+[305])
+(../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebutt
+al/appendix.tex [306] [307]
+Overfull \hbox (16.42697pt too wide) in paragraph at lines 57--102
+[][]
+ []
+
+[308]
+Underfull \hbox (badness 2617) in paragraph at lines 118--119
+[][] [] \OT1/ptm/b/n/12 Con-trol-lable Gen-er-a-tion with Prompt.[]
+ []
+
+
+Overfull \hbox (4.06207pt too wide) in paragraph at lines 120--146
+[] [] \OT1/ptm/b/n/12 Ben-e-fits of Learn-ing from High--Qual-ity Re-jected Re-
+sponses.[] \OT1/ptm/m/n/12 Us-ing the Ul-tra-Feed-back dataset,
+ []
+
+[309]
+Overfull \hbox (10.52191pt too wide) in paragraph at lines 150--173
+[][]
+ []
+
+)
+(../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment/appendix.tex [310] [311]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.55     F
+          or the function class $\Pi$, we define the preference-based GEC (P...
+
+Overfull \hbox (20.56364pt too wide) detected at line 61
+[]
+ []
+
+[312] [313]
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.2}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.70     W
+          ith proper parameter choice, it holds with probability at least $1...
+
+Overfull \hbox (14.16782pt too wide) detected at line 86
+[]
+ []
+
+
+Overfull \hbox (12.47119pt too wide) detected at line 99
+[]
+ []
+
+[314]
+Overfull \hbox (35.48506pt too wide) detected at line 110
+[]
+ []
+
+[315]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.3}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.124 F
+       or any $t \in [T]$ and $0 < \delta < 1$, it holds with probability $1...
+
+Overfull \hbox (33.15063pt too wide) detected at line 130
+[]
+ []
+
+[316]
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ablation_iters.pdf, id=7277, 523.67831pt x 416.83604pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ablation_iters.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ablation_iters.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ablation_iters.pdf  used on input line 15
+3.
+(pdftex.def)             Requested size: 150.32504pt x 119.6518pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ablation_bs.pdf, id=7278, 526.59547pt x 419.75319pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ablation_bs.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ablation_bs.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ablation_bs.pdf  used on input line 157.
+(pdftex.def)             Requested size: 150.32504pt x 119.82304pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ablation_lr.pdf, id=7279, 526.59547pt x 419.75319pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ablation_lr.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ablation_lr.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ablation_lr.pdf  used on input line 161.
+(pdftex.def)             Requested size: 150.32504pt x 119.82304pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ablation_labelupdate.pdf, id=7280, 523.67831pt x 416.83604pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ablation_labelupdate.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ablation_labelupdate.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ablation_labelupdate.pdf  used on input l
+ine 165.
+(pdftex.def)             Requested size: 150.32504pt x 119.6518pt.
+<../5.Self-Exploring Language Models Active Preference Elicitation for Online A
+lignment//fig/ablation_datasetupdate.pdf, id=7281, 523.67831pt x 416.83604pt>
+File: ../5.Self-Exploring Language Models Active Preference Elicitation for Onl
+ine Alignment//fig/ablation_datasetupdate.pdf Graphic file (type pdf)
+<use ../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ablation_datasetupdate.pdf>
+Package pdftex.def Info: ../5.Self-Exploring Language Models Active Preference 
+Elicitation for Online Alignment//fig/ablation_datasetupdate.pdf  used on input
+ line 169.
+(pdftex.def)             Requested size: 150.32504pt x 119.6518pt.
+ [317]) (../4.multi_agent_mex/appendix2.tex [318 <../5.Self-Exploring Language 
+Models Active Preference Elicitation for Online Alignment//fig/ablation_iters.p
+df> <../5.Self-Exploring Language Models Active Preference Elicitation for Onli
+ne Alignment//fig/ablation_bs.pdf> <../5.Self-Exploring Language Models Active 
+Preference Elicitation for Online Alignment//fig/ablation_lr.pdf> <../5.Self-Ex
+ploring Language Models Active Preference Elicitation for Online Alignment//fig
+/ablation_labelupdate.pdf> <../5.Self-Exploring Language Models Active Preferen
+ce Elicitation for Online Alignment//fig/ablation_datasetupdate.pdf>]
+[319] [320] [321]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.193     A
+            \textit{joint  policy} $\pi$ is a $\varepsilon$-Coarse Correlate...
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.199     F
+           or all $k\in [K]$, let $\pi^k$ denote the \textit{joint} policy t...
+
+Overfull \hbox (27.70007pt too wide) in paragraph at lines 206--209
+\OT1/ptm/m/n/12 dom pol-icy $\OML/cmm/m/it/12 ^^Y$\OT1/ptm/m/n/12 , the best st
+rat-egy mod-i-fi-ca-tion for $\OML/cmm/m/it/12 i$\OT1/ptm/m/n/12 -th agent is d
+e-fined as $[][] \U/msb/m/n/12 E[]\OT1/cmr/m/n/12 [\OML/cmm/m/it/12 V[]\OT1/cmr
+/m/n/12 (\OML/cmm/m/it/12 ^^Z\OT1/cmr/m/n/12 )]$\OT1/ptm/m/n/12 .
+ []
+
+[322]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.3}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.210     A
+            \textit{joint  policy} $\pi$ is a  $\varepsilon$-Correlated Equi...
+
+Overfull \hbox (112.38878pt too wide) in paragraph at lines 210--211
+[][]\OT1/ptm/b/n/12 Definition 3 \OT1/ptm/m/n/12 ($\OML/cmm/m/it/12 "$\OT1/ptm/
+m/n/12 -Correlated Equi-lib-rium)\OT1/ptm/b/n/12 . []\OT1/ptm/m/n/12 A \OT1/ptm
+/m/it/12 joint pol-icy $\OML/cmm/m/it/12 ^^Y$ \OT1/ptm/m/n/12 is a $\OML/cmm/m/
+it/12 "$\OT1/ptm/m/n/12 -Correlated Equi-lib-rium if $[][] \U/msb/m/n/12 E[]\OT
+1/cmr/m/n/12 [\OML/cmm/m/it/12 V[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^Z\OT1/cmr
+/m/n/12 )] \OMS/cmsy/m/n/12 ^^T
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.4}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.215     F
+           or any $k\in [K]$, let  $\pi^k$ denote the joint policy that is d...
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.5}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.233     T
+           he $\delta$-covering number of  a function class $\cF$ with respe...
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.6}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.238     A
+            $\delta$-bracket of size $N$ is a bracket $\{g_1^i,g_2^i\}_{i=1}...
+[323]
+pdfTeX warning (ext4): destination with the same identifier (name{definition.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.279 L
+       et $\cG$ be a function class on $\cX$, and $\upsilon, \mu_1,\cdots,\m...
+[324]
+Overfull \hbox (14.83589pt too wide) in paragraph at lines 282--284
+[]\OT1/ptm/m/n/12 By this def-i-ni-tion, if $\OML/cmm/m/it/12 ^^W$ \OT1/ptm/m/n
+/12 is $\OML/cmm/m/it/12 "$\OT1/ptm/m/n/12 -dependent of $\OMS/cmsy/m/n/12 f\OM
+L/cmm/m/it/12 ^^V[]; []  ; ^^V[]\OMS/cmsy/m/n/12 g$\OT1/ptm/m/n/12 , then when-
+ever we have $[] \OMS/cmsy/m/n/12 ^^T
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.2}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.286     L
+           et $\cG$ be a function class on $\cX$ and $\cD$ be a family of pr...
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.3}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.297     L
+           et $D =  \{ D_h\}_{h \in [H]}$ be a  set of $H$ classes of  distr...
+[325] [326]
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.4}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.365 L
+       et $K$ any  integer and let   $\cF$ be a hypothesis class under the m...
+[327]
+pdfTeX warning (ext4): destination with the same identifier (name{theorem.5}) h
+as been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.386 S
+       uppose $\cF$ satisfies Assumption~\ref{assum: realizability}.
+Overfull \hbox (4.93518pt too wide) in paragraph at lines 386--390
+[][]\OT1/ptm/b/n/12 Theorem A.28.5. []\OT1/ptm/m/n/12 Sup-pose $\OMS/cmsy/m/n/1
+2 F$ \OT1/ptm/m/n/12 sat-is-fies As-sump-tion []3[]. For any $\OML/cmm/m/it/12 
+i \OMS/cmsy/m/n/12 2 \OT1/cmr/m/n/12 [\OML/cmm/m/it/12 n\OT1/cmr/m/n/12 ]$ \OT1
+/ptm/m/n/12 and $\OML/cmm/m/it/12 h \OMS/cmsy/m/n/12 2 \OT1/cmr/m/n/12 [\OML/cm
+m/m/it/12 H\OT1/cmr/m/n/12 ]$\OT1/ptm/m/n/12 , let $[][]\OT1/cmr/m/n/12 (\OMS/c
+msy/m/n/12 F[]\OML/cmm/m/it/12 ; "\OT1/cmr/m/n/12 )$
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{definition.6}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.410 L
+       et $\cV$ be a Hilbert space and let $\langle \cdot, \cdot \rangle _{\...
+[328] [329] [330] [331] [332] [333] [334] [335] [336]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.626 ...ation Lemma]\label{lemma:concentration} F
+                                                  or any $k \in [K]$ pure jo...
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.2}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.650     F
+           or all index $i \in [n]$, all $\pi \in \Pi^{\mathrm{pur}}$ and fu...
+[337] [338] [339] [340] [341] [342]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.3}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.801 W
+       ith probability at least $1-\delta$, for any $k \in [K], f \in \cF$, ...
+[343] [344] [345] [346]
+Overfull \hbox (12.10649pt too wide) in paragraph at lines 890--892
+\OT1/ptm/m/n/12 The last equal-ity uses the prop-erty that $\OML/cmm/m/it/12 ^^
+Y[]$ \OT1/ptm/m/n/12 is a CE with re-spect to the pay-off func-tion $[][] []\OT
+1/cmr/m/n/12 (\OML/cmm/m/it/12 f\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 :$
+ []
+
+[347]
+pdfTeX warning (ext4): destination with the same identifier (name{corollary.4})
+ has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.914     U
+           nder the same setting as in  Theorem \ref{thm:mainresult}, with p...
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.928     F
+           or any positive real number sequence $x_1,\cdots, x_n$, we have
+[348] [349] [350] [351]
+Overfull \hbox (7.62912pt too wide) detected at line 996
+[]
+ []
+
+[352] [353]
+Overfull \hbox (3.96088pt too wide) detected at line 1038
+[]
+ []
+
+
+Overfull \hbox (14.79584pt too wide) detected at line 1045
+[]
+ []
+
+[354]
+Overfull \hbox (39.47774pt too wide) detected at line 1054
+[]
+ []
+
+[355] [356]
+Overfull \hbox (33.29141pt too wide) in paragraph at lines 1095--1097
+\OT1/ptm/m/n/12 Now note that $[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 K\OT1/cmr/m/
+n/12 ) \OMS/cmsy/m/n/12 ^^T \OML/cmm/m/it/12 A \OT1/cmr/m/n/12 + \OML/cmm/m/it/
+12 B$\OT1/ptm/m/n/12 , then by choos-ing $\OML/cmm/m/it/12 " \OT1/cmr/m/n/12 = 
+1\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 32\OML/cmm/m/it/12 RKB[]$ \OT1/ptm/m/n/12 an
+d $\OML/cmm/m/it/12 d[] \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 f\OT1/cmr/m/n/12 1
+\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 8\OML/cmm/m/it/12 R[]^^M[]\OT1/cmr/m/n/12 (\
+OML/cmm/m/it/12 "; \OMS/cmsy/m/n/12 X\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 g$
+ []
+
+[357] [358] [359]
+Overfull \hbox (34.63356pt too wide) in paragraph at lines 1180--1182
+\OT1/ptm/m/n/12 On the other hand, for (Y), we can bound it us-ing Cauchy's in-
+equal-ity that $[][] [] \OMS/cmsy/m/n/12 ^^T []$\OT1/ptm/m/n/12 , 
+ []
+
+[360]
+Overfull \hbox (31.23949pt too wide) detected at line 1216
+[]
+ []
+
+[361] [362] [363]
+Overfull \hbox (92.4737pt too wide) in paragraph at lines 1282--1284
+[]\OT1/ptm/m/n/12 The proof is mod-i-fied from [[]271[]]. De-fine $\OMS/cmsy/m/
+n/12 W[]$ \OT1/ptm/m/n/12 be the fil-tra-tion in-duced by $\OMS/cmsy/m/n/12 f\O
+ML/cmm/m/it/12 s[]; a[]; r[]; []  ; s[]; a[]; r[]\OMS/cmsy/m/n/12 g[]$\OT1/ptm/
+m/n/12 .
+ []
+
+[364] [365] [366] [367] [368] [369] [370]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.1}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1429     F
+            or any real-valued random variable sequence $\{X_k\}_{k \in [K]}...
+
+Overfull \hbox (12.24489pt too wide) in paragraph at lines 1429--1430
+[][]\OT1/ptm/b/n/12 Lemma 1. []\OT1/ptm/m/n/12 For any real-valued ran-dom vari
+-able se-quence $\OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 X[]\OMS/cmsy/m/n/12 g[]$ \O
+T1/ptm/m/n/12 adapted to a fil-tra-tion $\OMS/cmsy/m/n/12 fG[]g[]$\OT1/ptm/m/n/
+12 ,
+ []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.2}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1438 L
+        et $\{Z_k\}_{k \in [K]}$ be a martingale difference sequence that ad...
+[371]
+pdfTeX warning (ext4): destination with the same identifier (name{lemma.3}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1445     L
+            et $\{x_k\}_{k=1}^K$ be a sequence of real-valued vector, i.e. $...
+)) (./vita.tex [372]) [373
+
+] (./main_build.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+
+Package rerunfilecheck Warning: File `main_build.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main_build.out':
+(rerunfilecheck)             Before: 57C88FB8E53121CE12365BC26E5637B5;41778
+(rerunfilecheck)             After:  256AAE83DEBBFF09B09BEA5913C4DFAD;42639.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main_build
+(biblatex)                and rerun LaTeX afterwards.
+
+Package logreq Info: Writing requests to 'main_build.run.xml'.
+\openout1 = `main_build.run.xml'.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 65532 strings out of 475075
+ 1535845 string characters out of 5780008
+ 2492022 words of memory out of 5000000
+ 83613 multiletter control sequences out of 15000+600000
+ 513156 words of font info for 139 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 99i,25n,96p,2373b,2290s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{equation.6.11.30} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.29} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.28} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.27} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.26} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.24} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.21} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.20} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.19} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.23} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.22} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.18} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.17} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.16} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.14} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.10} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.12} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.11} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.8} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.3} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.2} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.11.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.24} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.23} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.22} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.20} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.18} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.17} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.15} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.16} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.14} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.13} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.12} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.11} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.8} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.9} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.5} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.10.3} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.7} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.6} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.5} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.4} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.3} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.2} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.6.9.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.5.11.3} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.5.11.2} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.5.11.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.5.11.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.5.9.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.2} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.38} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.20} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.22} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.3} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.19} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.14} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.12} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.12.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.12.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.11.8} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.11.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.11.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.11.6} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.11.5} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.10.68} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.10.63} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.10.56} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.31} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.3.10.50} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.34} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.33} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.29} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.28} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.27} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.23} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.14.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.30} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.33} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.32} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.28} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.27} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.24} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.26} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.25} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.20} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.23} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.22} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.14} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.19} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.18} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.13} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.17} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.16} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.15} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.2} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.5} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.8} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.6} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.13.3} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.27} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.26} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.23} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.19} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.22} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.21} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.13} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.18} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.17} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.9} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.16} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.15} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.14} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.11} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.10} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.2} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.12.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.34} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.33} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.32} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.27} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.26} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.25} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.24} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.18} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.14} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.13} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.17} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.16} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.15} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.12} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.11} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.10} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.6} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.5} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.4} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.3} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.11.2} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.10.7} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.10.5} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.10.2} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.2.10.1} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.21} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.6} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.5} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.18} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.15} has been referenced but does not e
+xist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.4} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{equation.4.9.1} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.137} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.124} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.120} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.119} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.111} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.109} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.108} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.104} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.102} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.101} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.99} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.85} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.84} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.83} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.82} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.81} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.47} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.46} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{suppfigure.caption.152} has been referenced but doe
+s not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.141} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.140} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.139} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.138} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.136} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.127} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.113} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.105} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.98} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.67} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.61} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.48} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.2.10.1.2} has been referenced but doe
+s not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.2.10.1.1} has been referenced but doe
+s not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix*.153} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{chapter*.150} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.13} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.12} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.9} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.8} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.7} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.6} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.5} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.4} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.11.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.11} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.10.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.10.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.10.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.10} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.9.2} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.9.1} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.9} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.8.2} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.8.1} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.8} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.7} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.6} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.5} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.12} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.5.11.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.11} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.10} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.9} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.5.8} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.10.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.10.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.10.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.4.10} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.9.6} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.9.5} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.9.4} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.9.3} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.9.2} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.4.9.1} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.4.9} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.4.8} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.14.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.14.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.14} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.13.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.13.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.13.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.13} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.12} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.11.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.11.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.11} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.10.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.10.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.3.10.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.10} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.9} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.3.8} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.16.4} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.16.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.16.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.16.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.16} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.15} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.14.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.14.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.14.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.14} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.13.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.13.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.13.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.13} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.12.4} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.12.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.12.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.12.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.12} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.11.3} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.11.2} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.11.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.11} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.2.10.1} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.10} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.2.9} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.1.3.5} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.1.3.4} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.1.3.3} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.1.3.2} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.1.3.1} has been referenced but does not 
+exist, replaced by a fixed one
+
+{c:/Tools/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc}<c:/Tools/texlive
+/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/Tools/texlive/20
+22/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb><c:/Tools/texlive/2022/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Tools/texlive/2022/texm
+f-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><c:/Tools/texlive/2022/tex
+mf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb><c:/Tools/texlive/2022/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Tools/texlive/2022/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/Tools/texlive/2022/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Tools/texlive/2022/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Tools/texlive/2022/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmmi7.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmmi8.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmmib10.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/pub
+lic/amsfonts/cmextra/cmmib8.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmr10.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmr12.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmr17.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmr6.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmr7.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8
+.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pf
+b><c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmss17.pfb><
+c:/Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/
+Tools/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Tool
+s/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Tools/te
+xlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Tools/texliv
+e/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb><c:/Tools/texlive/2
+022/texmf-dist/fonts/type1/public/doublestroke/dsrom12.pfb><c:/Tools/texlive/20
+22/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb><c:/Tools/texlive/
+2022/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Tools/texliv
+e/2022/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb><c:/Tools/texlive/2022/tex
+mf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Tools/texlive/2022/texmf-dist/fo
+nts/type1/urw/helvetic/uhvr8a.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1
+/urw/times/utmb8a.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/urw/times/u
+tmr8a.pfb><c:/Tools/texlive/2022/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main_build.pdf (373 pages, 4431169 bytes).
+PDF statistics:
+ 8771 PDF objects out of 8907 (max. 8388607)
+ 6802 compressed objects within 69 object streams
+ 2062 named destinations out of 2073 (max. 500000)
+ 2001 words of extra memory for PDF output out of 10000 (max. 10000000)
+

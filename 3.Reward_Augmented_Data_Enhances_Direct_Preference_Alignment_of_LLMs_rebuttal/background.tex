@@ -1,0 +1,16 @@
+\section{Background}
+Consider a language model $\pi\in\Delta_\mathcal{Y}^\mathcal{X}$ that takes the prompt $x\in\mathcal{X}$ as input and outputs the response $y\in\mathcal{Y}$, where $\mathcal{X}$ and $\mathcal{Y}$ are spaces of prompts and responses, respectively. Given the prompt $x\in\mathcal{X}$, a discrete probability distribution $\pi(\cdot\mid x)\in\Delta_\mathcal{Y}$ is generated, where $\Delta_\mathcal{Y}$ is the set of discrete distributions over $\mathcal{Y}$. We define the true human preference distribution as
+\$
+p^*(y_1\succ y_2 \mid x) &:= \EE_{h}\bigl[\1(h \text{ prefers } y_1 \text{ over } y_2 \text{ given } x)\bigr],
+\$
+where $h$ denotes the human rater and the expectation is over $h$ to account for the randomness of the human raters' choices. After pretraining and Supervised Fine-Tuning (SFT), Reinforcement Learning from Human or AI Feedback \citep{ouyang2022training,bai2022constitutional} is typically employed to enhance the ability of the language model to follow instructions with human preferences.
+
+\paragraph{RL from AI Feedback (RLAIF).} The RLAIF framework involves two major steps: preference dataset construction with AI feedback and preference optimization. As a surrogate for human preference, AI feedback, including LLM-as-Judge \citep{zheng2024judging,cui2023ultrafeedback} and Reward-Model-as-Judge \citep{adler2024nemotron,dong2024rlhf}, can be used to rank responses and generate preference pairs. Specifically, consider the judge model $r(x, y): \mathcal{X}\times\mathcal{Y}\rightarrow \mathbb{R}$ that outputs a scalar reward value representing the quality of $y$ under $x$.
+For each prompt $x\in\mathcal{X}$, two responses, $y_1$ and $y_2$, are independently sampled---either from the same reference model \citep{xiong2024iterative,wu2024self} or several different models \citep{starling2023,zhang2024self}. Then $r(x, y_1)$ and $r(x, y_2)$ are evaluated to determine the preferred response $y_w = \argmax_{y \in \{y_1, y_2\}} r(x, y)$ and dispreferred response $y_l = \argmin_{y \in \{y_1, y_2\}} r(x, y)$. By sampling responses and ranking them for a set of $N$ prompts, we get a preference dataset: $\mathcal{D}_N=\{(x^i, y_w^i, y_l^i)\}_{i=1}^N$. \revise{For the simplicity of our discussions, we assume that the reward function $r$ is bounded in $[0,r_{\text{max}}]$.}
+
+
+\paragraph{Direct Alignment from Preference.} The objective for the LLM $\pi\in\Delta_\mathcal{Y}^\mathcal{X}$ is to maximize the KL-regularized expected reward. Recent works \citep{azar2023general,zhao2023slic,tunstall2023zephyr,ethayarajh2024kto} proposed to align the LLM directly with the preference data by deriving the preference loss as a function of the LLM by the change of variables. Among them, the Direct Preference Optimization (DPO) \citep{rafailov2024direct} loss has the following form:
+\$
+\mathcal{L}_{\text{DPO}}(\pi;\mathcal{D}_N) = -\EE_{(x, y_w, y_l)\sim\mathcal{D}_N}\biggl[\log\sigma\biggl(\beta\log\frac{\pi(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)} - \beta\log\frac{\pi(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\biggr)\biggr],
+\$
+where $\beta$ is a hyperparameter corresponding to the KL divergence regularization, $\sigma(\cdot)$ is the logistic function, and $\pi_{\text{ref}}$ is some reference LLM policy, such as the SFT model.

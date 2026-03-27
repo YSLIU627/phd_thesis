@@ -1,0 +1,84 @@
+\subsection{Regret Analysis for MEX Framework}\label{sec: theory}
+
+In this section, we analyze the regret of the \texttt{MEX} framework (Algorithm \ref{alg: implicit optimism mdp}).
+Specifically, we give an upper bound of its regret which holds for both model-free (Example \ref{exp: model free}) and model-based (Example \ref{exp: model based}) settings. 
+To derive the theorem, we first present three key assumptions needed. 
+In Section \ref{sec: examples mdp}, we specify the generic upper bound to specific examples of MDPs and hypothesis classes that satisfy these assumptions.
+
+
+We first assume that the hypothesis class $\mathcal{H}$ is well-specified, containing the true hypothesis $f^{\ast}$.
+
+\begin{assumption}[Realizablity]\label{ass: realizability}
+    We assume that the true hypothesis $f^{\ast} \in \mathcal{H}$.
+\end{assumption}
+
+Moreover, we make a structural assumption on the underlying MDP to ensure sample-efficient online RL.
+Inspired by \citet{zhong2022posterior}, we require the MDP to have low \textbf{\underline{G}eneralized \underline{E}luder \underline{C}oefficient} (GEC). 
+In MDPs with low GEC, the agent can effectively mitigate out-of-sample prediction error by minimizing in-sample prediction error based on the historical data.  
+Therefore, the GEC can be used to measure the difficulty inherent in  generalization from the observation to the unobserved trajectory, thus further quantifying  the hardness of learning the MDP.
+We refer the readers to \citet{zhong2022posterior} for a detailed discussion of GEC.
+
+To define GEC, we introduce a discrepancy function
+\begin{align*}
+    \ell_{f'}(f;\xi_h):\mathcal{H}\times\mathcal{H}\times(\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S})\mapsto\mathbb{R},
+\end{align*}
+which characterizes the error incurred by hypothesis $f\in\mathcal{H}$ on data $\xi_h = (x_h,a_h,r_h,x_{h+1})$. 
+Specific choices of $\ell$ are given in Section \ref{sec: examples mdp} for concrete  model-free and model-based examples.
+
+
+\begin{assumption}[Low generalized eluder coefficient \citep{zhong2022posterior}]\label{ass: gec}
+ We assume that given an $\epsilon>0$,
+ there exists $d(\epsilon)\in\mathbb{R}_+$, such that for any sequence of $\{f^k\}_{k\in[K]}\subseteq\mathcal{H}$, $\{\pi_{\mathrm{exp}}(f^k)\}_{k\in[K]}\subseteq\Pi$,
+ \begin{align}
+    \sum_{k=1}^KV_{1, f^k} - V_{1}^{\pi_{f^k}}\le \inf_{\mu > 0} \left\{\frac{\mu}{2} \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \pi_{\exp}(f^{s})}[
+        \ell_{f^s}(f^k;\xi_h)]+ \frac{d(\epsilon)}{2\mu} + \sqrt{d(\epsilon)HK} + \epsilon HK \right\}. \notag
+ \end{align}
+We denote the smallest number $d(\epsilon)\in\mathbb{R}_+$ satisfying this condition as $d_{\mathrm{GEC}}(\epsilon)$.
+\end{assumption}
+
+As is shown by \citet{zhong2022posterior}, the low-GEC MDP class covers almost all known theoretically tractable MDP instances, such as linear MDP \citep{yang2019sample,jin2020provably}, linear mixture MDP \citep{ayoub2020model,modi2020sample,cai2020provably}, MDPs of low witness rank \citep{sun2019model}, MDPs of low Bellman eluder dimension \citep{jin2021bellman}, and MDPs of bilinear class \citep{du2021bilinear}. 
+
+Finally, we need a concentration-style condition which characterizes how the loss function $L_h^k$ is related to the expectation of the discrepancy function $\mathbb{E}[\ell]$ appearing in the definition of GEC.
+For ease of presentation, we consider that $\cH$ is finite, i.e., $|\mathcal{H}|<\infty$, but our result can be directly extended to an infinite $\mathcal{H}$ using covering number arguments \citep{wainwright2019high,jin2021bellman, liu2022welfare, jin2022power}.
+
+\begin{condition}[Generalization]\label{ass: supervised learning}
+We consider that $\cH$ is finite, i.e., $|\cH|<+\infty$, and that with probability at least $1-\delta$, for any episode $k\in[K]$ and hypothesis $f\in\mathcal{H}$, it holds that
+\begin{align}
+    \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) \lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \pi_{\mathrm{exp}}(f^s)}[\ell_{f^s}(f;\xi_h)] + B\cdot\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big), \notag
+\end{align}
+where $B = B_l^2$ for model-free hypothesis (see Assumption \ref{ass: l function}) and $B = 1$ for model-based hypothesis.
+\end{condition}
+
+As we will show in Proposition \ref{prop: supervised learning model free rl} and Proposition \ref{prop: supervised learning model based rl}, Condition~\ref{ass: supervised learning} holds for both the model-free and model-based settings.
+Such a concentration style inequality is well known in the literature and similar analysis is also adopted by \cite{jin2021bellman, chen2022general}.
+With Assumptions \ref{ass: realizability}, \ref{ass: gec}, and Condition \ref{ass: supervised learning}, we can present our main theoretical result. 
+
+\begin{theorem}[Online regret of \texttt{MEX} (Algorithm \ref{alg: implicit optimism mdp})]\label{thm:reg}
+    Under Assumptions \ref{ass: realizability}, \ref{ass: gec}, and Condition \ref{ass: supervised learning}, by setting 
+    $$
+    \eta = \sqrt{\frac{d_{\mathrm{GEC}}(1/\sqrt{HK})}{(H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot B\cdot K}},
+    $$ 
+    then the regret of Algorithm \ref{alg: implicit optimism mdp} after $K$ episodes is upper bounded by
+    \begin{align*}
+        \mathrm{Regret}(K)\lesssim \sqrt{d_{\mathrm{GEC}}(1/\sqrt{HK})\cdot (H\log(HK/\delta) + \log(|\mathcal{H}|)) \cdot B\cdot K},
+    \end{align*}
+    with probability at least $1-\delta$. 
+    Here $d_{\mathrm{GEC}}(\cdot)$ is defined in Assumption \ref{ass: gec}.
+\end{theorem} 
+
+\begin{proof}[Proof of Theorem \ref{thm:reg}]
+    See Appendix \ref{subsec: proof regret mdp} for a detailed proof.
+\end{proof}
+
+By Theorem \ref{thm:reg}, the regret of Algorithm \ref{alg: implicit optimism mdp} scales with the square root of the number of episodes $K$ and the polynomials of the horizon $H$, the GEC $d_{\text{GEC}}(1/\sqrt{K})$, and the log of the hypothesis class cardinality $\log|\mathcal{H}|$. 
+When the number of episodes $K$ tends to infinity, the average regret $\mathrm{Regret}(K)/K$ vanishes, meaning that the output policy of Algorithm \ref{alg: implicit optimism mdp} is approximately optimal. 
+Thus Algorithm \ref{alg: implicit optimism mdp} is provably sample-efficient.
+
+Besides, as we can see in Theorem \ref{thm:reg} and its specifications in Section \ref{sec: examples mdp}, \texttt{MEX} matches existing theoretical results in the literature of online RL under general function approximations \citep{jiang2017contextual,sun2019model, du2021bilinear, jin2021bellman, dann2021provably, agarwal2022model, zhong2022posterior}.
+But meanwhile, \texttt{MEX} does not require explicitly solving a constrained optimization problem within  data-dependent level-sets or performing a complex sampling procedure, as is required by previous theoretical algorithms.
+This advantage makes \texttt{MEX} a principled approach with much easier practical implementations. 
+We conduct deep RL experiments for \texttt{MEX} in Section~\ref{sec: experiments} to demonstrate its power in complicated online tasks.
+
+Finally, thanks to the simple and flexible form of \texttt{MEX}, in Section \ref{sec: mg}, we further extend this framework and its analysis to two-player zero-sum Markov games (MGs), for which we also extend the definition of generalized eluder coefficient (GEC) to two-player zero-sum MGs.  
+Moreover, a vast variety of tractable partially observable problems also enjoy low GEC \citep{zhong2022posterior}, including regular PSR \citep{zhan2022pac}, weakly revealing POMDPs \citep{jin2020sample}, low rank POMDPs \citep{wang2022embed}, and PO-bilinear class POMDPs \citep{uehara2022provably}. 
+We believe that our proposed \texttt{MEX} framework can also be applied to solve these POMDPs.

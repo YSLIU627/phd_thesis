@@ -1,0 +1,36 @@
+\section{Method}
+With the above motivation, we propose a data relabeling method that constructs a reward-augmented dataset by conditioning the preference pairs on the reward values given by the judge model $r$. Specifically, we define the goal-conditioned reward function \revise{$R(x, y,g) = r_{\text{max}} - (g-r(x,y))^2$} as a function of the reward function $r$, \revise{where we know that
+the goal-conditioned reward function $R$ is upper bounded by $r_{\text{max}}$}. The objective of the reward-conditioned policy $\pi(y\mid x ,g)$ is thus to minimize the square difference between the goal reward $g$ and the response reward $r(x, y)$, which is equivalent to maximizing the goal-conditioned reward $R(x, y,g)$, i.e.,
+\revise{\begin{align}
+    \label{eq_obj}
+\min_\pi\EE_{g,x\sim\mathcal{D}_N, y\sim\pi(\cdot\mid x , g)}\bigl[(g-r(x,y))^2\bigr] = \max_\pi\EE_{g, x\sim\mathcal{D}, y\sim\pi(\cdot\mid x , g)}\bigl[R(x, y,g)\bigr].
+\end{align}}
+To optimize the RHS of Equation \eqref{eq_obj}, we first observe that under the new goal-conditioned reward metric $r$, for each preference pair ${x^i, y_w^i, r_w^i, y_l^i, r_l^i}$ in $\mathcal{D}_N$, we have
+\revise{\begin{align*}
+    R(x, y_w^i,g=r_w^i) &= r_{\text{max}}, R(x, y_l^i,g=r_w^i) = r_{\text{max}} - (r_w^i-r_l^i)^2<r_{\text{max}}, \\
+    R(x, y_l^i,g=r_l^i) &= r_{\text{max}}, R(x, y_w^i,g=r_l^i) = r_{\text{max}} - (r_w^i-r_l^i)^2<r_{\text{max}}.
+\end{align*}}
+Thus, each pair can be relabeled to create two new preference pairs based on two distinct goals: when $g=r_w^i$, $y_w^i\succ y_l^i$; when $g=r_l^i$, $y_l^i\succ y_w^i$. Then any direct alignment algorithm can be applied to this new goal-conditioned preference dataset. Compared to fine-tuning on the original dataset $\mathcal{D}_N$, the model learns to capture not only desirable behaviors but also undesirable ones from the reward-augmented dataset. This approach helps identify patterns across high- and low-quality responses, enabling the LLMs to discern and learn from the entire spectrum of response quality and extrapolate to more optimal responses at inference time, by conditioning on higher reward goals.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figs/illu.pdf}
+  \caption{Construction of the reward-augmented preference dataset.}
+    \label{fig_illu}
+\end{figure*}
+
+We illustrate our method in Figure \ref{fig_illu}. For each preference pair with index $i$ in $\mathcal{D}_N$, two goals are defined, corresponding to the reward values of the chosen response $y_w^i$ and the rejected response $y_l^i$. Specifically, under the first goal $g=r_w^i$, the relabeled rewards are \revise{$R(x, y_w^i,g)=r_{\text{max}}$} and \revise{$R(x, y_l^i,g)=r_{\text{max}} - (r_w^i-r_l^i)^2$}. The original ranking of responses remains the same, except that the LLM is preference optimized conditioned on $g=r_w^i$. Similarly, under the second goal $g=r_l^i$, the relabeled rewards are \revise{$R(x, y_l^i,g)=r_{\text{max}}$} and \revise{$R(x, y_w^i,g)=r_{\text{max}}-(r_w^i-r_l^i)^2$}. Thus, the chosen and rejected responses are reversed as $y_l^i$ and $y_w^i$, respectively. By generating preference pairs conditioned on the goal reward for both the chosen and rejected responses, we obtain a reward-augmented dataset of size $2N$. Finally, this new dataset can be used with any direct alignment algorithm, such as DPO.
+
+In this work, we implement the reward-conditioned policy $\pi(y\mid x ,g)$ as the LLM with a system prompt (or a prefix before the user prompt $x$ if system prompts are not supported by the LLM) such as ``generate responses of score $g$". At inference time, the LLM is conditioned on the optimal goal \revise{$g^\star=r_{\text{max}}$} that is the highest possible reward value, e.g., \revise{$g^\star=r_{\text{max}}=10$}, to generate the responses.
+
+\color{blue}
+We provide the following theoretical guarantees for our method (see \ref{appendix_thm} for a formal description).
+\begin{theorem}[Informal]\label{thm:main} Let $J(\pi) = \mathbb{E}_{x\sim d_0,y\sim \pi(\cdot|x,g^\star)}\big[R(x,y,g^\star)\big]$ be the performance measure, where $R$ denotes the ground-truth goal-conditioned reward function and $g^\star$ denotes the optimal goal. Under mild assumptions, the policy $\widehat{\pi}$ optimized from the reward-augmented DPO with a SFT regularizer satisfies that with probability at least $1-\delta$,
+    \begin{align}
+        &\mathrm{Gap}^{\pi^\star}(\widehat{\pi})\!\leq\! \sqrt{\frac{1}{N}}\cdot\bigg\{\frac{\sqrt{6}}{4} \big(1+\exp(B)\big)^2 \big(\big(C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_\text{sft})\big)^2+1\big) \iota \notag\\&\qquad\qquad\qquad+  \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big]\bigg\},
+    \end{align}
+    where $\iota =  \sqrt{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}$ with $\varepsilon = (6\cdot(1+e^B)\cdot N)^{-1}$.
+    Here, $N$ denotes the number of preference pairs in $\cD$, $B$ denotes the upper bound of the reward models, and the partial coverage coefficient $C_{\mu_{\bar{\cD}}}(\cR; \pi^\star,\pi_\text{sft})$ is defined in Assumption~\ref{as: coverage}.
+\end{theorem}
+The detailed proof is provided in \ref{app:proof}. The above theorem shows that our method attains global convergence to the optimal policy and the suboptimality decays at the order of $N^{-1/2}$ ($N$ denotes the size of the reward-augmented preference dataset), which provides a theoretical justification for the strong empirical performance of the introduced reward-augmented DPO. Unlike prior works on goal-conditioned RL with supervised learning \citep{yang2022rethinking,ghosh2019learning}, which typically establish weaker results such as local performance improvements or the optimization of a lower bound on $J(\pi)$, our analysis guarantees global convergence to the optimal policy. This distinction underscores the significance of integrating DPO-like methods with goal-conditioned approaches.
+\color{black}

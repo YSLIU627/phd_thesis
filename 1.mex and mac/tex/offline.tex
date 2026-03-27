@@ -1,0 +1,130 @@
+\section{Algorithm Framework and Theory for Offline RL: Maximin to Conserve}\label{sec: offline}
+
+In this section, we introduce our algorithm framework for offline RL where the agent seeks to learn the optimal decision policy from logged historical data. 
+We first introduce the problem setup, after which we propose our algorithm with an unconstrained learning objective.
+Finally, we present the sample complexity analysis of the algorithm which achieves $\widetilde{\cO}(n^{-1/2})$ convergence rate under a partial coverage style data assumption.
+
+
+\subsection{Algorithm Design: Maximin to Conserve}
+
+In this section, we propose the new algorithm framework, named \textit{\underline{M}aximin to \underline{C}onserve} (\texttt{MAC}, Algorithm \ref{alg: offline}), for offline RL in MDPs with general function approximations. 
+The new objective, \texttt{MAC}, automatically balances the considerations of exploiting the offline data to learn the best policy while keeping pessimism in the face of uncertainty given limited data in offline RL setup. 
+\texttt{MAC}  only requires an \emph{unconstrained} maximin procedure, and it achieves the first fast convergence rate of $\widetilde{\cO}(n^{-1/2})$ in this context.
+
+We first give a generic algorithm framework and then instantiate it to model-free (Example \ref{exp: model free}) and model-based (Example \ref{exp: model based}) hypotheses respectively.
+
+
+\paragraph{Generic algorithm.} 
+As in Algorithm~\ref{alg: offline}, \texttt{MAC}  chooses the policy $\widehat{\pi}$ that maximizes the loss-regularized value. 
+More specifically, given any policy $\pi\in\Pi$, we defined its target value as a composite objective 
+\begin{align}
+    \operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi)\right\},
+\end{align}
+which is adversarially chosen across the hypothesis class $\cH$ according to the the sum of: \textbf{(a)}
+ the loss function induced by the hypothesis $f$ on the offline dataset $\cD$, and the infimum of which represents the exploitation of the offline data; \textbf{(b)} the expected total return of associated with the hypothesis $f$ and the given policy $\pi$, since the infimum of which represents the pessimism consideration. 
+ Using a tuning hyperparameter $\eta>0$, the algorithm automatically balances the weight put on the consideration of exploitation and pessimism.
+ 
+ We remark that the spirit of the \texttt{MAC}  algorithm is parallel to that of the \texttt{MEX} algorithm for online RL setup (Section~\ref{sec: alg}),  where we use the expected value of a hypothesis as a regularizer to encourage exploration/pessimism in the face of uncertainty so that the resulting objective naturally avoids constrained optimization procedures that is typically adopted by existing works in RL with general function approximations.
+
+\begin{algorithm}[t]
+	\caption{Maximin to Conserve 
+ (\texttt{MAC})}
+	\label{alg: offline}
+	\begin{algorithmic}[1]
+	\STATE \textbf{Input}: Hypothesis class $\mathcal{H}$, policy class $\Pi$, parameter $\eta>0$, offline dataset $\cD$.%loss function $\mathcal{L} = \{\mathcal{L}_h\}_{h\in[H]}$, 
+     \STATE Calculate the loss function $L_{h,\cD}(\cdot,\cdot)$ for each $h\in[H]$ based on the offline dataset $\cD$.
+        \STATE Solve $\widehat{\pi}\in\Pi$ via
+        \begin{align}\label{eq: offline}
+            \widehat{\pi} = \operatornamewithlimits{argsup}_{\pi\in\Pi}\operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1, f}^{\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi)\right\}.
+        \end{align}
+        \STATE Predict the optimal policy via $\widehat{\pi}$.
+	\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Model-free algorithm.}
+For model-free hypothesis (Example~\ref{exp: model free}), the objective \eqref{eq: offline} becomes
+\begin{align}
+\label{eq: offline model free}
+    \widehat{\pi} = \operatornamewithlimits{argsup}_{\pi\in\Pi}\operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{\mathbb{E}_{\pi_1}Q_{1,f}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi)\right\}.
+\end{align}
+The choice of the loss function $L_{h,\cD}(f,\pi)$ is similar to that of the \texttt{MEX} algorithm for online RL, but instead of considering the optimal Bellman residual, we consider the Bellman residual associated with certain policy $\pi$,
+\begin{align}
+    L_{h,\cD}(f,\pi) &= \sum_{i=1}^n\Big(Q_{h,f}(x_h^i,a_h^i) - r_h^i - V_{h+1, f}^{\pi}(x_{h+1}^i)\Big)^2 \notag\\
+    &\qquad - \inf_{f_h'\in\mathcal{H}_h}\sum_{i=1}^n\Big(Q_{h,f'}(x_h^i,a_h^i) - r_h^i - V_{h+1, f}^{\pi}(x_{h+1}^i)\Big)^2.\label{eq: offline model free loss}
+\end{align}
+Again, we remark that the subtracted infimum term in above \eqref{eq: offline model free loss} is to handle the variance in the estimation to achieve a fast statistical rate, as we do for \texttt{MEX} with model-free hypothesis in Section~\ref{sec: alg}.
+
+\paragraph{Model-based algorithm.} 
+For model-based hypothesis (Example~\ref{exp: model based}), the objective \eqref{eq: offline} becomes
+\begin{align}
+\label{eq: offline model based}
+    \widehat{\pi} = \operatornamewithlimits{argsup}_{\pi\in\Pi}\operatornamewithlimits{inf}_{f\in\mathcal{H}}\left\{V_{1,\mathbb{P}_f}^{\pi}(x_1) + \eta \cdot  \sum_{h=1}^HL_{h,\cD} (f,\pi)\right\}.
+\end{align}
+Same as for the \texttt{MEX} algorithm in Section~\ref{sec: alg}, we choose the loss function $L_{h,\cD}(f,\pi)$ as the negative log-likelihood, 
+\begin{align}
+    L_{h,\cD}(f,\pi) &= -\sum_{i=1}^n\mathbb{P}_{h,f}(x_{h+1}^i|x_h^i,a_h^i).
+\end{align}
+We note that this loss function actually does not depend on the policy $\pi$.
+
+
+\subsection{Suboptimality Analysis of \texttt{MAC} Framework}
+In this section, we establish finite sample analysis of the \texttt{MAC}  framework (Algorithm~\ref{alg: offline}). 
+Specifically, we aim to bound the suboptimality \eqref{eq: suboptimality} of \texttt{MAC}  in terms of the offline sample number and other key parameters.
+We present the three key assumptions before giving the main theoretical result.
+
+We first assume that the hypothesis class $\cH$ is well-specified so that it contains some true hypotheses.
+
+\begin{assumption}[Realizability]\label{ass: realizability offline}
+We make the following realizability assumptions for the model-free and model-based hypotheses respectively:
+    \begin{itemize}
+        \item For model-free hypothesis (Example \ref{exp: model free}), we assume that the optimal value function $f^{\ast}\in\mathcal{H}$. Moreover, for any policy $\pi\in\Pi$, it holds that $Q^{\pi}\in\mathcal{H}$.
+        \item For model-based hypothesis (Example \ref{exp: model based}), we assume that the true transition $f^{\ast}\in\mathcal{H}$.
+    \end{itemize}
+\end{assumption}
+
+We make the following completeness and boundedness assumption on the hypothesis class $\cH$.
+
+\begin{assumption}[Completeness and Boundedness]\label{ass: completeness boundedness offline}
+    For model-free hypothesis (Example \ref{exp: model free}), we assume that for any $(f,\pi)\in\mathcal{H}\times\Pi$, it holds that $\mathcal{T}_h^{\pi}Q_{h+1,f}\in\mathcal{H}_h$, for any time step $h\in[H]$. 
+    Also, we assume that there exists $B_f\geq 1$ such that for any $f_h\in\mathcal{H}_h$, it holds that $f_h(x,a)\in[0, B_f]$ for any $(x,a,h)\in\cS\times\cA\times[H]$.
+\end{assumption}
+
+The above Assumptions~\ref{ass: realizability offline} and \ref{ass: completeness boundedness offline} for the hypothesis class are quite standard in offline RL theory literature with general function approximations \citep{xie2021bellman}.
+Moreover, we make the following assumption on the coverage property of the offline dataset $\cD$, which only requires the dataset to cover the optimal policy, a weak and minimal notion of coverage in offline RL \citep{jin2021pessimism, xie2021bellman, sunwenOffline}.
+
+\begin{assumption}[Partial coverage data]\label{ass: partial coverage} 
+We assume that the offline data distribution $\mu = \{\mu_h\}_{h\in[H]}$,
+    \begin{align}
+        C_{\texttt{cov}}^{\star}:= \max_{h\in[H]}\left\{0, \sup_{f\in\cH}\frac{\mathbb{E}_{(x_h,a_h)\sim (\mathbb{P},\pi^{\ast})}\left[\cT_h^{\pi^\ast}Q_{h+1,f}^{\pi^{\ast}}(x_h,a_h) - Q_{h,f}^{\pi^{\ast}}(x_h,a_h)\right]}{\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_h}\left[\left(\cT_h^{\pi^\ast}Q_{h+1,f}^{\pi^{\ast}}(x_h,a_h) - Q_{h,f}^{\pi^{\ast}}(x_h,a_h)\right)^2\right]}}\right\}<+\infty
+    \end{align}
+\end{assumption}
+
+With Assumptions~\ref{ass: realizability offline}, \ref{ass: completeness boundedness offline}, and \ref{ass: partial coverage}, we can present our main theoretical result as follows.
+
+\begin{theorem}[Suboptimality of \texttt{MAC}  (Algorithm~\ref{alg: offline})]\label{thm: offline}
+Under Assumptions~\ref{ass: realizability offline}, \ref{ass: completeness boundedness offline} (model-free only), \ref{ass: partial coverage}, by setting $\eta$ as 
+\begin{align}
+    \eta_{\texttt{MF}} = \frac{C_{\texttt{cov}}^{\star}}{B_f}\cdot \sqrt{\frac{H}{4\cdot (H\log(Hn/\delta) +\log(|\cH||\Pi|))\cdot n}},
+\end{align}
+for the model-free hypothesis (Example~\ref{exp: model free}) and 
+\begin{align}
+    \eta_{\texttt{MB}} = C_{\texttt{cov}}^{\star}\cdot H\cdot \sqrt{\frac{H}{4\cdot (H\log(H/\delta) +\log(|\cH|))\cdot n}},
+\end{align}
+for the model-based hypothesis (Example~\ref{exp: model based}), 
+the suboptimality of Algorithm~\ref{alg: offline} is upper bounded by 
+\begin{align}
+    \mathrm{SubOpt}(\widehat{\pi}) \lesssim C_{\texttt{cov}}^{\star}\cdot B_f\cdot \sqrt{\frac{H\cdot (H\log(Hn/\delta) +\log(|\cH||\Pi|))}{n}},
+\end{align}
+with probability at least $1-\delta$ for the model-free hypothesis, and is upper bounded by  
+\begin{align}
+    \mathrm{SubOpt}(\widehat{\pi}) \lesssim C_{\texttt{cov}}^{\star}\cdot H\cdot \sqrt{\frac{H\cdot (H\log(H/\delta) +\log(|\cH|))}{n}},
+\end{align}
+with probability at least $1-\delta$ for the model-based hypothesis, 
+Here $B_f$ is boundedness parameter defined in Assumption~\ref{ass: completeness boundedness offline} and $C^{\star}_{\texttt{cov}}$ is partial coverage coefficient defined in Assumption~\ref{ass: partial coverage}.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm: offline}] See Appendix~\ref{subsec: proof theorem offline} for a detailed proof.
+\end{proof}
+
+
+According to Theorem~\ref{thm: offline}, the suboptimality of \texttt{MAC}  (Algorithm~\ref{alg: offline}) scales with the inverse square root of the number of samples, i.e., $\widetilde{\cO}(n^{-1/2})$, which is the fast convergence rate in the offline learning with general function approximation literature, hugely improving upon existing algorithms without constrained optimization that only achieve convergence rate of $\widetilde{\cO}(n^{-1/5})$ \citep{xie2021bellman} and $\widetilde{\cO}(n^{-1/3})$ \citep{cheng2022adversarially}.

@@ -1,0 +1,234 @@
+\documentclass[10pt]{article}
+\usepackage{enumerate}
+\usepackage{geometry}
+\geometry{scale=0.78, bottom = 1.1in, top = 0.9in}
+\usepackage[OT1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{natbib}
+\usepackage[usenames]{color}
+\usepackage{dsfont}
+\usepackage{pifont}
+\usepackage{pgfplots}
+\usepackage{smile}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{enumerate}
+\usepackage{esvect}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usetikzlibrary{arrows}
+\usepackage{color,xcolor}
+\usepackage{colortbl}
+\usepackage[colorlinks,
+            pagebackref, 
+            linktoc=page,
+            linkcolor=blue,
+            anchorcolor=blue,
+            citecolor=blue
+            ]{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{cancel}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}  % Use Input in the format of Algorithm  
+\renewcommand{\algorithmicensure}{\textbf{Output:}} % Use Output in the format of Algorithm 
+
+\usepackage{paralist}
+\let\itemize\compactitem
+\let\enditemize\endcompactitem
+\let\enumerate\compactenum
+\let\endenumerate\endcompactenum
+
+\renewcommand{\baselinestretch}{1.0} %1.1
+
+
+%%%%%%%%%%%%%%%%%%% MATH COMMAND %%%%%%%%%%%%%%%%%%%
+\def\sign{\mathop{\text{sign}}}
+\def\supp{\mathop{\text{supp}}}
+\def\card{\mathop{\text{card}}}
+\def\rank{\mathrm{rank}}
+\long\def\comment#1{}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\bPiox{\it NPN}}
+\def\vec{\mathop{\text{vec}}}
+\def\tr{\mathop{\text{Tr}}}
+\def\trc{\mathop{\text{TRC}}}
+\def\cS{{\mathcal{S}}}
+\def\dr{\displaystyle \rm}
+\def\skeptic{{\sc skeptic}}
+\providecommand{\bnorm}[1]{\Big\vvvert#1\Big\vvvert}
+\providecommand{\norm}[1]{\vvvert#1\vvvert}
+\def\oper{\mathop{\text{op}}}
+\def\fro{\mathop{\text{fro}}}
+\newcommand{\bel}{\begin{eqnarray}\label}
+\newcommand{\eel}{\end{eqnarray}}
+\newcommand{\bes}{\begin{eqnarray*}}
+\newcommand{\ees}{\end{eqnarray*}}
+\def\bess{\bes\small }
+\def\Shat{{\widehat S}}
+\def\lam{\rho}
+\def\real{{\mathbb{R}}}
+\def\R{{\real}}
+\def\Ti{T_{\rm init}}
+\def\Tm{T_{\rm main}}
+\def\bcdot{{\bm \cdot}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cIs}{\cI_{\hat{s}}}
+\newcommand{\pess}{\text{Pess}}
+\newcommand{\linpess}{\text{Pess}}
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\let\hat\widehat
+\let\tilde\widetilde
+\def\mid{\,|\,}
+\def\eps{\epsilon}
+\def\reals{{\mathbb R}}
+\def\GG{{\mathbb G}}
+\def\HH{{\mathbb H}}
+\def\E{{\mathbb E}}
+\def\B{{\mathbb B}}
+\def\htheta{\widehat \btheta}
+\def\ttheta{\widetilde \btheta}
+\def\hSigma{\widehat \bSigma}
+\def\hS{\widehat S}
+\def\hR{\widehat \Rb}
+\def\hu{\widehat \bu}
+\def\supp{\mathop{\text{supp}\kern.2ex}}
+\def\argmin{\mathop{\text{\rm arg\,min}}}
+\def\argmax{\mathop{\text{\rm arg\,max}}}
+\def\S{\mathbb{S}}
+\def\Deltab{{\mathbf \Delta}}
+\def\given{{\,|\,}}
+\def\ds{\displaystyle}
+\def\bs{\backslash}
+\def\R{{\mathcal{R}}}
+\def\tr{{\rm{Tr}}}
+\def\sign{\mathrm{sign}}
+\def\supp{\mathop{\text{supp}}}
+\def\card{\mathop{\text{card}}}
+\def\rank{\mathrm{rank}}
+\def\median{\mathrm{median}}
+\def\M{{\mathrm M}}
+\def\Q{{\mathrm Q}}
+\def\Psib{{\mathbf \Psi}}
+\def\hmedian{\hat{\mathrm{median}}}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\mbox{\it NPN}}
+\def\vec{\mathop{\text{vec}}}
+\def\tr{\mathrm{Tr}}
+\def\trc{\mathop{\text{TRC}}}
+\def\var{\mathop{\text{var}}}
+\def\I{{\mathbf{I}}}
+\newcommand{\op}{o_{\raisemath{-1.5pt}\PP}}
+\newcommand{\Op}{O_{\raisemath{-1.5pt}\PP}}
+\def\sep{\;\big|\;}
+\def \trunc{\mathop{\text{trunc}}}
+\def \obs {{\rm obs}}
+\def \mis {{\rm mis}}
+\def \hbSigma {\widehat{\bSigma}}
+\def \bbSigma {\bar{\bSigma}}
+\def \iid {\stackrel{\text{i.i.d.}}{\sim}}
+\newcommand{\geqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{\geq}}
+\newcommand{\leqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{\leq}}
+\newcommand{\eqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{=}}
+\def\##1\#{\begin{align}#1\end{align}}
+\def\$#1\${\begin{align*}#1\end{align*}}
+
+
+
+%%%%%%%%%%%%%%%%%%% LAD PAPER %%%%%%%%%%%%%%%%%%%
+\def\beps{{\bm{\zeta}}}
+\usepackage{undertilde}
+%\theoremstyle{plain}
+\newcommand{\mse}{\mbox{MSE}}
+\newcommand\todo{\textcolor{red}}
+\def\tianqi{\textcolor{red}}
+\newcommand{\sgn}{\mathop{\mathrm{sign}}}
+\newcommand{\mk}[1]{\textcolor{green}{Mladen: #1}}
+\newcommand{\boxpar}[1]{\fbox{\begin{minipage}{0.9\textwidth}#1\end{minipage}}}
+
+
+
+
+\title{Maximize to Explore: One Objective Function Fusing Estimation, Planning, and Exploration}
+\author{Zhihan Liu\thanks{Equal contributions.} \thanks{Northwestern University. \texttt{\{zhihanliu2027,shenaozhang2028,siruizheng2025\}@u.northwestern.edu,zhaoranwang@gmail.com}} \qquad
+    Miao Lu\footnotemark[1] \thanks{Stanford University. \texttt{miaolu@stanford.edu}} \qquad
+    Hao Hu\footnotemark[1] \thanks{Tsinghua University. \texttt{huh22@tsinghua.org.cn
+}} \qquad
+    Wei Xiong\thanks{University of Illinois Urbana-Champaign. \texttt{wx13@illinois.edu}} \qquad  
+    Han Zhong\thanks{Peking University.  \texttt{hanzhong@stu.pku.edu.cn}} \\
+    Shenao Zhang\footnotemark[2] \qquad
+    Sirui Zheng\footnotemark[2] \qquad
+    Zhuoran Yang\thanks{Yale University. \texttt{zhuoran.yang@yale.edu}} \qquad 
+    Zhaoran Wang\footnotemark[2]}
+\date{\today}
+
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    In online reinforcement learning (online RL), balancing exploration and exploitation is crucial for finding an optimal policy sample-efficiently.
+    As a result, a provably sample-efficient online RL algorithm typically needs to orchestrate three key components: estimation, planning, and exploration. 
+    However, to cope with general function approximators in the face of large state space, most of existing works involve impractical algorithmic components to incentivize exploration, such as constrained optimization within data-dependent level-sets or complicated sampling procedures from  posterior distributions, leaving a huge gap between theoretical soundness and practical tractability.
+    In this work, we propose an easy-to-implement RL framework, Maximize to Explore (MEX), which only optimizes \emph{unconstrainedly} a single objective that integrates the estimation and planning components while balancing exploration and exploitation automatically. 
+    Theoretically, we prove that MEX achieves a $\widetilde{\cO}(\sqrt{T})$ online regret with general function approximations for Markov decision processes (MDP), where $T$ denotes the number of episodes. 
+    Furthermore, thanks to the flexibility of the MEX framework, we further extend the design idea of MEX to propose new algorithms for (i) online RL for two-player zero-sum Markov games (MG); and (ii) offline RL for MDPs.
+    All of the new algorithms are provably sample-efficient under general function approximations and only involve simple unconstrained optimization procedures. 
+    Such a feature makes them more compatible with modern deep RL methods, contrasting with previous theoretical works.
+    Finally, we adapt deep RL baselines to design practical versions of the proposed algorithm framework, in both model-free and model-based manners, which can outperform baselines by a stable margin in various MuJoCo environments with sparse rewards.
+    % Our codes are available at \url{https://github.com/agentification/MEX}.
+\end{abstract}
+
+\noindent
+\textbf{Keywords:} Provably sample-efficient reinforcement learning, online and offline reinforcement learning, Markov decision processes, Markov games, general function approximations.
+
+\tableofcontents
+
+\newpage
+
+\input{tex/introduction.tex}
+
+\input{tex/preliminaries.tex}
+
+\input{tex/algorithm.tex}
+
+\input{tex/theory.tex}
+
+\input{tex/examples.tex}
+
+\input{tex/mg.tex}
+
+\input{tex/offline}
+
+\input{tex/exp.tex}
+
+\input{tex/offline_exp.tex}
+
+\input{tex/conclusion.tex}
+
+\bibliographystyle{ims}
+
+\bibliography{ref}
+
+\newpage
+\appendix
+
+
+
+\input{tex/appendix/proof_main.tex}
+
+\input{tex/appendix/proof_mdp_example.tex}
+
+\input{tex/appendix/proof_mg_example.tex}
+
+\input{tex/appendix/proof_offline.tex}
+
+\input{tex/appendix/technical.tex}
+
+\end{document}

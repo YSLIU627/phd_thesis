@@ -1,0 +1,312 @@
+
+\contentsline {chapter}{Acknowledgments}{3}{Doc-Start}%
+\contentsline {chapter}{List of Figures}{17}{chapter*.1}%
+\contentsline {chapter}{List of Tables}{20}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Introduction}{23}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation and Problem Background}{23}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Why Existing Approaches Are Often Insufficient}{25}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Research Questions and Design Principles}{28}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Thesis Perspective and Research Arc}{29}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Paper-by-Paper Summary}{30}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Paper I (Chapter\nobreakspace {}\ref {chap:paper1}): Maximize to Explore}{30}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Paper II (Chapter\nobreakspace {}\ref {chap:paper2}): Regularized Preference Optimization}{31}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Paper III (Chapter\nobreakspace {}\ref {chap:paper3}): Reward-Augmented Direct Preference Alignment}{31}{subsection.1.5.3}%
+\contentsline {subsection}{\numberline {1.5.4}Paper IV (Chapter\nobreakspace {}\ref {chap:paper5}): Self-Exploring Language Models}{32}{subsection.1.5.4}%
+\contentsline {subsection}{\numberline {1.5.5}Paper V (Chapter\nobreakspace {}\ref {chap:paper4}): Sample-Efficient Multi-Agent RL}{32}{subsection.1.5.5}%
+\contentsline {section}{\numberline {1.6}Cross-Paper Correlation and Integrated Contribution}{33}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Thesis Organization}{34}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Paper I: Maximize to Explore}{35}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{35}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Related Works}{39}{subsection.2.1.1}%
+\contentsline {paragraph}{Algorithmic design for sample-efficient online RL with function approximation.}{39}{paragraph*.4}%
+\contentsline {paragraph}{Algorithm design for sample efficient offline RL with function approximation.}{40}{paragraph*.5}%
+\contentsline {paragraph}{Two-player zero-sum Markov game.}{41}{paragraph*.6}%
+\contentsline {subsection}{\numberline {2.1.2}Notations and Outlines}{41}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Preliminaries}{42}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Episodic Markov Decision Process and Reinforcement Learning}{42}{subsection.2.2.1}%
+\contentsline {paragraph}{Policy and value functions.}{42}{paragraph*.7}%
+\contentsline {subsubsection}{\numberline {2.2.1.1}Online reinforcement learning.}{43}{subsubsection.2.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.2.1.2}Offline reinforcement learning.}{44}{subsubsection.2.2.1.2}%
+\contentsline {subsection}{\numberline {2.2.2}Function Approximation: Model-Free and Model-Based Hypothesis}{45}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Algorithm Framework and Theory for Online RL: Maximize to Explore}{46}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Algorithm Design: Maximize to Explore}{46}{subsection.2.3.1}%
+\contentsline {paragraph}{Generic algorithm.}{47}{paragraph*.8}%
+\contentsline {paragraph}{Model-free algorithm.}{48}{paragraph*.9}%
+\contentsline {paragraph}{Model-based algorithm.}{49}{paragraph*.10}%
+\contentsline {subsection}{\numberline {2.3.2}Regret Analysis for MEX Framework}{50}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Examples of MEX Framework and Theory}{53}{subsection.2.3.3}%
+\contentsline {subsubsection}{\numberline {2.3.3.1}Model-free online RL in Markov Decision Processes}{53}{subsubsection.2.3.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.3.2}Model-based online RL in Markov Decision Processes}{55}{subsubsection.2.3.3.2}%
+\contentsline {section}{\numberline {2.4}Extensions to Two-player Zero-sum Markov Games}{56}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Online Reinforcement Learning in Two-player Zero-sum Markov Games}{56}{subsection.2.4.1}%
+\contentsline {paragraph}{Policies and value functions.}{57}{paragraph*.11}%
+\contentsline {paragraph}{Best response, Nash equilibrium, and Bellman equations.}{57}{paragraph*.12}%
+\contentsline {paragraph}{Performance metric.}{59}{paragraph*.13}%
+\contentsline {subsection}{\numberline {2.4.2}Function Approximation: Model-Free and Model-Based Hypothesis}{60}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Algorithm Framework: Maximize to Explore (MEX-MG)}{62}{subsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.3.1}Generic algorithm}{63}{subsubsection.2.4.3.1}%
+\contentsline {paragraph}{Max-player.}{63}{paragraph*.14}%
+\contentsline {paragraph}{Min-player.}{63}{paragraph*.15}%
+\contentsline {paragraph}{Data collection.}{64}{paragraph*.16}%
+\contentsline {subsubsection}{\numberline {2.4.3.2}Model-free algorithm}{64}{subsubsection.2.4.3.2}%
+\contentsline {subsubsection}{\numberline {2.4.3.3}Model-based algorithm.}{65}{subsubsection.2.4.3.3}%
+\contentsline {subsection}{\numberline {2.4.4}Regret Analysis for MEX-MG Framework}{66}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Algorithm Framework and Theory for Offline RL: Maximin to Conserve}{69}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Algorithm Design: Maximin to Conserve}{69}{subsection.2.5.1}%
+\contentsline {paragraph}{Generic algorithm.}{69}{paragraph*.17}%
+\contentsline {paragraph}{Model-free algorithm.}{70}{paragraph*.18}%
+\contentsline {paragraph}{Model-based algorithm.}{71}{paragraph*.19}%
+\contentsline {subsection}{\numberline {2.5.2}Suboptimality Analysis of \texttt {MAC} Framework}{71}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Experiments for Online RL}{74}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Experiment Setups}{74}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Implementation Details}{75}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Experimental Results}{76}{subsection.2.6.3}%
+\contentsline {paragraph}{Answer to Question 1: How does \texttt {MEX} perform compared to baselines?}{76}{paragraph*.20}%
+\contentsline {paragraph}{Answer to Question 2: How do model-based and model-free variants perform?}{77}{paragraph*.23}%
+\contentsline {paragraph}{Answer to Question 3: How sensitive is $\eta $ for performance?}{78}{paragraph*.24}%
+\contentsline {paragraph}{Answer to Question 4: How important is the \texttt {CQL} trick for performance?}{79}{paragraph*.26}%
+\contentsline {section}{\numberline {2.7}Experiments for Offline RL}{80}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Implementation Details}{81}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Experimental Setup}{82}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Experimental Results}{82}{subsection.2.7.3}%
+\contentsline {paragraph}{Answer to Question 1: Does \texttt {MAC} outperform existing offline reinforcement learning approaches?}{82}{paragraph*.28}%
+\contentsline {paragraph}{Answer to Question 2: How does \texttt {MAC} perform in the presence of different qualities of the data set?}{83}{paragraph*.29}%
+\contentsline {section}{\numberline {2.8}Conclusions}{84}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Paper II: Regularized Preference Optimization}{85}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{85}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Our Contributions}{87}{subsection.3.1.1}%
+\contentsline {paragraph}{A theoretical algorithm under general function approximation.}{87}{paragraph*.32}%
+\contentsline {paragraph}{An easy-to-implement practical objective.}{88}{paragraph*.33}%
+\contentsline {paragraph}{Empirical evaluations.}{89}{paragraph*.34}%
+\contentsline {subsection}{\numberline {3.1.2}Related Works}{90}{subsection.3.1.2}%
+\contentsline {paragraph}{RLHF: algorithm design.}{90}{paragraph*.35}%
+\contentsline {paragraph}{RLHF: theoretical investigation.}{91}{paragraph*.36}%
+\contentsline {paragraph}{Reward hacking and overoptimization in RLHF for LLM.}{92}{paragraph*.37}%
+\contentsline {section}{\numberline {3.2}Preliminaries of RLHF}{92}{section.3.2}%
+\contentsline {paragraph}{Preference model.}{93}{paragraph*.38}%
+\contentsline {paragraph}{Learning protocol.}{93}{paragraph*.39}%
+\contentsline {paragraph}{Performance metric.}{94}{paragraph*.40}%
+\contentsline {section}{\numberline {3.3}A Theory-motivated Objective}{95}{section.3.3}%
+\contentsline {section}{\numberline {3.4}An Equivalent and Implementation-friendly Objective}{97}{section.3.4}%
+\contentsline {paragraph}{An equivalent minimax objective.}{97}{paragraph*.41}%
+\contentsline {paragraph}{How does RPO improve DPO?}{100}{paragraph*.42}%
+\contentsline {section}{\numberline {3.5}Theoretical Analysis}{101}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Establishing the Sample Complexity of Maximin Objective (Algorithm\nobreakspace {}\ref {alg0})}{102}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Equivalence between Maximin and Minimax Objectives}{104}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Generalization to New Prompt Distributions}{106}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Experiments}{108}{section.3.6}%
+\contentsline {paragraph}{Experiment setup.}{109}{paragraph*.44}%
+\contentsline {paragraph}{Practical implementation.}{109}{paragraph*.45}%
+\contentsline {paragraph}{RPO alleviates overoptimization.}{110}{paragraph*.46}%
+\contentsline {paragraph}{RPO improves the alignment performance in in-data distribution.}{110}{paragraph*.47}%
+\contentsline {paragraph}{RPO consistently improves the benchmark performance.}{111}{paragraph*.50}%
+\contentsline {paragraph}{RPO also improves math, reasoning, and coding abilities.}{112}{paragraph*.52}%
+\contentsline {section}{\numberline {3.7}Conclusions}{113}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Paper III: Reward-Augmented Direct Preference Alignment}{114}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{114}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Background}{116}{section.4.2}%
+\contentsline {paragraph}{RL from AI Feedback (RLAIF).}{117}{paragraph*.53}%
+\contentsline {paragraph}{Direct Alignment from Preference.}{117}{paragraph*.54}%
+\contentsline {section}{\numberline {4.3}Reward-Conditioning Addresses Limitations of Direct Preference Alignment}{118}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Limitations of Direct Alignment from Preference}{118}{subsection.4.3.1}%
+\contentsline {paragraph}{High-Quality Rejected Responses are Unnecessarily Suppressed.}{118}{paragraph*.55}%
+\contentsline {paragraph}{Low-Quality Chosen Responses are Indiscriminately Learned.}{119}{paragraph*.56}%
+\contentsline {paragraph}{Reward Sparsity.}{119}{paragraph*.57}%
+\contentsline {subsection}{\numberline {4.3.2}\small Reward-Conditioned Policies Learn from the Full Spectrum of Response Quality}{120}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Method}{120}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Related Work}{123}{section.4.5}%
+\contentsline {paragraph}{Preference Dataset Construction.}{123}{paragraph*.60}%
+\contentsline {paragraph}{Preference Optimization.}{124}{paragraph*.61}%
+\contentsline {paragraph}{Conditional LLM Fine-Tuning.}{124}{paragraph*.62}%
+\contentsline {section}{\numberline {4.6}Experiments}{125}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Reward-Augmented Data Boosts DPO Performance}{125}{subsection.4.6.1}%
+\contentsline {paragraph}{Setup.}{125}{paragraph*.63}%
+\contentsline {paragraph}{Results.}{126}{paragraph*.64}%
+\contentsline {subsection}{\numberline {4.6.2}Ablation Studies}{128}{subsection.4.6.2}%
+\contentsline {paragraph}{Our Method Improves the Utility of Preference Data.}{128}{paragraph*.67}%
+\contentsline {paragraph}{Reward-Augmented Data is Superior Not Just Due to Its Increased Size.}{129}{paragraph*.70}%
+\contentsline {paragraph}{Reward-Augmented Data Mitigates the Unlearning Issue.}{130}{paragraph*.73}%
+\contentsline {paragraph}{Impact of the Accuracy of AI Feedback.}{130}{paragraph*.74}%
+\contentsline {paragraph}{Conditioning on Multi-Attribute Rewards Enables SOTA Models.}{132}{paragraph*.77}%
+\contentsline {paragraph}{Comparison with Conditional Fine-Tuning Baselines.}{133}{paragraph*.79}%
+\contentsline {section}{\numberline {4.7}Conclusion}{133}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Paper IV: Self-Exploring Language Models for Online Alignment}{135}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{135}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Related Work}{138}{section.5.2}%
+\contentsline {paragraph}{Data Synthesis for LLMs.}{138}{paragraph*.82}%
+\contentsline {paragraph}{Iterative Online Preference Optimization.}{138}{paragraph*.83}%
+\contentsline {paragraph}{Active Exploration.}{139}{paragraph*.84}%
+\contentsline {paragraph}{Concurrent Work.}{139}{paragraph*.85}%
+\contentsline {section}{\numberline {5.3}Background}{140}{section.5.3}%
+\contentsline {paragraph}{Large Language Models.}{140}{paragraph*.86}%
+\contentsline {paragraph}{Reinforcement Learning from Human Feedback (RLHF).}{140}{paragraph*.87}%
+\contentsline {paragraph}{Direct Alignment from Preference.}{141}{paragraph*.88}%
+\contentsline {section}{\numberline {5.4}Self-Exploring Language Models}{142}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}RM-Free Objective for Active Exploration}{142}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Algorithm}{144}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Analysis}{145}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Self-Exploration Reduces Indiscriminate Favor of Unseen Extrapolations}{145}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Self-Exploration is Provably Sample-Efficient}{147}{subsection.5.5.2}%
+\contentsline {section}{\numberline {5.6}Experiments}{148}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Experiment Setup}{148}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Experiment Results}{149}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Ablation Study}{154}{subsection.5.6.3}%
+\contentsline {section}{\numberline {5.7}Conclusion \& Future Work}{156}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Paper V: Sample-Efficient Multi-Agent RL}{158}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{158}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Models and Preliminaries}{163}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Markov Games}{163}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Function Approximation}{166}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}Algorithm and Results}{170}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Algorithm}{170}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Theoretical Results}{174}{subsection.6.3.2}%
+\contentsline {section}{\numberline {6.4}Conclusion}{176}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Integrated Conclusions: What This PhD Established and Why It Matters}{177}{chapter.7}%
+\contentsline {section}{\numberline {7.1}A complete recap of the PhD story}{177}{section.7.1}%
+\contentsline {section}{\numberline {7.2}What I learned from each stage}{178}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Stage 1: foundational objective design in RL (Chapter\nobreakspace {}\ref {chap:paper1})}{178}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Stage 2: robustness in offline RLHF (Chapter\nobreakspace {}\ref {chap:paper2})}{178}{subsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.2.3}Stage 3: better use of fixed preference data (Chapter\nobreakspace {}\ref {chap:paper3})}{178}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Stage 4: online alignment needs explicit exploration (Chapter\nobreakspace {}\ref {chap:paper5})}{179}{subsection.7.2.4}%
+\contentsline {subsection}{\numberline {7.2.5}Stage 5: strategic generalization to multi-agent learning (Chapter\nobreakspace {}\ref {chap:paper4})}{179}{subsection.7.2.5}%
+\contentsline {section}{\numberline {7.3}How the papers are correlated in one framework}{179}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Consolidated contributions}{180}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Theoretical contributions}{180}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Algorithmic contributions}{180}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}Empirical contributions}{180}{subsection.7.4.3}%
+\contentsline {section}{\numberline {7.5}Limitations}{181}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Future work directions}{181}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Final conclusion}{182}{section.7.7}%
+\contentsline {chapter}{References}{209}{chapter*.95}%
+\renewcommand {\cftchappresnum }{Appendix }
+\renewcommand {\cftchapnumwidth }{6em}
+\contentsline {chapter}{\numberline {A}Paper Appendices}{211}{appendix.1.A}%
+\contentsline {section}{\numberline {A.1}Appendix to Paper I (Chapter\nobreakspace {}\ref {chap:paper1})}{211}{section.1.A.1}%
+\contentsline {section}{\numberline {A.2}More Related Works}{211}{section.1.A.2}%
+\contentsline {paragraph}{Sample-efficient RL with function approximation.}{211}{paragraph*.97}%
+\contentsline {paragraph}{Relationship with reward-biased maximum likelihood estimation.}{212}{paragraph*.98}%
+\contentsline {paragraph}{Exploration in deep RL.}{213}{paragraph*.99}%
+\contentsline {subsection}{\numberline {A.2.1}Examples of MEX-MG Framework}{214}{subsection.1.A.2.1}%
+\contentsline {subsubsection}{\numberline {A.2.1.1}Model-free online RL in Two-player Zero-sum Markov Games}{214}{subsubsection.1.A.2.1.1}%
+\contentsline {subsubsection}{\numberline {A.2.1.2}Model-based online RL in Two-player Zero-sum Markov Games}{217}{subsubsection.1.A.2.1.2}%
+\contentsline {section}{\numberline {A.3}Proof of Main Theoretical Results}{220}{section.1.A.3}%
+\contentsline {subsection}{\numberline {A.3.1}Proof of Theorem \ref {thm:reg}}{220}{subsection.1.A.3.1}%
+\contentsline {paragraph}{Term (i).}{220}{paragraph*.100}%
+\contentsline {paragraph}{Term (ii).}{221}{paragraph*.101}%
+\contentsline {paragraph}{Combining Term (i) and Term (ii).}{221}{paragraph*.102}%
+\contentsline {subsection}{\numberline {A.3.2}Proof of Theorem \ref {thm: reg mg}}{222}{subsection.1.A.3.2}%
+\contentsline {paragraph}{Term (Max.i).}{223}{paragraph*.103}%
+\contentsline {paragraph}{Term (Max.ii).}{223}{paragraph*.104}%
+\contentsline {paragraph}{Term (Min.i).}{224}{paragraph*.105}%
+\contentsline {paragraph}{Term (Min.ii).}{225}{paragraph*.106}%
+\contentsline {paragraph}{Combining Term (Max.i), Term (Max.ii), Term (Min.i), and Term (Min.ii).}{225}{paragraph*.107}%
+\contentsline {subsection}{\numberline {A.3.3}Proof of Theorem\nobreakspace {}\ref {thm: offline}}{225}{subsection.1.A.3.3}%
+\contentsline {paragraph}{Term (i).}{226}{paragraph*.108}%
+\contentsline {paragraph}{Term (ii).}{226}{paragraph*.109}%
+\contentsline {section}{\numberline {A.4}Examples of Model-based and Model-free Online RL in MDPs}{230}{section.1.A.4}%
+\contentsline {subsection}{\numberline {A.4.1}Examples of Model-free Online RL in MDPs}{231}{subsection.1.A.4.1}%
+\contentsline {paragraph}{MDPs with low Bellman eluder dimension.}{231}{paragraph*.110}%
+\contentsline {paragraph}{MDPs of bilinear class.}{233}{paragraph*.111}%
+\contentsline {subsection}{\numberline {A.4.2}Examples of Model-based Online RL in MDPs}{235}{subsection.1.A.4.2}%
+\contentsline {subsection}{\numberline {A.4.3}Proof of Proposition \ref {prop: supervised learning model free rl}}{236}{subsection.1.A.4.3}%
+\contentsline {subsection}{\numberline {A.4.4}Proof of Proposition \ref {prop: supervised learning model based rl}}{241}{subsection.1.A.4.4}%
+\contentsline {section}{\numberline {A.5}Proofs for Model-free and Model-based Online RL in Two-player Zero-sum MGs}{243}{section.1.A.5}%
+\contentsline {subsection}{\numberline {A.5.1}Proof of Proposition \ref {prop: tgec linear mg}}{243}{subsection.1.A.5.1}%
+\contentsline {subsection}{\numberline {A.5.2}Proof of Proposition \ref {prop: tgec linear mixture mg}}{249}{subsection.1.A.5.2}%
+\contentsline {subsection}{\numberline {A.5.3}Proof of Proposition \ref {prop: supervised learning model free rl mg}}{251}{subsection.1.A.5.3}%
+\contentsline {section}{\numberline {A.6}Proofs for Model-free and Model-based Offline RL in MDPs}{260}{section.1.A.6}%
+\contentsline {subsection}{\numberline {A.6.1}Proof of Proposition\nobreakspace {}\ref {prop: offline performance difference}}{261}{subsection.1.A.6.1}%
+\contentsline {subsection}{\numberline {A.6.2}Proof of Proposition\nobreakspace {}\ref {prop: offline model free concentration}}{262}{subsection.1.A.6.2}%
+\contentsline {subsection}{\numberline {A.6.3}Proof of Proposition\nobreakspace {}\ref {prop: offline model based concentration}}{262}{subsection.1.A.6.3}%
+\contentsline {section}{\numberline {A.7}Technical Lemmas}{262}{section.1.A.7}%
+\contentsline {section}{\numberline {A.8}Experiment Settings}{263}{section.1.A.8}%
+\contentsline {subsection}{\numberline {A.8.1}Implementation Details of \texttt {MEX-MF}}{263}{subsection.1.A.8.1}%
+\contentsline {subsection}{\numberline {A.8.2}Implementation Details of \texttt {MEX-MB}}{263}{subsection.1.A.8.2}%
+\contentsline {subsection}{\numberline {A.8.3}Implementation Details of practical \texttt {MAC} }{264}{subsection.1.A.8.3}%
+\contentsline {subsection}{\numberline {A.8.4}Tabular Experiments}{264}{subsection.1.A.8.4}%
+\contentsline {section}{\numberline {A.9}Appendix to Paper II (Chapter\nobreakspace {}\ref {chap:paper2})}{265}{section.1.A.9}%
+\contentsline {section}{\numberline {A.10}Further Discussions}{265}{section.1.A.10}%
+\contentsline {paragraph}{Discussions on the partial coverage assumption (Assumption\nobreakspace {}\ref {as: coverage}).}{265}{paragraph*.115}%
+\contentsline {paragraph}{On the relationship between observed chosen probability and reward overoptimization.}{266}{paragraph*.116}%
+\contentsline {paragraph}{About the relationships and distinctions between PTX loss in \citep {taori2023stanford} and the SFT loss of RPO.}{267}{paragraph*.117}%
+\contentsline {paragraph}{About the computational complexity of the SFT loss gradient.}{268}{paragraph*.118}%
+\contentsline {section}{\numberline {A.11}Proofs for Sample Complexity Analysis}{268}{section.1.A.11}%
+\contentsline {subsection}{\numberline {A.11.1}Concepts}{268}{subsection.1.A.11.1}%
+\contentsline {subsection}{\numberline {A.11.2}Proof of Theorem\nobreakspace {}\ref {thm:main}}{269}{subsection.1.A.11.2}%
+\contentsline {paragraph}{Upper bound Term (A).}{271}{paragraph*.119}%
+\contentsline {paragraph}{Upper bound Term (B).}{271}{paragraph*.120}%
+\contentsline {paragraph}{Combining Term (A), Term (B), and Term (C).}{272}{paragraph*.121}%
+\contentsline {subsection}{\numberline {A.11.3}Technical Lemmas}{275}{subsection.1.A.11.3}%
+\contentsline {section}{\numberline {A.12}Proofs for Equivalence between Maximin and Minimax Objectives}{279}{section.1.A.12}%
+\contentsline {subsection}{\numberline {A.12.1}Proof of Theorem\nobreakspace {}\ref {thm: equivalence formal}}{279}{subsection.1.A.12.1}%
+\contentsline {subsection}{\numberline {A.12.2}Auxiliary Lemmas}{281}{subsection.1.A.12.2}%
+\contentsline {section}{\numberline {A.13}Proofs for Generalization to New Prompt Distributions}{283}{section.1.A.13}%
+\contentsline {section}{\numberline {A.14}Additional Details on Experiments}{284}{section.1.A.14}%
+\contentsline {subsection}{\numberline {A.14.1}Training Details}{284}{subsection.1.A.14.1}%
+\contentsline {subsection}{\numberline {A.14.2}Evaluation Details}{285}{subsection.1.A.14.2}%
+\contentsline {paragraph}{GPT-4 evaluation on the test split.}{285}{paragraph*.123}%
+\contentsline {paragraph}{Benchmark evaluation.}{286}{paragraph*.124}%
+\contentsline {subsection}{\numberline {A.14.3}Additional Results on Experiments}{287}{subsection.1.A.14.3}%
+\contentsline {section}{\numberline {A.15}Experiments on Math, Reasoning, and Coding Tasks}{288}{section.1.A.15}%
+\contentsline {subsection}{\numberline {A.15.1}Experimental Details}{288}{subsection.1.A.15.1}%
+\contentsline {subsection}{\numberline {A.15.2}Experimental Results}{289}{subsection.1.A.15.2}%
+\contentsline {section}{\numberline {A.16}Appendix to Paper III (Chapter\nobreakspace {}\ref {chap:paper3})}{290}{section.1.A.16}%
+\contentsline {section}{\numberline {A.17}Theory}{290}{section.1.A.17}%
+\contentsline {subsection}{\numberline {A.17.1}Concepts}{290}{subsection.1.A.17.1}%
+\contentsline {subsection}{\numberline {A.17.2}Theoretical Formulation}{291}{subsection.1.A.17.2}%
+\contentsline {subsection}{\numberline {A.17.3}Assumptions for Theoretical Analysis}{293}{subsection.1.A.17.3}%
+\contentsline {subsection}{\numberline {A.17.4}Theoretical Results}{295}{subsection.1.A.17.4}%
+\contentsline {subsection}{\numberline {A.17.5}Proof of Theorem \ref {thm:main}}{296}{subsection.1.A.17.5}%
+\contentsline {paragraph}{Bridge Algorithm \ref {alg:1} to the maximin optimization.}{296}{paragraph*.130}%
+\contentsline {paragraph}{Suboptimality Decomposition.}{299}{paragraph*.131}%
+\contentsline {paragraph}{Analysis of Term (A) in \eqref {eq: gap proof}.}{300}{paragraph*.132}%
+\contentsline {paragraph}{Analysis of Term (B) in \eqref {eq: gap proof}.}{301}{paragraph*.133}%
+\contentsline {paragraph}{Concluding the remaining proof.}{302}{paragraph*.134}%
+\contentsline {subsection}{\numberline {A.17.6}Technical Lemmas}{305}{subsection.1.A.17.6}%
+\contentsline {section}{\numberline {A.18}Experiment Details}{306}{section.1.A.18}%
+\contentsline {subsection}{\numberline {A.18.1}Setup}{306}{subsection.1.A.18.1}%
+\contentsline {subsection}{\numberline {A.18.2}Full Results}{307}{subsection.1.A.18.2}%
+\contentsline {subsection}{\numberline {A.18.3}More Ablations}{309}{subsection.1.A.18.3}%
+\contentsline {paragraph}{Controllable Generation with Prompt.}{309}{paragraph*.137}%
+\contentsline {paragraph}{Benefits of Learning from High-Quality Rejected Responses.}{309}{paragraph*.139}%
+\contentsline {paragraph}{Impact of the Reward Scale.}{310}{paragraph*.141}%
+\contentsline {section}{\numberline {A.19}Appendix to Paper IV (Chapter\nobreakspace {}\ref {chap:paper5})}{310}{section.1.A.19}%
+\contentsline {section}{\numberline {A.20}Derivations in Section \ref {sec_der}}{310}{section.1.A.20}%
+\contentsline {section}{\numberline {A.21}Proof of Theorem \ref {thm}}{311}{section.1.A.21}%
+\contentsline {section}{\numberline {A.22}Proof of Theorem \ref {thm:regret}}{312}{section.1.A.22}%
+\contentsline {subsection}{\numberline {A.22.1}Proof of Theorem \ref {thm:regret}}{314}{subsection.1.A.22.1}%
+\contentsline {section}{\numberline {A.23}Experiment Setup}{317}{section.1.A.23}%
+\contentsline {section}{\numberline {A.24}Appendix to Paper V (Chapter\nobreakspace {}\ref {chap:paper4})}{318}{section.1.A.24}%
+\contentsline {section}{\numberline {A.25}Related Work}{319}{section.1.A.25}%
+\contentsline {paragraph}{Markov Games}{319}{paragraph*.144}%
+\contentsline {paragraph}{MARL with Function Approximation}{320}{paragraph*.145}%
+\contentsline {section}{\numberline {A.26}Notation}{321}{section.1.A.26}%
+\contentsline {section}{\numberline {A.27}Additional Definitions}{322}{section.1.A.27}%
+\contentsline {subsection}{\numberline {A.27.1}NE/CCE/CE-Regret}{322}{subsection.1.A.27.1}%
+\contentsline {subsection}{\numberline {A.27.2}Covering Number and Bracketing Number}{323}{subsection.1.A.27.2}%
+\contentsline {section}{\numberline {A.28}Relationships between MADC and Tractable RL Problems}{324}{section.1.A.28}%
+\contentsline {subsection}{\numberline {A.28.1}Model-Free MARL Problems}{324}{subsection.1.A.28.1}%
+\contentsline {paragraph}{Multi-Agent Bellman Eluder Dimension}{324}{paragraph*.146}%
+\contentsline {paragraph}{Multi-Agent Bilinear Classes}{328}{paragraph*.147}%
+\contentsline {subsection}{\numberline {A.28.2}Model-Based RL Problems}{333}{subsection.1.A.28.2}%
+\contentsline {section}{\numberline {A.29}Proof of Main Results}{335}{section.1.A.29}%
+\contentsline {subsection}{\numberline {A.29.1}Proof of Model-Free Version of Theorem\nobreakspace {}\ref {thm:mainresult}}{335}{subsection.1.A.29.1}%
+\contentsline {paragraph}{NE/CCE}{335}{paragraph*.148}%
+\contentsline {paragraph}{CE}{341}{paragraph*.149}%
+\contentsline {subsection}{\numberline {A.29.2}Proof of Model-Based Version of Theorem\nobreakspace {}\ref {thm:mainresult}}{342}{subsection.1.A.29.2}%
+\contentsline {paragraph}{NE/CCE}{342}{paragraph*.150}%
+\contentsline {paragraph}{Correlated Equilibrium}{347}{paragraph*.151}%
+\contentsline {subsection}{\numberline {A.29.3}Sample Complexity Results}{348}{subsection.1.A.29.3}%
+\contentsline {section}{\numberline {A.30}Proof of Theorems and Lemmas}{348}{section.1.A.30}%
+\contentsline {subsection}{\numberline {A.30.1}Proof of Theorem\nobreakspace {}\ref {thm:multi BE in MADC}}{348}{subsection.1.A.30.1}%
+\contentsline {subsection}{\numberline {A.30.2}Proof of Theorem \ref {thm:low eluder dimension}}{352}{subsection.1.A.30.2}%
+\contentsline {subsection}{\numberline {A.30.3}Proof of Theorem\nobreakspace {}\ref {thm:bilinear class}}{353}{subsection.1.A.30.3}%
+\contentsline {subsection}{\numberline {A.30.4}Proof of Theorem\nobreakspace {}\ref {thm:witness rank}}{357}{subsection.1.A.30.4}%
+\contentsline {subsection}{\numberline {A.30.5}Proof of Theorem \ref {thm:linear mixture}}{362}{subsection.1.A.30.5}%
+\contentsline {subsection}{\numberline {A.30.6}Proof of Lemma\nobreakspace {}\ref {lemma:concentration}}{364}{subsection.1.A.30.6}%
+\contentsline {subsection}{\numberline {A.30.7}Proof of Lemma\nobreakspace {}\ref {lemma:optimal concentration}}{367}{subsection.1.A.30.7}%
+\contentsline {subsection}{\numberline {A.30.8}Proof of Lemma \ref {lemma:concentration:model-based}}{369}{subsection.1.A.30.8}%
+\contentsline {subsection}{\numberline {A.30.9}Proof of Corollary \ref {coroll:sample complexity}}{370}{subsection.1.A.30.9}%
+\contentsline {section}{\numberline {A.31}Technical Tools}{371}{section.1.A.31}%
+\contentsline {section}{\numberline {A.32}Computational Efficiency}{372}{section.1.A.32}%
+\contentsline {chapter}{Vita}{373}{appendix*.152}%

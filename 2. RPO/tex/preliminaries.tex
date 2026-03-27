@@ -1,0 +1,44 @@
+\section{Preliminaries of RLHF}\label{sec: preliminaries}
+
+In this section, we introduce the mathematical framework of studying RLHF for alignining LLMs. 
+We adopt the framework of offline contextual bandits \citep{ouyang2022training, zhu2023principled, zhu2024iterative}, where we identify the contextual space $\cX$ as the space of prompts, and we identify the action space $\cA$ as the space of responses. 
+An LLM, which is defined as a policy $\pi(\cdot|\cdot):\cX\mapsto\Delta(\cA)$, can take a prompt $x\in\cX$ as its input and output a response $a\in\cA$ obeying $a\sim \pi(\cdot|x)$.
+
+
+\paragraph{Preference model.} Given any reward function $r:\cX\times\cA\mapsto\mathbb{R}$ belonging to certain reward class $\mathcal{R}$ which represents the ``human's rating" of LLM responses given some prompts, we consider the Bradley-Terry model \citep{bradley1952rank} of human preference. 
+That is, given a prompt $x\in\cX$ and two responses $a^1, a^0\in\cA$, the probability of $a^1$ being preferred to $a^0$ (denoted by $y=1$, otherwise $y=0$) is given by
+\begin{align}
+    \mathbb{P}_r(y=1|x,a^1,a^0) = \frac{\exp(r(x,a^1))}{\exp(r(x,a^1))+ \exp(r(x,a^0))}= \sigma\big(r(x,a^1) - r(x,a^0)\big),\label{eq: bt model}
+\end{align}
+where $\sigma(z) = 1/(1+\exp(-z))$ is the sigmoid function.
+For simplicity of future discussion, we explicitly write out the dependence of the preference probability $\mathbb{P}_r(\cdot)$ on the reward model $r\in\mathcal{R}$.
+In the section of theory, i.e., Section~\ref{sec: theory}, we specify the assumptions on the reward model class $\cR$.
+
+\paragraph{Learning protocol.} 
+Typically in an LLM training pipeline, the RLHF phase starts from certain reference policy $\pi^{\mathrm{ref}}$ which is obtained by pretraining and then supervised fine-tuning (SFT). 
+Then RLHF aligns the LLM based on certain human preference data. 
+In this work, we consider offline RLHF setup where the LLM is aligned using a fixed offline preference dataset $\cD$. It consists of $N$ i.i.d. tuples in the form of
+\begin{align}
+    \cD = \big\{(x_i,a^1_i,a^0_i,y_i)\big\}_{i=1}^N.
+\end{align}
+Here the prompt $x_i$ and the response $a_i^1, a_i^0$ are distributed according to $(x,a^1,a^0)\sim \mu_{\cD}(\cdot)$, and conditioning on $(x_i,a_i^1,a_i^0)$, $y_i$ is distributed according to \eqref{eq: bt model} for an underlying true (but unknown) reward model $r^{\star}\in\mathcal{R}$.
+
+
+\paragraph{Performance metric.} 
+The target of RLHF is to align an LLM, or equivalently, to learn a policy $\pi$, so as to maximize the expected true reward $r^{\star}$.
+Correspondingly, we define the value function of a policy $\pi$ as 
+\begin{align}
+    J(\pi) = \mathbb{E}_{x\sim d_0,a\sim \pi(\cdot|x)}\big[r^{\star}(x,a)\big].\label{eq: value function}
+\end{align}
+Here we allow the prompt distribution $d_0(\cdot)$ to be different from that of the offline dataset distribution $\mu_{\cD}(\cdot)$, but is assumed to be known.
+In the meanwhile, we consider the policies that share the same support as the reference policy $\pi^{\mathrm{ref}}$, that is, we take a policy class $\Pi$ as
+\begin{align}
+    \Pi = \Big\{\pi:\cX\mapsto\Delta(\cA)\,\Big|\, \mathrm{Supp}(\pi(\cdot|x))\subseteq\mathrm{Supp}(\pi^{\mathrm{ref}}(\cdot|x)),\,\,\forall x\in\cX\Big\}.\label{eq: policy class}
+\end{align}
+The performance gap of a learned policy $\widehat{\pi}\in\Pi$ with respect to any other policy $\pi\in\Pi$ is measured as 
+\begin{align}
+    \mathrm{Gap}^\pi(\widehat{\pi}) = J(\pi) - J(\widehat{\pi}).\label{eq: gap}
+\end{align}
+Our goal is to propose a sample-efficient and also implementation-friendly algorithm to learn a policy $\widehat{\pi}\in\Pi$ that can compete with a given policy $\pi\in\Pi$ in terms of $\mathrm{Gap}^{\pi}(\widehat{\pi})\leq \varepsilon$, using a number of samples polynomial in $1/\varepsilon$ and logarithmic in the complexity of the reward class $\mathcal{R}$ and the failure probability inversed $1/\delta$. 
+
+We do not assume parametric forms of the reward class $\mathcal{R}$ \citep{zhu2023principled, xiong2023gibbs}, and thus we fall into the paradigm of general function approximations.

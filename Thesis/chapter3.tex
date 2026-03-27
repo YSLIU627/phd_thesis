@@ -1,0 +1,14 @@
+\chapter{Paper II: Regularized Preference Optimization}
+\label{chap:paper2}
+
+\section*{Chapter Overview}
+
+This chapter presents the work published as \citet{liu2024rpo}: \emph{Provably Mitigating Overoptimization in RLHF: Your SFT Loss is Implicitly an Adversarial Regularizer} (NeurIPS 2024). Building on the optimization perspective established in Chapter~\ref{chap:paper1}, this chapter addresses the problem of reward overoptimization in reinforcement learning from human feedback (RLHF), where fine-tuning a language model against an imperfect reward model leads to distributional shift and degraded generation quality. The key theoretical contribution is a formalization of RLHF as an offline contextual bandit problem, under which overoptimization is ascribed to distributional shift and reward uncertainty, and a new algorithm, Regularized Preference Optimization (RPO), is derived as the solution to an adversarial maximin objective that selects the best policy against the worst-case reward model consistent with the preference data. A central insight is that this adversarial objective is equivalent to augmenting the standard DPO loss with a supervised fine-tuning imitation loss on high-quality responses -- a regularizer that modifies the gradient direction, not merely its scale, and thereby provably prevents the policy from drifting toward responses with spuriously high but uncertain reward estimates. Finite-sample suboptimality bounds under general function approximation establish that RPO provably avoids overoptimization as long as the training data adequately covers the policy being competed against. Empirical evaluation on the Zephyr-7b-beta and Zephyr-7b-gemma model families demonstrates that RPO consistently reduces overoptimization, achieves higher preference rates on in-distribution data, and improves downstream benchmark scores on MT-Bench and AlpacaEval 2.0 compared to DPO.
+
+\input{../2. RPO/tex/introduction.tex}
+\input{../2. RPO/tex/related_works.tex}
+\input{../2. RPO/tex/preliminaries.tex}
+\input{../2. RPO/tex/algorithm.tex}
+\input{../2. RPO/tex/theory.tex}
+\input{../2. RPO/tex/experiment.tex}
+\input{../2. RPO/tex/conclusions.tex}

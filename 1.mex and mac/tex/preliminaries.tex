@@ -1,0 +1,111 @@
+\section{Preliminaries}\label{sec: pre}
+
+
+\subsection{Episodic Markov Decision Process and Reinforcement Learning}\label{subsec: episodic mdp}
+
+We consider an episodic MDP defined by a tuple $(\cS, \cA, H, \mathbb{P}, r)$, where $\cS$ and $\cA$ are the state and action spaces, $H\in\mathbb{N}_+$ is a finite horizon, $\mathbb{P} = \{\mathbb{P}_h\}_{h\in[H]}$ with $\mathbb P_h:\mathcal{S}\times\mathcal{A}\mapsto\Delta(\mathcal{S})$ the transition kernel at the $h$-th timestep, and $r = \{r_h\}_{h\in[H]}$ with $r_h\colon \cS\times \cA\to [0,1]$ the reward function at the $h$-th timestep. 
+Without loss of generality, we assume that the reward function $r$ is both deterministic and known by the learner.
+
+\paragraph{Policy and value functions.} 
+For any given policy $\pi = \{\pi_h:\mathcal{S}\mapsto\Delta(\mathcal{A})\}_{h\in[H]}$, we denote by $V_h^\pi: \mathcal{S} \mapsto\mathbb{R}_+$ and $Q_h^\pi: \mathcal{S}\times\mathcal{A} \mapsto\mathbb{R}_+$ its state-value function and its state-action value function at the $h$-th timestep, which characterize the expected total rewards received by executing the policy $\pi$ starting from some $x_h=x\in\cS$ (or $x_h = x\in\cS, a_h = a\in\cA$, resp.), till the end of the episode. 
+Specifically, for any $(x,a)\in\cS\times\cA$,
+\begin{align}
+    V_h^\pi(x):=\mathbb{E}_{\mathbb{P},\pi}\left[\sum_{h^{\prime}=h}^H r_{h^{\prime}}(x_{h^{\prime}}, a_{h^{\prime}}) \middle|\, x_h=x\right], \quad Q_h^\pi(x, a):=\mathbb{E}_{\mathbb{P},\pi}\left[\sum_{h^{\prime}=h}^H r_{h^{\prime}}(x_{h^{\prime}}, a_{h^{\prime}}) \middle|\, x_h=x, a_h=a\right].
+\end{align}
+It is known that there exists an optimal policy, denoted by $\pi^{\ast}$, which has the optimal state-value function for all initial states \citep{puterman2014markov}.
+That is, $V_h^{\pi^{\ast}}(x)=\sup _\pi V_h^\pi(x)$ for all $h \in[H]$ and $x \in \mathcal{S}$. For simplicity, we abbreviate $V^{\pi^{\ast}}$ as $V^{\ast}$ and the optimal state-action value function $Q^{\pi^{\ast}}$ as $Q^{\ast}$. 
+Moreover, the optimal value functions $Q^{\ast}$ and $V^\ast$ satisfy the following Bellman optimality equation \citep{puterman2014markov},
+\begin{align}
+    V_{h}^\ast (x)= \max_{a\in\mathcal{A}} Q_{h}^\ast(x,a),\quad Q_h^{\ast}(x, a)=(\mathcal{T}_h Q_{h+1}^{\ast})(x, a):=r_h(x, a)+\mathbb{E}_{x^{\prime} \sim \mathbb{P}_h(\cdot \mid x, a)} \Big[\max_{a'\in\mathcal{A}}Q_{h+1}^{\ast}\left(x^{\prime},a'\right)\Big] ,
+\end{align}
+with $Q_{H+1}^{\ast}(\cdot,\cdot) = 0$ for all $(x, a, h) \in \mathcal{S} \times \mathcal{A} \times[H]$. 
+We call $\mathcal{T}_h$ the Bellman optimality operator at timestep $h$. 
+Also, for any two functions $Q_h$ and $Q_{h+1}$ on $\cS\times\cA$, we define
+\begin{align}
+    \mathcal{E}_h(Q_h,Q_{h+1};x,a):=Q_h(x,a) - \mathcal{T}_hQ_{h+1}(x,a),\quad\forall (x,a)\in\cS\times\cA,
+\end{align}
+as the Bellman residual at timestep $h$ of $(Q_h,Q_{h+1})$.
+
+\subsubsection{Online reinforcement learning.} We consider \emph{online} reinforcement learning in the episodic MDP, where the agent interacts with the MDP for $K\in \mathbb{N}_+$ episodes through the following protocol.  
+At the beginning of the $k$-th episode, the agent selects a policy $\pi^k = \{\pi^k_h:\mathcal{S}\mapsto\Delta(\mathcal{A})\}_{h\in[H]}$.
+Then at the $h$-th timestep of this episode, the agent is at some state $x_h^k$ and it takes an action $a_h^k \sim \pi_h^k(\cdot\given x_h^k)$.
+After receiving the reward $r_h^k = r_h(x_h^k, a_h^k)$, it transits to the next state $x_{h+1}^k \sim \mathbb{P}_h(\cdot\given x_h^k, a_h^k)$.
+When it reaches the state $x_{H+1}^k$, it ends the $k$-th episode. 
+Without loss of generality, we assume that the initial state $x_1^k = \underline{x}$ is fixed all $k\in[K]$.
+Our algorithm and analysis can be directly generalized to the setting where $x_1$ is sampled from a distribution on $\cS$.  
+
+
+We measure the performance of an online RL algorithm after $K$ episodes by its \emph{regret}.
+We assume that the learner predicts the optimal policy $\pi^{\ast}$ via $\pi^k$ in the $k$-th episode for each $k\in[K]$. 
+Then the regret after $K$ episodes is defined as the cumulative suboptimality gap of $\{\pi^k\}_{k\in[K]}$\footnote{We allow the agent to predict the optimal policy via $\pi^k$ while executing some other exploration policy $\pi^k_{\exp}$ to interact with the environment and collect data, as is considered in the related literature \citep{sun2019model,du2021bilinear, zhong2022posterior}}, defined as
+\begin{align}\label{eq: regret}
+    \text{Regret}(K) =  \sum_{k=1}^K  V^\ast_1(x_1) - V^{\pi^k}_1(x_1).
+\end{align}
+The target of sample-efficient online RL is to achieve sublinear regret \eqref{eq: regret} with respect to $K$.
+
+\subsubsection{Offline reinforcement learning.}
+
+The offline RL problem we consider is based upon the same notions of episodic MDPs as we introduce for the online RL problem.
+The key difference is that, unlike in the online setup where the agent actively interacts with the environment for $K$ episodes, in the offline setup the learner only has access to a fixed pre-collected offline data set $\cD$ consisting of $n$ trajectories from the MDP. 
+More specifically, the dataset $\cD$ is in the form of  
+\begin{align}
+    \left\{\left(x_h^{(i)}, a_h^{(i)},r_h^{(i)},x_{h+1}^{(i)}\right)\right\}_{h=1,i=1}^{H,n},\label{eq: dataset}
+\end{align}
+where for each step $h\in[H]$ the state action pair $(x_h^{(i)},a_h^{(i)})$ are distributed according to some $\mu_h(\cdot,\cdot)\in\Delta(\cS\times\cA)$, while the reward signal $r^{(i)}_h = r_h(s_h^{(i)},a_h^{(i)})$ and the next state $s_{h+1}^{(i)} \sim \mathbb{P}_h(\cdot|s_h^{(i)},a_h^{(i)})$. 
+Such an format of offline data is ubiquitous in real-world offline RL tasks and is also  standard in offline RL theory literature \citep{jin2021pessimism, xie2021bellman, sunwenOffline}.
+Given the dataset $\cD$ in \eqref{eq: dataset} and a Markovian policy class $\Pi$\footnote{Here we do not consider $\Pi$ as the space of all Markovian policies, but a suitable subset of it, the reason of which will be clear in the theory part.}, the goal is to learn a decision policy $\hat{\pi}\in\Pi$ that can compete with a given comparator policy $\pi^{\ast}\in\Pi$ in the sense that the suboptimality gap between $\widehat{\pi}$ and $\pi^{\ast}$, i.e., 
+\begin{align}\label{eq: suboptimality}
+    \mathrm{SubOpt}_{\pi^{\ast}}(\hat \pi) = V_1^{\pi^{\ast}}(x_1) - V_1^{\hat \pi}(x_1),
+\end{align}
+is minimized.
+Ideally, we want the proposed algorithm to only require a minimal assumption on the coverage property of the offline dataset $\cD$, while achieving a fast convergence rate in terms of the number of sample $n$.
+
+
+
+
+\subsection{Function Approximation: Model-Free and Model-Based Hypothesis} 
+To deal with MDPs with large or even infinite state space $\mathcal{S}$, we introduce a class of function approximators. 
+In specific, we consider an abstract hypothesis class $\mathcal{H} = \mathcal{H}_1\times\cdots\times\mathcal{H}_H$, which can be specified to model-based and model-free settings, respectively.
+Also, we denote $\Pi = \Pi_1\times\cdots\times\Pi_H$ as the space of all Markovian policies.
+
+The following two examples show how to specify $\mathcal{H}$ for model-free and model-based settings.
+
+\begin{example}[Model-free hypothesis class]\label{exp: model free}
+    For model-free setting, $\mathcal{H}$ contains approximators of the optimal state-action value function of the MDP, i.e., $\mathcal{H}_h\subseteq\{f_h:\mathcal{S}\times\mathcal{A}\mapsto\mathbb{R}\}$.
+    For any $f = (f_1,\cdots,f_H)\in\mathcal{H}$:
+    \begin{enumerate}
+        \item we denote corresponding state-action value function $Q_{f} = \{Q_{h,f}\}_{h\in[H]}$ with $Q_{h,f} = f_h$;
+        \item we denote corresponding state-value function $V_f = \{V_{h,f}\}_{h\in[H]}$ with $V_{h,f}(\cdot) = \max_{a\in\mathcal{A}}Q_{h,f}(\cdot,a)$, and we denote the corresponding optimal policy by $\pi_f = \{\pi_{h,f}\}_{h\in[H]}$ with $\pi_{h,f}(\cdot) = \arg\max_{a\in\mathcal{A}}Q_{h,f}(\cdot,a)$.
+        \item we denote the optimal state-action value function under the true model, i.e.,  $Q^{\ast}$, by $f^{\ast}$.
+    \end{enumerate}
+    Furthermore, unique to the offline RL setup, we need the following additional notations: 
+    \begin{enumerate}
+        \item[\textnormal{4.}] for any $(f,\pi)\in\cH\times\Pi$, we denote $Q^{\pi}_f = \{Q_{h,f}^{\pi}\}_{h\in[H]}$ with $Q_{h,f}^{\pi} = f_h$, and we further denote $V_{f}^{\pi} = \{V_{h,f}^{\pi}\}_{h\in[H]}$  with $V_{h,f}^{\pi}(\cdot) = \mathbb{E}_{\pi_h}Q_{h,f}^{\pi}(\cdot)$.
+    \end{enumerate}
+    These are connected with the previously defined notations via $Q_f^{\pi} = Q_f$ and $V_{f}^{\pi_f} = V_f$.
+\end{example}
+
+\begin{example}[Model-based hypothesis class]\label{exp: model based}
+    For model-based setting, $\mathcal{H}$ contains approximators of the transition kernel of the MDP, for which we denote $f=\mathbb{P}_f=(\mathbb{P}_{1,f},\cdots,\mathbb{P}_{H,f}) \in \mathcal{H}$.
+    For any $(f,\pi)\in\mathcal{H}\times\Pi$:
+    \begin{enumerate}
+        \item we denote $V_{f}^{\pi} = \{V_{h,f}^{\pi}\}_{h\in[H]}$ as the state-value function induced by model $\mathbb{P}_f$ and policy $\pi$.
+        \item we denote $V_{f} = \{V_{h,f}\}_{h\in[H]}$ as the optimal state-value function under model $\mathbb{P}_f$, i.e., $V_{h, f} = \sup_{\pi\in\Pi}V_{h, f}^{\pi}$.
+        The corresponding optimal policy is denoted by $\pi_{f} = \{\pi_{h,f}\}_{h\in[H]}$, where $\pi_{h,f} = \arg\sup_{\pi\in\Pi}V_{h, f}^{\pi}$.
+        \item we denote the true model $\mathbb{P}$ of the MDP as $f^{\ast}$.
+    \end{enumerate} 
+\end{example}
+
+We remark that the main difference between the model-based hypothesis (Example \ref{exp: model based}) and the model-free hypothesis (Example \ref{exp: model free}) is that model-based RL directly learns the transition kernel of the underlying MDP, while model-free RL  learns the optimal state-action value function. 
+Since we do not add any specific structural form to the hypothesis class, e.g., linear function or kernel function, we are in the context of \emph{general function approximations} \citep{sun2019model, jin2021bellman, du2021bilinear, zhong2022posterior, chen2022general}.
+
+
+% Meanwhile, in order to facilitate the representation of new components in the offline RL algorithm design, we introduce some additional notations for the model-based hypothesis case.
+
+% \begin{example}[Model-free hypothesis class (Example~\ref{exp: model free}) continued]
+%     In addition to Example~\ref{exp: model free}, we introduce some extra definitions.
+%     Specifically, for any $(f,\pi)\in\cH\times\Pi$, we denote $Q^{\pi}_f = \{Q_{h,f}^{\pi}\}_{h\in[H]}$ with $Q_{h,f}^{\pi} = f_h$, and we further denote $V_{f}^{\pi} = \{V_{h,f}^{\pi}\}_{h\in[H]}$  with $V_{h,f}^{\pi}(\cdot) = \mathbb{E}_{\pi_h}Q_{h,f}^{\pi}(\cdot)$.
+%     By the definition this is connected with Example~\ref{exp: model free} via $Q_f^{\pi} = Q_f$ and $V_{f}^{\pi_f} = V_f$.
+%     The new notation is for seek of unified offline RL algorithm design. 
+% \end{example}
+

@@ -1,0 +1,462 @@
+\vspace{-0.5em}
+\section{Models and Preliminaries}
+%\vspace{-0.5em}
+
+
+% \subsection{Notation}
+% %{\color{red} Change this part.}\nuoya{Done} 
+% For $n$ sets $\cF_1,\cdots, \cF_n$, we let $\otimes _{i=1}^n \cF_{i} $ denote $ \cF_1\times \cdots\times \cF_n$. For a set $\cA$, we denote $\Delta(\cA)$ as a set of probability distributions over $\cA$.
+% For a vector $x \in \RR^n$, we denote $\|x\|_1 = \sum_{i=1}^n |x_i|$, $\|x\|_2 = \sqrt{\sum_{i=1}^n x_i^2}$ and $\|x\|_\infty = \max_{i=1}^n |x_i|$. 
+% %For a matrix $A \in \RR^{n\times m}$, we denote $\|A\|_F = \sqrt{\sum_{i=1}^n \sum_{j=1}^m A_{ij}^2}$ as the Frobenius norm. 
+% For a function $f:\cX \mapsto \cY$, we denote $\|f\|_\infty = \sup_{x \in \cX} |f(x)|$ as the infinity norm. 
+% %For a probability measure $\mu$ over $\cX$, we denote $\|f\|_{L^2(\mu)} = \sqrt{\EE_{x\sim \mu}[f(x)^2]}$ as the $L^2$ norm.
+% For two functions $f,g:\cA \mapsto \RR$, we denote $\langle f, g\rangle_{\cA} = \EE_{a \in \cA}[f(x)g(x)]$ as the inner product with respect to the set $\cA$.  For a Hilbert space $\cV$ and $f, g \in \cV$, we denote $\langle f,g \rangle_{\cV}$  as the inner product defined in the Hilbert space $\cV,$ and $\|f\|_\cV$ is the norm defined in Hilbert space $\cV.$ For two distributions over $P,Q \in \Delta(\cX)$, the Hellinger distance is defined as $D_\text{H}^2(P\|Q)=\frac{1}{2}\EE_{x \sim P}[(\sqrt{dP(x)/dQ(x)}-1)^2].$ For a vector $ x\in \RR^d$, the softmax mapping is denoted by $\text{Softmax}(x) \in \RR^d$ with $\big(\text{Softmax}(x)\big)_i = e^{x_i}/\sum_{i \in [d]}e^{x_i}$. %For two non-negative sequences $\{a_n\}_{n\ge 0}$ and $\{b_n\}_{n\ge 0}$ 
+
+\subsection{Markov Games}
+%\vspace{-0.5em}
+
+For clarity, certain mathematical notations are provided in Appendix \S\ref{appendix: notation}.
+
+\textbf{General-Sum Markov Games}
+In this work, we consider  general-sum Markov Games (MGs) in the episodic setting, which is  
+denoted by  a tuple $(\cS,H, \cA,\{r_{h}^{(i)}\}_{i \in [n], h \in [H]},$ $ \{\PP_h\}_{h \in [H]}, \rho )$, 
+where $n$ is the number of agents, $H$ is the length of one episode,  $\cS$ is the state set, and 
+$\cA = \otimes _{i=1}^n \cA_{i} $ is the joint action set.
+Here, $\cA_i$ is the action set of the agent $i$. 
+Moreover, $r_h^{(i)}:\cS \times \cA \mapsto \RR$ is the known reward function\footnote{Our results can be extended to the unknown stochastic reward case \citep{agarwal2022model,zhong2022gec}. 
+Note that learning the transition kernel is more difficult than learning the reward.} 
+of the agent $i$ at step $h$,
+ $\PP_h \colon \cS \times \cA \rightarrow \Delta(\cS)$ is the transition kernel at the $h$-th step, and $\rho  \in \Delta(\cS)$ is the distribution of the initial  state $s_1$. 
+We assume the $n$ agents observe the same state at each step and each agent $i$ chooses an action within its own action set  $\cA_i$ simultaneously. 
+In each episode, starting from $s_1 \sim p_0$, for each $h \in [H]$, the agents choose their joint action $a_h \in \cA$ in state $s_h$,
+where $a_h = (a_h^{(1)}, \ldots, a_h^{(n)})$. Then, each agent $i$
+receives its  own reward $r_h^{(i)}(s_h,a_h)$, and the game move to the next state $s_{h+1} \sim \PP_h(s_{h+1}\mid s_h,a_h) $. 
+Moreover,  we assume $\sum_{h=1}^H r_h^{(i)}(s_h,a_h) \in[0,R]$ for any possible state-action sequences for some $1\leq R\leq H$. %note{{\color{red}Our results can be extended to the case where $r_h ^{(i)}\in [0,1]$ for all $i\in [n]$ and $h\in [H]$.}}. 
+
+
+%We assume $\sum_{h=1}^H r_h^{(i)}(s_h,a_h) \in[0,1]$ for any possible state-action sequences. $\PP_h$ is the transition kernel, where $\PP_h(s'\mid s,a)$ represents the probability to arrive at next state $s'$ taking action $a$ under state $s$ and step $h$. $s_1$ represents the fixed initial state. In each episode,  the agents choose their joint action $a_h$ in state $s_h$ at step $h$, receive their own feedback $r_h^{(i)}(s_h,a_h)$, and move to the next state $s_{h+1}$ following the probability distribution $\PP_h(s_{h+1}\mid s_h,a_h).$ In this work, we consider the self-play setting, which means that we can control the action of all agents.
+
+In MGs, the agents' policy can be stochastic and correlated. 
+To capture such a property, we introduce the notion of \emph{pure policy} and \emph{joint policy} as follows. 
+For each agent $i$, its local (Markov) policy maps a state $s$ to a distribution over the local action space $\cA_i$. 
+We let $\Pi_{h,i} ^{ \textrm{pur}}\subseteq \{\pi:\cS \mapsto \Delta(\cA_i)\}$ denote a subset of the agent $i$'s local policies for step $h \in [H]$, which is called the set of  Markov \textit{pure policies}. We then define $\Pi_{i} ^{ \textrm{pur}} = \cup_{h \in [H]}\Pi_{h,i} ^{ \textrm{pur}}$. 
+We assume the agent $i$'s policy is a random variable taking values in $\Pi_i^{\textrm{pur}}$. 
+Specifically, let $\omega \in \Omega$ be the random seed. 
+The \textit{random} policy $\pi^{(i)} = \{ \pi^{(i)}_{h} \}_{h\in [H]}$ for the agent $i$ contains  $H$ mappings $\pi^{(i)}_{h} : \Omega \mapsto \Pi_{h,i}^{\text{pur}}$ such that $\pi^{(i)}_{h} (\omega) \in \Pi_{h,i}^{ \textrm{pur}}$ is a pure policy. 
+To execute $\pi^{(i)}$, the agent $i$ first samples a random seed $\omega \in \Omega$, and then follows the policy $\pi^{(i)}_{h}(\omega)$ for all $h\in [H]$. 
+ The \emph{joint policy} $\pi$ of the $n$ agents is a set of policies $\{\pi^{(i)}\}_{i=1}^n$ where $\omega = (\omega_1,\cdots,\omega_n)$ are joint variables. 
+ In other words, $\{\pi_h^{(i)} (\omega) \}_{i\in[n]}\in \otimes_{i=1}^n \Pi_{h,i}^{ \textrm{pur}}$ are  random policies of the $n$ agents whose  randomness is correlated  by the random seed $\omega$.
+ Equivalently, we can regard $\pi$ as a random variable over $\otimes_{i=1}^n \Pi_{h,i}^{ \textrm{pur}}$. 
+ Furthermore, a special class of the joint policy is the \textit{product policy}, where each agent executes their own policies independently. In other words, we have $\omega = (\omega_1, \ldots, \omega_n),$ where $\omega_1, \ldots, \omega_n$ are independent, and each $\pi^{(i)}$ depends on $\omega_i$ only. We let $\pi_h(a\mid s)$ denote the probability of taking action $a$ in the state $s$ at step $h$. As a result, we have $\pi_h(a\mid s) = \prod_{i=1}^n \pi^{(i)}_h (a^{(i)}\mid s)$ for any product policy $\pi$.
+
+Furthermore, using the notion of pure policy and joint policy, we can equivalently view the MG as a normal form game over $\Pi^{ \textrm{pur}} = \otimes_{i=1}^n \Pi_i^{ \textrm{pur}}$. 
+That is, each pure policy can be viewed as a pure strategy of the normal form game, and each joint policy can be viewed as a mixed strategy. 
+Such a view is without loss of generality, because we can choose $\Pi_i^{ \textrm{pur}}$ to be the set of all possible deterministic policies of the agent $i$. Meanwhile, using a general $\Pi_i^{ \textrm{pur}}$, we can also incorporate parametric policies as the pure policies, e.g., log-linear policies \citep{xie2021bellman,yuan2022linear,cayci2021linear}. 
+
+
+
+% {\color{blue} REMOVE? We define the Markov \textit{pure policy set} of the agent $i$ as $\Pi_i^{\text{pur}}\subseteq \{\pi:\cS \mapsto \Delta(\cA_i)\}$, where each element in this set is called a \textit{pure policy}. 
+% The \textit{random} policy $\pi_i$ for agent $i$ is a set of $H$ maps $\pi_{i,h} : \Omega \mapsto \Pi_i^{\text{pur}}$, where $\Omega$ is the probability space for the random seed. To execute the policy $\pi_i$, we first sample a random seed $\omega \in \Omega$, and then follow the policy $\pi_{i,h}(\omega)$ at step $h.$
+% %The \textit{random} Markov policy $\pi_i$ for agent $i$ is a set of $H$ maps  $\pi_{i,h}: \Omega \times \cS \mapsto \cA_i$, where $\Omega$ is the probability space for the random seed. To execute the policy $\pi_i$, we first sample a random seed $\omega \in \Omega$, and then follow the action $\pi_{i,h}(\omega, s_h)$ at step $h.$ 
+% We also use the notation $\pi_h(a\mid s)$ to represent the probability of taking action $a$ in the state $s$ at step $h$.
+
+% A \textit{joint policy} is a set of policies $\{\pi_i\}_{i=1}^n$ that all agents share the same random seed $\omega$. We also denote $\pi_{-i}$ as the joint policy excluding the agent $i$. The set of \textit{joint policy} is defined as $\Pi_1^{\text{pur}}\times \cdots \times \Pi_n^{\text{pur}}$, which means that the agents do not be influenced by the random seed. A random joint policy $\pi$ can be regarded as a mixture of multiple pure joint policies by the random sample seed. A special class of joint policy is the \textit{product policy}, where each agent executes their own policies independently. In other words, $\omega = (\omega_1, \cdots, \omega_n),$ where the agent $i$ takes the $\omega_i$ as the sample seed and $w_1,\cdots,w_n$ are independent.}
+ %For agent $i$, we denote the pure policy for agent $i$ as $\Pi_i^{\mathrm{det}}$, and then define $\Pi^{\mathrm{det}} = \Pi_1^{\mathrm{det}}\times \cdots \times \Pi_n^{\mathrm{det}}.$ 
+
+%We call a policy of the agent $i$ $\pi_i \in \Pi_i$ \textit{deterministic} if $\pi_{h,i}(\omega, s)=\pi_{h,i}(s)$, which maps one state to a single action in $\cA_i$. 
+%A random joint policy $\pi$ can be regarded as a mixture of multiple pure policies by the random sample seed. For agent $i$, we denote the pure policy for agent $i$ as $\Pi_i^{\mathrm{det}}$, and then define $\Pi^{\mathrm{det}} = \Pi_1^{\mathrm{det}}\times \cdots \times \Pi_n^{\mathrm{det}}.$ 
+
+The value function $V_h^{(i),\pi}$ is the expected cumulative rewards received by  the agent $i$ from step $h$ to step $H$, when all the agents follow a joint policy $\pi$, which is defined as
+\begin{align*}
+    V_h^{(i),\pi}(s) = \EE_{\pi}\Big[\sum_{h'=h}^H r_{h'}^{(i)}(s_{h'},a_{h'})\Big|\, s_h=s\Big].
+\end{align*}
+We let $V^{(i), \pi}(\rho) = \EE_{s\sim \rho} [V_1^{(i),\pi}(s)]$ denote the agent $i$'s expected cumulative rewards  within the whole episode. 
+Besides, the corresponding $Q$-function (action-value function) can be written as
+ \begin{align}\label{eq:def_Qfunc}
+     Q_h^{(i),\pi}(s,a) = \EE_{\pi}\Big[\sum_{h'=h}^H r_{h'}^{(i)}(s_{h'},a_{h'})\Big|\,  s_h = s, a_h = a\Big].
+ \end{align}
+
+ For a joint policy $\pi$ and any agent $i$,
+  we let $\pi^{(-i)}$ denote the joint policy excluding the agent $i$. Given $\pi^{(-i)}$, the \textit{best response} of  the agent $i$ is defined as $\pi^{(i),\dag} = \argmax_{\nu \in \Delta(\Pi_i^{\text{pur}})} V ^{(i),\nu\times \pi^{(-i)}}(\rho )$, which is random policy of the agent $i$ that maximizes its expected rewards when other agents follow $\pi^{(-i)}$. 
+  Besides, we denote $\mu^{(i),\pi}=(\pi^{(i),\dag}, \pi^{(-i)})$. 
+ 
+ 
+ 
+ %we denote $\pi^{(i)}$ as the policy of the agent $i$, and the \textit{best response} of the agent $i$  is defined by $\mu^{(i),\pi}=(\pi^{(i),\dag}, \pi^{(-i)})$, where $\pi^{(-i)}$ is the joint policy for all other agents, and $\pi^{(i),\dag} = \max_{\pi' \in \Delta(\Pi_i^{\text{pur}})} V_1^{(i),\pi'\times \pi^{(-i)}}(\rho)$ is the maximal policy in the mixture of pure policy $\Delta(\Pi_i^{\text{pur}})$ for the agent $i$ when policies of other agents are fixed as $\pi^{(-i)}.$
+
+ \vspace{5pt}
+\noindent\textbf{Online Learning and Solution Concepts}
+We focus on three common  equilibrium notions in the game theory: Nash Equilibrium (NE), Coarse Correlated Equilibrium (CCE) and Correlated Equilibrium (CE).
+
+First, a NE of a game is a \textit{product} policy that no individual player can improve its expected cumulative rewards by unilaterally deviating its local policy.
+\begin{definition}[$\varepsilon$-Nash Equilibrium]
+   A \textit{product  policy} $\pi$ is an $\varepsilon$-Nash Equilibrium if $V ^{(i), \mu^{(i),\pi}}(\rho ) \le V ^{(i),\pi} (\rho )+ \varepsilon$ for all $i \in [n]$, where  $\mu^{(i),\pi} = (\pi^{(i),\dag}, \pi^{(-i)})$ and $\pi^{(i),\dag}$ is the best response policy  with respect to  $\pi^{(-i)}$.
+\end{definition}
+
+In other words, a product policy $\pi$ is an  $\varepsilon$-Nash Equilibrium if and only if 
+\begin{align*}
+    \max_{i\in [n]}  \Bigl \{ \max_{\nu \in \Delta(\Pi_i^{\text{pur}})} V ^{(i),\nu\times \pi^{(-i)}}(\rho ) -  V ^{(i),\pi} (\rho )  \Bigr\}  \leq \varepsilon. 
+\end{align*}
+
+
+ In this work, we design algorithms for the online and self-play setting.
+That is, we control the joint policy all agents,   interact with the environment over $K$ episodes, and aim to learn the desired equilibrium notion from bandit feedbacks. 
+To this end, let  $\pi^k$ denote the joint policy that the agents execute in the $k$-th episode, $k \in [K]$.  
+We define the Nash-regret as the cumulative suboptimality across all agents with respect to   NE.
+
+
+%Assuming that the agents interact with the environment over $K$ episodes, the objective is to minimize the cumulative suboptimality across all agents throughout these episodes. 
+\begin{definition}[Nash-Regret]\label{def:N regret}
+    For all $k\in [K]$, let $\pi^k$ denote the \textit{product  policy}   deployed in the $k$-th episode, then the Nash-regret is defined as 
+    \begin{align*}
+\mathrm{Reg}_{\mathrm{NE}}(K) = \sum_{k=1}^K \sum_{i=1}^n \bigl(V ^{(i),\mu^{(i),\pi^k}}(\rho)-V ^{(i),\pi^k}(\rho)\bigr).
+    \end{align*}
+\end{definition}
+By replacing the concept of NE to CCE and CE, we can define CCE-regret and CE-regret in a similar way. The detailed definitions are provided in \S \ref{sec: def of CCE and CE}.
+
+% \section{Additional Definitions}\label{sec: def of CCE and CE}
+% In the following,  we provide  the definitions of Coarse Correlated Equilibrium (CCE), Correlated Equilibrium (CE), and the corresponding regret CCE-regret and CE-regret.
+% A Coarse Correlated Equilibrium is a \textit{joint} policy $\pi$ such that no agent can achieve higher rewards by only changing its local policy.
+% Compared with a NE, a CCE allows different agents to be correlated, while NE only considers product policies. 
+
+% \begin{definition}[$\varepsilon$-Coarse Correlated Equilibrium]
+%     A \textit{joint  policy} $\pi$ is a $\varepsilon$-Coarse Correlated Equilibrium if $V^{(i),\mu^{(i),\pi}}(\rho) \le V^{(i),\pi}(\rho)+\varepsilon$ for all $i \in [n]$.
+% \end{definition}
+
+% Here, the definition of $\varepsilon$-CCE is similar to that of an $\varepsilon$-NE. But here $\pi$ is a joint policy, i.e., the randomness of the local  policies of the $n$ agents can be coupled together. As a result, CCE is a more general equilibrium notion than NE.
+% Similarly, we can define the CCE-regret, which represents the cumulative suboptimality across all agents with respect to   CCE.  
+% \begin{definition}[CCE-Regret]\label{def:CCE regret}
+%     For all $k\in [K]$, let $\pi^k$ denote the \textit{joint} policy that is  deployed in the $k$-th episode, then the CCE-regret is defined as 
+%     \begin{align*}
+%         \mathrm{Reg}_{\mathrm{CCE}}(K) = \sum_{k=1}^K \sum_{i=1}^n \bigl(V ^{(i),\mu^{(i),\pi^k}}(\rho)-V ^{(i),\pi^k}(\rho )\bigr).
+%     \end{align*}
+% \end{definition}
+%  %In CCE regret, the policies allowed can be correlated, whereas in NE regret, only product policies are considered.
+
+% Last, the Correlated Equilibrium has been extensively studied in previous works for MARL \citep{jin2020sample,chen2022unified,cui2023breaking, wang2023breaking}. 
+% To introduce the concept of CE, we need first to introduce the \textit{strategy modification}. A strategy modification for the agent $i$ is a mapping $\phi_i:\Pi_i^{\text{pur}}\to \Pi_i^{\text{pur}}$. Given any random policy $\pi$, the best strategy modification for agent $i$ is defined as  $\argmax_{\phi_i}\EE_{\upsilon\sim \pi}[V ^{\phi_i(\upsilon^{(i)})\times \upsilon^{(-i)}} (\rho)]$. 
+% A CE is a joint policy $\pi$ such that no agent can achieve higher rewards by only changing its local policy through strategic modification. 
+% \begin{definition}[$\varepsilon$-Correlated Equilibrium]
+%     A \textit{joint  policy} $\pi$ is a  $\varepsilon$-Correlated Equilibrium if $\max_{\phi_i} \EE_{\upsilon\sim \pi}[V ^{\phi_i(\upsilon^{(i)}) \times \upsilon^{(-i)}} (\rho) ] \le   V ^{\pi }(\rho)  + \varepsilon$ for any agent $i \in [n]$. %When $\varepsilon=0$, the joint policy is called a Correlated Equilibrium. 
+% \end{definition}
+
+% We can similarly define  CE-regret as the sum of suboptimality terms with respect to CE. 
+% \begin{definition}[CE-Regret]
+%     For any $k\in [K]$, let  $\pi^k$ denote the joint policy that is deployed in the $k$-th episode,   the CE-regret is defined as 
+%     \begin{align*}
+%         \mathrm{Reg}_{\mathrm{CE}}(K) = \sum_{k=1}^K \sum_{i=1}^n \left(\max_{\phi_i}\EE_{\upsilon\sim \pi^k}\left(V ^{(i),\phi_i(\upsilon^{(i)})\times \upsilon^{(-i)}} (\rho )\right) - V ^{(i),\pi^k}(\rho)\right).
+%     \end{align*}
+% \end{definition}
+
+% Compared to the NE/CCE regret, the strategy modification of one agent in CE can be correlated to the policies of other agents. Instead, the best response is independent of the other agents. 
+
+% Second, a Coarse Correlated Equilibrium is a \textit{joint} policy $\pi$ such that no agent can achieve   higher rewards by only changing its local policy.
+% Compared with a NE, a CCE allows different agents to be correlated, while NE only considers product policies. 
+
+% \begin{definition}[$\varepsilon$-Coarse Correlated Equilibrium]
+%     A \textit{joint  policy} $\pi$ is a $\varepsilon$-Coarse Correlated Equilibrium if $V^{(i),\mu^{(i),\pi}}(\rho) \le V^{(i),\pi}(\rho)+\varepsilon$ for all $i \in [n]$.
+% \end{definition}
+
+% Here, the definition of $\varepsilon$-CCE is similar to that of an $\varepsilon$-NE. But here $\pi$ is a joint policy, i.e., the randomness of the local  policies of the $n$ agents can be coupled together. As a result, CCE is a more general equilibrium notion than NE.
+% Similarly, we can define the CCE-regret, which represents the cumulative suboptimality across all agents with respect to   CCE.  
+% \begin{definition}[CCE-Regret]\label{def:CCE regret}
+%     For all $k\in [K]$, let $\pi^k$ denote the \textit{joint} policy that is  deployed in the $k$-th episode, then the CCE-regret is defined as 
+%     \begin{align*}
+%         \mathrm{Reg}_{\mathrm{CCE}}(K) = \sum_{k=1}^K \sum_{i=1}^n \bigl(V ^{(i),\mu^{(i),\pi^k}}(\rho)-V ^{(i),\pi^k}(\rho )\bigr).
+%     \end{align*}
+% \end{definition}
+%  %In CCE regret, the policies allowed can be correlated, whereas in NE regret, only product policies are considered.
+
+% Last, the Correlated Equilibrium has been extensively studied in previous works for MARL \citep{jin2020sample,chen2022unified,cui2023breaking, wang2023breaking}. 
+% To introduce the concept of CE, we need first to introduce the \textit{strategy modification}. A strategy modification for the agent $i$ is a mapping $\phi_i:\Pi_i^{\text{pur}}\to \Pi_i^{\text{pur}}$. Given any random policy $\pi$, the best strategy modification for agent $i$ is defined as  $\argmax_{\phi_i}\EE_{\upsilon\sim \pi}[V ^{\phi_i(\upsilon^{(i)})\times \upsilon^{(-i)}} (\rho)]$. 
+% A CE is a joint policy $\pi$ such that no agent can achieve higher rewards by only changing its local policy through strategic modification. 
+% \begin{definition}[$\varepsilon$-Correlated Equilibrium]
+%     A \textit{joint  policy} $\pi$ is a  $\varepsilon$-Correlated Equilibrium if $\max_{\phi_i} \EE_{\upsilon\sim \pi}[V ^{\phi_i(\upsilon^{(i)}) \times \upsilon^{(-i)}} (\rho) ] \le   V ^{\pi }(\rho)  + \varepsilon$ for any agent $i \in [n]$. %When $\varepsilon=0$, the joint policy is called a Correlated Equilibrium. 
+% \end{definition}
+
+% We can similarly define  CE-regret as the sum of suboptimality terms with respect to CE. 
+% \begin{definition}[CE-Regret]
+%     For any $k\in [K]$, let  $\pi^k$ denote the joint policy that is deployed in the $k$-th episode,   the CE-regret is defined as 
+%     \begin{align*}
+%         \mathrm{Reg}_{\mathrm{CE}}(K) = \sum_{k=1}^K \sum_{i=1}^n \left(\max_{\phi_i}\EE_{\upsilon\sim \pi^k}\left(V ^{(i),\phi_i(\upsilon^{(i)})\times \upsilon^{(-i)}} (\rho )\right) - V ^{(i),\pi^k}(\rho)\right).
+%     \end{align*}
+% \end{definition}
+
+% Compared to the NE/CCE regret, the strategy modification of one agent in CE can be correlated to the policies of other agents. Instead, the best response is independent of the other agents. 
+
+We note that the definitions of NE, CCE, and CE align with those defined on the normal form game defined on the space of   pure policies. That is, each agent $i$'s ``pure strategy'' is a pure policy $\pi^{(i)} \in \Pi_i^{\text{pur}}$, and  the   ``payoff'' of the agent $i$ when the ``mixed strategy'' is $\pi$ is given by    $V^{(i),\pi } (\rho)$.
+
+
+%This leads to  differences in the proof. The detailed proof is in \S \ref{appendix:analysis}.
+
+
+%Due to the space limit, we provide the definition of CE in Appendix \OnlyInFull{\ref{appendix:CE}}\OnlyInShort{B}.
+%\nuoya{We also provide the definition of CE in the Appendix.}
+%\textcolor{red}{Consider sum over i}
+% The policy $\mu^{(i),\pi^k} = (\pi^{k,(i),\dag}, \pi^{(-i),k})$, where $\pi^{k,(i),\dag}$ is the best response given the actions of other agents $\pi^{(-i),k}$. When the policy $\pi^k$ is the product policy, the regret is the Nash-regret. When the policy is a joint policy, the regret is CCE regret. 
+% \begin{remark}
+%     Note that in different episodes the regret can contain the sub-optimality of the different agents. This is the reason why we need any index sequence $\{i_k\}_{k \in [K]}$ the definition of MADC. Moreover, If we use another regret metric $\mbox{Reg}(K) = \sum_{k=1}^K \sum_{i=1}^n [V_1^{(i),\mu^{(i),\pi^k}}(\rho) - V_1^{(i),\pi^k}(\rho)]$, the index sequence $\{i_k\}_{k \in [K]}$ in the Assumption~\ref{assum:decoup coeff} can be replaced by $i$ for all $i \in [n].$
+% \end{remark}
+
+\subsection{Function Approximation}
+To handle the large state space in MARL, we assume the access to a hypothesis class $\cF$, which captures the $Q$ function in the model-free setting and the transition kernel in the model-based setting. 
+%can be specified to the model-based setting and the model-free setting.
+
+\vspace{5pt}
+\noindent\textbf{Model-Based Function Approximation} In the model-based setting, the hypothesis class $\cF$ contains the model (transition kernel) of MGs. Specifically, we let $ \PP_f = \{\PP_{1,f} \cdots, \PP_{H,f}\}$ denote the transition kernel parameterized by $f \in \cF$. 
+When the model parameters are $f$ and the   joint policy is $\pi$, we denote the value function  and $Q$-function of the agent $i$  at the $h$-th step as  $V_{h,f}^{(i),\pi}(s)$ and  $Q_{h,f}^{(i),\pi}(s,a)$ respectively. 
+We have the Bellman equation $Q_{h,f}^{(i),\pi}(s,a)=r_{h}^{(i)}(s,a) + \EE_{s'\sim \PP_{h,f}(\cdot \mid s,a)}[V_{h+1,f}^{(i),\pi}(s')]$. 
+
+%as the expected reward of the agent $i$ when starting at step $h$ in state $s$, with the model $f$ and the policy $\pi$. The $Q$-function is defined as $Q_{h,f}^{(i),\pi}(s,a)=r_{h}^{(i)}(s,a) + \EE_{s'\sim \PP_{h,f}(\cdot \mid s,a)}[V_{h+1,f}(s')]$, which represents the expected reward of the agent $i$ after all agents execute action $a$ at step $h$ in state $s$ under the model $\PP_f$ and the policy $\pi$. The ground truth model is denoted as $f^*.$
+%\vspace{-1em}
+
+\vspace{5pt}
+\noindent\textbf{Model-Free Function Approximation}
+In the model-free setting, 
+we let 
+$\cF = \otimes_{i=1}^n \cF^{(i)}=\otimes_{i=1}^n (\otimes_{h=1}^H \cF_h^{(i)})$ be  a  class of $Q$-functions of the $n$ agents, where  $\cF_h^{(i)}=\{f_h^{(i)}: \cS\times \cA \mapsto \RR\}$ is a class  of $Q$-functions of the agent $i$ at the $h$-th step.
+For any $f\in \cF$, we denote 
+$Q_{h,f}^{(i)}(s,a)= f_h^{(i)}(s,a)$ for all $i\in[n]$ and $h\in [H]$. 
+Meanwhile, for any joint policy $\pi$ and any $f \in \cF$, 
+we define 
+ $$V_{h,f}^{(i),\pi}(s) = \EE_{a \sim \pi(s)}[f_h^{(i)}(s, a)] = \langle f_h^{(i)}(s,\cdot ), \pi_h(\cdot \mid s)\rangle _{\cA}.
+ $$ 
+%The joint policy is defined by $\Pi = \Pi_1\times \cdots \times \Pi_n$ with $\Pi_i = \Pi_{1,i}\times\cdots\times\Pi_{H,i}$, where $\Pi_{h,i}= \{\pi_{h,i}:\cS \mapsto \Delta_{\cA_i}\}$ maps a state $S$ to the simplex over $\cA_i$. We also denote $\pi(a\mid s)$ as the probability that $n$ agents take action $a$ at state $s$. We call a policy for agent $i$ $\pi_i \in \Pi_i$ \textit{deterministic} if $\pi_{h,i}: \cS\mapsto \cA_i$ maps one state to a single action in $\cA_i$. We use the notation $\Pi_i^{\mathrm{det}}$ to denote the pure policy of the agent $i$.
+For any joint policy $\pi$,  agent $i$, and step $h$, we define the Bellman operator $\cT_h^{(i),\pi}$ by letting  
+\begin{align}\label{eq:define_bellman_operator}
+    (\cT_h^{(i),\pi}(f_{h+1}))(s,a) = r_h^{(i)} (s,a) + \EE_{s' \sim \PP_h(s'\mid s,a)}\langle f_{h+1}(s',\cdot), \pi_{h+1}(\cdot \mid s')\rangle_{\cA}, \quad \forall f\in \cF^{(i)}. 
+\end{align}
+Note that the   Bellman operator depends on the index $i$ of the agent because the reward functions of the agents are different. 
+Such a definition is an extension of the Bellman evaluation operator in the single-agent setting \citep{puterman2014markov} to the multi-agent MGs. By definition, $\{Q^{(i),\pi}_{h }\}$ defined in \eqref{eq:def_Qfunc}  is the fixed point of $\cT_h^{(i),\pi}$, i.e., $Q^{(i),\pi}_{h } = \cT_h^{(i),\pi}(Q^{(i),\pi}_{h+1 })$ for all $h\in [H]$.
+
+%which is different from the standard definition in the single-agent setting \citep{puterman2014markov}. 
+%If we choose the greedy policy $\pi^*$ with respect to function $f$ in the single-agent setting, our definition degenerates into the standard definition. 
+%In fact, the classical Bellman error \citep{puterman2014markov} is not well-defined in general-sum MGs due to the non-uniqueness of optimal equilibria, and our definition of Bellman error can be regarded as a generalization in a multi-agent fashion.
+
+
+% Then, if we denote $\pi^{*,(i)}$ as the optimal policy, we will have 
+% \begin{align}
+%     f_h^{*,(i)}(s,a) = (\cT_h^{\pi^*}(f_{h+1}^*))(s,a) = r_h(s,a) + \EE_{s'\sim \PP_h(s'\mid s,a)} \max_{a' \in \cA}f_{h+1}^*(s',a')
+% \end{align}
+%\nuoya{Difference between single-agent Bellman operator.}
+
+
+For both the model-based and the model-free settings, we impose the realizability assumption, which requires that the hypothesis space $\cF$ is sufficiently expressive such that it contains the true transition model or the true $Q$-functions. Besides, for the model-free setting, we also require that the hypothesis classes be closed with respect to the Bellman operator. 
+
+ 
+\begin{assumption}[Realizability and Completeness]\label{assum: realizability}
+For the model-based setting, we assume the true transition model $f^*$ lies in the hypothesis class $\cF$. 
+% For agent $i$ and policy of other agents $\pi^{(-i)}$, define the best response of $\pi^{(-i)}$ is $\pi^{(i),\dag}$, then denote $\mu = (\pi^{(i),\dag}, \pi^{(-i)})$, there exists a $f \in \cF^{(i)}$ such that $\cT_h^{\mu,(i)}f_{h+1}=f_h$.
+Besides, for the model-free setting, for any \emph{pure policy} $\pi$ and any $i\in [n]$, we assume that $Q^{(i), \pi  } \in \cF^{(i)}$ and  $\cT^{(i),\pi}_h\cF_{h+1}^{(i)}\subseteq \cF_h^{(i)}$ for all $h \in [H]$. 
+%any pure joint policy $\pi$ and agent index $i \in [n]$, there exists a $f \in \cF^{(i)}$ such that $\cT_h^{(i),\pi}f_{h+1}= f_h$ for all $h \in [H].$ We denote this function as $f^{(i),\pi}$.
+\end{assumption}
+
+\vspace{5pt}
+{\noindent \bf Covering Number and Bracketing Number.}
+When a function class $\cF$ is infinite, the $\delta$-covering number $\cN_\cF(\delta)$ and the $\delta$-bracketing number $\cB_\cF(\delta)$ serve as surrogates of the cardinality of $\cF$. 
+We put the definitions in \S\ref{appendix:def of covering number}.
+% \begin{definition}[$\delta$-Covering Number]
+%     The $\delta$-covering number of  a function class $\cF$ with respect to distance metric $d$, denoted  as $\cN_\cF(\delta, d)$, is the minimum integer $q$ satisfying the following property: there exists a subset $\cF'\subseteq \cF$ with $|\cF'|=q$ such that  for any $f_1 \in \cF$ we can find $f_2 \in \cF'$ with 
+%     $d(f_1,f_2) \le \delta$. To simplify the notation,  we write  $\cN_\cF(\delta, \|\cdot\|_\infty)$ as $\cN_\cF(\delta).$
+% \end{definition}
+
+% \begin{definition}[$\delta$-Bracketing Number]
+%     A $\delta$-bracket of size $N$ is a bracket $\{g_1^i,g_2^i\}_{i=1}^N $, where $g_1^i$ and $g_2^i$ are functions mapping any policy $\pi$ and trajectory $\tau$ to $\RR$, such that for all $ i \in [N]$, $\pi \in \Pi$ we have $\|g_1^i(\pi,\cdot) - g_2^i (\pi,\cdot) \| \le \delta$. Also, for any $f \in \cF,$ there must exist an $i \in [N]$ such that  $g_1^i(\pi,\tau_H) \le \PP_f^\pi(\tau_H) \le g_2^i (\pi,\tau_H)$ for all possible $\tau_H$ and $\pi.$ The $\delta$-bracketing number of $\cF$, denoted by $\cB_\cF(\delta)$, is the minimum size of a $\delta$-bracket.  
+% \end{definition}
+    
+ 
+\vspace{5pt}
+\noindent\textbf{Multi-Agent Decoupling Coefficient} 
+Now we introduce a key complexity measure --- multi-agent decoupling coefficient (MADC) --- 
+which captures the hardness of exploration in MARL.
+Such a notion is an extension of the decoupling coefficient \citep{dann2021provably} to general-sum MGs. 
+ %\nuoya{Add some sentences. See GEC}
+
+\begin{definition}[Multi-Agent Decoupling Coefficient] \label{def:decoup_coeff}
+The Multi-Agent Decoupling Coefficient of a MG is defined as the smallest constant $d_{\mathrm{MADC}}\ge 1$ such that for any $i \in [n]$, $\mu>0$, $\{f^{k}\}_{k \in [K]}\subseteq \cF^{(i)}$, and $\{\pi^k\}_{k \in [K]}\subseteq   \Pi ^{\mathrm{pur} }$ %$such that $\cT^{\pi^k,(i_k)}(f^k) = f^k$ 
+the following inequality holds: %\nuoya{may change to $6d_{\mathrm{MADC}}H$ for the last two terms in gap.}
+    \begin{align}\label{eq:MADC}
+        \underbrace{\sum_{k=1}^{K}(V_{ f^k}^{(i),\pi^k}(\rho)-V ^{(i),\pi^k}(\rho))}_{\displaystyle \text{prediction error}} \le  \frac{1}{\mu} \underbrace{\sum_{k=1}^K \sum_{s=1}^{k-1}\ell^{(i),s}(f^k,\pi^k)}_{\displaystyle \text{training error}} +\underbrace{\mu \cdot d_{\mathrm{MADC}}+ 6d_{\mathrm{MADC}}H }_{\displaystyle \text{gap}}, 
+    \end{align}
+    % \begin{align*}
+    %     \EE_{\upsilon\sim \pi^k}\left[\sum_{k=1}^{K}(f_1^{k}(s_1,\upsilon)-V^{\upsilon,(i_k)}(\rho)) \right]\le \mu \cdot d_{\mathrm{MADC}} +\frac{1}{\mu} \sum_{k=1}^K \sum_{s=0}^{k-1}\ell^{s,(i_k)}(f^k,\pi^k) + \cO(\sqrt{T}),
+    % \end{align*}
+    where  we define $V_{ f^k}^{(i),\pi^k}(\rho) = \EE_{s_1\sim \rho } [V_{1,f^k}^{(i),\pi^k}(s_1)]$, and $\ell^{(i),s}(f^k,\pi^k)$ is a discrepancy function that measures the inconsistency between $f^k$ and $\pi^k$, on the historical data. 
+    The specific definitions of $\{ \ell^{(i),s}\}_{i\in[ n], s\in[K-1]}$
+    under the model-free and model-based settings are given in  \eqref{eq:modelfree discrepancy} and  \eqref{def:modelbased discrepancy}.
+\end{definition}
+%\textcolor{blue}{
+\noindent{\textbf{Model-Free RL}} 
+In the model-free setting, for $\{\pi^k\}_{k \in [K]} \subseteq \Pi^{\mathrm{pur}}$ in \eqref{eq:MADC}, the discrepancy function $\ell^{(i),s}(f,\pi)$ for $\pi \in \Pi^{\text{pur}}$ is defined as
+\vspace{-0.5em}
+\begin{align}\label{eq:modelfree discrepancy}
+        \ \ \ \ \ \ell^{(i),s}(f,\pi)
+        = \sum_{h=1}^H \EE_{(s_h,a_h)\sim \pi_h^s }((f_h-\cT_h^{(i),\pi}(f_{h+1}))(s_h,a_h))^2, \quad \forall f \in \cF^{(i)}, \forall s \in [K].
+    \end{align}
+That is,   $\ell^{(i),s}(f,\pi)$ measures agent $i$'s mean-squared Bellman error for evaluating $\pi$, when the trajectory is sampled by letting all agents follow policy $\zeta^s$. 
+%}
+
+\noindent{\textbf{Model-Based RL}}   We choose the discrepancy function $\ell^{(i),s}$ in Assumption \ref{assum:decoup coeff} as 
+\vspace{-0.3em}
+\begin{align}
+    \ell^{(i),s}(f^k,\pi^k)  = \sum_{h=1}^H \EE_{(s_h,a_h)\sim \pi_h^s} D_{\mathrm{H}}^2 \big (\PP_{h,f^k}(\cdot \mid s_h,a_h) \Vert \PP_{h,f^*}(\cdot \mid s_h,a_h) \big),\label{def:modelbased discrepancy}
+\end{align}
+where $D_{\mathrm{H}}$ denotes the Hellinger distance and $\EE_{(s_h,a_h)\sim \pi_h^s}$ means that the expectation is taken with respect to the randomness of the trajectory induced by $\pi^s$ on the true model $f^*$. Intuitively, it represents the expected in-sample distance of model $f^k$ and true model $f^*$. 
+
+% Intuitively, for the  model-free setting, $\ell^{(i),s}(f,\pi)$ is defined in \eqref{eq:modelfree discrepancy} and  represents the mean-squared Bellman error of the function $f \in \cF^{(i)}$ for estimating the agent $i$'s value function under   policy $\pi$, 
+%      where $\{s_h,a_h\}_{h \in [H]} \sim \pi^s$, serving as an inconsistency measure between $f$ and $\pi$ under the previous data. 
+% For the model-based setting, the definition of $\ell^{(i),s}(f,\pi)$ in  \eqref{def:modelbased discrepancy} represents the expected Hellinger distance between $f^k$ and the true model $f^*$. 
+
+Note that the discrepancy between $ f^k ,\pi^k$ in \eqref{eq:MADC}  is summed over $s\in [k-1]$. Thus, in both the model-free and model-based settings, the training error can be viewed as the in-sample error of $f^k$ on the historical data collected before the $k$-th episode. 
+Thus, for an MG with a finite MADC, the prediction error is small whenever the training error is small. Specifically, when the training error is $\cO(K^{\alpha })$ for some $\alpha \in (0,2)$, then by choosing a proper $\mu$, we know that the prediction error grows as $\cO(\sqrt{K^{\alpha  }\cdot d_{\mathrm{MADC}}}) = o(K)$. In other words, as $K$ increases, the average prediction error decays to zero. In single-agent RL, when we adopt an optimistic algorithm, 
+the prediction error serves as an upper bound of the regret 
+\citep{dann2021provably, zhong2022gec, jin2021bellman}. 
+Therefore, by quantifying how the prediction error is related to the training error, the MADC can be used to characterize the hardness of exploration in MARL.
+
+Compared to the decoupling coefficient and its variants for the single-agent MDP or the two-player zero-sum MG \cite{dann2021provably, agarwal2022model, zhong2022gec,xiong2022self}, MADC selects the policy $\pi^k$ in a different way.
+%The main difference between the decoupling coefficient and its variants for single-agent MDP  \citep{dann2021provably, agarwal2022model, zhong2022gec} and MADC is the selection of $\pi^k$. 
+In the single-agent setting, the policy $\pi^k$ is always selected as the greedy policy of $f^k$, hence $V_{1,f^k}^{\pi^k}(\rho)$ is equivalent to the optimal value function. In the zero-sum MG, the policy pair $\pi^k$ is always selected as the Nash policy and the best response \citep{xiong2022self}. On the contrary, in our definition, the policy $\pi^k$ is not necessarily the greedy policy of $f^k$. In fact, $\{\pi^k\}_{k \in [K]}$ can be any pure policy sequence that is unrelated to $\{f^k\}_{k \in [K]}$.
+
+\begin{assumption}[Finite MADC]\label{assum:decoup coeff}
+    We assume that the MADC of the general-sum  MG of interest is finite, denoted by $d_{\mathrm{MADC}}$. As we will show in Section \ref{sec:relation}, the class of MGs with low MADCs include a rich class of MG instances, including multi-agent counterparts of models with low  Bellman eluder dimensions \citep{jin2021bellman, jin2022power,huang2021towards},  bilinear classes \citep{du2021bilinear}, and models with low witness ranks \citep{sun2019model, huang2021towards}. 
+\end{assumption}
+
+
+ 
+
+
+%Intuitively, the left side of inequality \eqref{eq:MADC} represents the cumulative prediction error, which measures the difference between the value function under the true model $(V^{(i),\pi^k}(\rho))$ and the value function under the predicted model $(V_{1,f^k}^{(i),\pi^k}(\rho))$. The first term on the right side represents the discrepancy during training, which can also be regarded as the in-sample training error. The term $\mu\cdot d_{\mathrm{MADC}}+6d_{\mathrm{MADC}}H$ captures the gap between these two errors, reflecting the hardness of exploration in a MARL problem. When the parameter $d_{\mathrm{MADC}}$ is small, achieving a small prediction error is feasible as long as the hypothesis attains a small training error. 
+
+%As we will show later, we always choose $\mu = \cO(\sqrt{K})$, then the gap is also $\cO(\sqrt{K})$ if the decoupling coefficient $d_{\mathrm{MADC}}$ is small.
+
+ %The extra policy sequence in the definition can help us to deal with the challenges brought by the non-uniqueness of optimal equilibria under function approximation. %This extension can help us to deal with the general-sum Markov Games. 
+%The second difference is that our definition considers the multi-agent setting, so it contains the index of agent $i_k$. 
+
+
+% \section{Relationship between MADC and tractable models in RL problems}
+% As we mentioned before, our main assumption about the function class is Assumption~\ref{assum:decoup coeff}. Different to previous work~\cite{foster2021statistical,zhong2022gec,chen2022unified}, the Assumption~\ref{assum:decoup coeff} is defined with respect to both the function class $\cF$ and the pure policy space $\Pi^{\mathrm{det}}$.
+% In this section, we show that our assumption can also be satisfied by many tractable models in multi-agent version.
+% \subsection{Model-Free RL problems}
+% In this paper, for model-free RL problems, for $\{\pi^k\}_{k \in [K]} \in \Pi^{\det}$, the discrepancy function $\ell^{(i),s}(f,\pi)$ is defined as
+% \vspace{-0.5em}
+% \begin{align}\label{eq:modelfree discrepancy}
+%         \ \ \ \ \ \ell^{(i),s}(f^k,\pi^k)
+%         = \sum_{h=1}^H \EE_{(s_h,a_h)\sim \pi_h^s }((f_h-\cT_h^{(i),\pi^k}(f_{h+1}))(s_h,a_h))^2
+%     \end{align}
+% \noindent\textbf{Multi-agent Bellman Eluder Dimension}
+% In the previous work for function approximation, \cite{jin2021bellman} provides a general complexity measure Bellman Eluder dimension (BE dimension). As shown in \cite{jin2021bellman}, function classes with low BE dimension contain a lot of tractable RL problems. In this subsection, we consider the multi-agent version of BE dimension, and then show that Assumption~\ref{assum:decoup coeff} can capture the function classes with low multi-agent BE dimension.
+
+% First, we introduce the definition of $\varepsilon$-dependent between distributions and the concept of distribution eluder dimension.
+% \begin{definition}[$\varepsilon$-independent distributions]
+% Let $\cG$ be a function class on $\cX$, and $\upsilon, \mu_1,\cdots,\mu_n$ are probability measures over $\cX$. We called $\upsilon$ $\varepsilon-$independent of $\mu_1\cdots \mu_n$ with respect to $\cG$ if there exists a $g \in \cG$ such that $\sqrt{\sum_{i=1}^n \EE_{\mu_i}[g]}\le\varepsilon$ and $|\EE_{\upsilon}[g]|>\varepsilon.$
+% \end{definition}
+% \begin{definition}[Distribution Eluder Dimension]
+%     Let $\cG$ be a function class on $\cX$ and $\cD$ be a family of probability measures over $\cX$. The Distributional Eluder Dimension $\mbox{dim}_{\mathrm{DE}}(\cG,\cD, \varepsilon)$ is the length of the longest sequence ${\rho_1,\cdots, \rho_n} \subset \cD$ such that there exists $\varepsilon'\ge \varepsilon$ where $\rho_i$ is $\varepsilon'$-independent of $\{\rho_1,\cdots,\rho_{i-1}\}$ for all $i \in [n].$ 
+% \end{definition}
+
+% Now
+% for agent $i$ and any pure joint policy $\pi$, we define the Bellman residual $\cF^{(i),\pi}_h = \{f_h-\cT^{(i),\pi}f_{h+1}\mid f \in \cF^{(i)}\}$.
+% Now we introduce the definition of the multi-agent version of the Bellman Eluder dimension.
+% \begin{definition}[Multi-agent Bellman Eluder Dimension]
+% Define the probability measure $D_\Delta = \{D_{\Delta,h}\}_{h \in [H]}$ over $\cS \times \cA$ as 
+%    $ D_{\Delta,h} = \{\delta_{(s,a)}(\cdot)\mid (s,a) \in \cS \times \cA\}$
+% which contains all the probability measures that put $1$ to one state-action pair.
+% Another probability measure $D_\cF = \{D_{\cF,h}\}_{h \in [H]}$ over $\cS \times \cA$ at $h$-th step is generated by executing some policy $\pi \in\Pi.$
+% The multi-agent BE dimension is
+%     $$\mbox{dim}_{\mathrm{MABE}}(\cF,  \varepsilon) = \min_{\cD \in \cD_{\Delta}, \cD_{\cF}}\max_{h \in [H]}\max_{i \in [n]}\mbox{dim}_{\mathrm{DE}}\left(\cup_{\pi \in \Pi^{\det}}\cF_h^{(i),\pi}, \cD_h, \varepsilon\right).$$
+% \end{definition}
+% Comparing to the standard BE dimension~\cite{jin2021bellman}, the multi-agent version needs to take maximum over the index of the agent $i$ and policy $\pi$. Taking maximum over $i$ is needed for multi-agent setting, while taking maximum over $\pi$ is necessary by our policy search style of implicit optimism.
+ 
+% Now we prove that Assumption~\ref{assum:decoup coeff} by Multi-agent BE dimension. 
+% \begin{theorem}[Multi-agent BE dimension $\subseteq $ MADC]\label{thm:multi BE in MADC}
+%     Suppose a problem has a multi-agent Eluder Dimension $d = \mbox{dim}_{\mathrm{MABE}}(\cF, \varepsilon)$, the Assumption~\ref{assum:decoup coeff} holds by choosing $d_{\mathrm{MADC}} = \Tilde{\cO}(dH)$ and \eqref{eq:modelfree discrepancy}.
+% \end{theorem}
+% % \begin{proof}
+% %     Modify the proof in \cite{zhong2022gec} by choosing $\phi_k = (f_h - \cT_h^{\pi^k,(i_k)})(s_h,a_h) \in \cF'_h$
+% % \end{proof}
+% To show that our multi-agent BE dimension is general,  we prove that the multi-agent Bellman Eluder dimension covers the low Eluder dimension \cite{russo2013eluder} with completeness assumption \cite{jin2021bellman}. 
+% \begin{assumption}[Completeness]\label{assumption:completeness}
+%     For any pure policy $\pi$ and $i \in [n]$, $\cT^{(i),\pi}\cF_{h+1}^{(i)}\subseteq \cF_h^{(i)}.$
+% \end{assumption}
+% \begin{theorem}[Low eluder dimension] \label{thm:low eluder dimension}With the Assumption~\ref{assumption:completeness}, 
+%     $$\mbox{dim}_{\mathrm{MABE}}(\cF, \varepsilon) \le \max_{h \in [H]}\max_{i \in [n]}\mbox{dim}_{\mathrm{E}}(\cF_h^{(i)}, \varepsilon)$$.
+% \end{theorem}
+% % The proof is provided in Appendix~\ref{appendix:low eluder dimension}.
+
+ 
+
+% \noindent\textbf{Multi-agent Bilinear Class}
+% Bilinear Class is first defined in \cite{du2021bilinear}, which captures the bilinear structure for the Bellman error. In this work, we extend the Bilinear class to the multi-agent setting. As we will show later, our extension can capture some examples  provided in \cite{du2021bilinear} in the multi-agent version, and then Assumption~\ref{assum:decoup coeff} is satisfied.
+
+% \begin{definition}[Multi-agent Bilinear class]\label{def:bilinear}
+%     Given an Multi-agent Markov Games, a function class $\cF, $ and policy set $\pi \in \Pi$, we say the corresponding RL problem is in a multi-agent bilinear class if there exists functions $W_h: \cF\times \Pi^{\det} \to \cV$ and $X_h: \Pi^{\det}\to \cV$ for some Hilbert space $\cV$ with $\sup_{\pi \in \Pi, h \in [H]}\Vert X_h(\pi)\Vert\le 1$ and $\sup_{i \in [n], f \in \cF^{(i)}, \pi \in \Pi, h \in [H]}\Vert W_h^{(i)}(f,\pi)\Vert\le 1$, such that for all $  i\in [n], f \in \cF^{(i)}, h \in [H], \pi ,\pi' \in \Pi^{\mathrm{det}}$ ,  we have 
+%     \begin{align*}
+%         |\EE_{(s_h,a_h)\sim\pi'}[f(s_h,a_h)-r_h^{(i)}(s_h,a_h)-&\EE_{s'\sim \PP_h(s'\mid s_h,a_h)} f_{h+1}(s_{h+1},\pi_{h+1}(s_{h+1})) | \\&= |\langle W_h^{(i)}(f,\pi) - W_h^{(i)}(f^{\mu^{(i),\pi}},\mu^{(i),\pi}), X_h(\pi')\rangle_{\cV}|,
+%     \end{align*}
+%     where  $ \mu^{(i),\pi} = (\pi^{(i),\dag}, \pi^{(-i)})$ is the best response for agent $i$ given the policies of other agents. The function $f^{\mu^{(i),\pi}}$ represents the value function following $\mu^{(i),\pi}$ and the reward of the agent $i$. Then we can have $f^{\mu^{(i),\pi}}_h(s,a)=r^{(i)}_h(s,a) + \EE_{s'\sim \PP_h(\cdot \mid s,a)}\langle f^{\mu^{(i),\pi}}_{h+1}(s',\cdot), \pi_{h+1}(\cdot \mid s')\rangle_{\cA} = \cT^{\mu^{(i),\pi},(i)}f_{h+1}^{\mu^(i),\pi}$
+
+%     % \textcolor{red}{Note: For the examples below, the $(f^{\mu^{(i),\pi}},\mu^{(i),\pi})$ can be replaced by any $(f,\pi)$ that $f_h(s,a) = r_h^{(i)}(s,a) + \EE_{s'\sim \PP_h(\cdot\mid s,a)}\langle f_{h+1}(s',\cdot), \pi_{h+1}(\cdot \mid s')\rangle_{\cA}$}
+% \end{definition}
+% We also define $\cX_h = \{X_h(\pi) : f \in \cF, \pi \in \Pi\}$ and $\cX = \bigcup_{h=1}^H \cX_h.$ The complexity of the multi-agent bilinear class is characterized  by the information gain.
+% \begin{definition}[information gain]
+%     Suppose $\cV$ is a Hilbert space and  $\cX\subseteq \cV$. For $\varepsilon>0$ and integer $K>0$, the information gain $\gamma_K(\varepsilon,\cX)$ is defined by 
+%     \begin{align*}
+%         \gamma_K(\varepsilon,\cX) = \max_{x_1,\cdots,x_K \in \cX} \log \det\left(I + \frac{1}{\varepsilon}\sum_{k=1}^K x_kx_k^T\right).
+%     \end{align*}
+% \end{definition}
+% Then we provide the following theorem, which shows that our Assumption~\ref{assum:decoup coeff} is satisfied by the Multi-agent Bilinear class.
+% \begin{theorem}[Multi-agent Bilinear class $\subseteq$ MADC]\label{thm:bilinear class}
+%     For a multi-agent bilinear class with function class $\cF$, information gain $\gamma_K(\varepsilon,\cX) = \sum_{h=1}^H \gamma_K(\varepsilon,\cX_h)$, the Assumption~\ref{assum:decoup coeff} holds with \eqref{eq:modelfree discrepancy} and $d_{\mathrm{MADC}} \le 2\gamma_K(1/K,\cX)$ .
+% \end{theorem}
+% % \begin{proof}
+% %     It is similar to the proof in \cite{zhong2022gec}. See \ref{appendix: bilinear class} in the Appendix.
+% % \end{proof}
+
+% Now we show that the multi-agent bilinear class captures many previous examples in multi-agent version.
+% \begin{example}[Linear Bellman Complete Markov Games]
+%     We say a Markov Game is a \textit{linear Bellman complete Markov games} if for any step $h \in [H]$  there exists a feature $\phi_h: \cS \times \cA \mapsto \RR^d$,  such that $\Vert \phi_h(s,a)\Vert \le 1$ and $\cF_h^{(i)} = \{\phi_h^T\theta\mid \theta \in \RR^d\}$ for all $i \in [n]$. Assume the Assumption~\ref{assum: realizability} and Assumption~\ref{assumption:completeness} hold, then linear Bellman complete Markov Games belongs to multi-agent bilinear class by choosing $X_h(\pi) = \EE_{\pi}[\phi(s_h,a_h)] \in \RR^d$, $W_h^{(i)}(f,\pi) = \theta_{f,h}- w_{f,h}$, where $$w_{f,h}^T \phi_h = r_h^{(i)}(s_h,a_h)+ \EE_{s'\sim \PP_h(\cdot \mid s_h,a_h)}\langle f_{h+1}(s_{h+1},\cdot), \pi_{h+1}(s_{h+1})\rangle = \cT^{(i),\pi}(f_{h+1})\in \cF_h^{(i)}.$$ Note that $W_h^{(i)}(f^{\mu^{(i),\pi},(i)},\mu^{(i),\pi}) = 0$ for all $h \in [H]$ by the fact that $\cT^{\mu^{(i),\pi},(i)}(f^{\mu^{(i),\pi}}_{h+1})=f_h^{\mu^{(i),\pi}}$.
+%     It is easy to show that the $1/K$-covering number of $\cF$ is $\cN_\cF(1/K) = \cO(d\log K)$ and $\gamma_K(1/K,X) = \cO(d\log K)$.
+% \end{example}
+
+% The Linear Bellman Complete Markov Games captures the linear structure of the function class. For zero-sum games, \cite{xie2020learning} considers a similar linear structure, which is contained in our definition of Linear Bellman Complete Markov Games.
+% \begin{example}[Zero-sum Linear Markov Games~\cite{xie2020learning}]
+%     In the zero-sum games, for each $(s,a,b) \in \cS \times \cA \times \cA$ and $h \in [H]$, there is a known feature map $\phi: \cS \times \cA \times \cA \to \RR^d$, known vectors $\theta_h \in \RR^d$ and a vector of $d$ unknown measures $\mu_h = \{\mu_{h,d'}\}_{d' \in [d]}$ on $\cS$ such that $\Vert \phi(\cdot,\cdot,\cdot)\Vert_2 \le 1 $, $\Vert \theta_h \Vert_2 \le \sqrt{d}$ and $\Vert \mu_h(\cS)\Vert_2 \le \sqrt{d}$.
+%     \begin{align*}
+%     r_h(s,a,b)=\phi(s,a,b)^T\theta_h,\ \ \PP_h(\cdot \mid s,a,b) = \phi(s,a,b)^T\mu_h(\cdot)
+%     \end{align*}
+% \end{example}
+
+% \begin{example}[Low Occupancy Complexity]\label{exam: low occupancy complexity}
+% We say a Markov Game with function class $\cF$ has \textit{low occupancy complexity} with feature mapping $\phi:\cS\times \cA\mapsto \cV$ if Assumption~\ref{assum: realizability} holds and there exists a unknown feature $\beta_h:  \Pi\mapsto \cV$ such that 
+% \begin{align*}
+%     d^\pi(s_h,a_h) = \langle \beta_h(\pi), \phi_h(s_h,a_h)  \rangle.
+% \end{align*}
+% Then a Markov Game with low occupancy complexity belongs to multi-agent bilinear class by choosing $X_h(\pi) = \beta_h(\pi)$ and \begin{small}\begin{align*}W_h^{(i)}(f,\pi) = \sum_{(s,a)}\phi_h(s,a)(f(s_h,a_h)-r_h^{(i)}(s_h,a_h)- \EE_{s_{h+1}\sim \PP_h(\cdot \mid s_h,a_h)}\langle f_{h+1}(s_{h+1},\cdot), \pi_{h+1}(s_{h+1})\rangle).\end{align*}\end{small}
+    
+% \end{example}
+% \subsection{Model-Based RL Problems}
+% For model-based RL problems, we choose the discrepancy function $\ell$ as 
+% \begin{align*}
+%     \ell^{(i),s}(f^k,\pi^k) = \sum_{h=1}^H \EE_{(s_h,a_h)\sim \pi_h^s} D_{\mathrm{H}}^2(\PP_{h,f^k}(\cdot \mid s_h,a_h) \Vert \PP_{h,f^*}(\cdot \mid s_h,a_h)),
+% \end{align*}
+% where $D_{\mathrm{H}}$ means the Hellinger distance. We provide the witness rank for MG as an example.
+% \begin{example}[Witness Rank]
+%     Denote a discriminator class $\cV = \{\cV_h:\cS \times \cA \times \cA \mapsto [0,1]\}_{h \in [H]}$. An MG is called of witness rank $d$ if for any model $f$ and policy $\pi$, there exist mappings $X_h:\Pi^{\det}\to \RR^d$ and $W_h: \cF \to \RR^d$ such that 
+%     \begin{align*}
+%         \max_{v \in \cV}\EE_{(s_h,a_h)\sim \pi}[(\EE_{s_{h+1}\sim \PP_{h,f}(\cdot \mid s_h,a_h)}-\EE_{s_{h+1}\sim \PP_{h,f^*}(\cdot \mid s_h,a_h)})v(s_h,a_h,s_{h+1})]&\ge \langle W_h^{(i)}(f), X_h(\pi)\rangle\\
+%         \kappa_{\mathrm{wit}}\cdot \EE_{(s_h,a_h)\sim \pi}[(\EE_{s_{h+1}\sim \PP_{h,f}(\cdot \mid s_h,a_h)}-\EE_{s_{h+1}\sim \PP_{h,f^*}(\cdot \mid s_h,a_h)})V^{(i),\pi}_{h+1,f}(s_{h+1})]&\le \langle W_h^{(i)}(f), X_h(\pi)\rangle.
+%     \end{align*}
+%     We can show that the multi-agent witness rank has low MADC by the following theorem. The proof is provided in the Appendix.
+%     \begin{theorem}[Multi-agent witness rank $\subseteq$ low MADC]
+%         For a model class $\cF$ with multi-agent witness rank $d$, then $d_{\mathrm{MADC}} = \widetilde{\cO}(Hd/\kappa^2_{\mathrm{wit}}).$
+%     \end{theorem}
+% \end{example}
+
+
+
+
+
+
+
+% % \textcolor{blue}{follow the definition in implicit optimism}
+

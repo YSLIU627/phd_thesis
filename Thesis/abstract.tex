@@ -1,0 +1,11 @@
+\clearpage
+\begin{centering}
+\textbf{ABSTRACT}\\
+\vspace{\baselineskip}
+\end{centering}
+
+This dissertation studies reinforcement learning and language-model alignment from a unified optimization perspective. The central idea is that carefully designed objective functions can fuse estimation, planning, exploration, and regularization into tractable learning procedures that remain both theoretically principled and practically implementable.
+
+The thesis is organized as five papers. The first paper develops the foundational Maximize to Explore (MEX/MAC) framework and establishes sample-efficient guarantees for online RL, Markov games, and offline RL under general function approximation. The second paper introduces Regularized Preference Optimization (RPO) for RLHF and shows how supervised fine-tuning regularizes preference optimization to mitigate overoptimization. The third paper augments direct preference alignment through reward-conditioned data relabeling, improving robustness and empirical performance across multiple models and benchmarks. The fourth paper extends the optimization perspective to general-sum multi-agent reinforcement learning and presents sample-efficient equilibrium learning under a new multi-agent complexity measure. The fifth paper studies online RLHF and proposes self-exploring language models for active preference elicitation, improving alignment through exploration of preference-informative responses.
+
+Together, these papers provide a coherent objective-centric framework that narrows the gap between theory and practice in RL and RLHF, while highlighting shared principles across single-agent control, multi-agent interaction, offline preference learning, and online alignment.

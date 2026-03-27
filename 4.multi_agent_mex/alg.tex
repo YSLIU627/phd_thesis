@@ -1,0 +1,517 @@
+\section{Algorithm and Results}
+%\nuoya{Explain entire section}
+In this section, we first introduce a unified algorithmic framework called \textbf{M}ulti-\textbf{A}gent \textbf{M}aximize-to-\textbf{EX}plore (MAMEX). 
+Then, we present the  regret and sample complexity upper bounds of MAMEX, showing that both the model-free and model-based versions of MAMEX  are sample-efficient for learning NE/CCE/CE under the general function approximation.
+
+
+
+\subsection{Algorithm}
+
+
+\begin{algorithm}[H]
+    \begin{algorithmic}[1]
+      \small  
+	\caption{\textbf{M}ulti-\textbf{A}gent \textbf{M}aximize-to-\textbf{EX}plore (MAMEX)}
+	\label{alg:multi-agent io}
+	\STATE \textbf{Input:} Hypothesis class $\cF$, parameter $\eta>0$, and an equilibrium solving oracle $\mathsf{EQ}$.
+        \FOR{$k = 1,2,\cdots,K$}
+        \STATE Compute  $\overline{V}_i^k(\pi)$  defined in \eqref{def:regularized_opt} for all $\pi \in \Pi^{\mathrm{pur}}$ and all $i\in[n]$.
+        \STATE Compute the NE/CCE/CE 
+        of the normal-form game defined  on $\Pi^{\mathrm{pur}}$ with payoff functions $  \{\overline{V}_i^k(\pi)\}_{i=1}^n$: 
+        $ \pi^k \leftarrow \textsf{EQ}(\overline{V}_1^k , \overline{V}_2^k, \cdots, \overline{V}_n^k ) $. \label{line:equilibrium oracle}
+        \STATE   Sample a pure joint policy $\zeta^k \sim \pi^k$, and collect a  trajectory 
+        $\{s_h^k, a_h^k \}_{h\in [ H]} $ following $\zeta^k$.
+
+        
+        \STATE Update $\{L^{(i),k}\}_{i=1}^n $ according to \eqref{eq:def of L} (model-free) or  \eqref{eq:model based L} (model-based). 
+        \ENDFOR
+ \end{algorithmic}
+ \end{algorithm}
+
+
+In this subsection, we provide the  MAMEX algorithm for multi-agent RL under the general function approximation, which extends the MEX algorithm \citep{liu2023objective} to general-sum MGs. 
+Recall that the definitions of NE/CCE/CE of general-sum MGs coincide with those defined in the normal-form game with pure strategies being the pure policies in $\Pi^{\mathrm{pur}}$.
+Thus, when we know the payoffs $\{ V^{(i), \pi} (\rho)\}_{i\in [n]}$ for all $\pi \in  \Pi^{\mathrm{pur}}$, 
+we can directly compute the desired NE/CCE/CE given an equilibrium solving oracle for the normal-form game.
+However, each $ V^{(i), \pi} (\rho)$  is unknown and has to be estimated from data via online learning. 
+Thus, in a nutshell, MAMEX is an iterative algorithm that consists of the following two steps: 
+
+(a) Policy evaluation: For each $k\in [K]$, construct an estimator $\overline{V}_i^k(\pi)$ of $ V^{(i), \pi} (\rho)$ for each pure policy $\pi\in  \Pi^{\mathrm{pur}}$ and the agent $i\in[n]$ in each episode based on the historical data collected in the previous $k-1$ episodes. Here, the policy evaluation subproblem can be solved in both the model-free and model-based fashion. 
+
+(b) Equilibrium finding: Compute an equilibrium (NE/CCE/CE) for the normal-form game over the space of pure policies with the estimated payoff functions $\{\overline{V}_i^k(\pi)\}_{i=1}^n$. The joint policy returned by the equilibrium finding step is then executed in the next episode to generate a new trajectory.  
+
+
+By the algorithmic design, 
+to strike a balance between exploration and exploitation, it is crucial to construct $\{\overline{V}_i^k(\pi)\}_{i=1}^n$ in such a way that promotes exploration. 
+To this end, we solve a regularized optimization problem over the hypothesis class $\cF^{(i)}$ to obtain $\overline{V}_i^k(\pi)$, where the objective function balances exploration with exploitation. 
+We introduce the details of MAMEX as follows. 
+
+{\noindent \bf Policy Evaluation.} For each $k\in[K]$, before the $k$-th episode, 
+we have collected $k-1$ trajectories $\tau^{1:k-1} = \cup_{t=1}^{k-1}\{s_1^t,a_1^t,r_1^t,\cdots,s_H^t,a_H^t,r_H^t\}$. 
+For any $i\in [n]$, $\pi \in \Pi^{\mathrm{pur}}$ and $f \in \cF^{(i)}$\footnote{For ease of notation, under the model-based setting, we denote $\cF^{(i)} = \cF $ for all agent $i\in[n]$.}, we can define a data-dependent discrepancy function  $L^{(i),k-1}(f, \pi,\tau^{1:k-1})$.
+Such a function measures the in-sample error of the hypothesis $f$ with respect a policy $\pi$, evaluated on the historical data $\tau^{1:k-1}$.
+The specific form of such a function differs under the model-free and model-based settings. 
+In particular, as we will show in \eqref{eq:def of L} and \eqref{eq:model based L} below, under the model-free setting, $L^{(i),k-1}(f, \pi,\tau^{1:k-1})$ is constructed based on the mean-squared Bellman error with respect to the Bellman operator $\cT_h^{(i),\pi}$ in \eqref{eq:define_bellman_operator}, 
+while under the model-based setting, $L^{(i),k-1}(f, \pi,\tau^{1:k-1})$ is constructed based on the negative log-likelihood loss. 
+Then, for each $\pi \in \Pi^{\mathrm{pur}}$ and $i\in[n]$, we define  $\overline{V}_i^k(\pi)$  as   
+\begin{align}
+    \overline{V}_i^k(\pi) =\sup_{f \in \cF^{(i)}}\Big\{ \hat{V}^{(i),\pi,k}(f)  := \underbrace{V_{f}^{(i),\pi}(\rho)}_{\displaystyle  \text{(a)} } \underbrace{-\eta \cdot L^{(i),k-1}(f, \pi,\tau^{1:k-1})}_{\displaystyle \text{(b)}} \Big\}  .\label{def:regularized_opt}
+\end{align}
+
+
+
+{\noindent \bf Equilibrium Finding.} Afterwards, the algorithm utilizes the equilibrium oracle $\textsf{EQ}$ (Line \ref{line:equilibrium oracle} of Algorithm \ref{alg:multi-agent io}) to compute an equilibrium (NE/CCE/CE) for the normal-form game over $\Pi^{\mathrm{pur}}$ with payoff functions $\{\overline{V}_i^k(\pi)\}_{i=1}^n$. 
+The solution to the equilibrium oracle is a mixed strategy $\pi^k$, i.e., a probability distribution over $\Pi^{\mathrm{pur}}$.
+
+Finally,  we sample a random pure policy $\zeta^k$ from $\pi^k$ and execute $\zeta^k$ in the $k$-th episode to generate a new trajectory. 
+See Algorithm \ref{alg:multi-agent io} for the details of MAMEX. 
+Here, we implicitly assume that $\Pi^{\mathrm{pur}}$ is finite for ease of presentation. For example, $\Pi^{\mathrm{pur}}$ is the set of all deterministic policies.
+When $\Pi^{\mathrm{pur}}$ is infinite, we can replace $\Pi^{\mathrm{pur}}$ by a $1/K$-cover of $\Pi^{\mathrm{pur}}$ with respect to the distance   $d^{(i)}(\pi^{(i)},\tilde \pi^{(i)}) = \max_{s \in \cS} \| \pi^{(i)} (\cdot  \mid s) - \tilde \pi^{(i)}(\cdot \mid s)\|_1$.   
+
+Furthermore,  the objective $\hat{V}^{(i),\pi,k}(f)$  in \eqref{def:regularized_opt}  is constructed by a sum of  (a) the value function $V_{f}^{(i),\pi}(\rho)$ of $\pi$ under the hypothesis $f$ and (b) a regularized term $-\eta \cdot L^{(i),k-1}(f, \pi,\tau^{1:k-1})$, and the   payoff function $\overline{V}_i^k(\pi)$ 
+is obtained by solving  a maximization problem over $\cF^{(i)}$. 
+The two terms (a) and (b)   represent the "exploration" and "exploitation" objectives, respectively, and the parameter $\eta > 0$ controls the trade-off between them. 
+To see this, 
+consider the case where we only have the term (b) in the objective function. 
+In the model-based setting, \eqref{def:regularized_opt} reduces to the maximum likelihood estimation (MLE) of the model $f$ given the historical data $\tau^{1:k-1}$.
+Then $\pi^k$ returned by Line \ref{line:equilibrium oracle} is the equilibrium policy computed from the MLE model. 
+Thus, without term (a) in $\hat{V}^{(i),\pi,k}(f)$, the algorithm only performs exploitation. 
+In addition to fitting the model, the term (a) also encourages the algorithm to find a model with a large value function under the given policy $\pi$, which promotes exploration. 
+Under the model-free setting, only having term (b) reduces to least-squares policy evaluation (LSPE) \citep{sutton2018reinforcement},  and thus term (b) also performs exploitation only. 
+
+
+
+
+
+
+%Intuitively, the payoff function of a pure policy $\pi$ for the agent $i$ represents the maximum value of the objective function for the agent $i$ given policy $\pi$.
+     
+     
+%which represents the goal of "exploitation", (b) and a regularized term $-\eta L^{(i),k-1}(f, \pi,\tau^{1:k-1})$ that represents the "exploration" motive and the in-sample inconsistency between $(f,\pi)$ and the historical data.
+     %can be regarded as a value function with a regularized term $\eta L^{(i),k-1}(f, \pi,\tau^{1:k-1})$ that represents the in-sample inconsistency between $(f,\pi)$ and the historical data. 
+     % While maximizing the value function $V_{f}^{(i),\pi}(\rho)$ represents the exploration part, minimizing the $L^{(i),k-1}(f, \pi,\tau^{1:k-1})$
+   
+     \iffalse 
+By optimizing this objective function, the algorithm maximizes the reward and minimizes the in-sample training error simultaneously, achieving a balance between exploration and exploitation. 
+     After constructing the objective function $\hat{V}^{(i),\pi,k}(f)$,  the algorithm calculates the payoff function $\overline{V}_i^k(\pi)$ for each pure policy $\pi$ and the agent $i$, by solving the single-objective unconstrained optimization problem $$\overline{V}_i^k(\pi)=\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f).$$
+     Intuitively, the payoff function of a pure policy $\pi$ for the agent $i$ represents the maximum value of the objective function for the agent $i$ given policy $\pi$.
+ 
+
+
+     For simplicity, we introduce the algorithm when the pure policy set is finite. 
+%MAMEX also contains a discrepancy function $L^{(i),k}(f, \pi,\tau^{1:k})$ for each agent $i$ and episode $k$, which is defined on the function-policy pair $(f,\pi) \in \cF^{(i)}\times \Pi^{\mathrm{pur}}$.
+
+
+% For model-free problem, agent $i$ and episode $k$, the empirical estimate of the discrepancy function is defined by 
+% \begin{align}
+%     L^{(i),k}(f, \pi,\tau^{1:k}) &= \sum_{h=1}^H \sum_{j=0}^{k}\left[\left(l_h^{(i)}(\xi_h^j,f,f,\pi)\right)^2-\inf_{f'_h \in \cF_h}  \left(l_h^{(i)}(\xi_h^j,f',f,\pi)\right)^2\right]\label{eq:def of L},
+% \end{align}
+% where 
+% \begin{align*}
+%     l_h^{(i)}(\xi_h^j, f,g, \pi) = (f_h(s_h^j, a_h^j)-r_h^{(i)}(s_h^j, a_h^j)-\langle g_{h+1}(s_{h+1}^j,\cdot), \pi_{h+1}(\cdot \mid s_{h+1}^j)\rangle_{\cA})^2
+% \end{align*}
+% Also, for model-based problems, the empirical discrepancy function can be defined by the log-likelihood loss.
+% \begin{align}\label{eq:model based L}
+%     L^{(i),k}(f, \pi,\tau^{1:k}) = \sum_{h=1}^H \sum_{j=1}^k -\log \PP_{h,f}(s_{h+1}^j\mid s_h^j,a_h^j).
+% \end{align}
+% Intuitively, the empirical estimate of discrepancy function $L^{(i),k}(f, \pi,\tau^{1:k})$ represents the in-sample inconsistency for function $f$ and policy $\pi$ till episode $k$.
+MAMEX tries to find a function-policy pair $(f,\pi)$ with a large objective value $V_{f}^{(i),\pi}(\rho)$ and a small empirical discrepancy function  $L^{(i),k}(f, \pi,\tau^{1:k})$ for all $i \in [n]$ simultaneously, which can be regarded as a balance between the exploration and the exploitation. 
+The definition of the empirical discrepancy function $L$ can vary for model-based RL problems and model-free RL problems, and we instantiate its definition in \eqref{eq:def of L} and 
+\eqref{eq:model based L}. 
+%We assume that we can access a $1/K$-cover of the pure policy set $\Pi^{\mathrm{pur}}$ with respect to the distance metric $\|\pi_1-\pi_2\|_{\infty,1} = \max_{s \in \cS}\|\pi_1(\cdot \mid s) - \pi_2(\cdot \mid s)\|_1$. 
+For simplicity, we introduce the algorithm when the pure policy set is finite.\footnote{The infinite pure policy set can be solved by replacing $\Pi^{\mathrm{pur}}$ by  $\Pi^{\mathrm{cov}} = \otimes_{i=1}^n \Pi_i^{\mathrm{cov}}$, where $\Pi_i^{\mathrm{cov}}$ is a $1/K$-cover for $\Pi_i^{\mathrm{pur}}$ with respect to the distance metric $d_i(\pi_1,\pi_2) = \max_{s \in \cS}\sum_{a^{(i)} \in \cA_i}|\pi_1(a^{(i)} \mid s) - \pi_2(a^{(i)}\mid s)|$ of the pure policy set.} 
+In specific, MAMEX contains two main steps:
+ \begin{itemize}[leftmargin = *]
+     \item At the first step, 
+     for each pure policy $\pi$, the algorithm constructs the objective function $\hat{V}^{(i),\pi,k}(f)$ in $k$-th episode for each agent $i$ as 
+     \begin{align}
+    \hat{V}^{(i),\pi,k}(f) = V_{f}^{(i),\pi}(\rho)-\eta L^{(i),k-1}(f, \pi,\tau^{1:k-1}).\label{def:regularized payoff}
+\end{align}
+     The objective $\hat{V}^{(i),\pi,k}(f)$ is constructed by summing (a) the value function $V_{f}^{(i),\pi}(\rho)$ which represents the goal of "exploitation", (b) and a regularized term $-\eta L^{(i),k-1}(f, \pi,\tau^{1:k-1})$ that represents the "exploration" motive and the in-sample inconsistency between $(f,\pi)$ and the historical data.
+     %can be regarded as a value function with a regularized term $\eta L^{(i),k-1}(f, \pi,\tau^{1:k-1})$ that represents the in-sample inconsistency between $(f,\pi)$ and the historical data. 
+     % While maximizing the value function $V_{f}^{(i),\pi}(\rho)$ represents the exploration part, minimizing the $L^{(i),k-1}(f, \pi,\tau^{1:k-1})$
+     The tuning parameter $\eta$ represents the ratio between exploration and exploitation. 
+By optimizing this objective function, the algorithm maximizes the reward and minimizes the in-sample training error simultaneously, achieving a balance between exploration and exploitation. 
+     After constructing the objective function $\hat{V}^{(i),\pi,k}(f)$,  the algorithm calculates the payoff function $\overline{V}_i^k(\pi)$ for each pure policy $\pi$ and the agent $i$, by solving the single-objective unconstrained optimization problem $$\overline{V}_i^k(\pi)=\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f).$$
+     Intuitively, the payoff function of a pure policy $\pi$ for the agent $i$ represents the maximum value of the objective function for the agent $i$ given policy $\pi$.
+
+     
+  \item    After that, the algorithm utilizes the equilibrium oracle $\textsf{EQ}$ (Line \ref{line:equilibrium oracle}) to compute an equilibrium (NE/CCE/CE) for the normal-form game over the space of pure policies with payoff function $\{\overline{V}_i^k(\pi)\}_{i=1}^n$. 
+ % This subroutine takes the regularized value function $\widehat{V}^{(i),\pi}(f)$ as input, computes the upper bound $\overline{V}_i(f) = \sup_{f \in \cF} \hat{V}^{(i),\pi,k}(f)$ for agent $i$ under policy $\pi$, and then calculate the equilibrium of $(\overline{V}_1,\cdots,\overline{V}_n)$ (NE/CCE/CE) of upper bound $\overline{V}_i(f)$. 
+     %Indeed, we construct a normal-form game where the set of pure strategies of agent $i$ is the pure policy set $\Pi_i^{\mathrm{pur}}$. When all the agents execute the policy $\pi$, the agent $i$ will receive the $\pi$-th entry of $\overline{V}_{i}$ as a reward.  
+     The returned equilibrium $\pi^k$ is a mixture of all the pure policies. 
+     %, which represents the equilibrium of the maximum value of the objective function among all agents. 
+      The algorithm then samples a pure policy $\zeta^k$ from $\pi^k$, collects the trajectory following $\zeta^k$ and updates the empirical discrepancy function $L$. 
+     The sampling operation is beneficial since it allows us to apply the union bound specifically to pure policies, which avoids taking the union bound for infinite joint policies.
+ %    Note that the previously proposed algorithms always contain impractical complicated optimization problems within data-dependent level set as constraints or complex multi-objective minimax optimization sub-procedures \citep{chen2022unified,zhan2022decentralized,wang2023breaking,foster2023complexity}.
+ % Instead, our algorithm only uses a single objective optimization $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ (Line \ref{line:optimize policy} in Algorithm \ref{alg:OES}) with an equilibrium oracle (Line \ref{line:equilibrium oracle}), thus being easier for implementation. 
+
+       %Secondly, it is necessary because Algorithm \ref{alg:OES} computes the equilibrium solely for pure joint policies.%Sample a pure joint policy can help us to take union bound only on pure joint policy. It is also necessary because Algorithm \ref{alg:OES} calculates the equilibrium only for a pure joint policy.
+ \end{itemize}
+
+ \fi 
+%in each iteration, MAMEX To achieve a large objective value $V_{f}^{(i),\pi}(\rho)$ and small inconsistency $L^{(i),k}(f, \pi,\tau^{1:k})$ simultaneously,  for each pure joint policy $\pi \in \Pi^{\mathrm{pur}}$, we optimize a single objective $\hat{V}^{(i),\pi,k}(f)$ that is defined by
+%Afterward, MAMEX uses an equilibrium oracle to compute the desired policy. %\nuoya{I change the paragraph "single objective"}
+%Note that the previous algorithms always contain impractical complicated optimization problems within data-dependent level set as constraints \citep{wang2023breaking}, or complex minimax optimization and sampling sub-procedures \citep{chen2022unified,zhan2022decentralized,foster2023complexity}.
+% Solving general-sum MGs usually involves two components: equilibrium finding and balancing exploration and exploitation. In the previous algorithm, the two components are coupled together: They need to solve a  minimax optimization subproblem \citep{chen2022unified,zhan2022decentralized,foster2023complexity}.
+%  Compared to them, our algorithm only uses a single objective approach, i.e.,  optimize the objective function $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ (Line \ref{line:optimize policy} in Algorithm \ref{alg:OES}) with an equilibrium oracle (Line \ref{line:equilibrium oracle}), which \textbf{decouples} the equilibrium finding and inner optimization, thus being easier for implementation. For example, in practice, the inner problem can be solved by a regularized version of TD learning, and the outer equilibrium finding can be realized by any fast method to calculate equilibrium \citep{hart2000simple,  anagnostides2022faster}.
+ %Compared to the previous work on general function approximation in general-sum MG \citep{chen2022unified,wang2023breaking,cui2023breaking,foster2023complexity}, with an equilibrium solving oracle (Line \ref{line:equilibrium oracle}), our algorithm only needs to optimize a regularized value function, i.e. $\sup_{f \in \cF^{(i)}} \hat{V}^{(i),\pi,k}(f)$, which avoids solving the optimization problem within the data-dependent level sets or complicated sampling procedures.  
+ %Compared to the single-agent MEX algorithm \citep{liu2023objective}, the discrepancy function $L$, the optimization goal and the regularized value function $\hat{V}$ are defined on the function-policy pair $(f,\pi) \in \cF^{(i)}\times \Pi^{\mathrm{pur}}$.  This policy-search approach can help us  deal with the challenges brought by the non-uniqueness of optimal equilibria. We also use Algorithm~\ref{alg:OES} to compute the equilibrium instead of the greedy exploration policy in \cite{liu2023objective}.
+ %Thus, the regret analysis of MAMEX is technically more challenging compared to single-agent MEX.
+
+ \vspace{5pt}
+{\noindent \bf Comparison with Single-Agent MEX \citep{liu2023objective}.} 
+When reduced to the single-agent MDP, MAMEX 
+can be further simplified to the single-agent MEX algorithm \citep{liu2023objective}.
+In particular, when $n = 1$, equilibrium finding is reduced to maximizing the function defined in \eqref{def:regularized_opt} over single-agent policies, i.e., 
+$\max_{\pi} \max_{f\in \cF} \hat V^{\pi, k}(f)$. 
+By exchanging the order of the two maximizations, we obtain an optimization problem over the hypothesis class $\cF$, which recovers the single-agent MEX   \citep{liu2023objective}. 
+In contrast, in general-sum MGs, the equilibrium policy 
+can no longer be obtained by a single-objective optimization problem.   Hence,  it is unviable to directly extend MEX to optimize over hypothesis space in MARL. Instead, MAMEX solves an optimization over $\cF$ in the style of MEX  for each pure policy $\pi \in \Pi^{\mathrm{pur}}$, and then computes the NE/CCE/CE of the normal-form game over the space of pure policies. 
+
+%reduces to the single-agent MEX algorithm \citep{liu2023objective}.
+%Each new policy in MEX is updated by solving a regularized policy optimization problem involving a hypothesis $f$ and a policy $\pi$. For the single-agent MDP, since the optimal policy can be constructed from the optimal value function or the model $f$ via a greedy step, policy updates in MEX are reduced to a regularized optimization problem over the hypothesis $f.$ However, in general-sum MGs, the equilibrium 
+%is no longer a greedy policy of value function. Hence constructing a single-objective optimization problem over hypothesis space seems unviable. Instead, MAMEX constructs the regularized objective function and payoff function for all pure policy $\pi \in \Pi^{\mathrm{pur}}$, and then computes the NE/CCE/CE of the normal-form game over the space of pure policies. %The design of the objective function, the construction of the payoff function and the regret analysis are all novel and challenging tasks. 
+ 
+ %Learning on general-sum MGs usually involves two components: equilibrium finding and balancing exploration and exploitation. 
+ 
+ \vspace{10pt}
+{\noindent \bf Comparison with Existing MARL  Algorithms with Function Approximation} Previous RL algorithms for  MGs with the general function approximation usually require solving minimax optimization  \citep{chen2022unified,zhan2022decentralized,foster2023complexity} or constrained optimization subproblems within data-dependent constraints \citep{wang2023breaking}.
+In comparison, 
+the optimization subproblems of MEX are 
+single-objective and do not have data-dependent constraints, and thus seem easier to implement. 
+For example, in practice, the inner problem can be solved by a regularized version of TD learning \citep{liu2023objective}, and the outer equilibrium finding can be realized by any fast method to calculate equilibrium \citep{hart2000simple,  anagnostides2022faster}.
+
+\iffalse 
+only uses a single objective approach, i.e.,  optimize the objective function $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ (Line \ref{line:optimize policy} in Algorithm \ref{alg:OES}) to balance the exploration and exploitation, with an equilibrium oracle (Line \ref{line:equilibrium oracle}) to directly calculate the equilibrium, and thus being easier for implementation. For example, in practice, the inner problem can be solved by a regularized version of TD learning \citep{liu2023objective}, and the outer equilibrium finding can be realized by any fast method to calculate equilibrium \citep{hart2000simple,  anagnostides2022faster}. %\nuoya{Write the detailed comparison between MEX and MAMEX.} 
+% Compared to single-agent MEX \citep{liu2023objective}, the  
+\fi 
+
+ In the following, we instantiate the empirical discrepancy function $L^{(i), k-1}$ for both the model-free setting and the model-based setting. 
+ %Denote data $\tau^{1:k} = \cup_{t=1}^k\{s_1^t,a_1^t,r_1^t,\cdots,s_H^t,a_H^t,r_H^t\}$ and observation $\xi_h^k = \{s_h^k,a_h^k,s_{h+1}^k\}$.
+ 
+\noindent\textbf{Model-Free Algorithm}
+ Under the model-free setting, we define the empirical discrepancy function $L$ as follows.
+ For any $h \in [H]$ and $k \in [K]$, let  $\xi_h^k = \{s_h^k,a_h^k,s_{h+1}^k\}$.
+ For any $i\in [n]$, $\pi \in \Pi^{\mathrm{pur}}$ and $f \in \cF^{(i)}$,  we define 
+\begin{align}
+    L^{(i),k-1}(f, \pi,\tau^{1:k-1}) &= \sum_{h=1}^H \sum_{j=1}^{k-1}\Big[\big (l_h^{(i)}(\xi_h^j,f,f,\pi)\big)^2-\inf_{f'_h \in \cF_h^{(i)}}  \big (l_h^{(i)}(\xi_h^j,f',f,\pi) \big)^2\Big]\label{eq:def of L},
+\end{align}
+where 
+$
+    l_h^{(i)}(\xi_h^j, f,g, \pi) = (f_h(s_h^j, a_h^j)-r_h^{(i)}(s_h^j, a_h^j)-\langle g_{h+1}(s_{h+1}^j,\cdot), \pi_{h+1}(\cdot \mid s_{h+1}^j)\rangle_{\cA})^2$ is the mean-squared Bellman error involving $f_h$ and $g_{h+1}$. 
+    
+In Lemma \ref{lemma:concentration}, we can show that $L^{(i),k-1}(f,\pi,\tau^{1:k-1})$ is an upper bound of $\sum_{s=1}^{k-1} \ell^{(i),s}(f,\pi) $, where $\ell^{(i),s}$ is defined in \eqref{eq:modelfree discrepancy}.     Thus, the function $L^{(i), k-1}$  can be used to control the training error in the definition of MADC. 
+
+\noindent\textbf{Model-Based Algorithm}
+For the model-based setting, 
+we define $L^{(i), k-1}$ as the negative log-likelihood: 
+%Motivated by previous works for model-based function approximation \citep{liu2022optimistic, zhong2022gec},  the empirical discrepancy function $L$ for model-based RL problems can be defined by the negative log-likelihood loss for model-based RL problems:
+\begin{align}\label{eq:model based L}
+    L^{(i),k-1}(f, \pi,\tau^{1:k-1}) = \sum_{h=1}^H \sum_{j=1}^{k-1} -\log \PP_{h,f}(s_{h+1}^j\mid s_h^j,a_h^j).
+\end{align}
+As we will show in Lemma \ref{lemma:concentration:model-based}, the function $L^{(i),k-1}$ can be used to control the training error in \eqref{eq:MADC}, 
+where $\ell^{(i),s}$ is defined in \eqref{def:modelbased discrepancy}.
+
+ 
+%Intuitively, for both model-free and model-based algorithms, the empirical estimate of discrepancy function $L^{(i),k}(f, \pi,\tau^{1:k})$ represents the in-sample inconsistency for function $f$ and policy $\pi$ till episode $k$. 
+
+\iffalse 
+\begin{algorithm}[H]
+    \begin{algorithmic}[1]
+      \small  
+	\caption{\textbf{M}ulti-\textbf{A}gent \textbf{M}aximize-to-\textbf{EX}plore (MAMEX)}
+	\label{alg:multi-agent io}
+	\STATE \textbf{Input:} Hypothesis class $\cF$, parameter $\eta>0$, and an equilibrium solving oracle $\mathsf{EQ}$.
+        \FOR{$k = 1,2,\cdots,K$}
+        \STATE Compute  $\overline{V}_i^k(\pi)$  defined in \eqref{def:regularized_opt} for all $\pi \in \Pi^{\mathrm{pur}}$ and all $i\in[n]$.
+        \STATE Compute the NE/CCE/CE 
+        of the normal-form game defined  on $\Pi^{\mathrm{pur}}$ with payoff functions $  \{\overline{V}_i^k(\pi)\}_{i=1}^n$: 
+        $ \pi^k \leftarrow \textsf{EQ}(\overline{V}_1^k , \overline{V}_2^k, \cdots, \overline{V}_n^k ) $. \label{line:equilibrium oracle}
+        \STATE   Sample a pure joint policy $\zeta^k \sim \pi^k$, and collect a  trajectory 
+        $\{s_h^k, a_h^k \}_{h\in [ H]} $ following $\zeta^k$.
+
+        
+        \STATE Update $\{L^{(i),k}\}_{i=1}^n $ according to \eqref{eq:def of L} (model-free) or  \eqref{eq:model based L} (model-based). 
+        \ENDFOR
+ \end{algorithmic}
+ \end{algorithm}
+\fi 
+
+ \iffalse 
+ \vspace{-1.5em}
+ \begin{algorithm}[H]
+     \begin{algorithmic}[1]
+         \caption{\textbf{O}ptimism \textbf{E}quilibrium \textbf{S}olver (OES)}
+         \label{alg:OES}
+         \STATE \textbf{Input}: $\{\hat{V}^{(i),\pi,k}(f): i \in [n], \pi \in \Pi^{\mathrm{pur}}, f \in \cF\}$.
+         \FOR{$i=1,2,\cdots,n$}
+            \STATE Let $\overline{V}_i \in \RR^{|\Pi^{\mathrm{pur}}|}$ with its $\pi$-th entry equal to $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ for $\pi \in \Pi^\mathrm{pur}.$\ \ ($\cF^{(i)} = \cF$ for model-based problems)\label{line:optimize policy}
+         \ENDFOR
+         \RETURN $\textsf{EQ}(\overline{V}_1, \overline{V}_2, \cdots, \overline{V}_n)$.
+     \end{algorithmic}
+ \end{algorithm}
+\fi 
+%The pseudo-code of MAMEX is in Algorithm \ref{alg:multi-agent io}.  In each episode, it contains two main steps: 
+ % \begin{itemize}[leftmargin = *]
+ %     \item At the first step, the algorithm computes the regularized value function $\hat{V}^{(i),\pi,k}(f)$ and utilizes a subroutine Algorithm \ref{alg:OES} that adapted from \citep{jin2020sample} to compute a joint policy $\pi^k$. This subroutine takes the regularized value function $\widehat{V}^{(i),\pi}(f)$ as input, computes the upper bound $\overline{V}_i^k(f) = \sup_{f \in \cF} \hat{V}^{(i),\pi,k}(f)$ for agent $i$ under policy $\pi$, and then calculate the equilibrium of $(\overline{V}_1,\cdots,\overline{V}_n)$ (NE/CCE/CE) of upper bound $\overline{V}_i^k(f)$. 
+ %     Indeed, we construct a normal-form game where the set of pure strategies of agent $i$ is the pure policy set $\Pi_i^{\mathrm{pur}}$. When all the agents execute the policy $\pi$, the agent $i$ will receive the $\pi$-th entry of $\overline{V}_{i}$ as a reward.  The returned equilibrium is a mixture of all the pure joint policies, which can be regarded as an optimal equilibrium with respect to $\hat{V}(f)$ for all agents.
+ %    Note that the previously proposed algorithms always contain impractical complicated optimization problems within data-dependent level set as constraints or complex multi-objective minimax optimization sub-procedures \citep{chen2022unified,zhan2022decentralized,wang2023breaking,foster2023complexity}.
+ % Instead, our algorithm only uses a single objective optimization $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ (Line \ref{line:optimize policy} in Algorithm \ref{alg:OES}) with an equilibrium oracle (Line \ref{line:equilibrium oracle}), thus being easier for implementation. 
+
+ %     \item The second step is to collect the trajectory following $\pi^k$. Then, the algorithm updates the empirical discrepancy function. 
+ %     The sampling of a pure joint policy is beneficial since it allows us to apply the union bound specifically to pure joint policies, which avoids taking the union bound for infinite joint policies $\pi \in \Pi$. %Secondly, it is necessary because Algorithm \ref{alg:OES} computes the equilibrium solely for pure joint policies.%Sample a pure joint policy can help us to take union bound only on pure joint policy. It is also necessary because Algorithm \ref{alg:OES} calculates the equilibrium only for a pure joint policy.
+ % \end{itemize}
+
+
+%TODO: explain the equilibrium
+
+ 
+ 
+%The previous algorithm always contains impractical complicated optimization problems and complex sampling subprocedure \citep{chen2022unified,wang2023breaking,foster2023complexity}.
+% Instead, our algorithm only uses a simple objective optimization $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ (Line \ref{line:optimize policy} in Algorithm \ref{alg:OES}), thus being easier for implementation. 
+ %\nuoya{Add some comparisons between previous work.}
+ % Note that the previously proposed algorithms always contain impractical complicated optimization problems within data-dependent level set as constraints \citep{wang2023breaking}, or complex minimax optimization and sampling sub-procedures \citep{chen2022unified,zhan2022decentralized,foster2023complexity}.
+ % Compared to them, our algorithm only uses a single objective optimization $\sup_{f \in \cF^{(i)}}\hat{V}^{(i),\pi,k}(f)$ (Line \ref{line:optimize policy} in Algorithm \ref{alg:OES}) with an equilibrium oracle (Line \ref{line:equilibrium oracle}), thus seems easier for implementation. 
+ % %Compared to the previous work on general function approximation in general-sum MG \citep{chen2022unified,wang2023breaking,cui2023breaking,foster2023complexity}, with an equilibrium solving oracle (Line \ref{line:equilibrium oracle}), our algorithm only needs to optimize a regularized value function, i.e. $\sup_{f \in \cF^{(i)}} \hat{V}^{(i),\pi,k}(f)$, which avoids solving the optimization problem within the data-dependent level sets or complicated sampling procedures.  
+ % Compared to the single-agent MEX algorithm \citep{liu2023objective}, the discrepancy function $L$, the optimization goal and the regularized value function $\hat{V}$ are defined on the function-policy pair $(f,\pi) \in \cF^{(i)}\times \Pi^{\mathrm{pur}}$.  This policy-search approach can help us  deal with the challenges brought by the non-uniqueness of optimal equilibria under function approximation. We also use Algorithm~\ref{alg:OES} to compute the equilibrium instead of the greedy exploration policy in \cite{liu2023objective}.
+ % Thus, the regret analysis of MAMEX is technically more challenging compared to single-agent MEX.%, due to the non-uniqueness of optimal equilibria.
+ % %Moreover, due to the non-uniqueness of optimal equilibria, the regret analysis of general-sum MG is technically more difficult than the single-agent RL.
+
+ \subsection{Theoretical Results}
+ In this subsection, we present our main theoretical results and show that MAMEX (Algorithm \ref{alg:multi-agent io}) is sample-efficient for learning NE/CCE/CE in the context of  general function approximation.
+ \begin{theorem}\label{thm:mainresult}
+    Let the discrepancy function $\ell^{(i),s}$  in \eqref{eq:MADC} be defined in \eqref{eq:modelfree discrepancy} and \eqref{def:modelbased discrepancy} for model-free and model-based settings,  respectively.
+Suppose Assumptions~\ref{assum: realizability} and  \ref{assum:decoup coeff} hold. By setting $K\ge 16$ and $\eta = 4/\sqrt{K}\le 1$, with probability at least $1-\delta$, the regret of Algorithm~\ref{alg:multi-agent io} after $K$ episodes is upper bounded by 
+ \begin{align*}
+     \mathrm{Reg}_{\mathrm{NE,CCE,CE}}(K)  & \le \widetilde{\cO}\Big(nH\sqrt{K}\Upsilon_{\cF,\delta}  + nd_{\mathrm{MADC}}\sqrt{K}+nd_{\mathrm{MADC}}H  \Big ) ,
+\end{align*} 
+where $\widetilde{\cO}(\cdot)$ hides absolute constants and polylogarithmic terms in $H$ and $K$,  and $\Upsilon_{\cF,\delta}$ is a term that quantifies the complexity of the hypothesis class $\cF$.
+In particular, we have 
+$ \Upsilon_{\cF,\delta} =  R^2\log(\max_{i \in [n]}\cN_{\cF^{(i)}}(1/K) \cdot | \Pi^{\mathrm{pur}} |/\delta) $ in the model-free setting and $\Upsilon_{\cF,\delta} = \log\left(\cB_{\cF}(1/K)/\delta\right)   $ in the model-based setting. 
+%$\log(\text{poly}(H,K))$. 
+
+%and $R= \sup_{i\in [n], \{s_h,a_h\}_{h=1}^H  \in (\cS \times \cA)^H }\sum_{h=1}^H  r_h^{(i)}(s_h,a_h)$ is the upper bound of the accumulative reward over $H$ steps. \nuoya{I add this because it makes the comparison more clear. We can delete $\sum_{h=1}^H r_h(s,a) \le 1$}  %and distance metric $\|\pi_1-\pi_2\|_{\infty,1} = \max_{s \in \cS}\|\pi_1(\cdot \mid s)-\pi_2(\cdot \mid s)\|_1.$ 
+%For model-based RL problems, we do not need Assumption \ref{assumption:completeness} and replace the $\max_{i \in [n]}\cN_{\cF^{(i)}}(1/K)|\Pi^{\mathrm{pur}}|$ to the $1/K$-bracketing number $\cB_{\cF}(1/K)$ of model classes  $\cF$. 
+% (See \S \ref{?} for definitions.) 
+ \end{theorem}
+%\nuoya{Improvement: 1. general function approximation 2. sample complexity}
+Theorem \ref{thm:mainresult} shows that our MAMEX achieves a sublinear  $\sqrt{K}$-regret for learning NE/CCE/CE, 
+where the multiplicative factor depends polynomially on the number of agents $n$ and horizon $H$. 
+Thus, MAMEX is sample-efficient in the context of the general function approximation. 
+Moreover, the regret depends on the complexity of the hypothesis class via two quantifies -- the MADC $d_{\mathrm{MADC}} $, which captures the inherent challenge of exploring the dynamics of the MG, and the quantity $\Upsilon_{\cF,\delta}$, which characterizes the complexity of estimating the true hypothesis $f^*$ based on data. 
+To be more specific, in the model-free setting, since we need to evaluate each pure policy, $\Upsilon_{\cF,\delta}$ contains $\log |\Pi^{\mathrm{pur}}|$ due to uniform concentration. 
+When reduced to the tabular setting, we can choose $\Pi^{\mathrm{pur}}$ to be the set of deterministic policies, and both $\Upsilon_{\cF,\delta} $ and $d_{\mathrm{MADC}} $ are polynomials of $|\cS|$ and $|\cA|$. 
+Furthermore, when specialized to tractable special cases with function approximation and some special pure policy class such as log-linear policy class \cite{cayci2021linear}, we show in \S \ref{sec:relation} that Theorem \ref{thm:bilinear class} yields regret upper bounds comparable  to existing works. 
+Moreover, 
+using the standard online-to-batch techniques, we can transform the regret bound into a  sample complexity result. We defer the details to   \S \ref{sec: sample complexity}.
+% Specifically, after running MEMAX for $K$ episodes, the random policy that outputs $\pi^k, k\in [K]$ uniformly random is an $\varepsilon$-approximate NE/CCE/CE, where $K$ depends on $\varepsilon$. 
+% \begin{corollary}\label{coroll:sample complexity}
+%     Under the same setting as in  Theorem \ref{thm:mainresult}, with probability at least $1-\delta$, when $K\ge \widetilde{\cO}\left(\left(n^2H^2 + n^2d_{\mathrm{MADC}}^2\Upsilon_{\cF,\delta}^2\right)\cdot \varepsilon^{-2}\right)$, if we output the mixture policy $\pi_{\mathrm{out}} = \mathrm{Unif}(\{     \pi^k \}_{k\in[K]})$, the output policy $\pi_{\mathrm{out}}$ is a $\varepsilon$-\{NE, CCE, CE\}.
+% \end{corollary}
+% \begin{proof}
+%     See \S\ref{sec: corollary} for the proof.
+% \end{proof}
+% Corollary \ref{coroll:sample complexity} shows that MAMEX %can learn a $\varepsilon$-approximate NE/CCE/CE within $\widetilde{\cO}(\mathrm{poly}(n, H, d_{\mathrm{MADC}})\cdot \varepsilon^{-2})$. Hence our algorithm 
+% is sample-efficient for learning all three equilibria of general-sum MGs under general 
+% function approximation. 
+
+
+
+
+
+
+ 
+%on the polynomial of the number of agents $n$, the multi-agent decoupling coefficient $d_{\mathrm{MADC}}$, the horizon $H$, the logarithm of the covering number $\log(\max_{i\in [n]}\cN_{\cF^{(i)}}(1/K))$ and the logarithm of the cardinality of the cover for pure policies $\log |\Pi^{\mathrm{pur}}|$. The no-regret property of Theorem \ref{thm:mainresult} demonstrates that our algorithmic framework ensures sample efficiency in learning NE/CCE/CE for both model-based and model-free RL problems under the general function approximation. The regret result is comparable to the existing works, and we provide the specific examples and results in Section \ref{sec:relation}. 
+
+ %Moreover, when compared to the previous algorithms for multi-player general-sum MGs with tabular setting or linear function approximation \citep{xie2020learning,bai2020near,liu2021sharp,liu2022sample, chen2022almost}, MAMEX is a more general algorithmic framework that unifies the model-free and model-based setting under the general function approximation.  
+%Also, %compared to all previous model-free and model-based algorithms under the general function approximation \citep{wang2023breaking, foster2023complexity},
+%MAMEX only contains a simple optimization problem rather than complex multi-objective or minimax optimization subproblems \citep{foster2023complexity,chen2022unified} or constrained optimization problems within a data-dependent constraint set \citep{wang2023breaking}.
+%Compared to the model-free works for general-sum MG under the general function approximation \citep{wang2023breaking}, we provide per-step sublinear regret, which is not included in their work.
+%In particular, when considering specific structural conditions such as Linear Bellman Complete MGs, the coefficient $d_{\mathrm{MADC}}$ and the covering number are both polynomials in the  parameters of problems. Hence, our algorithm achieves comparable regret to existing works. 
+%More discussions about the relationships between the functions with low MADC and other RL problems are provided in Section \ref{sec:relation}.
+
+% Nevertheless, we can utilize the standard online-to-batch techniques to transform the regret result into the sample complexity result. We put the result in the \S \ref{coroll:sample complexity}.
+% \begin{corollary}\label{coroll:sample complexity}
+%     Under the same setting as in  Theorem \ref{thm:mainresult}, with probability at least $1-p$, when $K\ge \widetilde{\cO}\left(\left(n^2H^2 + n^2d_{\mathrm{MADC}}^2\Upsilon_\cF^2\right)\cdot \varepsilon^{-2}\log(1/p)\right)$, if we output the mixture policy $\pi_{\mathrm{out}} = \mathrm{Unif}(\{     \pi^k \}_{k\in[K]})$, the output policy $\pi_{\mathrm{out}}$ is a $\varepsilon$-\{NE, CCE, CE\}.
+% \end{corollary}
+% Corollary \ref{coroll:sample complexity} shows that MAMEX %can learn a $\varepsilon$-approximate NE/CCE/CE within $\widetilde{\cO}(\mathrm{poly}(n, H, d_{\mathrm{MADC}})\cdot \varepsilon^{-2})$. Hence our algorithm 
+% is sample-efficient for learning all three equilibria of general-sum MGs under general 
+% function approximation. 
+
+%In particular, when considering specific structural conditions such as Linear Bellman Complete MGs \citep{wang2019optimism}, and pure policy classes such as the log-linear policy class \citep{cayci2021linear}, the parameter $d_{\mathrm{MADC}}$, and the logarithm of the covering number of function class and policy class are both polynomials in the parameters of problems. Hence, MAMEX provides comparable regret and sample complexity results to existing works. More discussions about the relationships between function classes with low MADCs and other RL problems are provided in Appendix  \ref{sec:relation}. 
+% This demonstrates the effectiveness and competitiveness of our approach in such structured settings.
+  
+ %When we consider some particular structural conditions like Linear Bellman Complete MGs, the coefficient $d_{DC}$ and the covering number are both polynomial in the parameters of problems. Thus our algorithm achieves comparable regret to the existing works. 
+
+%Compared to the decentralized multi-agent like~\cite{wang2023breaking,cui2023breaking}, they only require some special structural conditions for decentralized function class $f(s,a_i)$, while we need the special structural conditions for $f(s,a).$ Moreover, the centralized algorithm can achieve low per-episode regret instead of sample complexity result, and also a sample-efficient algorithm for NE with some particular structural assumptions.  Compared to the model-based algorithms in  \cite{chen2022unified} and the concurrent work \cite{foster2023complexity}, 
+%our model-free algorithm replace the log term $\log(\cN_\cM(1/K))$ to $\max_{i \in [n]}\log(\cN_{\cF^{(i)}}(1/K))$.
+
+%\nuoya{Compare to \cite{foster2023complexity}}
+ 
+ % \begin{remark}
+ % The $\Tilde{\cO}$ contains the log term $\log (\cN_\cC(1/K))$, where $\cN_\cC(1/K)$ is the $1/K$-covering number of $\cF \times \cF\times \Pi$ with respect to $l_h(\cdot,f,f',\pi)$.
+ % This is different from previous literature \cite{zhong2022gec,chen2022abc} by the extra policy space. It arises from the policy search style of our algorithm because we need to use concentration with respect to all policies $\pi$.
+ % \end{remark}
+%  \subsection{Analysis}
+%  \subsubsection{Proof of Model-free RL}
+%  \label{subsection:analysis}
+%  First, by Assumption~\ref{assum: realizability}, for any pure joint policy $\upsilon$,  there exists a function $f^{(i),\upsilon} \in \cF^{(i)}$ satisfies that it has no Bellman error with Bellman operator $\cT^{\upsilon}$ for any pure joint policy $\upsilon$  i.e. $\cT_h^{(i),\upsilon}f_{h+1}^{(i),\upsilon} = f_h^{(i),\upsilon}$.  
+%  Also, we
+%  denote $\hat{f}^{(i),\pi} = \arg \sup_{f \in \cF^{(i)}}\hat{V}_i^{\pi}(f)$ is the optimal function with respect to the regularized value $\hat{V}^{(i),\pi,k}(f)$ for the pure joint policy $\pi$ and agent $i$, then 
+
+%  % \begin{align*}
+%  %     &\ \ \ \ \ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho))-\eta L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1})]\\
+%  %     &= \EE_{\upsilon\sim \pi^k}[\sup_{f \in \cF^{(i)}}f(s_1,\upsilon(\rho))-\eta L^{k-1,(i)}(f,\upsilon)]\\
+%  %     &= \EE_{\upsilon\sim\pi^k}[\sup_{f \in \cF^{(i)}}\hat{V}_i^{\upsilon}(f)]\\
+%  %     &\ge \max_{\upsilon_i}\EE_{\upsilon_{-i}\sim \pi^k_{-i}}[\sup_{f \in \cF^{(i)}}\hat{V}_i^\upsilon(f)]\\
+%  %     &\ge \EE_{\upsilon\sim \pi_i^{k,\dag}}\EE_{\upsilon_{-i}\sim \pi^k_{-i}}[\sup_{f \in \cF^{(i)}}\hat{V}_i^\upsilon(f)]\\
+%  %     &\ge  \EE_{\upsilon\sim \pi_i^{k,\dag}}\EE_{\upsilon_{-i}\sim \pi^k_{-i}}[\hat{V}_i^\upsilon(f^{(i),\upsilon})]\\
+%  %     &= \EE_{\upsilon\sim \mu^{\pi^(i),k}}[f^{(i),\upsilon}- \eta L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1})]
+%  % \end{align*}
+%  \begin{align*}
+%      &\ \ \ \ \ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho))-\eta L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1})]\\
+%      % &= \sup_{f \in \cF^{(i)}}f(s_1,\pi^k(\rho))-\eta L^{k-1,(i)}(f,\pi^k)\\
+%      &= \EE_{\upsilon \sim \pi^k}\sup_{f \in \cF^{(i)}}\hat{V}_i^{\upsilon}(f)\\
+%      &\ge \max_{\upsilon_i \in \Pi^{\mathrm{pur}}}\EE_{\upsilon \sim \upsilon_i \times \pi_{-i}^k}[\sup_{f \in \cF^{(i)}}\hat{V}_i^{\upsilon}(f)]\ \ \ \ \ \ \mbox{(NE or CCE)}\\
+%      &\ge \EE_{\upsilon\sim \pi_i^{k,\dag}\times\pi_{-i}^k}[\sup_{f \in \cF^{(i)}}\hat{V}_i^{\upsilon}(f)]\\
+%      &\ge \EE_{\upsilon\sim \mu^{(i),\pi^k}}[f^{(i),\upsilon}(s_1,\upsilon(\rho))- \eta L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1})]
+%  \end{align*}
+ 
+
+% % \textcolor{red}{Note: Now we use the expectation of pure joint policy, which is also used in \cite{jin2020sample}}
+
+%  where $\mu^{(i),\pi^k} = (\pi_i^{k, \dag}, \pi_{-i}^{k})$ and $\pi^{(i),k,\dag}$ is the best response given the action of other agents $\pi^{k,(-i)}.$ The inequality in the $4$-th line is because of the property of Nash Equilibrium or Coarse Correlated Equilibrium. 
+ 
+ 
+ 
+ 
+%  Thus we have 
+%  \begin{align*}
+%      &\ \ \ \ \ \ \ \EE_{\upsilon\sim \mu^{(i),\pi^k}}f^{(i),\upsilon}[(s_1,\upsilon(\rho))]-\EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] \\&\le \eta \EE_{\upsilon\sim \mu^{(i),\pi^k}} L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1}) - \eta \EE_{\upsilon\sim \pi^k}L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1})
+%  \end{align*}
+
+ 
+% First, we can prove the concentration lemma, which shows that the empirical discrepancy function $L^{(i),k}(f, \pi,\tau^{1:k})$ is an estimate of true discrepancy function $\sum_{s=0}^{k-1} \ell^{(i),s}(f,\pi)$.
+
+% \begin{lemma}[Concentration Lemma]\label{lemma:concentration} For any $k \in [K]$ and pure joint policy $\{\zeta^{s}\}_{s=1}^k \in \Pi$ that be executed in Algorithm~\ref{alg:multi-agent io}, with probability at least $1-\delta$,
+%     \begin{align*}
+%         L^{(i),k}(f,\zeta^k) -\frac{1}{4}\left(\sum_{s=0}^{k-1}\ell^{(i),s}(f,\zeta^k)\right) \ge -\varepsilon_{conc},
+%     \end{align*}
+
+    
+%     where $\varepsilon_{conc} =\cO(H^3 \log\frac{HT\max_{i \in [n]}\cN_{\cF^{(i)}}(1/K)|\Pi^{\mathrm{pur}}|}{\delta})$  and 
+%     \begin{align*}
+%         \ell^{(i),s}(f,\zeta^k) = \sum_{h=1}^H \EE_{(s_h,a_h)\sim \zeta_h^s}((f_h-\cT_h^{(i),\zeta^k}f_{h+1})(s_h,a_h))^2.
+%     \end{align*}
+% \end{lemma}
+% In other words, if we define the event as 
+% \begin{align*}
+%     \cE_1 = \{L^{(i),k}(f,\zeta^k) -\frac{1}{4}\left(\sum_{s=0}^{k-1}\ell^{(i),s}(f,\zeta^k)\right) \ge \varepsilon_{conc}\},
+% \end{align*}
+% we have  $\Pr\{\cE_1\} \ge 1-\delta.$
+%  The $\varepsilon_{conc}$ contains the term $|\Pi^{\mathrm{pur}}|$ in the logarithm. It is because we use policy search style algorithm.
+% \begin{lemma}[Optimal Concentration Lemma]\label{lemma:optimal concentration}
+%     For all index $i \in [n]$, all $\pi \in \Pi^{\mathrm{pur}}$ and function $f^{(i),\pi} \in \cF^{(i)}$ such that $\cT^{(i),\pi}f^{(i),\pi} = f^{(i),\pi}$, with probability at least $1-\delta$, we have 
+%     \begin{align*}
+%         L^{(i),k}(f^{(i),\pi},\pi) \le \varepsilon_{conc}.
+%     \end{align*}
+%     In other words, if we define the event as
+%     \begin{align*}
+%         \cE_2 = \{\forall\ i \in [n], \pi \in \Pi^{\mathrm{pur}},L^{(i),k}(f^{(i),\pi},\pi) \le \varepsilon_{conc} \},
+%     \end{align*}
+%     we have $\Pr\{\cE_2\}\ge 1-\delta.$
+% \end{lemma}
+
+
+% By Lemma~\ref{lemma:concentration} and \ref{lemma:optimal concentration}, for any $i \in [n]$, 
+% % \begin{align*}
+% %     &\ \ \ \ \ V_1^{\mu^{(i),\pi^k},(i)}(\rho) - V_1^{\pi^{k},(i)}(\rho) \\&= \EE_{\upsilon \sim \mu^{(i),\pi^k}}[f_1^{(i),\upsilon}(s_1,\upsilon(\rho))]-\EE_{\upsilon \sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\\&=\EE_{\upsilon \sim \mu^{(i),\pi^k}}[f_1^{(i),\upsilon}(s_1,\upsilon(\rho))]- \EE_{\upsilon \sim \pi^k}[\hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho))] + \EE_{\upsilon \sim \pi^k}[\hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho))]-\EE_{\upsilon \sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\\& \le
+% %     \eta \EE_{\upsilon\sim \mu^{(i),\pi^k}} [L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1})] - \eta \EE_{\upsilon\sim \pi^k}[L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1})] + \EE_{\upsilon \sim \pi^k}[\hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho))-V_1^{\upsilon,(i)}(\rho)]\\
+% %     &\le \eta \EE_{\upsilon\sim \mu^{(i),\pi^k}} [L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1})] - \eta \EE_{\upsilon\sim \pi^k}[L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1})] + \EE_{\upsilon \sim \pi^k}[\hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho))-V_1^{\upsilon,(i)}(\rho)]\\
+% %     & \le 2\eta\varepsilon_{conc} - \EE_{\upsilon\sim \pi^k}\left[\frac{\eta}{4} \sum_{s=0}^{k-1}\ell^{(i),s}(\hat{f}^{(i),\upsilon}, \upsilon) + \hat{f}_1^{(i),\upsilon}(s_1,\upsilon(\rho)) - V_1^{\upsilon,(i)}(\rho)\right].
+% % \end{align*}
+% under the event $\cE_1$ and $\cE_2$,
+% \begin{align*}
+%      &\ \ \ \ \ \EE_{\upsilon\sim \mu^{(i),\pi^k}}V_1^{\upsilon,(i)}(\rho) - \EE_{\upsilon\sim \pi^k}V_1^{\upsilon,(i)}(\rho) \\&= \EE_{\upsilon\sim \mu^{(i),\pi^k}}[f_1^{(i),\upsilon}(s_1,\upsilon(\rho))]-\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\\&=\EE_{\upsilon\sim \mu^{(i),\pi^k}}[f_1^{(i),\upsilon}(s_1,\upsilon(\rho))]- \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}]  + \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] -\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\\& 
+%      \le \eta \EE_{\upsilon\sim \mu^{(i),\pi^k}} [L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1})] - \eta \EE_{\upsilon\sim \pi^k}L^{k-1,(i)}[(\hat{f}^{(i),\upsilon},\upsilon)]+ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] -\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\\
+%     &\le \eta \varepsilon_{conc} - \eta \EE_{\upsilon\sim \pi^k}L^{k-1,(i)}[(\hat{f}^{(i),\upsilon},\upsilon)]+ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] -\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]
+%     % \\& \le 2\eta\varepsilon_{conc} - \left[\frac{\eta}{4} \sum_{s=0}^{k-1}\ell^{(i),s}(f^{(i),\zeta^k,*}, \zeta^k)\right] + f_1^{(i),\zeta^k,*}(s_1,\zeta^k(\rho)) - V_1^{\zeta^(i),k}(\rho).
+% \end{align*}
+% The last ineqaulity is derived by Lemma~\ref{lemma:concentration}, Lemma~\ref{lemma:optimal concentration} and the fact $\cT_h^{(i),\pi}f_{h+1}^{(i),\upsilon} = f_h^{(i),\upsilon}$ for any $\upsilon \in \Pi$.
+
+
+
+% Now denote the index $i \in [n]$ as $i = \argmax_{i \in [n]}V_1^{\mu^{(i),\pi^k},(i)}(\rho) - V_1^{(i),\pi^k}$.
+% By choosing $\frac{\eta}{4} = \frac{1}{\mu} = \frac{1}{\sqrt{K}}$ and Assumption~\ref{assum:decoup coeff}, under the event $\cE_1$ and $\cE_2$ we can get 
+
+% \begin{align}
+%     Reg(K) &= \sum_{k=1}^K \max_{i \in [n]}\left\{ V_1^{\mu^{(i),\pi^k},(i)}(\rho) - V_1^{(i),\pi^k}(\rho)\right\}\nonumber\\
+%     &= \sum_{k=1}^K \EE_{\upsilon\sim \mu^{\pi^k,(i)}}[ V_1^{\upsilon,(i)}(\rho)] -\EE_{\upsilon\sim \pi^k} V_1^{\upsilon,(i)}(\rho)\nonumber\\
+%     % &= \sum_{k=1}^K \max_{\upsilon_{i}}\EE_{\upsilon_{-i}\sim \pi^k_{-i}}[V_1^{\upsilon_{i}\times \upsilon_{-i},(i)}(\rho)] -\EE_{\upsilon\sim \pi^k}[ V_1^{\upsilon,(i)}]\\
+%     % &\le \sum_{k=1}^K \EE_{\upsilon_{-i}\sim \pi^k_{-i}}\left[\max_{\upsilon_{i}}V_1^{\upsilon_{i}\times \upsilon_{-i},(i)}(\rho)\right] -\EE_{\upsilon\sim \pi^k}[ V_1^{\upsilon,(i)}]\ \ \ \ \ \ \mbox{(Jensen's inequality)}\\
+%     % & = \sum_{k=1}^K \EE_{\upsilon\sim \pi^k}\left[V_1^{\mu^{\upsilon,(i)},(i)}(\rho) - V_1^{\upsilon,(i)}\right]\ \ \ \ \ \ \mbox{(The definition of the best response)}\\
+%     &\le \sum_{k=1}^K \eta \varepsilon_{conc} - \eta \EE_{\upsilon\sim \pi^k}L^{k-1,(i)}[(\hat{f}^{(i),\upsilon},\upsilon)]+ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] -\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\label{ineq:regret step 1}
+%     % &\le \sum_{k=1}^K  V_1^{\mu^{\zeta^k,(i)},(i)}(\rho) - V_1^{\zeta^k,(i)} + O(H\sqrt{K})\ \ \ \ \ \ \mbox{(Azuma-Hoeffding's inequality)}\\
+%     %&=\varepsilon_{conc}\sqrt{K} + \sum_{k=1}^K \left(\EE_{\upsilon\sim \zeta^k}\left[\frac{\eta}{4}\sum_{s=0}^{k-1}\ell^{s,(i)}(f^{(i),\upsilon, *}, \upsilon) + f_1^{(i),\upsilon, *}(s_1,\upsilon(\rho)) - V_1^{\upsilon,(i)}(\rho)\right]\right)+ O(H\sqrt{K})\\
+%     % &=\varepsilon_{conc}\sqrt{K} + \sum_{k=1}^K \left(\frac{\eta}{4}\sum_{s=0}^{k-1}\ell^{s,(i)}(f^{(i),\zeta^k, *}, \zeta^k) + f_1^{(i),\zeta^k, *}(s_1,\zeta^k(\rho)) - V_1^{\zeta^k,(i)}(\rho)\right)+ O(H\sqrt{K})\\
+%     % & \le \cO(\varepsilon_{conc}\sqrt{K}) + d_{\mathrm{MADC}}\sqrt{K} + O(\sqrt{K})+ O(H\sqrt{K})\\
+%     % & = O(d_{\mathrm{MADC}}\sqrt{K})+ O(H\sqrt{K}).
+% \end{align}
+% Now since $\hat{f}^{(i),\upsilon} = \argmax_{f \in \cF^{(i)}}[f_1(s_1,\upsilon_1(\rho))-\eta L^{k-1,(i)}(f,\upsilon)]$ is the optimal function with respect to the regularized value,  under the event $\cE_2$ we have 
+% \begin{align*}
+% \hat{f}^{(i),\upsilon}_1(s_1,\upsilon(\rho)) - \eta L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1}) \ge f^{(i),\upsilon}_1(s_1,\upsilon(\rho)) - \eta L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1}),
+% \end{align*}
+% then we have 
+% \begin{align*}
+%     0\le \eta L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon,\tau^{1:k-1}) &\le \hat{f}^{(i),\upsilon}_1(s_1,\upsilon(\rho)) - f^{(i),\upsilon}_1(s_1,\upsilon(\rho)) + \eta L^{k-1,(i)}(f^{(i),\upsilon},\upsilon,\tau^{1:k-1}) \\&\le H + \eta\varepsilon_{conc}\ \ \ \ \ \mbox{(Use Lemma \ref{lemma:optimal concentration})}.
+% \end{align*}
+% \textcolor{red}{}
+% Then if we define $L^{k-1,(i)}_{2\varepsilon_{conc}}(\hat{f}^{(i),\upsilon}) = L^{k-1,(i)}(\hat{f}^{(i),\upsilon})\cdot \II\{\eta L^{k-1,(i)}(\hat{f}^{(i),\upsilon})\le 2\varepsilon_{conc}\}$, then if we define the event as 
+% \begin{align*}
+%     \cE_3=\left\{\forall \ i \in [n], \upsilon \in \Pi^{\mathrm{pur}}, L^{k-1,(i)}_{2\varepsilon_{conc}}(\hat{f}^{(i),\upsilon}) = L^{k-1,(i)}(\hat{f}^{(i),\upsilon})\right\}
+% \end{align*}
+% we will have $\cE_3\subseteq \cE_2$.
+% % Thus for any pure policy $\upsilon$,  
+% % \begin{align*}
+% %     \Bigg|\hat{f}_1^{(i),\upsilon}-V_1^{\upsilon,(i)}(\rho)-\eta L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon)\Bigg|  \le O(H\varepsilon_{conc}+H) = O(H\varepsilon_{conc}) 
+% % \end{align*}
+% Since the policy $\zeta^k$ that algorithm executed is sampled from $\pi^k$, then the sequence $\{Y_k\}_{k=1}^K$ with
+% \begin{small}
+% \begin{align*}
+%     Y_k=\EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}-V_1^{\upsilon,(i)}(\rho)-\eta L_{2\varepsilon_{conc}}^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon)] - \left(\hat{f}_1^{(i),\zeta^k}-V_1^{\upsilon,(i)}(\rho)-\eta L_{2\varepsilon_{conc}}^{k-1,(i)}(\hat{f}^{(i),\zeta^k},\zeta^k)\right)
+% \end{align*}
+% \end{small}
+% is a martingale difference sequence with respect to the filtration 
+% \begin{align*}
+%     \cF_k = \bigcup_{t=1}^k \{Y_k, s_1^t, a_1^t, r_h^{(i_t)}(s_1^t, a_1^t),\cdots,s_H^t, a_H^t, r_H^{(i_t)}(s_H^t, a_H^t)\}
+% \end{align*}
+% Now by Azuma-Hoeffding's inequality 
+%  and $Y_k\le H + 2\varepsilon_{conc}\le 3\varepsilon_{conc}$, with probability at least $1-\delta$ we have
+% \begin{small}
+% \begin{align}
+%     &\ \ \Bigg|\sum_{k=1}^K\left[ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}-V_1^{\upsilon,(i)}(\rho)-\eta L_{2\varepsilon_{conc}}^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon)] - \left(\hat{f}_1^{(i),\zeta^k}-V_1^{\upsilon,(i)}(\rho)-\eta L_{2\varepsilon_{conc}}^{k-1,(i)}(\hat{f}^{(i),\zeta^k},\zeta^k)\right)\right]\Bigg |\nonumber\\
+%     & \le O(\varepsilon_{conc}\sqrt{K})\label{ineq:azuma}
+% \end{align}
+% \end{small}
+% Define the event $\cE_4$ as the Eq~\eqref{ineq:azuma} holds.
+% Now by taking the union bound, with probability at least $1-3\delta$, under the event $\cE_1,\cE_2,\cE_3$ and $\cE_4$, we can get
+
+% \begin{align*}
+%     &\ \ \ \ Reg(K) \\&\le \sum_{k=1}^K \eta \varepsilon_{conc} - \eta \EE_{\upsilon\sim \pi^k}[L^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon)]+ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] -\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\ \ \ \ \ \mbox{Eq~\eqref{ineq:regret step 1}}\\
+%     &= \sum_{k=1}^K \eta \varepsilon_{conc} - \eta \EE_{\upsilon\sim \pi^k}[L_{2\varepsilon_{conc}}^{k-1,(i)}(\hat{f}^{(i),\upsilon},\upsilon)]+ \EE_{\upsilon\sim \pi^k}[\hat{f}_1^{(i),\upsilon}] -\EE_{\upsilon\sim \pi^k}[V_1^{\upsilon,(i)}(\rho)]\ \ \ \ \ \mbox{(The event $\cE_3$)}\\
+%     &\le \sum_{k=1}^K \left(\eta \varepsilon_{conc} - \eta L^{k-1,(i)}(\hat{f}^{(i),\zeta^k},\zeta^k)+ \hat{f}_1^{(i),\zeta^k} -V_1^{\zeta^k,(i)}(\rho)\right) + \widetilde{\cO}(H\varepsilon_{conc}\sqrt{K})\ \ \ \ \ \mbox{(The event $\cE_4$)}\\
+%     &\le O(\varepsilon_{conc}\sqrt{K}) - \sum_{k=1}^K\left(\frac{\eta}{4}\left(\sum_{s=0}^{k-1}\ell^{(i),s}(f,\zeta^k)\right)\right)+\sum_{k=1}^K \left(\hat{f}_1^{(i),\zeta^k} -V_1^{\zeta^k,(i)}(\rho)\right) + \widetilde{\cO}(H\varepsilon_{conc}\sqrt{K})\ \ \ \ \ \mbox{(The event $\cE_1$)}\\
+%     &\le \widetilde{\cO}(H\varepsilon_{conc}\sqrt{K}) + \mu \cdot d_{\mathrm{MADC}} +    O(\sqrt{K})\ \ \ \ \ \mbox{(Use MADC)}\\
+%     &\le \widetilde{\cO}(H\varepsilon_{conc}\sqrt{K}) + \widetilde{\cO}(d_{\mathrm{MADC}}\sqrt{K})
+% \end{align*}
+
+% \subsection{Proof of Model-based RL}
+
+
+% \begin{remark}
+%     There is another metric $Reg(K) = \sum_{k=1}^K \sum_{i=1}^n V_1^{\mu^{(i),\pi^k}}(\rho) - V_1^{\pi^{(i),k}}$. 
+% \end{remark}
+
+ 
+

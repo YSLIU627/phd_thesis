@@ -1,0 +1,58 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Model-free \texttt {MEX-MF} in sparse and standard MuJoCo locomotion tasks.\relax }}{77}{figure.caption.21}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{77}{subfigure.1.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{77}{subfigure.1.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{77}{subfigure.1.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{77}{subfigure.1.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{77}{subfigure.1.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{77}{subfigure.1.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{77}{subfigure.1.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{77}{subfigure.1.8}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Model-based \texttt {MEX-MB} in sparse and standard MuJoCo locomotion tasks.\relax }}{78}{figure.caption.22}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{78}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{78}{subfigure.2.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{78}{subfigure.2.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{78}{subfigure.2.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{78}{subfigure.2.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{78}{subfigure.2.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{78}{subfigure.2.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{78}{subfigure.2.8}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Model-free \texttt {MEX-MF} in standard MuJoCo locomotion tasks with different $\eta $.\relax }}{79}{figure.caption.25}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{79}{subfigure.3.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{79}{subfigure.3.2}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Model-free \texttt {MEX-MF} in standard MuJoCo locomotion tasks with and without the $\texttt {CQL}$ trick.\relax }}{80}{figure.caption.27}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{80}{subfigure.4.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{80}{subfigure.4.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{80}{subfigure.4.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{80}{subfigure.4.4}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces \small \textbf {Left:} Reward overoptimization due to distributional shift and uncertainty in reward. \textbf {Middle:} Overoptimization can cause the probability of outputting the preferred responses from preference data to decrease substantially using original DPO proposed by \citep {rafailov2024direct}. Our algorithm (RPO) can significantly alleviate this decrease. See more discussions in Section\nobreakspace {}\ref {sec: experiment}. \textbf {Right:} For the illustration of the intuition behind the success of RPO, we give a simple example with no prompts and only three responses $a$, $b$, and $c$ \citep {xu2024dpo}. The dataset $\mathcal {D}$ only consists of a single data point where response $a$ is preferred than response $b$ (as indicated by the label $1$). Writing out the DPO loss, one needs to minimize $\log (1+(\pi (b)/\pi (a))^\beta )$ for $0\leq \pi (a)+\pi (b)\leq 1$, which gives $\pi (b)=0$ and leaves $\pi (a)$ arbitrary. Thus possible solutions to DPO objective would bring out non-zero probabilities of response $c$ that is not desirable since $r^{\star }(c)=0$. In contrast RPO objective simultaneously maximizes another term $\log \pi (a)$ as regularizer, avoiding the output of response $c$. \relax }}{87}{figure.caption.31}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{87}{subfigure.1.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces PCA of the embeddings of prompts in the training dataset of the beta series (Ultrafeedback), MT-Bench, and AlpacaEval 2.0. \relax }}{108}{figure.caption.43}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces PCA of the embeddings of prompts in the training dataset of the gemma series (Argilla-DPO-Mix-7K), MT-Bench, and AlpacaEval 2.0. \relax }}{108}{figure.caption.43}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Log probability of chosen responses during the training of RPO (gemma) and DPO (gemma).\relax }}{111}{figure.caption.49}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Pairwise annotations (by GPT-4) on RPO (beta) vs. DPO (beta) on the test split of the Ultrafeedback dataset.\relax }}{111}{figure.caption.49}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Pairwise annotations (by GPT-4) on RPO (gemma) vs. DPO (gemma) on the test split of the Argilla-DPO-Mix-7K dataset.\relax }}{111}{figure.caption.49}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Construction of the reward-augmented preference dataset.\relax }}{121}{figure.caption.59}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Performance of the base models, the models trained with DPO on UltraFeedback, and the models trained with DPO on reward-augmented ultrafeedback on AlpacaEval 2.0, MT-Bench, and Arena-Hard-Auto benchmarks. The complete table is deferred to Appendix \ref {sec_full}.\vspace {-0.3cm}\relax }}{126}{figure.caption.65}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {AlpacaEval 2.0 results. Left: Length-Controlled (LC) win rates. Right: Win rates.}}}{126}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {MT-Bench average score.}}}{126}{subfigure.2.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {Arena-Hard-Auto score.}}}{126}{subfigure.2.3}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Our method helps mitigate the unlearning issue of DPO.\relax }}{130}{figure.caption.72}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Comparison with DPA, SteerLM, and (Info)NCA.\relax }}{133}{figure.caption.80}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Intuition of our method. For a fixed prompt $x$, a reward model $r(x, y)$ tries to fit the ground-truth reward $r^*(x, y)$. The \textcolor {lightblue}{blue} and \textcolor {darkgreen}{green} RMs are equally good when using standard reward-fitting loss $\mathcal {L}_{\text {lr}}$, since the observed preference data (\textcolor {red}{red} stars) are fitted equally well. However, the \textcolor {darkgreen}{green} RM has a larger $\max _y r(x, y)$ and thus a lower optimistically biased loss $\mathcal {L}_{\text {lr}} - \alpha \max _y r(x, y)$. Therefore, the response $y_u$ at which the uncertainty is high can be elicited and then proceeded for human feedback to reduce uncertainty.\relax }}{137}{figure.caption.81}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Pairwise comparison between SELM, iterative DPO, and base models. Scores represent the LC win rates of the row models against the column models. Models positioned in higher rows have higher LC win rates against the base model and thus better performance.\relax }}{151}{figure.caption.90}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{151}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{151}{subfigure.2.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Ablation on the optimism coefficient $\alpha $ and the change of the reward distribution. \textbf {Left:} The length-controlled win rates of SELM with different $\alpha $ on AlpacaEval 2.0. \textbf {Middle:} Comparison of reward distributions at iteration 2 with different $\alpha $. \textbf {Right:} SELM initially explores and then shifts to higher-reward regions as more training iterations are performed.\relax }}{154}{figure.caption.92}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Difference of implicit reward between SELM and DPO on the chosen and rejected responses. SELM assigns a higher implicit reward than DPO for both responses.\relax }}{155}{figure.caption.93}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces SELM actively explores by favoring high-reward responses.\relax }}{155}{figure.caption.94}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Illustration of the stochastic griworld environment \citep {eysenbach2022mismatched}.\relax }}{266}{figure.caption.114}%
+\contentsline {figure}{\numberline {A.2}{\ignorespaces Model-based \texttt {MEX-MB} in the stochastic gridworld environment.\relax }}{266}{figure.caption.114}%
+\contentsline {figure}{\numberline {A.3}{\ignorespaces Ablation of the iterative DPO baseline. We conduct a grid search over the iteration number, batch size, learning rate, and designs of the dataset update rule.\relax }}{318}{figure.caption.143}%

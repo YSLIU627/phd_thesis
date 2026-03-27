@@ -1,0 +1,18 @@
+\chapter{Paper V: Sample-Efficient Multi-Agent RL}
+\label{chap:paper4}
+
+\section*{Chapter Overview}
+
+This chapter presents the work published as \citet{xiong2024mamex}: \emph{Sample-Efficient Multi-Agent RL: An Optimization Perspective} (ICLR 2024). This chapter is placed last among the five to represent the broadest extension of the dissertation's objective-centric methodology: from single-agent RL and preference-based alignment to general-sum multi-agent reinforcement learning, where the learning target is an equilibrium notion rather than an optimal policy. The core challenge is that the special relationship between the optimal policy and optimal value function, which MEX (Chapter~\ref{chap:paper1}) exploits directly, does not hold in general-sum Markov games -- each agent has its own value function, equilibria are not unique, and one must cover Nash equilibrium, correlated equilibrium, and coarse correlated equilibrium in a unified manner. This chapter introduces MAMEX (Multi-Agent Maximize-to-Explore), a framework that decouples the problem into two steps: an unconstrained MEX-style optimization over the hypothesis space to compute payoffs for each candidate joint policy, followed by an equilibrium-solving oracle applied to the resulting normal-form game over the joint policy class. To characterize exploration hardness in this multi-agent setting, a new complexity measure, the Multi-Agent Decoupling Coefficient (MADC), is introduced; it quantifies the gap between in-sample training error and out-of-sample prediction error and subsumes multi-agent counterparts of Bellman eluder dimension, bilinear class, and low witness rank instances. MAMEX achieves sublinear regret for NE, CCE, and CE learning in all low-MADC classes, and its model-free version constitutes the first algorithm to learn all three equilibrium notions sample-efficiently in general-sum Markov games with general function approximation.
+
+{
+\let\origsectionsymbol\S
+\renewcommand{\S}{\textsection}
+\input{../4.multi_agent_mex/intro.tex}
+\input{../4.multi_agent_mex/model.tex}
+\input{../4.multi_agent_mex/alg.tex}
+\input{../4.multi_agent_mex/relationship.tex}
+\input{../4.multi_agent_mex/example.tex}
+\input{../4.multi_agent_mex/conclusion.tex}
+\let\S\origsectionsymbol
+}

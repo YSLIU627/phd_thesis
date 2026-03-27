@@ -1,0 +1,113 @@
+\section{Proofs for Equivalence between Maximin and Minimax Objectives}\label{sec: further detail}
+
+
+
+
+\subsection{Proof of Theorem~\ref{thm: equivalence formal}}\label{subsec: proof equivalence formal}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm: equivalence formal}]
+    Consider denoting an auxiliary policy $\widehat{\pi}$ as 
+    \begin{align}
+        \widehat{\pi} \in \argmax_{\pi\in\Pi}\,\min_{r\in\cR} \phi(\pi,r).\label{eq: proof nash 0+}
+    \end{align}
+    By the definition of $\widehat{r}$ and $\widehat{\pi}$, the duality gap of $(\widehat{r}, \widehat{\pi})$, defined as 
+    \begin{align}
+        \mathrm{Dual}(\widehat{r}, \widehat{\pi}) := \max_{\pi\in\Pi}\phi(\pi, \widehat{r}) - \min_{r\in\cR}\phi(\widehat{\pi},r)
+    \end{align}
+    is zero. 
+    This is because the following deduction, 
+    \begin{align}
+        \mathrm{Dual}(\widehat{r}, \widehat{\pi}) &= \left(\max_{\pi\in\Pi}\phi(\pi, \widehat{r}) - \min_{r\in\cR}\,\max_{\pi\in\Pi} \phi(\pi,r) \right) \\
+        &\qquad + \left(\max_{\pi\in\Pi}\,\min_{r\in\cR} \phi(\pi,r) 
+ - \min_{r\in\cR}\phi(\widehat{\pi},r)\right)  \\
+ &= 0,\label{eq: proof nash 1}
+    \end{align}
+    where in the first equality we apply Lemma~\ref{prop: equivalence} that the minimax objective and the maximin objective are equivalent, and the last equality applies the definition of $\widehat{r}$ and $\widehat{\pi}$ respectively. 
+    Note that we can rewrite the duality gap as following
+    \begin{align}
+        \mathrm{Dual}(\widehat{r}, \widehat{\pi}) = \left(\max_{\pi\in\Pi}\phi(\pi, \widehat{r}) - \phi(\widehat{\pi},\widehat{r}) \right)+ \left(\phi(\widehat{\pi},\widehat{r})
+ - \min_{r\in\cR}\phi(\widehat{\pi},r)\right).\label{eq: proof nash 2}
+    \end{align}
+    Combining \eqref{eq: proof nash 1} and \eqref{eq: proof nash 2}, we can conclude that 
+    \begin{align}
+        \max_{\pi\in\Pi}\phi(\pi, \widehat{r}) = \phi(\widehat{\pi},\widehat{r})\quad \Rightarrow\quad \widehat{\pi} \in \argmax_{\pi\in\Pi}\phi(\widehat{r},\pi).\label{eq: proof nash 3}
+    \end{align}
+    Now comparing what $\pi_{\widehat{r}}$ and $\widehat{\pi}$ satisfy in \eqref{eq: equivalent formal 1} and \eqref{eq: proof nash 3} respectively, invoking Lemma~\ref{lem: unique pi} that the maximizer of $\phi(\cdot,r)$ given any $r\in\cR$ is unique on the support of $d_0$, we can conclude that 
+    \begin{align}
+        \pi_{\widehat{r}}(\cdot|x) = \widehat{\pi}(\cdot|x),\quad \forall x\in\mathrm{Supp}(d_0).\label{eq: proof nash 4}
+    \end{align}
+    Therefore, by \eqref{eq: proof nash 0+} and \eqref{eq: proof nash 4}, and the fact that $\phi(\pi,r)$ depends on $\pi$ only through its value on the support of $d_0$, we can conclude that 
+    \begin{align}
+        \pi_{\widehat{r}} \in \argmax_{\pi\in\Pi}\,\min_{r\in\cR} \phi(\pi,r). 
+    \end{align}
+    This finishes the proof of Theorem~\ref{thm: equivalence formal}.
+\end{proof}
+
+
+\subsection{Auxiliary Lemmas}
+
+
+
+\begin{lemma}[Equivalence of maximin and minimax objectives]\label{prop: equivalence}
+    % For simplicity, denoting 
+    % \begin{align}
+    %     \phi(\pi, r):= \eta\cdot\mathbb{E}_{x\sim d_0, a^1\sim\pi(\cdot|x), a^0\sim \pi^{\mathrm{ref}}(\cdot|x)}\Big[r(x,a^1) - r(x,a^0) -\beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big] +  {\cL}_{\cD}(r).\label{eq: phi theory}
+    % \end{align}
+    For the policy class $\Pi$ defined in \eqref{eq: policy class} and the reward model class $\cR$ satisfying Assumption~\ref{ass: regularity}, it holds that the maximin objective is equivalent to the minimax objective, i.e.,
+    \begin{align}
+        \max_{\pi\in\Pi}\,\min_{r\in \mathcal{R}}\phi(\pi,r) = \min_{r\in \mathcal{R}}\,\max_{\pi\in\Pi}\phi(\pi,r).
+    \end{align}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{prop: equivalence}]
+    The foundation of this result is a minimax theorem given by \cite{fan1953minimax} (Lemma~\ref{lem: minimax}).
+    In our setting, the policy class $\Pi$ is a nonempty set, and the reward model class $\mathcal{R}$ is a nonempty compact Hausdorff space.
+    Furthermore, by our choice of the policy class $\Pi$ in \eqref{eq: policy class}, $\Pi$ is a convex set. 
+    Meanwhile, the function $\phi$ is a concave function of $\pi\in\Pi$ since the dependence on $\pi$ is linear terms plus a negative KL term (concave).
+    Finally, by our assumption, the function $\phi$ is convex-like on the reward model class $\cR$ and is also continuous on $\mathcal{R}$.
+    As a result, all the conditions of Lemma~\ref{lem: minimax} are satisfied and the minimax theorem holds in our problem setup, finishing the proof of Lemma~\ref{prop: equivalence}.  
+\end{proof}
+
+\begin{lemma}[Minimax theorem \citep{fan1953minimax}]\label{lem: minimax} 
+    Let $\cX$ be a nonempty set (not necessarily topologized) and $\cY$ be a nonempty compact topological space. 
+    Let $f:\cX\times\cY\mapsto\mathbb{R}$ be lower semicontinuous on $\cY$.
+    Suppose that $f$ is concave-like on $\cX$ and convex-like on $\cY$, i.e., for any $x_1,x_2\in\cX$, $\alpha\in[0,1]$, there exists $x_3\in\cX$ such that 
+    \begin{align}
+        f(x_3,\cdot) \geq \alpha \cdot f(x_1,\cdot) + (1-\alpha)\cdot f(x_2,\cdot)\,\,\text{on $\cY$,}
+    \end{align}
+    and for any $y_1,y_2\in\cY$, $\beta\in[0,1]$, there exists $y_3\in\cY$ such that 
+    \begin{align}
+        f(\cdot, y_3) \leq \beta \cdot f(\cdot, y_1) + (1-\beta)\cdot f(\cdot, y_2)\,\,\text{on $\cY$.}
+    \end{align}
+    Then the following equation holds,
+    \begin{align}
+         \max_{x\in\cX}\,\min_{y\in\cY} f(x,y)=\min_{y\in\cY}\,\max_{x\in\cX} f(x,y).
+    \end{align}
+\end{lemma}
+
+
+\begin{lemma}[Unique maximizer of $\phi$]\label{lem: unique pi}
+    Consider the function $\phi$ defined as 
+    \begin{align}
+        \phi(\pi, r)&:= \eta\cdot\mathbb{E}_{x\sim d_0, a^1\sim\pi(\cdot|x), a^0\sim \pi^{\mathrm{base}}(\cdot|x)}\Big[r(x,a^1) - r(x,a^0) -\beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big] \\
+        &\qquad +  {\cL}_{\cD}(r). 
+    \end{align}
+    Then given any $r\in\cR$, the maximimzer of $\phi(\cdot,r)$ is unique on the support of $d_0$. 
+    \begin{proof}[Proof of Lemma~\ref{lem: unique pi}]
+        Given any $r\in\cR$, consider that 
+        \begin{align}
+            &\max_{\pi\in\Pi} \phi(\pi, r)\\
+            &\qquad= \eta\cdot \max_{\pi\in\Pi}\left\{\mathbb{E}_{x\sim d_0, a^1\sim\pi(\cdot|x)}\Big[r(x,a^1)  -\beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x)\|\pi^{\mathrm{ref}}(\cdot|x)\big)\Big]\right\} \\
+            &\qquad = \eta\cdot \max_{\pi\in\Pi}\left\{C_r - \beta\cdot \mathbb{E}_{x\sim d_0}\left[D_{\mathrm{KL}}\left(\pi(\cdot|x)\middle\| \frac{\pi^{\mathrm{ref}}(\cdot|x)\cdot \exp(\beta^{-1}\cdot r(x,\cdot))}{\int_{a'\in\cA}\mathrm{d}\pi^{\mathrm{ref}}(a'|x)\cdot \exp(\beta^{-1}\cdot r(x,a'))}\right)\right]\right\},\label{eq: proof unique 1}
+        \end{align}
+        where 
+        $$C_r=\mathbb{E}_{x\sim d_0}\left[\beta\cdot\log\left(\int_{a\in\cA}\mathrm{d}\pi^{\mathrm{ref}}(a|x)\cdot \exp\left(\beta^{-1}\cdot r(x,a)\right)\right)\right]$$ 
+        is a constant independent of $\pi$. 
+        Therefore, the maximizer of $\phi(\cdot,r)$ on the support of $d_0$ must equal to 
+        \begin{align}
+            \pi_r(\cdot|x) = \frac{\pi^{\mathrm{ref}}(\cdot|x)\cdot \exp(\beta^{-1}\cdot r(x,\cdot))}{\int_{a'\in\cA}\mathrm{d}\pi^{\mathrm{ref}}(a'|x)\cdot \exp(\beta^{-1}\cdot r(x,a'))},
+        \end{align}
+        which completes the proof of Lemma~\ref{lem: unique pi}.
+    \end{proof}
+\end{lemma}

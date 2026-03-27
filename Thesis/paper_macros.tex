@@ -1,0 +1,606 @@
+% Macro bundle for paper-based thesis integration.
+
+%-----------------------------------------------------------------%
+%
+% The latex macro
+%
+%-----------------------------------------------------------------%
+
+
+
+
+% -------- New Packages -------- %
+
+%------ kpfonts -------%
+%\usepackage{kpfonts}
+
+%------- some other packages -------%
+%\usepackage{enumerate}
+%\usepackage[usenames]{color}
+%\usepackage[dvips]{graphicx}
+%\usepackage[protrusion=true, expansion=true, tracking=true, spacing=true, final, babel]{microtype}
+%\usepackage{makecell}
+
+%\usepackage{refcheck}
+
+%\usepackage{fullpage}
+%--------- new defs --------%
+
+\def\sP{\mathscr{P}}
+\def\sB{\mathscr{B}}
+\def\lip{{\rm Lip}}
+\def\softmax{\mathop{\mathrm{softmax}}}
+\def\TV{\mathop{\mathrm{TV}}}
+\def\supp{\mathop{\mathrm{supp}}}
+\def\card{\mathop{\mathrm{card}}}
+\def\rank{\mathrm{rank}}
+\long\def\comment#1{}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\bPiox{\it NPN}}
+\def\vec{\mathop{\mathrm{vec}}}
+\def\dr{\displaystyle \rm}
+\def\ts{\textstyle}
+\def\skeptic{{\sc skeptic}}
+\providecommand{\bnorm}[1]{\Big\vvvert#1\Big\vvvert}
+\DeclarePairedDelimiterX{\norm}[1]{\|}{\|}{#1}
+\def \txb {\overbar{\xb}}
+\def \tx {\overbar{x}}
+\def\td{{\mathrm{TD}}}
+
+\def\bess{\bes\small }
+\def\Shat{{\widehat S}}
+\def\lam{\rho}
+\def\real{{\mathbb{R}}}
+\def\R{{\real}}
+\def\Ti{T_{\rm init}}
+\def\Tm{T_{\rm main}}
+\def\bcdot{{\bm \cdot}}
+\providecommand{\red}{\color{red}}
+\providecommand{\blue}{\color{blue}}
+\providecommand{\la}{\langle}
+\providecommand{\ra}{\rangle}
+\providecommand{\cIs}{\cI_{\hat{s}}}
+\def \hbeta {\widehat{\beta}}
+\def\msbe{\text{MSBE}}
+\def\mspbe{\text{MSPBE}}
+\def\Div{\mathop{\mathrm{div}}}
+\def\ID{\mathop{\mathrm{id}}}
+\def\law{\mathop{\mathrm{law}}}
+\def\sigmoid{\mathop{\mathrm{sigmoid}}}
+
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+
+\providecommand{\dimq}{m_q}
+
+
+%\addtolength{\textwidth}{1in} \addtolength{\oddsidemargin}{-0.5in}
+%\addtolength{\textheight}{1in} \addtolength{\topmargin}{-0.62in}
+
+\def\sep{\;\big|\;}
+\def \trunc{\mathop{\mathrm{trunc}}}
+\def \obs {{\rm obs}}
+\def \mis {{\rm mis}}
+\def \hbSigma {\widehat{\bSigma}}
+\def \bbSigma {\bar{\bSigma}}
+
+
+%\usepackage[protrusion=false,expansion=true]{microtype}
+%\usepackage[activate={true,nocompatibility},final,tracking=true,kerning=true,spacing=true,factor=1100,stretch=10,shrink=10]{microtype}
+
+\renewcommand{\algorithmicrequire}{ \textbf{Input:}} 
+\renewcommand{\algorithmicensure}{ \textbf{Output:}}
+
+
+\providecommand{\nn}{{\text{NN}}}
+\providecommand{\iid}{{\mathrm{i.i.d.}\!}}
+\providecommand{\unif}{{\text{Unif}}}
+\providecommand{\kl}{{\mathrm{KL}}}
+\providecommand{\md}{{\text{md}}}
+\providecommand{\rd}{{\mathrm{d}}}
+\providecommand{\rE}{{\text{{\tiny E}}}}
+\providecommand{\rc}{{\mathrm{c}}}
+\providecommand{\TD}{{\mathrm{TD} } }
+\providecommand{\init}{{\text{init}}}
+\providecommand{\proj}{\text{Proj}}
+\providecommand{\err}{{\epsilon}}
+\providecommand{\phic}{\iota}
+%\providecommand{\gap}{\text{Gap}}
+\providecommand{\DD}{\mathbb{D}}
+
+
+\def\##1\#{\begin{align}#1\end{align}}
+\def\$#1\${\begin{align*}#1\end{align*}}
+
+
+
+
+\let\hat\widehat
+\let\tilde\widetilde
+\let\check\widecheck
+\def\given{{\,|\,}}
+\def\biggiven{{\,\big|\,}}
+\def\Biggiven{{\,\Big|\,}}
+\def\bigggiven{{\,\bigg|\,}}
+\def\Bigggiven{{\,\Bigg|\,}}
+\def\ds{\displaystyle}
+\providecommand\wtilde{\stackrel{\sim}{\smash{\mathcal{W}}\rule{0pt}{1.1ex}}}
+
+%----- bold fonts -----%
+
+\providecommand{\ab}{\mathbf{a}}
+\providecommand{\bbb}{\mathbf{b}}
+\providecommand{\cbb}{\mathbf{c}}
+\providecommand{\db}{\mathbf{d}}
+\providecommand{\eb}{\mathbf{e}}
+\providecommand{\fb}{\mathbf{f}}
+\providecommand{\gb}{\mathbf{g}}
+\providecommand{\hb}{\mathbf{h}}
+\providecommand{\ib}{\mathbf{i}}
+\providecommand{\jb}{\mathbf{j}}
+\providecommand{\kb}{\mathbf{k}}
+\providecommand{\lb}{\mathbf{l}}
+\providecommand{\mb}{\mathbf{m}}
+\providecommand{\nbb}{\mathbf{n}}
+\providecommand{\ob}{\mathbf{o}}
+\providecommand{\pb}{\mathbf{p}}
+\providecommand{\qb}{\mathbf{q}}
+\providecommand{\rb}{\mathbf{r}}
+\providecommand{\sbb}{\mathbf{s}}
+\providecommand{\tb}{\mathbf{t}}
+\providecommand{\ub}{\mathbf{u}}
+\providecommand{\vb}{\mathbf{v}}
+\providecommand{\wb}{\mathbf{w}}
+\providecommand{\xb}{\mathbf{x}}
+\providecommand{\yb}{\mathbf{y}}
+\providecommand{\zb}{\mathbf{z}}
+
+\providecommand{\ba}{\bm{a}}
+\providecommand{\bb}{\bm{b}}
+\providecommand{\bc}{\bm{c}}
+\providecommand{\bd}{\bm{d}}
+\providecommand{\be}{\bm{e}}
+\providecommand{\bbf}{\bm{f}}
+\providecommand{\bg}{\bm{g}}
+\providecommand{\bh}{\bm{h}}
+\providecommand{\bi}{\bmf{i}}
+\providecommand{\bj}{\bm{j}}
+\providecommand{\bk}{\bm{k}}
+\providecommand{\bl}{\bm{l}}
+\providecommand{\bbm}{\bm{m}}
+\providecommand{\bn}{\bm{n}}
+\providecommand{\bo}{\bm{o}}
+\providecommand{\bp}{\bm{p}}
+\providecommand{\bq}{\bm{q}}
+\providecommand{\br}{\bm{r}}
+\providecommand{\bs}{\bm{s}}
+\providecommand{\bt}{\bm{t}}
+\providecommand{\bu}{\bm{u}}
+\providecommand{\bv}{\bm{v}}
+\providecommand{\bw}{\bm{w}}
+\providecommand{\bx}{\bm{x}}
+\providecommand{\by}{\bm{y}}
+\providecommand{\bz}{\bm{z}}
+
+
+
+
+\providecommand{\Ab}{\mathbf{A}}
+\providecommand{\Bb}{\mathbf{B}}
+\providecommand{\Cb}{\mathbf{C}}
+\providecommand{\Db}{\mathbf{D}}
+\providecommand{\Eb}{\mathbf{E}}
+\providecommand{\Fb}{\mathbf{F}}
+\providecommand{\Gb}{\mathbf{G}}
+\providecommand{\Hb}{\mathbf{H}}
+\providecommand{\Ib}{\mathbf{I}}
+\providecommand{\Jb}{\mathbf{J}}
+\providecommand{\Kb}{\mathbf{K}}
+\providecommand{\Lb}{\mathbf{L}}
+\providecommand{\Mb}{\mathbf{M}}
+\providecommand{\Nb}{\mathbf{N}}
+\providecommand{\Ob}{\mathbf{O}}
+\providecommand{\Pb}{\mathbf{P}}
+\providecommand{\Qb}{\mathbf{Q}}
+\providecommand{\Rb}{\mathbf{R}}
+\providecommand{\Sbb}{\mathbf{S}}
+\providecommand{\Tb}{\mathbf{T}}
+\providecommand{\Ub}{\mathbf{U}}
+\providecommand{\Vb}{\mathbf{V}}
+\providecommand{\Wb}{\mathbf{W}}
+\providecommand{\Xb}{\mathbf{X}}
+\providecommand{\Yb}{\mathbf{Y}}
+\providecommand{\Zb}{\mathbf{Z}}
+
+\providecommand{\bA}{\bm{A}}
+\providecommand{\bB}{\bm{B}}
+\providecommand{\bC}{\bm{C}}
+\providecommand{\bD}{\bm{D}}
+\providecommand{\bE}{\bm{E}}
+\providecommand{\bF}{\bm{F}}
+\providecommand{\bG}{\bm{G}}
+\providecommand{\bH}{\bm{H}}
+\providecommand{\bI}{\bm{I}}
+\providecommand{\bJ}{\bm{J}}
+\providecommand{\bK}{\bm{K}}
+\providecommand{\bL}{\bm{L}}
+\providecommand{\bM}{\bm{M}}
+\providecommand{\bN}{\bm{N}}
+\providecommand{\bO}{\bm{O}}
+\providecommand{\bP}{\bm{P}}
+\providecommand{\bQ}{\bm{Q}}
+\providecommand{\bR}{\bm{R}}
+\providecommand{\bS}{\bm{S}}
+\providecommand{\bT}{\bm{T}}
+\providecommand{\bU}{\bm{U}}
+\providecommand{\bV}{\bm{V}}
+\providecommand{\bW}{\bm{W}}
+\providecommand{\bX}{\bm{X}}
+\providecommand{\bY}{\bm{Y}}
+\providecommand{\bZ}{\bm{Z}}
+
+
+%----- calligraphic fonts -----%
+
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\cB}{\mathcal{B}}
+\providecommand{\cC}{\mathcal{C}}
+\providecommand{\cD}{\mathcal{D}}
+\providecommand{\cE}{\mathcal{E}}
+\providecommand{\cF}{\mathcal{F}}
+\providecommand{\cG}{\mathcal{G}}
+\providecommand{\cH}{\mathcal{H}}
+\providecommand{\cI}{\mathcal{I}}
+\providecommand{\cJ}{\mathcal{J}}
+\providecommand{\cK}{\mathcal{K}}
+\providecommand{\cL}{\mathcal{L}}
+\providecommand{\cM}{\mathcal{M}}
+\providecommand{\cN}{\mathcal{N}}
+\providecommand{\cO}{\mathcal{O}}
+\providecommand{\cP}{\mathcal{P}}
+\providecommand{\cQ}{\mathcal{Q}}
+\providecommand{\cR}{\mathcal{R}}
+\providecommand{\cS}{{\mathcal{S}}}
+\providecommand{\cT}{{\mathcal{T}}}
+\providecommand{\cU}{\mathcal{U}}
+\providecommand{\cV}{\mathcal{V}}
+\providecommand{\cW}{\mathcal{W}}
+\providecommand{\cX}{\mathcal{X}}
+\providecommand{\cY}{\mathcal{Y}}
+\providecommand{\cZ}{\mathcal{Z}}
+
+
+
+
+%----- blackboard bold fonts-----%
+
+\providecommand{\CC}{\mathbb{C}}
+\providecommand{\EE}{\mathbb{E}}
+\providecommand{\VV}{\mathbb{V}}
+\providecommand{\II}{\mathbb{I}}
+\providecommand{\KK}{\mathbb{K}}
+\providecommand{\LL}{\mathbb{L}}
+\providecommand{\MM}{\mathbb{M}}
+\providecommand{\NN}{\mathbb{N}}
+\providecommand{\PP}{\mathbb{P}}
+\providecommand{\QQ}{\mathbb{Q}}
+\providecommand{\RR}{\mathbb{R}}
+\providecommand{\SSS}{\mathbb{S}}
+\providecommand{\ZZ}{\mathbb{Z}}
+\providecommand{\XX}{\mathbb{X}}
+\providecommand{\YY}{\mathbb{Y}}
+\providecommand{\OOmega}{\mathbb{\Omega}}
+
+
+
+
+%----- bold greek fonts -----%
+
+\providecommand{\balpha}{\bm{\alpha}}
+\providecommand{\bbeta}{\bm{\beta}}
+\providecommand{\bgamma}{\bm{\gamma}}
+\providecommand{\bepsilon}{\bm{\epsilon}}
+\providecommand{\bvarepsilon}{\bm{\varepsilon}}
+\providecommand{\bzeta}{\bm{\zeta}}
+\providecommand{\btheta}{\bm{\theta}}
+\providecommand{\bvartheta}{\bm{\vartheta}}
+\providecommand{\bkappa}{\bm{\kappa}}
+\providecommand{\blambda}{\bm{\lambda}}
+\providecommand{\bmu}{\bm{\mu}}
+\providecommand{\bnu}{\bm{\nu}}
+\providecommand{\bxi}{\bm{\xi}}
+\providecommand{\bpi}{\bm{\pi}}
+\providecommand{\bvarpi}{\bm{\varpi}}
+\providecommand{\brho}{\bm{\varrho}}
+\providecommand{\bsigma}{\bm{\sigma}}
+\providecommand{\bvarsigma}{\bm{\varsigma}}
+\providecommand{\btau}{\bm{\tau}}
+\providecommand{\bupsilon}{\bm{\upsilon}}
+\providecommand{\bphi}{\bm{\phi}}
+\providecommand{\bvarphi}{\bm{\varphi}}
+\providecommand{\bchi}{\bm{\chi}}
+\providecommand{\bpsi}{\bm{\psi}}
+\providecommand{\bomega}{\bm{\omega}}
+
+\providecommand{\bGamma}{\bm{\Gamma}}
+\providecommand{\bDelta}{\bm{\Delta}}
+\providecommand{\bTheta}{\bm{\Theta}}
+\providecommand{\bLambda}{\bm{\Lambda}}
+\providecommand{\bXi}{\bm{\Xi}}
+\providecommand{\bPi}{\bm{\Pi}}
+\providecommand{\bSigma}{\bm{\Sigma}}
+\providecommand{\bUpsilon}{\bm{\Upsilon}}
+\providecommand{\bPhi}{\bm{\Phi}}
+\providecommand{\bPsi}{\bm{\Psi}}
+\providecommand{\bOmega}{\bm{\Omega}}
+
+
+%----- Some standard definitions -----%
+
+\providecommand{\argmin}{\mathop{\mathrm{argmin}}}
+\providecommand{\argmax}{\mathop{\mathrm{argmax}}}
+\providecommand{\minimize}{\mathop{\mathrm{minimize}}}
+
+\providecommand{\sign}{\mathop{\mathrm{sign}}}
+\providecommand{\tr}{\mathop{\mathrm{tr}}}
+\providecommand{\trace}{\mathop{\mathrm{Trace}}}
+
+\DeclareMathOperator{\Var}{{\rm Var}}
+\DeclareMathOperator{\Cor}{\rm Corr}
+\DeclareMathOperator{\Cov}{\rm Cov}
+\DeclareMathOperator{\ind}{\mathds{1}}  % Indicator
+\providecommand{\smallfrac}[2]{{\textstyle \frac{#1}{#2}}}
+
+\providecommand*{\zero}{{\bm 0}}
+\providecommand*{\one}{{\bm 1}}
+
+\providecommand{\diag}{{\rm diag}}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%% Norms
+\providecommand{\fro}{\mathop{\mathrm{fro}}}
+\providecommand{\oper}{\mathop{\mathrm{op}}}
+
+%%%%% Dot product
+\providecommand{\dotp}[2]{\langle{#1},{#2}\rangle}
+
+%%%%  brackets
+\DeclarePairedDelimiterX{\inp}[2]{\langle}{\rangle}{#1, #2}
+\providecommand{\rbr}[1]{\left(#1\right)}
+\providecommand{\sbr}[1]{\left[#1\right]}
+\providecommand{\cbr}[1]{\left\{#1\right\}}
+\providecommand{\nbr}[1]{\left\|#1\right\|}
+\providecommand{\abr}[1]{\left|#1\right|}
+
+%%%%%%%%%  Other commands
+
+\providecommand{\mcomment}[1]{\marginpar{\tiny{#1}}}
+\providecommand{\fcomment}[1]{\footnote{\tiny{#1}}}
+\providecommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+\providecommand{\ud}{{\mathrm{d}}}
+
+
+%%%%%%%%  amsmath %%%%%%%%%%
+\newtheoremstyle{mytheoremstyle} % name
+    {\topsep}                    % Space above
+    {\topsep}                    % Space below
+    {\normalfont}                   % Body font
+    {}                           % Indent amount
+    {\bfseries}                   % Theorem head font
+    {.}                          % Punctuation after theorem head
+    {.5em}                       % Space after theorem head
+    {}  % Theorem head spec (can be left empty, meaning â€˜normalâ€?
+
+\theoremstyle{mytheoremstyle}
+
+\ifx\BlackBox\undefined
+\providecommand{\BlackBox}{\rule{1.5ex}{1.5ex}}  % end of proof
+\fi
+
+\ifx\QED\undefined
+\def\QED{~\rule[-1pt]{5pt}{5pt}\par\medskip}
+\fi
+
+\ifx\proof\undefined
+\newenvironment{proof}{\par\noindent{\bf Proof\ }}{\hfill\BlackBox\\[2mm]}
+%\newenvironment{proof}{\emph{Proof. }}{ \hfill \QED}
+\fi
+
+\ifx\theorem\undefined
+\newtheorem{theorem}{Theorem}
+\fi
+\ifx\example\undefined
+\newtheorem{example}[theorem]{Example}
+\fi
+\ifx\property\undefined
+\newtheorem{property}{Property}
+\fi
+\ifx\lemma\undefined
+\newtheorem{lemma}[theorem]{Lemma}
+\fi
+\ifx\proposition\undefined
+\newtheorem{proposition}[theorem]{Proposition}
+\fi
+\ifx\remark\undefined
+\newtheorem{remark}[theorem]{Remark}
+\fi
+\ifx\corollary\undefined
+\newtheorem{corollary}[theorem]{Corollary}
+\fi
+\ifx\definition\undefined
+\newtheorem{definition}[theorem]{Definition}
+\fi
+\ifx\conjecture\undefined
+\newtheorem{conjecture}[theorem]{Conjecture}
+\fi
+\ifx\fact\undefined
+\newtheorem{fact}[theorem]{Fact}
+\fi
+\ifx\claim\undefined
+\newtheorem{claim}[theorem]{Claim}
+\fi
+\ifx\assumption\undefined
+\newtheorem{assumption}[theorem]{Assumption}
+\fi
+\ifx\cond\undefined
+\newtheorem{cond}[theorem]{Condition}
+\fi
+
+\newtheoremstyle{anothertheoremstyle} % name
+    {\topsep}                    % Space above
+    {\topsep}                    % Space below
+    {\normalfont}                   % Body font
+    {}                           % Indent amount
+    {\bfseries}                   % Theorem head font
+    {.}                          % Punctuation after theorem head
+    {.5em}                       % Space after theorem head
+    {\thmname{#1} \thmnumber{#2} \normalfont{#3}}  % Theorem head spec (can be left empty, meaning â€˜normalâ€?
+\ifx\condition\undefined
+\theoremstyle{anothertheoremstyle}
+\newtheorem{condition}[theorem]{Condition}
+\fi
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+
+\makeatletter
+\providecommand{\raisemath}[1]{\mathpalette{\raisem@th{#1}}}
+\providecommand{\raisem@th}[3]{\raisebox{#1}{$#2#3$}}
+\makeatother
+
+\let\oldabstract\abstract
+\let\oldendabstract\endabstract
+\makeatletter
+\renewenvironment{abstract}
+{\renewenvironment{quotation}%
+               {\list{}{\addtolength{\leftmargin}{-0.5em} % change this value to add or remove length to the the default
+                       \listparindent 0em%
+                        \itemindent    \listparindent%
+                        \rightmargin   \leftmargin%
+                        \parsep        \z@ \@plus\p@}%
+                \item\relax}%
+               {\endlist}%
+\oldabstract}
+{\oldendabstract}
+\makeatother
+
+% Additional commands from Paper 1 main.tex
+
+%%%%%%%%%%%%%%%%%%% MATH COMMAND %%%%%%%%%%%%%%%%%%%
+\def\sign{\mathop{\text{sign}}}
+\def\supp{\mathop{\text{supp}}}
+\def\card{\mathop{\text{card}}}
+\def\rank{\mathrm{rank}}
+\long\def\comment#1{}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\bPiox{\it NPN}}
+\def\vec{\mathop{\text{vec}}}
+\def\tr{\mathop{\text{Tr}}}
+\def\trc{\mathop{\text{TRC}}}
+\def\cS{{\mathcal{S}}}
+\def\dr{\displaystyle \rm}
+\def\skeptic{{\sc skeptic}}
+\providecommand{\bnorm}[1]{\Big\vvvert#1\Big\vvvert}
+\providecommand{\norm}[1]{\vvvert#1\vvvert}
+\def\oper{\mathop{\text{op}}}
+\def\fro{\mathop{\text{fro}}}
+\providecommand{\bel}{\begin{eqnarray}\label}
+\providecommand{\eel}{\end{eqnarray}}
+\providecommand{\bes}{\begin{eqnarray*}}
+\providecommand{\ees}{\end{eqnarray*}}
+\def\bess{\bes\small }
+\def\Shat{{\widehat S}}
+\def\lam{\rho}
+\def\real{{\mathbb{R}}}
+\def\R{{\real}}
+\def\Ti{T_{\rm init}}
+\def\Tm{T_{\rm main}}
+\def\bcdot{{\bm \cdot}}
+\providecommand{\red}{\color{red}}
+\providecommand{\blue}{\color{blue}}
+\providecommand{\la}{\langle}
+\providecommand{\ra}{\rangle}
+\providecommand{\cIs}{\cI_{\hat{s}}}
+\providecommand{\pess}{\text{Pess}}
+\providecommand{\linpess}{\text{Pess}}
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\let\hat\widehat
+\let\tilde\widetilde
+\def\mid{\,|\,}
+\def\eps{\epsilon}
+\def\reals{{\mathbb R}}
+\def\GG{{\mathbb G}}
+\def\HH{{\mathbb H}}
+\def\E{{\mathbb E}}
+\def\B{{\mathbb B}}
+\def\htheta{\widehat \btheta}
+\def\ttheta{\widetilde \btheta}
+\def\hSigma{\widehat \bSigma}
+\def\hS{\widehat S}
+\def\hR{\widehat \Rb}
+\def\hu{\widehat \bu}
+\def\supp{\mathop{\text{supp}\kern.2ex}}
+\def\argmin{\mathop{\text{\rm arg\,min}}}
+\def\argmax{\mathop{\text{\rm arg\,max}}}
+\def\S{\mathbb{S}}
+\def\Deltab{{\mathbf \Delta}}
+\def\given{{\,|\,}}
+\def\ds{\displaystyle}
+\def\bs{\backslash}
+\def\R{{\mathcal{R}}}
+\def\tr{{\rm{Tr}}}
+\def\sign{\mathrm{sign}}
+\def\supp{\mathop{\text{supp}}}
+\def\card{\mathop{\text{card}}}
+\def\rank{\mathrm{rank}}
+\def\median{\mathrm{median}}
+\def\M{{\mathrm M}}
+\def\Q{{\mathrm Q}}
+\def\Psib{{\mathbf \Psi}}
+\def\hmedian{\hat{\mathrm{median}}}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\mbox{\it NPN}}
+\def\vec{\mathop{\text{vec}}}
+\def\tr{\mathrm{Tr}}
+\def\trc{\mathop{\text{TRC}}}
+\def\var{\mathop{\text{var}}}
+\def\I{{\mathbf{I}}}
+\providecommand{\op}{o_{\raisemath{-1.5pt}\PP}}
+\providecommand{\Op}{O_{\raisemath{-1.5pt}\PP}}
+\def\sep{\;\big|\;}
+\def \trunc{\mathop{\text{trunc}}}
+\def \obs {{\rm obs}}
+\def \mis {{\rm mis}}
+\def \hbSigma {\widehat{\bSigma}}
+\def \bbSigma {\bar{\bSigma}}
+\def \iid {\stackrel{\text{i.i.d.}}{\sim}}
+\providecommand{\geqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{\geq}}
+\providecommand{\leqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{\leq}}
+\providecommand{\eqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{=}}
+\def\##1\#{\begin{align}#1\end{align}}
+\def\$#1\${\begin{align*}#1\end{align*}}
+
+
+
+%%%%%%%%%%%%%%%%%%% LAD PAPER %%%%%%%%%%%%%%%%%%%
+\def\beps{{\bm{\zeta}}}
+%\theoremstyle{plain}
+\providecommand{\mse}{\mbox{MSE}}
+\providecommand\todo{\textcolor{red}}
+\def\tianqi{\textcolor{red}}
+\providecommand{\sgn}{\mathop{\mathrm{sign}}}
+\providecommand{\mk}[1]{\textcolor{green}{Mladen: #1}}
+\providecommand{\boxpar}[1]{\fbox{\begin{minipage}{0.9\textwidth}#1\end{minipage}}}
+
+
+
+
+
+
+

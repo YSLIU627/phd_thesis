@@ -1,0 +1,302 @@
+\section{Extensions to Two-player Zero-sum Markov Games}\label{sec: mg}
+In this section, we extend the definition of GEC to the two-player zero-sum MG setting and adapt \texttt{MEX} to this setting in both model-free and model-based styles. Then we provide the theoretical guarantee for our proposed algorithms and specify the results in concrete examples such as linear two-player zero-sum MG.
+\subsection{Online Reinforcement Learning in Two-player Zero-sum Markov Games}
+
+Markov games (MGs) generalize the standard Markov decision process to the multi-agent setting. 
+We consider the episodic two-player zero-sum MG, which is denoted as $(H, \mathcal{S}, \mathcal{A}, \mathcal{B}, \mathbb{P}, r)$. 
+Here $\mathcal{S}$ is the state space shared by both players, $\mathcal{A}$ and $\mathcal{B}$ are the action spaces of the two players (referred to as the max-player and the min-player) respectively, $H\in\mathbb{N}_+$ denotes the length of each episode,
+$\mathbb{P} = \{\mathbb{P}_h\}_{h\in[H]}$ with $\mathbb{P}_h:\cS\times\cA\times\cB\mapsto\Delta(\cS)$ the transition kernel of the next state given the current state and two actions from the two players at timestep $h$, and $r = \{r_h\}_{h\in[H]}$ with $r_h:\mathcal{S}\times\cA\times\cB\mapsto[0,1]$ the reward function at timestep $h$.
+
+We consider \emph{online} reinforcement learning in the episodic two-player zero-sum MG, where the two players interact with the MG for $K\in\mathbb{N}_+$ episodes through the following protocal.
+Each episode $k$ starts from an initial state $x_1^k$. 
+At each timestep $h$, two players observe the current state $x_h^k$, take joint actions $(a_h^k, b_h^k)$ individually, and observe the next state $x_{h+1}^k \sim \mathbb{P}_h(\cdot \mid x_h^k, a_h^k, b_h^k)$. 
+The $k$-th episode ends after step $H$ and then a new episode starts. 
+Without loss of generality, we assume each episode has a common fixed initial state $x_1^k=\underline{x}_1$, which can be easily generalized to having $x_1$ sampled from a fixed but unknown distribution.
+
+
+\paragraph{Policies and value functions.} 
+We consider Markovian policies for both the max-player and the min-player.
+A Markovian policy of the max-player is denoted by $\mu=\{\mu_h: \cS \mapsto \Delta(\mathcal{A})\}_{h \in[H]}$. 
+Similarly, a Markovian policy of the min-player is denoted by $\nu=\{\nu_h: \mathcal{X} \mapsto \Delta(\mathcal{B})\}_{h \in[H]}$.
+Given a joint policy $\boldsymbol{\pi} = (\mu, \nu)$, its state-value function $V_h^{\mu, \nu}: \mathcal{S} \mapsto\mathbb{R}_+$ and state-action value function $Q_h^{\mu,\nu}:\cS\times\cA\times\cB\mapsto\mathbb{R}_+$ at timestep $h$ are defined as
+\begin{align}
+    V_h^{\mu, \nu}(x)&:=\mathbb{E}_{\mathbb{P},(\mu, \nu)}\left[\sum_{h^{\prime}=h}^H r_{h^{\prime}}(x_{h^{\prime}}, a_{h^{\prime}}, b_{h^{\prime}}) \middle|\, x_h=x\right],\\
+    Q_h^{\mu, \nu}(x, a, b)&:=\mathbb{E}_{\mathbb{P},(\mu, \nu)} \left[\sum_{h=h}^H r_{h^{\prime}}(x_{h^{\prime}}, a_{h^{\prime}}, b_{h^{\prime}}) \middle|\, (x_h, a_h, b_h)=(x, a, b)\right],
+\end{align}
+where the expectations are taken over the randomness of the transition kernel and the policies.
+In the game, the max-player wants to maximize the value functions, while the min-layer aims at minimizing the value functions.
+
+\paragraph{Best response, Nash equilibrium, and Bellman equations.} 
+Given a max-player's policy $\mu$, the \emph{best response policy} of the min-player, denoted by $\nu^{\dagger}(\mu)$, is the policy that minimizes the total rewards given that the max-player uses $\mu$.
+According to this definition, and for notational simplicity, we denote 
+\begin{align}
+    V_h^{\mu,\dagger}(x)&:=V_h^{\mu, \nu^{\dagger}(\mu)}(x)=\inf_{\nu} V_h^{\mu, \nu}(x),\notag \\
+    Q_h^{\mu,\dagger}(x,a,b)&:=Q_h^{\mu, \nu^{\dagger}(\mu)}(x,a,b)=\inf_{\nu} Q_h^{\mu, \nu}(x,a,b),\label{eq: best response max value function}
+\end{align}
+for any $(x,a,b,h)\in\cS\times\cA\times\cB\times[H]$.
+Similarly, given a min-player's policy $\nu$, there is a \emph{best response policy} $\mu^{\dagger}(\nu)$ for the max-player that maximizes the total rewards given $\nu$.
+According to the definition, we denote  
+\begin{align}
+    V_h^{\dagger,\nu}(x)&:=V_h^{\mu^{\dagger}(\nu), \nu}(x)=\sup_{\mu} V_h^{\mu, \nu}(x),\notag \\ Q_h^{\dagger,\nu}(x,a,b)&:=Q_h^{\mu^{\dagger}(\nu),\nu}(x,a,b)=\sup_{\mu} Q_h^{\mu, \nu}(x,a,b),
+\end{align}
+for any $(x,a,b,h)\in\cS\times\cA\times\cB\times[H]$.
+Furthermore, there exists a \emph{Nash equilibrium} (NE) joint policy $(\mu^*, \nu^*)$ \citep{filar2012competitive} such that both players are optimal against their best responses.
+That is,
+\begin{align}
+    V_h^{\mu^*, \dagger}(x)=\sup _\mu V_h^{\mu, \dagger}(x), \quad V_h^{\dagger, \nu^*}(x)=\inf _\nu V_h^{\dagger, \nu}(x),
+\end{align}
+for any $(x, h) \in \mathcal{S} \times[H]$. 
+For the NE joint policy, we have the following minimax equation,
+\begin{align}
+    \sup_\mu \inf_\nu V_h^{\mu, \nu}(x)=V_h^{\mu^*, \nu^*}(x)=\inf_\nu \sup_\mu V_h^{\mu, \nu}(x).
+\end{align}\label{eq: NE value function}
+for any $(x, h) \in \mathcal{S} \times[H]$.
+This shows that: i) the for two-player zero-sum MG, the sup and the inf exchanges; ii) the NE policy has a unique state-value (state-action value) function, which we denote as $V^{\ast}$ and $Q^{\ast}$ respectively.
+Finally, we introduce two sets of Bellman equations for best response value functions and NE value functions. 
+In specific, for the min-player's best response value functions given max-player policy $\mu$, i.e., \eqref{eq: best response max value function}, we have the following Bellman equation,\footnote{For simplicity, we define $\mathbb{D}_{(\mu_h,\nu_h)}:=\mathbb{E}_{a\sim\mu_h(\cdot|x),b\sim\nu_h(\cdot|x)}[Q(x, a, b)]$ for any $\mu_h$, $\nu_h$, and function $Q$.} 
+\begin{align}
+    Q_h^{\mu,\dagger}(x,a,b) = (\mathcal{T}^{\mu}_hQ_{h+1}^{\mu,\dagger})(x,a,b):= r_h(x,a,b) + \mathbb{E}_{x'\sim \mathbb{P}_h(\cdot|x,a,b)}\bigg[\inf_{\nu_{h+1}}\mathbb{D}_{(\mu_{h+1},\nu_{h+1})}Q_{h+1}^{\mu,\dagger}(x')\bigg],
+\end{align} 
+for any $(x,a,b,h)\in\cS\times\cA\times\cB\times[H]$.
+We name $\mathcal{T}^{\mu}_h$ as the \emph{min-player best response Bellman operator} given max-player policy $\mu$, and we define 
+\begin{align}\label{eq: be bellman}
+\mathcal{E}^{\mu}_h(Q_h,Q_{h+1};x,a,b):=Q_h(x,a,b) - \mathcal{T}^{\mu}_hQ_{h+1}(x,a,b),
+\end{align}
+as the \emph{min-player best response Bellman residual} given max-player policy $\mu$ at timestep $h$ of any functions $(Q_h, Q_{h+1})$.
+Also, for the NE value functions, i.e., \eqref{eq: NE value function}, we also have the following NE Bellman equation,
+\begin{align}
+    Q_h^{\ast}(x,a,b) = (\mathcal{T}^{\mathrm{NE}}_hQ_{h+1}^{\ast})(x,a,b):= r_h(x,a,b) + \mathbb{E}_{x'\sim \mathbb{P}_h(\cdot|x,a,b)}\bigg[\sup_{\mu_{h+1}}\inf_{\nu_{h+1}}\mathbb{D}_{(\mu_{h+1},\nu_{h+1})}Q_{h+1}^{\ast}(x')\bigg],
+\end{align} 
+for any $(x,a,b,h)\in\cS\times\cA\times\cB\times[H]$.
+We call $\mathcal{T}^{\mathrm{NE}}_h$ the NE Bellman operator, and we define 
+\begin{align}\label{eq: ne bellman}
+\mathcal{E}^{\mathrm{NE}}_h(Q_h,Q_{h+1};x,a,b):=Q_h(x,a,b) - \mathcal{T}^{\mathrm{NE}}_hQ_{h+1}(x,a,b),
+\end{align}
+as the \emph{NE Bellman residual} at timestep $h$ of any functions $(Q_h, Q_{h+1})$.
+
+\paragraph{Performance metric.} 
+We say a max-player's policy $\mu$ is $\epsilon$-close to Nash equilibrium if $V^*(x_1)-V^{\mu, \dagger}(x_1)<\epsilon$. 
+The goal of this section is to find such a max-player policy. 
+The corresponding regret after $K$ episodes is,
+\begin{align}
+    \mathrm{Regret}_{\mathrm{MG}}(K)=\sum_{k=1}^KV_1^*(x_1)-V_1^{\mu^k, \dagger}(x_1),
+\end{align}
+where $\mu^k$ is the policy used by the max-player for the $k$-th episode.
+Such a problem setting is also considered by \citet{jin2022power, huang2021towards, xiong22b}.
+Actually, the roles of two players can be exchanged, so that the goal turns to learning a min-player policy $\nu$ which is $\epsilon$-close to the Nash equilibrium.
+
+
+\subsection{Function Approximation: Model-Free and Model-Based Hypothesis}
+
+Parallel to the MDP setting, we study two-player zero-sum MGs in the context of general function approximations.
+In specific, we assume access to an abstract hypothesis class $\mathcal{H} = \mathcal{H}_1\times\cdots\times\mathcal{H}_H$, which can be specified to model-based and model-free settings, respectively.
+Also, we denote $\boldsymbol{\Pi} = \mathbf{M}\times\mathbf{N}$ with $\mathbf{M} = \mathbf{M}_1\times\cdots\times\mathbf{M}_H$ and $\mathbf{N} = \mathbf{N}_1\times\cdots\times\mathbf{N}_H$ as the space of Markovian joint policies.
+
+The following two examples show how to specify $\mathcal{H}$ for model-free and model-based settings.
+
+\begin{example}[Model-free hypothesis class: two-player zero-sum Markov game]\label{exp: model free mg}
+    For the model-free setting, $\mathcal{H}$ contains approximators of the state-action value functions of the MG, i.e., $\mathcal{H}_h\subseteq\{f_h:\mathcal{S}\times\mathcal{A}\times\mathcal{B}\mapsto\mathbb{R}\}$.
+    Specifically, for any $f = (f_1,\cdots,f_H)\in\mathcal{H}$:
+    \begin{enumerate}
+        \item we denote the corresponding state-action value function $Q_{f} = \{Q_{h,f}\}_{h\in[H]}$ with $Q_{h,f} = f_h$;
+        \item we denote the corresponding NE state-value function $V_f = \{V_{h,f}\}_{h\in[H]}$ with 
+        $$V_{h,f}(\cdot) = \sup_{\mu_h\in\mathbf{M}_h}\inf_{\nu_h\in\mathbf{N}_h}\mathbb{D}_{(\mu_h,\nu_h)}Q_{h,f}(\cdot),$$ and we denote the corresponding NE max-player policy by $\mu_f = \{\mu_{h,f}\}_{h\in[H]}$ with 
+        $$\mu_{h,f}(\cdot) = \argsup_{\mu_h\in\mathbf{M}_h}\inf_{\nu_h\in\mathbf{N}_h}\mathbb{D}_{(\mu_h,\nu_h)}Q_{h,f}(\cdot).
+        $$
+        \item given a policy of the max-player $\mu\in\mathbf{M}$, we define $V_{f}^{\mu,\dagger} = \{V_{h, f}^{\mu,\dagger}\}_{h\in[H]}$ as the state-value function induced by $Q_f$, $\mu$ and its best response, i.e., $V_{h, f}^{\mu,\dagger}(\cdot) = \inf_{\nu_h\in\mathbf{N}_h}\mathbb{D}_{(\mu_h,\nu_h)}Q_{h,f}(\cdot)$, and we denote the corresponding best response min-player policy as $\nu_{f,\mu} = \{\nu_{h,f,\mu}\}_{h\in[H]}$, i.e., $\nu_{h,f} = \arginf_{\nu_h\in\mathbf{N}_h}\mathbb{D}_{(\mu_h,\nu_h)}Q_{h,f}(\cdot)$.
+        \item we denote the NE state-action value function under the true model, i.e., $Q^{\ast}$, by $f^{\ast}$.
+    \end{enumerate}
+  \end{example}
+
+\begin{example}[Model-based hypothesis class: two-player zero-sum Markov game]\label{exp: model based mg}
+    For the model-based setting, $\mathcal{H}$ contains approximators of the transition kernel of the MG, for which we denote $f=\mathbb{P}_f=(\mathbb{P}_{1,f},\cdots,\mathbb{P}_{H,f}) \in \mathcal{H}$. 
+    For any $(f,\boldsymbol{\pi})\in\cH\times\boldsymbol{\Pi}$ with $\boldsymbol{\pi} = (\mu,\nu)$:
+    \begin{enumerate}
+        \item we denote $V_{f}^{\mu,\nu} = \{V_{h,f}^{\mu,\nu}\}_{h\in[H]}$ as the state-value function induced by model $\mathbb{P}_f$ and joint policy $(\mu,\nu)$.
+        \item we denote $V_{f} = \{V_{h,f}\}_{h=\in[H]}$ as the NE state-value function induced by model $\mathbb{P}_f$, and we denote the corresponding NE max-player policy as $\mu_f = \{\mu_{h,f}\}_{h\in[H]}$.
+        \item given a policy of the max-player $\mu\in\mathbf{M}$, we define $V_{f}^{\mu,\dagger} = \{V_{h, f}^{\mu,\dagger}\}_{h\in[H]}$ as the state-value function induced by model $\mathbb{P}_f$, $\mu$ and its best response, i.e., $V_{h,f}^{\mu,\dagger}(\cdot) = \inf_{\nu\in\mathbf{N}}V_{h,f}^{\mu,\nu}(\cdot)$, and we denote the corresponding best response min-player policy as $\nu_{f,\mu} = \{\nu_{h,f,\mu}\}_{h\in[H]}$, i.e., $\nu_{f,\mu} = \arginf_{\nu\in\mathbf{N}}V_{h,f}^{\mu,\nu}(\cdot)$.
+        \item we denote the true model $\mathbb{P}$ of the two-player zero-sum MG as $f^{\ast}$.
+    \end{enumerate}
+\end{example}
+
+
+\subsection{Algorithm Framework: Maximize to Explore (MEX-MG)}\label{subsec: algorithm mg}
+
+In this section, we extend the \emph{Maximize to Explore} framework (\texttt{MEX}, Algorithm \ref{alg: implicit optimism mdp}) proposed in Section \ref{sec: alg} to the two-player zero-sum MG setting, resulting in \texttt{MEX-MG} (Algorithm \ref{alg: implicit optimism mg}).
+\texttt{MEX-MG} controls the max-player and the min-player in a centralized manner.
+The min-player is aimed at assisting the max-player to achieve low regret.
+This kind of \emph{self-play} algorithm framework has received considerable attention recently in theoretical study of two-player zero-sum MGs \citep{jin2022power, huang2021towards, xiong22b}.
+
+We first give a generic algorithm framework and then instantiate it to model-free (Example \ref{exp: model free mg}) and model- based (Example \ref{exp: model based mg}) hypotheses respectively.
+
+
+\begin{algorithm}[t]
+	\caption{Maximize to Explore for two-player zero-sum Markov Game (\texttt{MEX-MG})}
+	\label{alg: implicit optimism mg}
+	\begin{algorithmic}[1]
+	\STATE \textbf{Input}: Hypothesis class $\mathcal{H}$, parameter $\eta>0$.
+    \FOR{$k=1,\cdots,K$}
+        \STATE Solve $f^k\in\mathcal{H}$ via 
+        \begin{align}
+            f^k = \operatornamewithlimits{argsup}_{f\in\mathcal{H}}\left\{V_{1, f}(x_1) - \eta \cdot\sum_{h=1}^HL_h^{k-1}(f)\right\}.\label{eq: implicit optimism mg max}
+      \end{align}
+        \STATE Set the max-player policy as $\mu^k = \mu_{f^k}$.
+        \STATE Solve $g^k\in\mathcal{H}$ via 
+        \begin{align}
+            g^k = \operatornamewithlimits{argsup}_{g\in\mathcal{H}}\left\{-V_{1, g}^{\mu^k,\dagger}(x_1) - \eta \cdot\sum_{h=1}^HL_{h,\mu^k}^{k-1}(g)\right\}.\label{eq: implicit optimism mg min}
+        \end{align}
+        \STATE Set the min-player policy as $\nu^k = \nu_{g^k,\mu^k}$.
+        \STATE Execute $\boldsymbol{\pi}^k = (\mu^k, \nu^k)$ to collect data $\mathcal{D}^k = \{\mathcal{D}_h^k\}_{h\in[H]}$ with $\mathcal{D}_h^k = (x_h^k,a_h^k,b_h^k,r_h^k,x_{h+1}^k)$.
+    \ENDFOR
+	\end{algorithmic}
+\end{algorithm}
+
+
+\subsubsection{Generic algorithm}
+
+\texttt{MEX-MG} leverages the asymmetric structure between the max-player and min-player to achieve sample-efficient learning. 
+In specific, it picks two different hypotheses for the two players respectively, so that the max-player is aimed at approximating the NE max-player policy and the min-player is aimed at approximating the best response of the max-player, assisting its regret minimization.
+
+\paragraph{Max-player.} At each episode $k\in[K]$, \texttt{MEX-MG} first estimates a hypothesis $f^k\in\mathcal{H}$ for the max-player using historical data $\{\cD^s\}_{s=1}^{k-1}$ by maximizing objective \eqref{eq: implicit optimism mg max}.
+Parallel to \texttt{MEX}, to achieve the goal of exploiting history knowledge
+while encouraging exploration, the composite objective \eqref{eq: implicit optimism mg max} sums: \textbf{(a)} the negative loss $-L_h^{k-1}(f)$ induced by
+the hypothesis $f$; \textbf{(b)}  the Nash equilibrium value associated with the current hypothesis, i.e., $V_{1,f}$.
+\texttt{MEX-MG} balances exploration and exploitation via a tuning parameter $\eta>0$. 
+With the hypothesis $f^k$, \texttt{MEX-MG} sets the max-player's policy $\mu^k$ as the NE max-player policy with respect to $f^k$, i.e., $\mu_{f^k}$.
+
+\paragraph{Min-player.}
+After obtaining the max-player policy $\mu^k$, \texttt{MEX-MG} goes to estimate another hypothesis for the min-player in order to approximate the best response of the max-player.
+In specific, \texttt{MEX-MG} estimates $g^k\in\cH$ using historical data $\{\cD^s\}_{s=1}^{k-1}$ by maximizing objective \eqref{eq: implicit optimism mg min}, which also sums two objectives: \textbf{(a)} the negative loss $-L_{h,\mu^k}^{k-1}(g)$ induced by
+the hypothesis $g$. 
+Here the loss function depends on $\mu^k$ since we aim to approximate the best response of $\mu^k$;
+\textbf{(b)}  the negative best response min-player value associated with the current hypothesis $g$ and $\mu^k$, i.e., $-V_{1,g}^{\mu^k,\dagger}$.
+The negative sign is due to the goal of min-player, i.e., minimization of the total rewards.
+With $g^k$, \texttt{MEX-MG} sets the min-player's policy $\nu^k$ as the best response policy of $\mu^k$ under $g^k$, i.e., $\nu_{g^k,\mu^k}$.
+
+\paragraph{Data collection.}
+Finally, the two agents execute the joint policy $\boldsymbol{\pi}^k = (\mu^k,\nu^k)$ to collect new data $\mathcal{D}^k = \{(x_h^k,a_h^k,b_h^k,r_h^k,x_{h+1}^k)\}_{h=1}^H$ and update their loss functions $L(\cdot)$.
+The choice of the loss functions varies between model-free and model-based hypotheses, which we specify in the following.
+
+\subsubsection{Model-free algorithm}
+For model-free hypothesis (Example \ref{exp: model free mg}), the composite objectives \eqref{eq: implicit optimism mg max} and \eqref{eq: implicit optimism mg min} becomes
+\allowdisplaybreaks
+\begin{align}
+    f^k &= \operatornamewithlimits{argsup}_{f\in\mathcal{H}}\left\{\sup_{\mu_1\in\mathbf{M}_1}\inf_{\nu_1\in\mathbf{N}_1}\mathbb{D}_{(\mu_1,\nu_1)}Q_{1, f}(x_1) - \eta \cdot\sum_{h=1}^HL_h^{k-1}(f)\right\},\\
+    g^k &= \operatornamewithlimits{argsup}_{g\in\mathcal{H}}\left\{-\inf_{\nu_1\in\mathbf{N}_1}\mathbb{D}_{(\mu_1^k,\nu_1)}Q_{1, g}(x_1) - \eta\cdot\sum_{h=1}^HL_{h,\mu^k}^{k-1}(g)\right\}.\label{eq: implicit optimism mg model free L 1}
+\end{align}
+In the model-free algorithm, we choose the loss functions as empirical estimates of squared Bellman residuals.
+For the max-player who wants to approximate the NE max-player policy, 
+we choose the loss function $L_h^k(f)$ as an estimation of the squared NE Bellman residual, given by
+\begin{align}
+    L_h^k(f) &= \sum_{s=1}^k \Big(Q_{h,f}(x_h^s,a_h^s,b_h^s) - r_h^s - V_{h+1, f}(x_{h+1}^s)\Big)^2 \notag\\
+    &\qquad - \inf_{f_h'\in\mathcal{H}_h}\sum_{s=1}^k\Big(Q_{h,f'}(x_h^s,a_h^s,b_h^s) - r_h^s - V_{h+1, f}(x_{h+1}^s)\Big)^2.\label{eq: implicit optimism mg model free L 2}
+\end{align}
+For the min-player who aims at approximating the best response policy of $\mu^k$, we set the loss function $L_{h,\mu}^k(g)$ as an estimation of the squared best-response Bellman residual given max-player policy $\mu$,
+\begin{align}
+    L_{h,\mu}^k(g) &= \sum_{s=1}^k \left(Q_{h,g}(x_h^s,a_h^s,b_h^s) - r_h^s - V_{h+1, g}^{\mu,\dagger}(x_{h+1}^s)\right)^2 \notag \\
+    &\qquad - \inf_{g_h'\in\mathcal{H}_h}\sum_{s=1}^k\left(Q_{h,g'}(x_h^s,a_h^s,b_h^s) - r_h^s - V_{h+1, g}^{\mu,\dagger}(x_{h+1}^s)\right)^2.\label{eq: implicit optimism mg model free L 3}
+\end{align}
+We remark that the subtracted infimum term in both \eqref{eq: implicit optimism mg model free L 2} and \eqref{eq: implicit optimism mg model free L 3} is for handling the variance terms in the estimation to achieve a fast theoretical rate, as we do for \texttt{MEX} with model-free hypothesis in Section~\ref{sec: alg}.
+
+\subsubsection{Model-based algorithm.} 
+For model-based hypothesis (Example \ref{exp: model based mg}),  the composite objectives \eqref{eq: implicit optimism mg max} and \eqref{eq: implicit optimism mg min} becomes
+\begin{align}
+    f^k &= \operatornamewithlimits{argsup}_{f\in\mathcal{H}}\left\{\sup_{\mu\in\mathbf{M}}\inf_{\nu\in\mathbf{N}}V_{1, \mathbb{P}_f}^{\mu,\nu}(x_1) - \eta\cdot\sum_{h=1}^HL_h^{k-1}(f)\right\},\label{eq: implicit optimism mg model based 1} \\
+    g^k &= \operatornamewithlimits{argsup}_{g\in\mathcal{H}}\left\{-\inf_{\nu\in\mathbf{N}}V_{1, \mathbb{P}_g}^{\mu^k,\nu}(x_1) - \eta\cdot\sum_{h=1}^HL_{h,\mu^k}^{k-1}(g)\right\},\label{eq: implicit optimism mg model based 2}
+\end{align}
+which can be understood as a joint optimization over model $\mathbb{P}_f$ and the joint policy policy $\boldsymbol{\pi} = (\mu,\nu)$.
+In the model-based algorithm, we choose the loss function $L_h^k(f)$ as the negative log-likelihood loss, 
+\begin{align}\label{eq: implicit optimism mg model based L}
+    L_h^{k}(f) = - \sum_{s=1}^{k}\log\mathbb{P}_{h,f}(x_{h+1}^s|x_h^s,a_h^s, b_h^s).
+\end{align}
+Meanwhile, we choose the loss function $L_{h, \mu}^k(g) = L^k_h(g)$, i.e., \eqref{eq: implicit optimism mg model based L}, regardless of the max-player policy $\mu$. 
+But we remark that despite $L_h^k = L_{h,\mu}^k$, $f^k$ and $g^k$ are still different since the exploitation component in \eqref{eq: implicit optimism mg model based 1} and \eqref{eq: implicit optimism mg model based 2} are not the same due to the different targets of the max-player and the min-player.
+
+
+\subsection{Regret Analysis for MEX-MG Framework}\label{subsec: theory mg}
+
+In this section, we establish the regret of the \texttt{MEX-MG} framework (Algorithm \ref{alg: implicit optimism mg}). 
+Specifically, we give an upper bound of its regret which holds for both model-free (Example \ref{exp: model free mg}) and model-based (Example \ref{exp: model based mg}) settings. 
+We first present several key assumptions needed for the main result.
+
+We first assume that the hypothesis class $\cH$ is well-specified, containing certain true hypotheses. 
+
+\begin{assumption}[Realizablity]\label{ass: realizability mg}
+    We make the following realizability assumptions for the model-free and model-based hypotheses respectively:
+    \begin{itemize}
+        \item For model-free hypothesis (Example \ref{exp: model free mg}), we assume that the true Nash equilibrium value $f^{\ast}\in\mathcal{H}$. Moreover, for any $f\in\mathcal{F}$, it holds that $Q^{\mu_f,\dagger}\in\mathcal{H}$.
+        \item For model-based hypothesis (Example \ref{exp: model based mg}), we assume that the true transition $f^{\ast}\in\mathcal{H}$.
+    \end{itemize}
+\end{assumption}
+
+Also, we make the following completeness and boundedness assumption on $\cH$.
+
+\begin{assumption}[Completeness and Boundedness]\label{ass: completeness mg}
+    For model-free hypothesis (Example \ref{exp: model free mg}), we assume that for any $f,g\in\mathcal{H}$, it holds that $\mathcal{T}_h^{\mu_f}g_h\in\mathcal{H}_h$, for any timestep $h\in[H]$. 
+    Also, we assume that there exists $B_f\geq 1$ such that for any $f_h\in\mathcal{H}_h$, it holds that $f_h(x,a,b)\in[0, B_f]$ for any $(x,a,b,h)\in\cS\times\cA\times\cB\times[H]$.
+\end{assumption}
+
+Assumptions \ref{ass: realizability mg} and \ref{ass: completeness mg} are standard assumptions in studying two-player zero-sum MGs \citep{jin2022power, huang2021towards, xiong22b}.
+Moreover, we make a structural assumption on the underlying MG to ensure sample-efficient online RL.
+Inspired by the single-agent analysis, we require that the MG has a low \textbf{\underline{T}wo-player \underline{G}eneralized \underline{E}luder \underline{C}oefficient} (TGEC), which generalizes the GEC defined in Section \ref{sec: theory}.
+We provide specific examples of MGs with low TGEC, both model-free and model-based, in Section \ref{subsec: example mg}.
+
+To define TGEC, we introduce two discrepancy functions $\ell$ and $\ell_\mu$, 
+\begin{align*}
+    \ell_{f'}(f;\xi_h)&:\mathcal{H}\times\mathcal{H}\times(\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S})\mapsto\mathbb{R},\\
+    \ell_{f',\mu}(f;\xi_h)&:\mathcal{H}\times\mathbf{N}\times\mathcal{H}\times(\mathcal{S}\times\mathcal{A}\times\mathbb{R}\times\mathcal{S})\mapsto\mathbb{R},
+\end{align*}
+which characterizes the error incurred by a hypothesis $f\in\mathcal{H}$ on data $\xi_h = (x_h,a_h,b_h,r_h,x_{h+1})$.
+Intuitively, $\ell$ aims at characterizing the NE Bellman residual \eqref{eq: ne bellman}, while $\ell_{\mu}$ aims at characterizing the min-player best response Bellman residual given max-player policy $\mu$ \eqref{eq: be bellman}.
+Specific choices of $\ell$ are given in Section \ref{subsec: example mg} for concrete  model-free and model-based examples.
+
+
+\begin{assumption}[Low Two-Player Generalized Eluder Coefficient (TGEC)]\label{ass: gec mg}
+ We assume that given an $\epsilon>0$, there exists a finite $d(\epsilon)\in\mathbb{R}_+$, such that for any sequence of hypotheses $\{(f^k,g^k)\}_{k\in[K]}\subset\mathcal{H}$ and policies $\{\boldsymbol{\pi}^k = (\mu_{f^k}, \nu_{g^k,\mu_{f^k}})\}_{k\in[K]}\subset\boldsymbol{\Pi}$, it holds that
+ \begin{align}
+    \sum_{k=1}^KV_{1, f^k}(x_1) - V_{1}^{\boldsymbol{\pi}^k}(x_1) \le \inf_{\zeta > 0} \left\{\frac{\zeta}{2} \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[
+        \ell_{f^s}(f^k;\xi_h)] + \frac{d(\epsilon)}{2\zeta} + \sqrt{d(\epsilon)HK} + \epsilon HK \right\}, \notag
+ \end{align}
+ and it also holds that
+  \begin{align}
+    \sum_{k=1}^K V_{1}^{\boldsymbol{\pi}^k} (x_1)- V_{1, g^k}^{\mu^k,\dagger} (x_1) \le \inf_{\zeta > 0} \left\{\frac{\zeta}{2} \sum_{h=1}^H\sum_{k=1}^K\sum_{s = 1}^{k-1} \mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[
+        \ell_{g^s,\mu^k}(g^k;\xi_h)] + \frac{d(\epsilon)}{2\zeta} + \sqrt{d(\epsilon)HK} + \epsilon HK \right\}, \notag
+ \end{align}
+ where $\mu_k = \mu_{f^k}$.
+We denote the smallest $d(\epsilon)\in\mathbb{R}_+$ satisfying this condition as $d_{\mathrm{TGEC}}(\epsilon)$.
+\end{assumption}
+
+Finally, we make a concentration-style condition on loss functions, parallel to Condition \ref{ass: supervised learning} for MDPs.
+For ease of presentation, we also assume that the hypothesis class $\cH$ is finite.
+
+\begin{condition}[Generalization]\label{ass: supervised learning mg}
+    We assume that $\cH$ is finite, i.e., $|\cH|<+\infty$, and that with probability at least $1-\delta$, for any episode $k\in[K]$ and hypotheses $f, g\in\mathcal{H}$, it holds that
+    \begin{align}
+        \sum_{h=1}^HL_h^{k-1}(f^{\ast}) - L_h^{k-1}(f) \lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{f^s}(f;\xi_h)] + B\cdot\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big). \notag
+    \end{align}
+    and it also holds that, with $\star = Q^{\mu^k,\dagger}$ for model-free hypothesis and $\star = f^{\ast}$ for model-based hypothesis,
+    \begin{align}
+        \sum_{h=1}^HL_{h,\mu^k}^{k-1}(\star) - L_{h,\mu^k}^{k-1}(g) \lesssim -\sum_{h=1}^H\sum_{s=1}^{k-1}\mathbb{E}_{\xi_h\sim \boldsymbol{\pi}^k}[\ell_{g^s,\mu^k}(g;\xi_h)] + B\cdot\big(H\log(HK/\delta) + \log(|\mathcal{H}|)\big), \notag
+    \end{align}
+    Here $B = B_f^2$ for model-free hypothesis (see Assumption \ref{ass: completeness mg}) and $B = 1$ for model-based hypothesis.
+\end{condition}
+
+As we show in Proposition \ref{prop: supervised learning model free rl mg} and Proposition \ref{prop: supervised learning model based rl mg}, Condition \ref{ass: supervised learning mg}  holds for both model-free and model-based settings. 
+With Assumptions \ref{ass: realizability mg}, \ref{ass: completeness mg} (model-free only), \ref{ass: gec mg}, and Condition \ref{ass: supervised learning mg}, we can present our main theoretical result.
+
+\begin{theorem}[Online regret of \texttt{MEX-MG} (Algorithm \ref{alg: implicit optimism mg})]\label{thm: reg mg}
+Under Assumptions \ref{ass: realizability mg}, \ref{ass: completeness mg} (model-free only), \ref{ass: gec mg}, and Condition \ref{ass: supervised learning mg}, by setting 
+\begin{align*}
+     \eta = \sqrt{\frac{d_{\mathrm{TGEC}}(1/\sqrt{HK})}{(H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot B\cdot K}},
+\end{align*} 
+the regret of Algorithm \ref{alg: implicit optimism mg} after $K$ episodes is upper bounded by
+    \begin{align*}
+        \mathrm{Regret}(K) \lesssim  \sqrt{d_{\mathrm{TGEC}}(1/\sqrt{HK})\cdot(H\log(HK/\delta) + \log(|\mathcal{H}|))\cdot  B\cdot K},
+    \end{align*}
+    with probability at least $1-\delta$. 
+    Here $d_{\mathrm{TGEC}}(\cdot)$ is given by Assumption \ref{ass: gec mg}.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem \ref{thm: reg mg}]
+    See Appendix \ref{subsec: proof regret mg} for detailed proof.
+\end{proof}

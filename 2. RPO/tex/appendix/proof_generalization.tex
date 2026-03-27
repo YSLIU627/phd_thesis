@@ -1,0 +1,23 @@
+\section{Proofs for Generalization to New Prompt Distributions}\label{sec: proof generalization}
+
+\begin{proof}[Proof of Corollary~\ref{cor: context generalization}]
+    Consider by Holder's inequality, we can bound the new target as 
+    \begin{align}
+        &\mathbb{E}_{x\sim d_1, a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{x\sim d_1, a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)] \\
+        &\qquad= \mathbb{E}_{x\sim d_1}\left[\mathbb{E}_{a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)]\right] \\
+        &\qquad = \mathbb{E}_{x\sim d_0}\left[\frac{d_1(x)}{d_0(x)}\cdot \left(\mathbb{E}_{a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)]\right)\right] \\ 
+        &\qquad \leq C_{\infty}(d_0, d_1)\cdot \mathbb{E}_{x\sim d_0}\left[\left|\mathbb{E}_{a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)]\right|\right],\label{eq: proof generalization 1}
+    \end{align}
+    where the last inequality follows from Holder's inequality and the definition of the density ratio $C_{\infty}(d_0, d_1)$ in Corollary~\ref{cor: context generalization}. 
+    Now since $\pi^{\star}$ is the optimal policy in $\Pi$ in the sense that $\pi^{\star} = \argmax_{\pi\in\Pi}\mathbb{E}_{a\sim \pi(\cdot|x)}[r^{\star}(x,a)]$ for any $x\in\cX$, we have that 
+    \begin{align}
+        &\mathbb{E}_{x\sim d_0}\left[\left|\mathbb{E}_{a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)]\right|\right] \\
+        &\qquad =\mathbb{E}_{x\sim d_0, a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{x\sim d_0, a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)] \\
+        &\qquad = \mathrm{Gap}^{\pi^{\star}}(\pi_{\widehat{r}}),\label{eq: proof generalization 2}
+    \end{align}
+    Therefore, by combining \eqref{eq: proof generalization 1} and \eqref{eq: proof generalization 2}, invoking Corollary~\ref{cor: subopt rdpo}, we have that
+    \begin{align}
+        \mathbb{E}_{x\sim d_1, a\sim \pi^{\star}(\cdot|x)}[r^{\star}(x,a)] -  \mathbb{E}_{x\sim d_1, a\sim \pi_{\widehat{r}}(\cdot|x)}[r^{\star}(x,a)] \leq\widetilde{\cO}\left(\frac{C_{\infty}(d_0, d_1)}{\sqrt{N}}\right),
+    \end{align}
+    with probability at least $1-\delta$. This proves Corollary~\ref{cor: context generalization}.
+\end{proof}

@@ -1,0 +1,82 @@
+\section{Proofs for Model-free and Model-based Offline RL in MDPs}
+
+
+\begin{prop}[Performance difference lemma]\label{prop: offline performance difference}
+    Under either the model-free hypothesis (Example~\ref{exp: model free}) or model-based hypothesis (Example~\ref{exp: model based}), suppose that the partial coverage assumption holds, i.e., Assumption~\ref{ass: partial coverage}, then it holds that
+    \begin{align}
+        V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1) \leq C_{\texttt{cov}}^{\star}\cdot\sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right]}.
+    \end{align}
+\end{prop}
+
+
+\begin{proof}[Proof of Proposition~\ref{prop: offline performance difference}]
+    See Appendix~\ref{subsec: proof prop offline performance difference} for a detailed proof.
+\end{proof}
+
+
+\begin{prop}[Generalization: model-free offline RL]\label{prop: offline model free concentration}
+    Under Example~\ref{exp: model free}, assuming that both $\cH$ and $\Pi$ are finite, i.e., $|\cH|,|\Pi|<+\infty$.
+    Also, supposing that both Assumptions~\ref{ass: realizability offline} and \ref{ass: completeness boundedness offline} hold.
+    Then with probability at least $1-\delta$, for any $\pi\in\Pi$ and $f\in\cH$, it holds that 
+    \begin{align}
+         \sum_{h=1}^HL_{h,\cD} (Q^{\pi},\pi) - \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast}) & \lesssim - n\cdot \sum_{h=1}^H\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right] \notag \\
+         &\qquad + HB_f^2\log(Hn/\delta) + B_f^2\log(|\cH||\Pi|).
+    \end{align}
+\end{prop}
+
+\begin{proof}[Proof of Proposition~\ref{prop: offline model free concentration}]
+    See Appendix~\ref{subsec: proof prop offline model free concentration} for a detailed proof.
+\end{proof}
+
+\begin{prop}[Generalization: model-based offline RL]\label{prop: offline model based concentration}
+    Under Example~\ref{exp: model based}, assuming that $\cH$ is finite, i.e., $|\cH|<+\infty$. 
+    Then with probability at least $1-\delta$, for any $f\in\cH$, it holds that 
+    \begin{align}
+        \sum_{h=1}^HL_{h,\cD} (f^{\ast},\hat\pi) - \sum_{h=1}^HL_{h,\cD} (f,\pi^{\ast}) & \lesssim - n\cdot \sum_{h=1}^H\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[D^2_\mathrm{H}(\mathbb{P}_{h,f}(\cdot|x_h,a_h)\|\mathbb{P}_{h,f^{\ast}}(\cdot|x_h,a_h))\right] \notag \\
+         &\qquad + H\log(H/\delta) + \log(|\cH|).
+    \end{align}
+    Note that under Example~\ref{exp: model based} the loss function $L_{h,\cD}(f,\pi)$ does not depend on the policy input $\pi$.
+\end{prop}
+
+\begin{proof}[Proof of Proposition~\ref{prop: offline model based concentration}]
+    See Appendix~\ref{subsec: proof prop offline model based concentration} for a detailed proof.
+\end{proof}
+
+
+\subsection{Proof of Proposition~\ref{prop: offline performance difference}}\label{subsec: proof prop offline performance difference}
+
+\begin{proof}[Proof of Proposition~\ref{prop: offline performance difference}]
+    Consider the following decomposition (holds for both types of hypothesis), 
+    \begin{align}
+        V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1) &= \mathbb{E}_{a_1\sim \pi^{\ast}_1(\cdot|x_1)}\left[Q_{1,f^{\ast}}^{\pi^\ast}(x_1, a_1) - Q_{1, f}^{\pi^{\ast}}(x_1, a_1)\right]\notag \\
+        & =  \mathbb{E}_{a_1\sim \pi^{\ast}_1(\cdot|x_1)}\left[\cT^{\pi^{\ast}}_1Q_{2,f^{\ast}}^{\pi^\ast}(x_1, a_1) - Q_{1, f}^{\pi^{\ast}}(x_1, a_1)\right]\notag \\
+        & = \mathbb{E}_{a_1\sim \pi^{\ast}_1(\cdot|x_1)}\left[\cT^{\pi^{\ast}}_1Q_{2,f^{\ast}}^{\pi^\ast}(x_1, a_1) - \cT^{\pi^{\ast}}_1Q_{2,f}^{\pi^\ast}(x_1, a_1)  + \cT^{\pi^{\ast}}_1Q_{2,f}^{\pi^\ast}(x_1, a_1) -  Q_{1, f}^{\pi^{\ast}}(x_1, a_1)\right]\notag \\
+        & = \mathbb{E}_{a_1\sim \pi^{\ast}_1(\cdot|x_1), x_2\sim \mathbb{P}_1(\cdot|x_1,a_1)}\left[V_{2,f^{\ast}}^{\pi^\ast}(x_2) - V_{2,f}^{\pi^\ast}(x_2 ) \right]\notag \\
+        &\qquad + \mathbb{E}_{a_1\sim \pi^{\ast}_1(\cdot|x_1)}\left[ \cT^{\pi^{\ast}}_1Q_{2,f}^{\pi^\ast}(x_1, a_1) -  Q_{1, f}^{\pi^{\ast}}(x_1, a_1)\right],\label{eq: proof offline performance difference 1}
+    \end{align}
+    where the all the inequalities follows from the definition of the function approximation notations (Example~\ref{exp: model free} and Example~\ref{exp: model based}), and the fact that $\cT^{\pi^{\ast}}_1Q_{2,f^{\ast}}^{\pi^\ast} = Q_{1,f^{\ast}}^{\pi^\ast}$. 
+    Now we can iteratively expand \eqref{eq: proof offline performance difference 1} from $h=1$ to $h=H$ and obtain that 
+    \begin{align}
+         V_{1,f^{\ast}}^{\pi^\ast}(x_1) - V_{1, f}^{\pi^{\ast}}(x_1) &= \sum_{h=1}^H\mathbb{E}_{(s_h,a_h)\sim (\mathbb{P},\pi^{\ast})}\left[\cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^\ast}(x_h, a_h) -  Q_{h, f}^{\pi^{\ast}}(x_h, a_h)\right] \notag \\
+         &\leq C_{\texttt{cov}}^{\star}\cdot \sum_{h=1}^H\sqrt{\mathbb{E}_{(x_h,a_h)\sim \mu_{h}}\left[\Big(Q_{h,f}^{\pi^{\ast}}(x_h,a_h) - \cT^{\pi^{\ast}}_hQ_{h+1,f}^{\pi^{\ast}}(x_h,a_h)\Big)^2\right]}.
+    \end{align}
+    Here the inequality follows from Assumption~\ref{ass: partial coverage}.
+    This proves Proposition~\ref{prop: offline performance difference}.
+\end{proof}
+
+
+
+\subsection{Proof of Proposition~\ref{prop: offline model free concentration}}\label{subsec: proof prop offline model free concentration}
+
+
+\begin{proof}[Proof of Proposition~\ref{prop: offline model free concentration}]
+    This follows from the same argument as the proof of the second inequality of Proposition~\ref{prop: supervised learning model free rl mg} (viewing the action of the second player as a dummy action, and using the same covering argument as for the first player's policy therein).
+\end{proof}
+
+
+\subsection{Proof of Proposition~\ref{prop: offline model based concentration}}\label{subsec: proof prop offline model based concentration}
+
+
+\begin{proof}[Proof of Proposition~\ref{prop: offline model based concentration}]
+    This is a reduction of Proposition~\ref{prop: supervised learning model based rl} to the case of $k-1=n$ and independently and identically distributed data.
+\end{proof}

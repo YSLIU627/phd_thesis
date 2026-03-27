@@ -1,0 +1,11 @@
+\section{Conclusions}
+This work proposes a new algorithm that provably mitigates reward overoptimization in RLHF.
+We establish its finite-sample convergence under a partial coverage style data condition, and provide an equivalent practical implementation,  RPO.
+As a flexible plug-in module, RPO exhibits consistent improvement over the DPO baseline and effectively mitigates overoptimization.
+Future works include extending our idea of theoretical algorithm design and analysis to the iterative RLHF setup where further preference data could be collected.
+Also, since our practical algorithm RPO is a plug-in module that effectively mitigates overoptimization and improves alignment performance, it serves as an exciting direction to combine it with explorative preference data collecting mechanism in iterative RLHF to further boost the performance of LLM alignment.
+
+
+\section*{Acknowledgement}
+The authors would like to thank the anonymous reviewers for their helpful comments.
+The authors would also like to thank Junyan Zhang for valuable discussions on the equivalence between the minimax and maxmin optimization.

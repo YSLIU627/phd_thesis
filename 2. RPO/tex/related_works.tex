@@ -1,0 +1,56 @@
+\subsection{Related Works}\label{subsec: related works}
+
+In the following, we relate our work to recent lines of RLHF research on both theory and practice sides. 
+We also review related works on reward hacking and overoptimization in RLHF.
+
+
+
+
+\paragraph{RLHF: algorithm design.} 
+
+The technique of RLHF \citep{christiano2017deep, ziegler2019fine, ouyang2022training, bai2022training} has recently demonstrated its great importance in building the state-of-the-art LLMs, including ChatGPT \citep{achiam2023gpt}, Gemini \citep{team2023gemini}, Claude \citep{claude}. 
+In the RLHF pipeline therein, the LLM is fine-tuned towards maximizing a learned reward model using the RL algorithm Proximal Policy Optimization (PPO; \cite{schulman2017proximal}).
+Meanwhile, PPO-style algorithm is also known for its instability, sample-inefficiency, and especially, a high demand for proper hyperparameter tuning \citep{engstrom2020implementation}.
+This thus casts prohibitive  computational cost to make the most effectiveness of PPO-based RLHF methods to align LLMs, especially for the open-source community.
+
+Given that, further research on RLHF has explored various alternatives to PPO-based methods, with the most popular approach being the direct preference optimization method \citep{zhao2023slic, rafailov2024direct}, which skips the reward learning phase and directly optimize the LLM to align it with the human preference. 
+Our practical implementation (RPO) also harnesses the wisdom of reward-LLM equivalence to avoid explicit reward learning followed by PPO training.
+
+Besides the original DPO algorithm \citep{rafailov2024direct}, ever since it popularizing the direct preference learning style method, variants of the direct preference learning approach are proposed, including but not limited to \cite{liu2023statistical, azar2023general, xiong2023gibbs, tang2024generalized, ji2024towards, ye2024theoretical, pal2024smaug, hong2024orpo, rosset2024direct, liang2024robust, zhang2024negative, tajwar2024preference, wu2024self}.
+Each of them aims to address further challenges of direct preference learning from varying perspectives.
+Specifically, the algorithm proposed by \cite{pal2024smaug, hong2024orpo} share similar algorithmic components as RPO proposed in this work. 
+Both work consider SFT style regularization during preference optimization. 
+However, theoretical understanding of how SFT loss can help alignment remains unknown. 
+In contrast, we provide theoretical justifications to the SFT loss as an implicit adversarial regularizer that provably mitigates overoptimization in preference learning.
+
+
+
+\paragraph{RLHF: theoretical investigation.}
+
+Initiated from the literature of dueling bandits and dueling RL \citep{yue2012k, bengs2021preference,pacchiano2021dueling}, recent success of RLHF in fine-tuning LLMs also motivates a long line of research to investigate the theoretical foundations of RLHF under different settings
+\citep{pmlr-v162-chen22ag, zhu2023principled, zhan2023provable, zhan2023query, wang2024rlhf, li2023reinforcement, xiong2023gibbs, ye2024theoretical, du2024exploration, zhong2024dpo}, aiming to propose provably sample-efficient algorithms to learn a human-reward-maximizing policy from human preference signals.
+Our theoretical study of RLHF falls into the paradigm of offline learning from a pre-collected preference dataset, and is most related to \cite{zhu2023principled, zhan2023provable, li2023reinforcement, xiong2023gibbs, ye2024theoretical}. 
+In this setup, the main challenge is to address the overoptimization issues due to human reward uncertainty and distributional shifts when only a fixed dataset is available.
+In the sequel, 
+we compare our work with them in more detail.
+
+Existing theoretical work on provably sample-efficient offline RLHF typically suffers from two drawbacks: they are either restricted to the linear function approximations setting \citep{zhu2023principled, xiong2023gibbs} which is far from the practical situations, or are generally unable to be implemented in the LLM experiments. 
+Typically, to encompass the pessimistic principle in the face of uncertainty, the existing literature proposes to return the optimal policy against either an estimated reward model plus 
+a structure-aware reward uncertainty penalty \citep{xiong2023gibbs} or the most pessimistic reward model inside a confidence region \citep{zhu2023principled, zhan2023provable}. 
+Both of these two types of method involve intractable components for implementation and needs for additional algorithmic design to approximate the theoretical algorithm in practice.
+In contrast, our theory works in the context of general function approximations while being friendly to be implemented.
+Finally, we remark that, while our study focuses on the standard Bradley-Terry model of human preference with general reward function approximations, the work of \cite{ye2024theoretical} further considers a general human preference model.
+But it remains unknown how their algorithms can be efficiently implemented in practice. 
+It serves as an interesting direction to extend our technique to RLHF with general reward model and device new practical algorithms.
+
+Finally, we mention that the algorithm design of RPO is also related to the ``pessimism'' principle in the standard offline RL literature.
+It proposes to maintain a pessimistic estimate of the policy values or constrain the policy not to take unseen actions in the data to handle the challenge of the insufficient coverage of the dataset, e.g., \cite{jin2021pessimism,uehara2021pessimistic,xie2021bellman,xie2021policy,rashidinejad2021bridging,yin2021towards,fu2022offline,xiong2022nearly,liu2022welfare,liu2022learning, shi2022pessimistic,zhan2022offline,lu2022pessimism,rashidinejad2022optimal,shi2024distributionally, blanchet2024double}.
+In contrast, we consider the offline RLHF problem and the techniques to obtain the objective of our algorithm along with its sample complexity analysis are new and different from these prior works on standard offline RL.
+
+
+
+\paragraph{Reward hacking and overoptimization in RLHF for LLM.}
+As is discussed in the introduction, the challenge of reward hacking or overoptimization may prevent the successful alignment of LLMs, degenerating the performance of an LLM because of maximizing an imperfect, overfitted, and misgeneralized proxy reward learned from the finite data \citep{michaud2020understanding, tien2022causal, gao2023scaling, casper2023open}.
+Efforts have been made to mitigate this fundamental issue through the perspective of theory, e.g.,   \cite{zhu2023principled, xiong2023gibbs, zhu2024iterative}, and practice, e.g., \cite{ coste2023reward, eisenstein2023helping, dong2023raft, 
+moskovitz2023confronting, zhang2024overcoming, rita2024countering, pal2024smaug, hong2024orpo}.
+Our approach starts from the theoretical insights of handling inherent uncertainty in learning human preference from finite data, while being suprisingly easy to implement in practice.

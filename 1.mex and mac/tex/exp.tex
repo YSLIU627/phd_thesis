@@ -1,0 +1,326 @@
+\section{Experiments for Online RL}\label{sec: experiments}
+In this section, we propose practical versions of \texttt{MEX} in both model-free and model-based fashion, and we aim to answer the following four key questions: 
+\begin{enumerate}
+    \item Does \texttt{MEX} outperform existing model-free and model-based reinforcement learning approaches, particularly in tasks with sparse rewards and challenging exploration requirements?
+    \item How do the model-free (\texttt{MEX-MF}) and model-based (\texttt{MEX-MB}) variants perform? What are the strengths and limitations of each variant, and under what circumstances does one approach perform better than the other?
+    \item Does performance remain stable across a range of $\eta$ values, and what is the optimal range for tuning this parameter?
+    \item What role does the \texttt{CQL} regularization play in improving stability, sample efficiency, and overall performance, especially in sparse-reward environments?
+\end{enumerate}
+
+
+\subsection{Experiment Setups}
+We evaluate the effectiveness of \texttt{MEX} by assessing its performance in both standard gym locomotion tasks and sparse reward locomotion and navigation tasks within the MuJoCo \citep{todorov2012mujoco} environment. 
+For sparse reward tasks, we select \texttt{cheetah-vel}, \texttt{walker-vel}, \texttt{hopper-vel},  \texttt{ant-vel}, and \texttt{ant-goal} adapted from \citet{yu2020meta}, where the agent receives a reward \emph{only} when it successfully attains the desired velocity or goal.
+To adapt to deep RL settings, we consider infinite-horizon $\gamma$-discounted MDPs and corresponding \texttt{MEX} variants. 
+We report the results averaged over five random seeds. 
+In the sparse-reward tasks, the agent only receives a reward when it achieves the desired velocity or position. Regarding the model-based sparse-reward experiments, we assign a target value of $1$ to the \texttt{vel} parameter for the \texttt{walker-vel} task and $1.5$ for the \texttt{hopper-vel}, \texttt{cheetah-vel}, \texttt{ant-vel} tasks. For the model-free sparse-reward experiments, we set the target \texttt{vel} to $3$ for the  \texttt{hopper-vel}, \texttt{walker-vel}, \texttt{cheetah-vel} tasks, and the target \texttt{goal} to $(2,0)$ for  \texttt{ant-goal} task.  For more details, please refer to Appendix~\ref{app_exp_setting}.
+\subsection{Implementation Details}
+
+
+\paragraph*{Model-free algorithm.}
+For the model-free variant \texttt{MEX-MF}, we observe from \eqref{model_free} that adding a maximization bias term 
+to the standard TD error is sufficient for provably efficient exploration. 
+However, this may lead to instabilities as the bias term only involves the state-action value function of the current policy, and thus the policy may be ever-changing. 
+To address this issue, we adopt a similar treatment as in \texttt{CQL} \citep{kumar2020conservative} where a baseline state-action value from random policy $\mu=\textrm{Unif}(\cA)$ is subtracted which lead to the following (offline) objective,
+\begin{equation}\label{eq_mf_org_obj}
+%\cL(\theta) = \EE_{\mathcal{D}}\left[\big(r+\gamma Q_\theta(x',a') - Q_\theta(x,a)\big)^2\right] - \eta' \cdot\EE_{\mathcal{D}} \big[\EE_{a\sim \pi} Q_\theta(x,a) - \EE_{a\sim \mu} Q_\theta(x,a) \big],
+\min_\theta\max_\pi\,\EE_{\mathcal{D}}\left[\big(r+\gamma Q_\theta(x',a') - Q_\theta(x,a)\big)^2\right] + \eta' \cdot\EE_{\mathcal{D}} \big[\EE_{a\sim \pi} Q_\theta(x,a) - \EE_{a\sim \mu} Q_\theta(x,a) \big].
+\end{equation}
+We update $\theta$ and $\pi$ in objective \eqref{eq_mf_org_obj} iteratively in an actor-critic fashion. To stabilize training, 
+ we adopt a similar entropy regularization $\cH(\mu)$ over $\mu$ as in \texttt{CQL}. By incorporating such a regularization into the online objective, we obtain the following soft constrained variant of \texttt{MEX-MF}, i.e.,
+\begin{equation*}
+%\cL(\theta) = \EE_{\beta}\left[\big(r+\gamma Q_\theta(x',a') - Q_\theta(x,a)\big)^2\right] -\eta' \cdot\EE_{\beta} \bigg[\EE_{a\sim \pi} Q_\theta(x,a) - \log {\sum_{a\in\cA} Q_\theta(x,a)} \bigg].
+\max_\theta\max_\pi-\EE_{\beta}\left[\big(r+\gamma Q_\theta(x',a') - Q_\theta(x,a)\big)^2\right] +\eta' \cdot\EE_{\beta} \bigg[\EE_{a\sim \pi} Q_\theta(x,a) - \log {\sum_{a\in\cA} \exp\left(Q_\theta(x,a)\right)} \bigg],
+\end{equation*}
+
+where $\beta$ is the distribution for the off-policy replay buffer.
+
+
+
+\paragraph*{Model-based algorithm.}
+For the model-based variant \texttt{MEX-MB}, we use the following objective:
+\begin{align}\label{eq_mb_obj}
+\max_\phi\max_\pi \,\EE_{(x, a, r, x')\sim\mathcal{D}}\left[\log\mathbb{P}_{\phi}(x', r\mid x, a)\right] + \eta'\cdot \EE_{x\sim \sigma}\big[V^\pi_{\mathbb{P}_\phi}(x)\big],
+\end{align}
+where we denote by $\sigma(\cdot)$ the initial state distribution, $\mathcal{D}$ the replay buffer, and $\eta'$ corresponds to $1/\eta$ in the previous theory sections. We leverage the \emph{score function} to obtain the model value gradient $\nabla_\phi V^\pi_{\mathbb{P}_\phi}$ in a similar way to likelihood ratio policy gradient \citep{sutton1999policy}, with the gradient of action log-likelihood replaced by the gradient of state and reward log-likelihood in the model. Specifically,
+\begin{equation}
+\label{eq_model_grad}
+    \nabla_\phi\,\EE_{x\sim \sigma}\big[V^\pi_{\mathbb{P}_\phi}(x)\big] = \EE_{\tau^\pi_\phi}\Big[\big(r + \gamma V^\pi_{\mathbb{P}_\phi}(x') - Q^\pi_{\mathbb{P}_\phi}(x, a)\big)\cdot\nabla_\phi\log\mathbb{P}_\phi(x', r \mid x, a)\Big],
+\end{equation}
+where $\tau^\pi_\phi$ is the trajectory under policy $\pi$ and transition $\mathbb{P}_\phi$, starting from $\sigma$. 
+We refer the readers to previous works \citep{rigter2022rambo,wu2022bayesian} for a derivation of \eqref{eq_model_grad}. The model $\phi$ and policy $\pi$ in \eqref{eq_mb_obj} are updated iteratively in a \texttt{Dyna} \citep{sutton1990integrated} style, where model-free policy updates are performed on model-generated data. 
+Particularly, we adopt \texttt{SAC} \citep{haarnoja2018soft} to update the policy $\pi$ and estimate the value $Q^\pi_{\mathbb{P}_\phi}$ using the model data generated by the model $\mathbb{P}_\phi$. 
+We also follow \cite{rigter2022rambo} to update the model using mini-batches from $\mathcal{D}$ and normalize the advantage $r + \gamma V^\pi_{\mathbb{P}_\phi} - Q^\pi_{\mathbb{P}_\phi}$ within each mini-batch.
+We refer the readers to Appendix~\ref{subsec: details mex mb} for more implementation details of \texttt{MEX-MB}.
+
+
+\subsection{Experimental Results}
+
+\paragraph{Answer to Question 1: How does \texttt{MEX} perform compared to baselines?}
+To evaluate the overall performance of \texttt{MEX}, we compare it against multiple baseline algorithms across both sparse-reward and standard MuJoCo tasks. For the model-free setting, we primarily benchmark against \texttt{TD3} \citep{fujimoto2018addressing}, while in the model-based setting, we use \texttt{MBPO} \citep{janner2019trust} as the primary baseline.
+
+Experimental results in Figure~\ref{fig_overall_mf} indicate that \texttt{MEX} achieves superior performance in most tasks. Specifically, \texttt{MEX-MF} consistently outperforms \texttt{TD3}  in both sparse-reward and standard MuJoCo tasks, demonstrating faster convergence and higher final returns. Similarly, \texttt{MEX-MB} surpasses \texttt{MBPO}  in both efficiency and effectiveness, especially in sparse-reward scenarios where exploration is challenging.
+In the sparse-reward tasks such as \texttt{cheetah-vel} and \texttt{ant-goal}, \texttt{MEX} achieves significantly better results with fewer samples, highlighting its robust exploration capabilities. For standard tasks, such as \texttt{Hopper-v3} and \texttt{Ant-v3}, \texttt{MEX} demonstrates better asymptotic performance and sample efficiency compared to the baselines.
+
+Overall, the results confirm that \texttt{MEX} effectively addresses exploration challenges, providing a unified framework that performs well in both model-free and model-based reinforcement learning settings.
+
+
+\begin{figure}[t]
+\centering
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/hopper_vel_sparse.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/walker_vel_sparse.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/cheetah_vel_sparse.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/ant_goal_sparse.pdf}\\
+    \end{minipage}%
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/Hopper_v3.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/Walker2d_v3.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/HalfCheetah_v3.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.3\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/Ant_v3.pdf}\\
+    \end{minipage}%
+}
+% \setlength{\belowcaptionskip}{-10pt}
+\caption{Model-free \texttt{MEX-MF} in sparse and standard MuJoCo locomotion tasks.}
+\label{fig_overall_mf}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\begin{figure}[t!]
+    \centering
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_hopper_vel.pdf}\\
+        \end{minipage}%
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_walker_vel.pdf}\\
+        \end{minipage}
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_cheetah_vel.pdf}\\
+        \end{minipage}
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_ant_vel.pdf}\\
+        \end{minipage}
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_hopper.pdf}\\
+        \end{minipage}%
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_walker.pdf}\\
+        \end{minipage}
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_halfc.pdf}\\
+        \end{minipage}
+    }
+    \subfigure{
+        \begin{minipage}[t]{0.3\linewidth}
+            \centering
+            \includegraphics[width=1\textwidth]{figs/mb/mb_ant.pdf}\\
+        \end{minipage}
+    }
+    % \setlength{\belowcaptionskip}{-10pt}
+    \caption{Model-based \texttt{MEX-MB} in sparse and standard MuJoCo locomotion tasks.}
+    \label{fig_overall_mb}
+    \end{figure}
+    
+\paragraph{Answer to Question 2: How do model-based and model-free variants perform?}
+We compare the performance of the model-based variant (\texttt{MEX-MB}) and the model-free variant (\texttt{MEX-MF}) in Figure~\ref{fig_overall_mb} across different tasks.
+
+In general, \texttt{MEX-MB} is more sample efficient, which aligns with expectations and is consistent with results from other works. The model-based approach benefits from leveraging learned dynamics to improve exploration and value estimation. On the other hand, \texttt{MEX-MF} is more computationally efficient, providing a strong alternative when computational resources or implementation simplicity are prioritized.
+
+Both \texttt{MEX-MB} and \texttt{MEX-MF} perform well across various tasks, demonstrating that the \texttt{MEX} method is highly adaptable to different problem settings. This highlights the flexibility and strong applicability of \texttt{MEX} across a range of environments.
+In dense-reward tasks, \texttt{MEX-MB} shows a more significant advantage, likely due to its better modeling of the reward function, leading to more accurate predictions and enhanced performance. This further suggests that model-based approaches excel in environments where reward functions are more complex and structured.
+
+In summary, \texttt{MEX} performs effectively with both the model-based and model-free variants, with \texttt{MEX-MB} being more suitable for tasks requiring higher sample efficiency, and \texttt{MEX-MF} providing a computationally efficient alternative for simpler environments or when computational resources are constrained.
+
+
+
+\paragraph{Answer to Question 3: How sensitive is $\eta$ for performance?}
+To analyze the sensitivity of the hyperparameter $\eta$ in \texttt{MEX}, we conducted ablation studies by varying $\eta$ across a range of values and measuring its impact on performance.
+
+The results, summarized in Figure~\ref{fig_ablate_eta_mf}, show that \texttt{MEX} performs robustly across different values of $\eta$. While very high values of $\eta$ lead to excessively high value estimates, and very low values cause the method to revert to a non-exploratory behavior, there exists a broad range of values for $\eta$ where performance remains stable and competitive.
+
+This robustness suggests that \texttt{MEX} is relatively insensitive to precise $\eta$ tuning, making it easier to implement and adapt to new tasks. Nonetheless, there is an optimal range for $\eta$, and for many MuJoCo tasks, a value of $5 \times 10^{-4}$ serves as a good heuristic choice. Within this range, the performance is consistently strong across various tasks, indicating the flexibility of the method.
+
+In summary, while fine-tuning $\eta$ can yield some improvements, the method is relatively robust to variations in $\eta$, offering practical flexibility in hyperparameter tuning for a wide range of tasks.
+
+
+
+\begin{figure}[t]
+\centering
+
+\subfigure{
+    \begin{minipage}[t]{0.45\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/eta_ablation/Hopper_v3.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.45\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/eta_ablation/Ant_v3.pdf}\\
+    \end{minipage}%
+}
+% \setlength{\belowcaptionskip}{-10pt}
+\caption{Model-free \texttt{MEX-MF} in standard MuJoCo locomotion tasks with different $\eta$.}
+\label{fig_ablate_eta_mf}
+\end{figure}
+
+\paragraph{Answer to Question 4: How important is the \texttt{CQL} trick for performance?}
+We investigate the impact of the \texttt{CQL} trick on the performance of \texttt{MEX}, particularly within the model-free setting.
+
+The experimental results, as shown in Figure~\ref{fig_ablate_cql_mf}, demonstrate that the incorporation of the \texttt{CQL} trick significantly enhances stability and mitigates the issue of Q-value overestimation during training. By leveraging conservative value estimation, \texttt{CQL} prevents overfitting to overly optimistic Q-values, thereby enabling more reliable and consistent policy updates.
+
+In standard MuJoCo tasks, the \texttt{CQL} trick provides a notable performance improvement. Models without \texttt{CQL} frequently struggle with instability and fail to perform effective exploration. In contrast, \texttt{MEX-MF} with the \texttt{CQL} trick consistently achieves higher returns and superior sample efficiency, indicating its critical role in ensuring stable learning dynamics.
+
+In conclusion, the inclusion of the \texttt{CQL} trick is a key factor driving the success of \texttt{MEX}, especially in environments requiring robust exploration. Its ability to prevent Q-value overestimation and improve stability makes it an essential component for effective reinforcement learning, particularly in model-free settings.
+
+
+
+% \begin{table}[htbp]
+% \centering
+% \caption{Comparison of IQL, CQL, and Our Method on D4RL tasks. Our method siginificantly outperforms baseline methods.}
+% \label{tab:results_offline}
+% \begin{tabular}{l|cccccc}
+% \toprule
+% \textbf{Env}                   & \textbf{10\% BC} & \textbf{DT} & \textbf{\texttt{TD3}+BC} & \textbf{IQL} & \textbf{CQL} & \textbf{MEX (Ours)} \\
+% \midrule
+% halfcheetah-medium-expert-v2   & 92.9  & 86.8  & 90.7   & 86.7  & 91.6  & $\bm{93.4}$  \\
+% halfcheetah-medium-v2          & 42.5  & 42.6  & $\bm{48.3}$   & 47.4  & 44.0  & 47.4  \\
+% halfcheetah-medium-replay-v2   & 40.6  & 36.6  & 44.6   & 44.2  & $\bm{45.5}$  & 44.5  \\
+% hopper-medium-replay-v2        & 75.9  & 82.7  & 60.9   & 94.7  & 95.0  & $\bm{102.3}$ \\
+% hopper-medium-expert-v2        & $\bm{110.9}$ & 107.6 & 98.0   & 91.5  & 105.4 & 104.6 \\
+% hopper-medium-v2               & 56.9  & 67.6  & 59.3   & 66.3  & 58.5  & $\bm{71.5}$  \\
+% walker2d-medium-expert-v2      & 109.0 & 108.1 & $\bm{110.1}$  & $\bm{109.6}$ & 108.8 & $\bm{109.6}$ \\
+% walker2d-medium-v2             & 75.0  & 74.0  & $\bm{83.7}$   & 78.3  & 72.5  & 79.7  \\
+% walker2d-medium-replay-v2      & 62.5  & 66.6  & $\bm{81.8}$   & 73.9  & 77.2  & $\bm{82.0}$  \\
+% \midrule
+% \textbf{Total}                 & 666.2 & 672.6 & 677.4  & 692.6 & 698.5 & $\bm{735.0}$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \begin{table}[h]
+% \centering
+% \begin{tabular}{c|ccc}
+% \hline
+% \textbf{Environment} & \textbf{IQL} & \textbf{CQL} & \textbf{Ours} \\ \hline
+% halfcheetah-medium-expert & 86.7 & 91.6 & 93.4 \\
+% halfcheetah-medium & 47.4 & 44.0 & 47.4 \\
+% halfcheetah-medium-replay & 44.2 & 45.5 & 44.5 \\
+% hopper-medium-replay & 94.7 & 95.0 & 102.3 \\
+% hopper-medium-expert & 91.5 & 105.4 & 104.6 \\
+% hopper-medium-v2 & 66.3 & 58.5 & 71.5 \\
+% walker2d-medium-expert-v2 & 109.6 & 108.8 & 109.6 \\
+% walker2d-medium-v2 & 78.3 & 72.5 & 79.7 \\
+% walker2d-medium-replay-v2 & 73.9 & 77.2 & 82.0 \\ \hline
+% \textbf{Total} & 692.6 & 698.5 & 735.0 \\ \hline
+% \end{tabular}
+% \caption{Comparison of IQL, CQL, and Our Method on D4RL tasks. Our method siginificantly outperforms baseline methods.}
+% \label{tab:comparison}
+% \end{table}
+
+
+
+\begin{figure}[t]
+\centering
+\subfigure{
+    \begin{minipage}[t]{0.45\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/cql_ablation/HalfCheetah_v3.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.45\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/cql_ablation/Walker2d_v3.pdf}\\
+    \end{minipage}%
+}
+\subfigure{
+    \begin{minipage}[t]{0.45\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/cql_ablation/Ant_v3.pdf}\\
+    \end{minipage}
+}
+\subfigure{
+    \begin{minipage}[t]{0.45\linewidth}
+        \centering
+        \includegraphics[width=1\textwidth]{figs/mf/cql_ablation/Hopper_v3.pdf}\\
+    \end{minipage}%
+}
+% \setlength{\belowcaptionskip}{-10pt}
+\caption{Model-free \texttt{MEX-MF} in standard MuJoCo locomotion tasks with and without the $\texttt{CQL}$ trick.}
+\label{fig_ablate_cql_mf}
+\end{figure}
+
+% We report the performance of \texttt{MEX-MF} and \texttt{MEX-MB} in Figures \ref{fig_overall_mf} and \ref{fig_overall_mb}, respectively. 
+
+% \paragraph*{Results for MEX-MF.} We compare \texttt{MEX-MF} with the model-free baseline \texttt{TD3}  \citep{fujimoto2018addressing}. 
+% We observe that \texttt{TD3}  fails in many sparse reward tasks, while \texttt{MEX-MF} can significantly boost the performance. 
+% In standard MuJoCo gym tasks, \texttt{MEX-MF} also steadily outperforms \texttt{TD3}  with faster convergence and higher returns.
+
+% \paragraph*{Results for MEX-MB.} We compare \texttt{MEX-MB} with \texttt{MBPO}  \citep{janner2019trust}, where our method differs from \texttt{MBPO}  \textit{only} in the inclusion of the value gradient in \eqref{eq_model_grad} during model updates. 
+% We find that \texttt{MEX-MB} offers an easy implementation with minimal computational overhead and yet remains highly effective across sparse and standard MuJoCo tasks.
+% Notably, in the sparse reward settings, \texttt{MEX-MB} excels at achieving the goal velocity and outperforms \texttt{MBPO}  by a stable margin. In standard gym tasks, \texttt{MEX-MB} showcases greater sample efficiency in challenging high-dimensional tasks with higher asymptotic returns.
+
+

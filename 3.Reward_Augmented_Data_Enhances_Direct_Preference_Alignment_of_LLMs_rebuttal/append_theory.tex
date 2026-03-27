@@ -1,0 +1,447 @@
+\color{blue}
+\section{Theory}
+In this section, we present the theoretical analysis for our proposed method.
+\subsection{Concepts}
+We provide some useful concepts for the simplicity of later discussions. 
+\begin{itemize}
+    \item Hellinger distance $D_{\mathrm{Hellinger}}(p\|q)$ between two probability density functions $p$ and $q$ defined on $\mathcal
+X$ is defined as 
+\begin{align*} D_{\mathrm{Hellinger}}(p\|q) = \frac{1}{2}{\int_{x\in\mathcal{X}}\left(\sqrt{p(x)} - \sqrt{q(x)}\right)^2}{}\mathrm{d}x.
+\end{align*}
+   \item Total variation (TV) distance $D_{\mathrm{TV}}(p\|q)$ between two probability density functions $p$ and $q$ defined on $\mathcal
+X$ is defined as 
+\begin{align*} D_{\mathrm{TV}}(p\|q) = \frac{1}{2}{\int_{x\in\mathcal{X}}|p(x) - q(x)}|\mathrm{d}x.
+\end{align*}
+ \item Kullback–Leibler (KL) divergence $\text{KL}(p\|q)$ between two probability density functions $p$ and $q$ defined on $\mathcal
+X$ is defined as 
+\begin{align*} \text{KL}(p\|q) = \int_{x\in\mathcal{X}}\log\left(\frac{ p(x)}{q(x)}\right)p(x)\mathrm{d}x.
+\end{align*}
+\item We denote $\mathcal{N}_\epsilon(\mathcal{F},\|\cdot\|_\infty)$ as the $\epsilon$-covering number \citep{zhou2002covering} for function class $\mathcal{F}$ under the infinity norm $\|\cdot\|_\infty$. Widely used in the theoretical analysis \citep{liu2024provably,zhan2023provable}, the $\epsilon$-covering number characterizes the complexity of the function class $\mathcal{F}$. 
+\end{itemize}
+
+\subsection{Theoretical Formulation}
+\noindent
+\textbf{Goal-conditioned preference model.} Consider a language model $\pi\in\Delta_\mathcal{Y}^\mathcal{X}$ that takes the prompt $x\in\mathcal{X}$ as input and outputs the response $y\in\mathcal{Y}$, where $\mathcal{X}$ and $\mathcal{Y}$ are spaces of prompts and responses, respectively.% We assume that prompt $x$ is sampled from a fixed distribution $d_0$.
+Given the prompt $x\in\mathcal{X}$, a discrete probability distribution $\pi(\cdot\mid x)\in\Delta_\mathcal{Y}$ is generated, where $\Delta_\mathcal{Y}$ is the set of discrete distributions over $\mathcal{Y}$. 
+We define the goal-conditioned reward function class as $\mathcal{R} \subset\{R(x,y,g): \mathcal{X}\times\mathcal{Y}\times\mathcal{G}\mapsto \mathbb{R}\}$, where $\mathcal{G}$ is the goal space. 
+The goal-conditioned Bradley-Terry model \citep{bradley1952rank} for annotations is described as
+\begin{align}
+    \mathbb{P}_R(y_1 \succ y_0|x,y_1, y_0,g) = \frac{\exp(R(x,y_1,g))}{\exp(R(x,y_1,g))+ \exp(R(x,y_0, g))}= \sigma\big(R(x,y_1,g) -R(x,y_0,g)\big),\label{eq: bt model}
+\end{align}
+where $\sigma(z) = 1/(1+\exp(-z))$ is the sigmoid function. For notational simplicity, we also denote that the reward is parameterized by $\theta\in\Theta$. 
+We denote the corresponding negative log-likelihood function for $r$ for a reward-augmented preference dataset $\bar{\mathcal{D}}=\{(x^i,y^i_w,y^i_l,g^i)\}_{i=1}^N$ as
+\begin{align}
+     \mathcal{L}(R,\bar{\mathcal{D}} )= -\EE_{(x, y_w, y_l,g)\sim\bar{\mathcal{D}}}\bigl[\log\sigma\bigl(R(x, y_w, g) -R(x, y_l, g)\bigr)\bigr],\label{eq:mle-loss}
+\end{align}
+ where $y_w^i$ is preferred to $y_l^i$ by the annotation given the prompt $x^i$ and goal $g^i$ for any $i\in[N]$.
+For notational simplicity, we denote the DPO loss by 
+\begin{align}
+    \mathcal{L}_{\text{DPO}}(\pi,\bar{\mathcal{D}} )= -\EE_{(x, y_w, y_l,g)\sim\bar{\mathcal{D}}}\biggl[\log\sigma\biggl(\beta\log\frac{\pi(y_w\mid x, g)}{\pi_{\text{ref}}(y_w\mid x,g)} - \beta\log\frac{\pi(y_l\mid x,g)}{\pi_{\text{ref}}(y_l\mid x, g)}\biggr)\biggr].\label{eq:dpo_loss}
+\end{align}
+
+
+\noindent
+\textbf{Performance metric.} For the notational simplicity in the theoretical analysis, we denote by $R^\star$ the ground-truth goal-conditioned reward function.
+The alignment target is to maximize the expected true reward $R^{\star}$ conditioned on the optimal goal $g^\star\in\mathcal{G}$.
+Thus, we define the value function of any policy $\pi$ as 
+\begin{align}
+    J(\pi) = \mathbb{E}_{x\sim d_0,y\sim \pi(\cdot|x,g^\star)}\big[R^{\star}(x,y,g^\star)\big].\label{eq: value function}
+\end{align}
+Here we allow the prompt distribution $d_0(\cdot)$ to be different from that of the offline dataset distribution $\mu_{\bar{\cD}}(\cdot)$, but is assumed to be known.
+% Notice that in order for the value function $J_{\beta}(\pi)$ to be finite, the policy $\pi$ should have the same support as the reference policy $\pi_{\mathrm{ref}}$ to ensure a finite KL-penalty.
+% This motivates us to take a policy class $\Pi$ consisting of policies of this kind, that is,
+In the meanwhile, we consider the policies that share the same support as the reference policy $\pi_{\mathrm{ref}}$ \citep{xiong2023gibbs}, that is, we take a policy class $\Pi$ as
+\begin{align}
+    \Pi = \Big\{\pi:\cX\times\mathcal{G}\mapsto\Delta(\cA)\,\Big|\, \mathrm{Supp}(\pi(\cdot|x,g))\subseteq\mathrm{Supp}(\pi_{\mathrm{ref}}(\cdot|x,g)),\,\,\forall (x,g)\in\cX\times\mathcal{G}\Big\}.\label{eq: policy class}
+\end{align}
+% The optimal policy is then defined as the one that maximizes $J_{R^{\star}, \beta}(\pi)$ in $\Pi$, that is,
+% \begin{align}
+%     \pi^\star = \argmax_{\pi\in\Pi} J_{R^{\star},\beta}(\pi).\label{eq: pi star}
+% \end{align}
+
+The performance gap of a learned policy $\widehat{\pi}\in\Pi$ w.r.t. any given optimal policy $\pi^\star$ is measured as 
+\begin{align}
+    \mathrm{Gap}^{\pi^\star}(\widehat{\pi}) = J(\pi^*) - J(\widehat{\pi}),\,\,\emph{\text{given any optimal policy $\pi^\star\in\Pi$,}}\label{eq: gap}
+\end{align}
+One popular choice to define the optimal policy is to maximize the KL-regularized reward, i.e., 
+\begin{align}
+    \pi^\star = \operatornamewithlimits{argmax}_{\pi\in\Pi}\Bigl[R^\star(x,y,g^\star)-\beta_0\text{KL}\bigl(\pi(\cdot\mid x,g^\star)\| \pi_{\text{ref}}(\cdot\mid x,g^\star)\bigr)\Bigr]
+\end{align}
+for a fixed $\beta_0>0$.
+%The goal is to propose a sample-efficient algorithm to learn a policy $\widehat{\pi}\in\Pi$ able to compete with any given optimal policy $\pi^\star\in\Pi$ in terms of $\mathrm{Gap}^{\pi}(\widehat{\pi})\leq \varepsilon$, with sample complexity polynomial in $1/\varepsilon$ and logarithmic in the complexity of $\mathcal{R}$.
+
+\noindent
+\textbf{Theoretical version of the reward-augmented DPO.} 
+We formulate the theoretical version of the reward-augmented DPO in Algorithm \ref{alg:theory}, where we add a SFT regularizer on the empirical objective to handle the issue distribution shift and analyze the bound on the suboptimality \citep{liu2024provably,cen2024value}. One simple choice  to define SFT policy $\pi_{\text{SFT}}$ is to utilize the chosen labels in the original preference dataset $\mathcal{D}$, that is,
+    \begin{align}
+        \pi_{\text{sft}} = \operatornamewithlimits{argmax}_{\pi\in\Pi} \mathbb{E}_{(x,y_w)\sim\mathcal{D}}[\log \pi(y_w\mid x, g^\star)].
+    \end{align}
+In practice, the goal relabeling distribution $g\sim p_\mathcal{G}(\cdot\mid x,y)$ is set to be a deterministic selection of the annotated reward of the chosen response, i.e., $g= r_{\text{RM}}(x, y)$ for any $i\in[N]$ and a given reward model $r_{\text{RM}}$. We also remark that the size of the reward-augmented preference dataset $\bar{\mathcal{D}}$ is $N=2N_0$, where $N_0$ denotes the size of the original preference dataset $\mathcal{D}$.
+%For the simplicity of our theoretical analysis, we also consider a variant of Algorithm \ref{alg:theory} in Algorithm \ref{}, which we will prove that these two algorithms are equivalent and Algorithm 
+
+\subsection{Assumptions for Theoretical Analysis}
+Similar to the theoretical analyses on offline RLHF \citep{liu2024provably, cen2024value}, we provide the following assumptions. 
+
+\revise{
+\begin{algorithm}[t]
+	\caption{\revise{Theoretical Version of the Reward-Augmented DPO}}
+	
+	\begin{algorithmic}[1] \label{alg:1} 
+	\STATE \revise{\textbf{Input}: Preference dataset $\mathcal{D}=\{(x^i,y^i_w,y^i_l)\}_{i=1}^{N_0}$, parameters $\beta,\eta>0$, reference policy $\pi_{\mathrm{ref}}$, SFT policy $\pi_{\text{sft}}$ for the regularizer, and goal labeling distribution $p_\mathcal{G}$.}
+    \STATE \revise{Initialize the reward-augmented preference dataset $\bar{\mathcal{D}}=\emptyset$.}
+    \FOR{$i=1,\ldots, N_0$}
+ \revise{\STATE Sample goal $g^i_w$ from $p_\mathcal{G}(\cdot\mid x^i, y^i_w)$ and update  the reward-augmented preference dataset as $\bar{\mathcal{D}}\leftarrow\bar{\mathcal{D}}\cup\{(x^i,y_w^i,y_l^i,g^i_w)\}$.
+\STATE Sample goal $g^i_l$ from $p_\mathcal{G}(\cdot\mid x^i, y^i_l)$ and update  the reward-augmented preference dataset as $\bar{\mathcal{D}}\leftarrow\bar{\mathcal{D}}\cup\{(x^i,y_l^i,y_w^i,g^i_l)\}$.}
+     \ENDFOR
+    
+ % \STATE Set $\pi_{\thety_0} = \pi_{\mathrm{ref}}$, and optimize $\pi_{\theta}$ by using objective \eqref{eq: RPO}.
+ %loss function $\mathcal{L} = \{\mathcal{L}_h\}_{h\in[H]}$, 
+ % \STATE Construct $\pi_{\thety_0}$ by SFT on $\cD$ and set $\pi_{\mathrm{ref}}=\pi_{\thety_0}$.
+    % \FOR{step $k=0,\cdots, K$}
+    %     \STATE Update $\theta$ as $\thety_{k+1}\leftarrow \thety_k - \alpha\cdot\nabla_{\theta}\cL_{\mathrm{RPO}}(\thety_k)$ where $\nabla_{\theta}\cL_{\mathrm{RPO}}$ is given in \eqref{eq: gradient rpo}.
+    %     % \begin{align*}
+    %     \thety_{k+1} \leftarrow \thety_{k} - \alpha \cdot\nabla_{\theta = \thety_k}\Biggl(\beta \eta\mathbb{E}_{x\sim d_0,a \sim \pi_{\mathrm{ref}}}\Bigl[-\log(\pi_\theta (a| x))\Bigr]+ {\cL}_{\cD}\biggl(\beta\cdot\log\biggl(\frac{\pi_\theta(\cdot| \cdot)}{\pi_{\mathrm{ref}}(\cdot| \cdot)}\biggr)\biggr)\Biggr)
+    %     % \end{align*}
+    % \ENDFOR
+    \STATE   \revise{Solve policy $\pi_{\hat\theta}$ by optimizing the following objective
+    \begin{align}
+\min_{\theta\in\Theta}\biggl\{{\mathbb{E}_{\substack{x\sim d_0, y_0\sim \pi_{\text{sft}}(\cdot\mid x,g^\star) }}\Big[ -\eta\beta\cdot\log(\pi_\theta(y_0|x,g^\star))\Big]} +    \mathcal{L}_{\text{DPO}}(\pi_\theta,\bar{\mathcal{D}})\bigg\}
+    \end{align}
+    \STATE\textbf{Output}: Policy $\hat{\pi} = \pi_{\hat\theta}$.}
+    \label{alg:theory}
+	\end{algorithmic}
+\end{algorithm}
+}
+\begin{assumption}[True reward model]\label{as: regularity}
+    We assume that the true goal-conditioned reward model $R^{\star}\in\cR$ for, and for any $R\in\cR$ and $(x,y,g)\in\cX\times\cA\times\mathcal{G}$, it holds that $R(x,y,g)\in[-B/2,B/2]$ for a positive constant $B>0$.
+\end{assumption}
+Assumption~\ref{as: regularity} is standard in sample complexity analysis \citep{zhu2023principled, zhan2023provable, ye2024theoretical} in RLHF.
+\begin{assumption}
+   [Regularity]\label{as: regularity2} 
+    We assume that the reward model class $\cR$, prompt space $\mathcal{X}$, and goal space $\mathcal{G}$ are convex and compact.  
+\label{as:exchange}
+\end{assumption}
+Assumption~\ref{as: regularity2} plays a role in establishing the equivalence between maximin and minimax optimizations. This assumption is naturally satisfied when considering a linear reward function \citep{zhu2023principled, xiong2023gibbs, cen2024value} of the form \( R_\theta(x, y, g) = \varphi(x, y, g)^\top \theta \), where \(\varphi\) represents a known feature map. More broadly, the assumption is also met by the class of Lipschitz continuous reward models.
+\begin{assumption}[Partial coverage coefficient]\label{as: coverage}
+    Given the optimal policy $\pi^\star\in\Pi$, the coverage coefficient of the population  distribution $\mu_{\bar{\cD}}$ of the reward-augmented preference dataset $\bar{\cD}$  w.r.t. reward model class $\cR$, optimal policy $\pi^\star$, and the SFT policy $\pi_{\mathrm{sft}}$, denoted by $C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_{\mathrm{sft}})$, is defined as 
+    % \begin{align*}
+    %     C_\mathrm{ref}^{\pi} := \mathbb{E}_{(y_1,y_0,x)\sim \mu_{\bar{\cD}}}\left[\left(\frac{\mathrm{d}\pi(y_1|x)\otimes\pi_{\mathrm{ref}}(y_0|x)\otimes d_0(x)}{\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,x)}\right)^2\right].
+    % \end{align*}
+    % We assume that the dataset covers the optimal policy $\pi^{\star}$ in \eqref{eq: pi star}, i.e., $C_\mathrm{ref}^{\pi^{\star}}<+\infty$.
+    \begin{align}
+\sup_{R\in\cR}\frac{\mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_\text{sft}(\cdot|x,{g^\star})}\big[(R^{\star}(x,y_1,g^\star) -R^{\star}(x,y_0,g^\star) - (R(x,y_1,g^\star) -R(x,y_0,g^\star))\big]}{\sqrt{\mathbb{E}_{(x,y_w,y_l,g)\sim \mu_{\bar{\cD}}}\left[\big|(R(x,y_w,g) -R(x,y_l,g)) - (R(x,y_w,g) -R(x,y_l,g))\big|^2\right]}}.
+    \end{align}
+    We assume that $C_{\mu_{\bar{\cD}}}(\cR; \pi^\star,\pi_{\text{sft}})<+\infty$ for the given optimal policy $\pi^\star\in\Pi$. 
+    
+\end{assumption}
+
+Assumption~\ref{as: coverage} characterizes how well the dataset $\bar{\cD}$ covers the optimal policy $\pi^\star$ and the SFT policy $\pi_{\text{sft}}$ given the optimal goal $g^\star$, instead of covering all the policies in the policy class. That is the reason why we call this assumption ``partial coverage''. Different variants of partial coverage assumptions are posed in previous literature \citep{liu2024provably,cen2024value,zhan2023provable,xie2021bellman} that study offline RLHF and RL to characterize the distribution shift between the optimal policy and the offline dataset distribution. 
+We remark that the quantity $C_{\mu_{\bar{\cD}}}(\cR; \pi^\star,\pi_{\text{sft}})$ is upper bounded by the density ratio $\|d_0(\cdot)\otimes \pi^\star(\cdot| \cdot,g^\star)\otimes \pi_{\mathrm{sft}}(\cdot| \cdot,g^\star)/\mu_{\bar{\cD}}(\cdot,\cdot,\cdot,g^\star)\|_{\infty}$.
+\iffalse
+If we select $p^\star_\mathcal{G}$ such that $p^\star_\mathcal{G}$ solves the following optimization problem,
+\begin{align}
+\max_{p_\mathcal{G}}{{\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}, g \sim p_\mathcal{G}(\cdot\mid x,y_1,y_2)}\left[\big|(R_g^{\star}(x,y_1) -r_g^{\star}(x,y_0)) - (R_g(x,y_1) -r_g(x,y_0))\big|^2\right]}},
+\end{align}
+then we have
+\begin{align}
+    &C_{\mu_\mathcal{D}}(\mathcal{R};\pi,\pi^\text{base},p^\star_\mathcal{G})  =  C_{\mu_\mathcal{D}}(\mathcal{R};\pi,\pi^\text{base})\cdot \notag \\
+&\qquad\sqrt{\frac{\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}}\left[\big|(R^{\star}(x,y_1) -R^{\star}(x,y_0)) - (R(x,y_1) -R(x,y_0))\big|^2\right]}{\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}, g \sim p_\mathcal{G}(\cdot\mid x,y_1,y_2)}\left[\big|(R_g^{\star}(x,y_1) -r_g^{\star}(x,y_0)) - (R_g(x,y_1) -r_g(x,y_0))\big|^2\right]}} \notag\\
+ &\qquad=  C_{\mu_\mathcal{D}}(\mathcal{R};\pi,\pi^\text{base})\cdot \notag \\
+&\qquad\sqrt{\frac{\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}, g = g^\star}\left[\big|(R_g^{\star}(x,y_1) -r_g^{\star}(x,y_0)) - (R_g(x,y_1) -r_g(x,y_0))\big|^2\right]}{\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}, g \sim p_\mathcal{G}(\cdot\mid x,y_1,y_2)}\left[\big|(R_g^{\star}(x,y_1) -r_g^{\star}(x,y_0)) - (R_g(x,y_1) -r_g(x,y_0))\big|^2\right]}}\notag \\
+&\le C_{\mu_\mathcal{D}}(\mathcal{R};\pi,\pi^\text{base}).
+\end{align}
+\paragraph{Approximation of $p_\mathcal{G}^\star$}
+\fi
+
+
+
+\subsection{Theoretical Results}
+\label{appendix_thm}
+Under assumptions introduced before, we are ready to give the theoretical result for Algorithm \ref{alg:1} in the following theorem.
+\begin{theorem}[Suboptimality of Algorithm~\ref{alg:theory}]\label{thm:main}
+    Taking the policy class $\Pi$ as \eqref{eq: policy class}, supposing that Assumptions \ref{as: regularity}, \ref{as:exchange}, and \ref{as: coverage} hold, and assuming that the reward model class $\cR$ has a finite $\varepsilon$-covering number under $\|\cdot\|_{\infty}$-norm $\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})<+\infty$ with $\varepsilon = (6\cdot(1+e^B)\cdot N)^{-1}$.
+    Setting 
+    \begin{align*}
+       \eta =  (1+\exp(B))^{-2}\cdot\sqrt{24\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)/N},\quad \beta = 1/\sqrt{N}
+    \end{align*} 
+    in Algorithm~\ref{alg:1}. 
+    Then the output policy $\widehat \pi$ of Algorithm~\ref{alg:1} satisfies that with probability at least $1-\delta$,
+    % \begin{align*}
+    %     \mathrm{Gap}_{\beta}^{\pi^{\star}}(\widehat{\pi})\leq \frac{\sqrt{6}\cdot C_{\mathrm{ref}}^{\pi^{\star}}\cdot\big(1+\exp(B)\big)^2}{2}\cdot \sqrt{\frac{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}{N}},
+    % \end{align*}
+    \begin{align}
+        &\mathrm{Gap}^{\pi^\star}(\widehat{\pi})\!\leq\! \sqrt{\frac{1}{N}}\cdot\bigg\{\frac{\sqrt{6}}{4} \big(1+\exp(B)\big)^2 \big(\big(C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_\text{sft})\big)^2+1\big) \iota \notag\\&\qquad\qquad\qquad+  \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big]\bigg\},
+    \end{align}
+    where $\iota =  \sqrt{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}$ with $\varepsilon = (6\cdot(1+e^B)\cdot N)^{-1}$.
+    Here, $N$ denotes the number of preference pairs in $\cD$, $R$ denotes the upper bound of the reward models, and the partial coverage coefficient $C_{\mu_{\bar{\cD}}}(\cR; \pi^\star,\pi_\text{sft})$ is defined in Assumption~\ref{as: coverage}.
+\end{theorem}
+The detailed proof is provided in Appendix \ref{app:proof}. Theorem \ref{thm:main} shows that our proposed reward-augmented DPO (Algorithm \ref{alg:1}) can attain global convergence to the optimal policy and the suboptimality decays at the order of $N^{-1/2}$ ($N$ denotes the size of the reward-augmented preference dataset). Theorem \ref{thm:main} provides a theoretical justification for the strong empirical performance of the reward-augmented DPO introduced in this paper. Unlike prior works on goal-conditioned reinforcement learning with supervised learning \citep{yang2022rethinking,ghosh2019learning}, which typically establish weaker results such as local performance improvements or the optimization of a lower bound on $J(\pi)$, our analysis guarantees global convergence to the optimal policy. This distinction underscores the significance of integrating DPO-like methods with goal-conditioned approaches.
+%We remark that theory tells that the worst-case bound of the reward-augmented DPO can still achieve the optimal bound
+
+
+
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{app:proof}
+
+
+\paragraph{Bridge Algorithm \ref{alg:1} to the maximin optimization.} 
+
+\iffalse
+From the RLHF perspective, we propose the pessimistic reward-augmented RLHF in Algorithm \ref{alg2} which can be proved to be sample-efficient later. In this part, we need to show that Algorithm \ref{alg2} and Algorithm \ref{alg:1} are equivalent. 
+
+
+
+
+
+\begin{algorithm}[H]
+	\caption{Pessmistic reward-augmented RLHF}
+	\label{alg2}
+	\begin{algorithmic}[1]
+	\STATE \textbf{Input}: Preference dataset $\mathcal{D}=\{(x^i,y^i_w,y^i_l)\}_{i=1}^N$, parameters $\beta,\eta>0$, reference policy $\pi_{\mathrm{ref}}$, SFT policy for the regularizer, and goal labeling distribution $p_\mathcal{G}$.
+    \STATE Construct the reward-augmented preference dataset $\bar{\mathcal{D}}$ via $\bar{\mathcal{D}}=\{(x^i,y^i_w,y^i_l,g^i)\}_{i=1}^N$, where the goal $g^i$ is sampled from $p_\mathcal{G}(\cdot\mid x^i, y^i_w)$.
+ % \STATE Set $\pi_{\thety_0} = \pi_{\mathrm{ref}}$, and optimize $\pi_{\theta}$ by using objective \eqref{eq: RPO}.
+ %loss function $\mathcal{L} = \{\mathcal{L}_h\}_{h\in[H]}$, 
+ % \STATE Construct $\pi_{\thety_0}$ by SFT on $\cD$ and set $\pi_{\mathrm{ref}}=\pi_{\thety_0}$.
+    % \FOR{step $k=0,\cdots, K$}
+    %     \STATE Update $\theta$ as $\thety_{k+1}\leftarrow \thety_k - \alpha\cdot\nabla_{\theta}\cL_{\mathrm{RPO}}(\thety_k)$ where $\nabla_{\theta}\cL_{\mathrm{RPO}}$ is given in \eqref{eq: gradient rpo}.
+    %     % \begin{align*}
+    %     \thety_{k+1} \leftarrow \thety_{k} - \alpha \cdot\nabla_{\theta = \thety_k}\Biggl(\beta \eta\mathbb{E}_{x\sim d_0,a \sim \pi_{\mathrm{ref}}}\Bigl[-\log(\pi_\theta (a| x))\Bigr]+ {\cL}_{\cD}\biggl(\beta\cdot\log\biggl(\frac{\pi_\theta(\cdot| \cdot)}{\pi_{\mathrm{ref}}(\cdot| \cdot)}\biggr)\biggr)\Biggr)
+    %     % \end{align*}
+    % \ENDFOR
+    \STATE  Solve policy $\pi$ by optimizing the following objective
+    \begin{align}
+&\max_{\pi\in\Pi}\min_{R\in\mathcal{R}}\bigg \{\eta\cdot\mathbb{E}_{\substack{x\sim d_0, y_1\sim \pi_{\theta}(\cdot\mid x,g^\star),y_2\sim \pi_{\text{sft}}(\cdot\mid x,g^\star) }}\Big[R(x,y_1, g^\star)\! - \!r(x,y_0, g^\star) \notag \\ &\qquad\qquad-\beta \cdot\mathrm{KL}\big(\pi(\cdot|x, g^\star)\|\pi^{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big] +    \mathcal{L}(R,\bar{\mathcal{D}})\bigg\}\label{eq: target max min}
+    \end{align}
+    \STATE\textbf{Output}: Policy $\pi$.
+	\end{algorithmic}
+\end{algorithm}
+\fi
+
+Motivated by \citet{liu2024provably}, we transform the optimization objective in Algorithm \ref{alg:1} to a minimax optimization objective, and then to a maximum optimization objective, where the maximum optimization objective can be analyzed with tools in RL analysis.
+
+Define the objective function $\phi(\pi, R)$  as
+\begin{align}
+    \phi(\pi, R)&= \eta\cdot\mathbb{E}_{\substack{x\sim d_0, y_1\sim\pi(\cdot|x,g^\star)\notag\\ y_0\sim \pi_\text{sft}(\cdot|x,g^\star)}}\Big[R(x,y_1,g^\star) -R(x,y_0,g^\star) \notag\\ &\qquad\qquad-\beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x,g^\star)\|\pi_{\mathrm{ref}}(\cdot|x,g^\star)\big)\Big] +  {\cL}(R,\bar{\mathcal{D}}).\label{eq:phi}
+\end{align}
+First, we prove that the derived policy $\hat \pi$ from Algorithm \ref{alg:1} satisfies
+\begin{align}   \hat \pi\in\argmax_{\pi\in\Pi}\phi(\widehat{R},\pi),\quad \text{where}\quad  \widehat{R} \in \argmin_{R\in \cR}\,\max_{\pi\in\Pi}\phi(\pi, R).\label{eq: equivalent formal 1}
+ \end{align}
+By the definition of the optimization objective $\phi(\pi,R)$ in \eqref{eq:phi}, we have
+\begin{align}  \min_{R\in \cR}\,\max_{\pi\in\Pi}\phi(\pi, R) &= \min_{R\in \cR}\Bigg\{ \eta\cdot\max_{\pi\in\Pi}\bigg\{\mathbb{E}_{x\sim d_0, y_1\sim\pi(\cdot|x,g^\star)}\Big[R(x,y_1,g^\star) -\beta\cdot \mathrm{KL}\big(\pi(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x,g^\star)\big)\Big]\bigg\} \notag\\
+&\qquad\qquad - \eta\cdot\mathbb{E}_{x\sim d_0, y_0\sim\pi_{\text{sft}}(\cdot|x,g^\star)}\Big[R(x,y_0,g^\star)\Big] +  {\cL}(R,\bar{\mathcal{D}})\Bigg\}.\label{eq: equivalent formal 1.1}    \end{align}
+Then, we apply the following lemma to solve the inner maximization problem in \eqref{eq: equivalent formal 1.1}.
+\begin{lemma}[Oracle optimal KL-regularized policy]\label{lem: optimal policy}
+    Given any reward model $R\in\mathcal{R}$, the optimal policy $\pi_R$ to the maximization problem \begin{align}
+            \max_{\pi\in\Pi}\bigg\{\mathbb{E}_{x\sim d_0, y\sim\pi(\cdot|x,g^\star)}\Big[R(x,y,g^\star) -\beta\cdot \mathrm{KL}\big(\pi(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x,g^\star)\big)\Big]\bigg\}.\label{eq: kl-regularized reward}
+    \end{align} is given by 
+\begin{align}
+    % \argmax_{\pi:\cX\mapsto\Delta(\cA)} \mathbb{E}_{x\sim d_0,a\sim \pi(\cdot|x, g^\star)}\left[R(x,y) - \beta\cdot D_{\mathrm{KL}}\big(\pi(\cdot|x, g^\star)\|\pi^{\mathrm{ref}}(\cdot|x, g^\star)\big)\right]
+    \pi_R(\cdot|x, g)&= \frac{1}{Z_R(x, g)}\cdot \pi^{\mathrm{ref}}(\cdot|x,g)\cdot \exp\left(\beta^{-1}R(x,\cdot,g)\right),\\\notag
+    Z_R(x, g) &= \int_{y\in\cY} \exp\left(\beta^{-1}R(x,y, g)\right)\mathrm{d}\pi_{\mathrm{ref}}(y|x, g),
+\end{align}
+and correspondingly the optimal value of \eqref{eq: kl-regularized reward} is given by $\eqref{eq: kl-regularized reward} =  \mathbb{E}_{x\sim d_0}[\beta\cdot \log(Z_R(x, g^\star))]$.
+% \begin{align}
+%     \eqref{eq: kl-regularized reward} = \mathbb{E}_{x\sim d_0}\left[\beta\cdot\log\left(\int_{a\in\cA}\mathrm{d}\pi^{\mathrm{ref}}(a|x)\cdot \exp\left(\beta^{-1}\cdotR(x,y)\right)\right)\right].
+% \end{align}
+\end{lemma}
+\begin{proof}[Proof of Lemma \ref{lem: optimal policy}]
+    See the proof in Lemma 4.2 of \citet{liu2024provably}.
+\end{proof}
+By Lemma \ref{lem: optimal policy} and \eqref{eq: equivalent formal 1.1}, we have
+\begin{align}
+     \min_{R\in \cR}\,\max_{\pi\in\Pi}\phi(\pi, R) &= \min_{R\in \cR}\left\{ \beta\eta\cdot\log (Z_R(x,g^\star))- \eta\cdot\mathbb{E}_{x\sim d_0, y_0\sim\pi_{\text{sft}}(\cdot|x,g^\star)}\Big[R(x,y_0,g^\star)\Big] +  {\cL}(R,\bar{\mathcal{D}})\right\}.\label{eq:minimax-3}
+\end{align}
+From Lemma~\ref{lem: optimal policy}, we know that given any reward model $R\in\mathcal{R}$, we can reparameterize it via its corresponding optimal goal-conditioned KL-regularized policy $\pi_R$ \citep{rafailov2024direct}, that is,
+\begin{align}
+   R(x,\cdot,g) = \beta\cdot\log\left(\frac{\pi_R(\cdot|x,g)}{\pi^{\mathrm{ref}}(\cdot|x,g)}\right) + \beta\cdot\log (Z_R(x,g)).\label{eq: reparametrize}
+\end{align}
+Plugging \eqref{eq: reparametrize} into \eqref{eq:minimax-3}, we show that the optimization problem in Algorithm \ref{alg:1} relates to the minimax optimization problem on $\phi(\pi, R)$:
+\begin{align}
+     \min_{R\in \cR}\,\max_{\pi\in\Pi}\phi(\pi, R) &= \min_{R\in \cR}\left\{ \eta\beta\cdot \mathbb{E}_{x\sim d_0, y_0\sim\pi_{\text{sft}}(\cdot|x,g^\star)}\Big[\log\left(\frac{\pi_R(y_0\mid x,g^\star)}{ \pi_{\text{ref}}(y_0\mid x,g^\star)}\right)\Big] +  {\cL}_{\text{DPO}}(\pi_R,\bar{\mathcal{D}})\right\}\notag\\
+     &= \min_{R\in \cR}\left\{ \eta\beta\cdot \mathbb{E}_{x\sim d_0, y_0\sim\pi_{\text{sft}}(\cdot|x,g^\star)}\Big[\log\left({\pi_R(y_0\mid x,g^\star)}\right)\Big] +  {\cL}_{\text{DPO}}(\pi_R,\bar{\mathcal{D}})\right\}.\label{eq:minimax-3}
+\end{align}
+where the first equality uses the definition of DPO loss $\mathcal{L}_{\text{DPO}}$ in \eqref{eq:dpo_loss}. Since we know that $\hat \pi\in\argmax_{\pi\in\Pi}\phi(\widehat{R},\pi)$ and $\hat r$ solves the minimization problem in \eqref{eq:minimax-3}, we know that $\hat \pi = {\pi}_{\widehat{R}}$ by Lemma \ref{lem: optimal policy}. 
+
+Next, we show that the minimization problem $\phi(\pi, R)$ can be equivalently transformed into a maximization problem. Specifically, we will prove that the output policy $\hat \pi$ for the Algorithm \ref{alg:1} satisfies
+\begin{align}   \hat \pi\in\argmax_{\pi\in\Pi} \min_{R\in\mathcal{R}}\phi(\pi, R),\label{claim:maxmin}
+ \end{align}
+which is implied by the following theorem.
+
+\begin{theorem}
+     For the policy class $\Pi$ defined in \eqref{eq: policy class} and the reward model class $\cR$ satisfying Assumption~\ref{as: regularity2}, consider the following policy defined as
+    \begin{align}   \pi_{\widehat{R}}\in\argmax_{\pi\in\Pi}\phi(\widehat{R},\pi),\quad \text{where}\quad  \widehat{R} \in \argmin_{R\in \cR}\,\max_{\pi\in\Pi}\phi(\pi, R).\label{eq: equivalent formal 1}
+    \end{align}
+    Then the policy $\pi_{\widehat{R}}$ also solves the following maximin optimization: 
+    \begin{align}
+        \pi_{\widehat{R}} \in \argmax_{\pi\in\Pi}\,\min_{R\in\cR} \phi(\pi, R).
+    \end{align} \label{thm:minimax}
+\end{theorem}
+\begin{proof}
+    Under Assumption \ref{as: regularity}, we know that $\phi(\pi, R)$ is convex for $R\in\mathcal{R}$ and strongly concave for $\pi\in{\Pi}$. Applying Theorem 5.6 in \citet{liu2024provably}, we prove Theorem \ref{thm:minimax}.
+\end{proof}
+
+
+\paragraph{Suboptimality Decomposition.}
+By the definitions of the optimization objective $\phi(\pi, R)$ in \eqref{eq:phi} and the suboptimality gap of $\widehat{\pi}$ w.r.t. $\pi^\star$ in \eqref{eq: gap}, we decompose the gap as 
+    % \begin{align}
+    %     \mathrm{Gap}_{\beta}^\pi(\widehat{\pi}) &= \mathbb{E}_{x\sim d_0,y\sim \pi^\star(\cdot|x,g^\star)}\Big[R^{\star}(x,y, g^\star) - \beta\cdot \mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+    %     &\qquad - \mathbb{E}_{x\sim d_0,a\sim \widehat{\pi}(\cdot|x, g^\star)}\Big[R^{\star}(x,y, g^\star) - \beta\cdot \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+    %     &:=\text{Term (A)} + \text{Term (B)},
+    % \end{align}
+    \begin{align}
+        &\mathrm{Gap}^{\pi^\star}(\widehat{\pi})\notag\\
+        &\qquad=\mathbb{E}_{x\sim d_0,y\sim \pi^\star(\cdot|x,g^\star)}\big[R^{\star}(x,y, g^\star)\big] - \mathbb{E}_{x\sim d_0,a\sim \widehat{\pi}(\cdot|x, g^\star)}\big[R^{\star}(x,y, g^\star)\big]\notag\\
+        &\qquad= \mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star), y_0\sim \pi_{\mathrm{sft}}(\cdot|x, g^\star)}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+        &\qquad\qquad - \eta^{-1}\cdot\min_{R\in\mathcal{R}}\phi(\hat \pi, R)+\eta^{-1}\cdot\min_{R\in\mathcal{R}}\phi(\hat \pi, R)\notag\\
+        &\qquad\qquad - \mathbb{E}_{x\sim d_0,y_1\sim \widehat{\pi}(\cdot|x, g^\star), y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)- \beta\cdot \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+        &\qquad\qquad + \beta \cdot \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) - \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big]\notag\\
+        &\qquad:=\text{Term (A)} + \text{Term (B)} + \text{Term (C)} \label{eq: gap proof},
+    \end{align}
+    where we abbreviate Term (A), Term (B), and Term (C) as follows
+    \begin{align}
+        &\text{Term (A)}=-\eta^{-1}\cdot\min_{R\in\mathcal{R}}\phi(\hat \pi, R)\notag\\
+        &\qquad = \mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big],
+    \end{align}
+    \begin{align}
+        &\text{Term (B)} = \eta^{-1}\cdot\min_{R\in\mathcal{R}}\phi(\hat \pi, R)\notag\\
+        &\qquad\qquad   - \mathbb{E}_{x\sim d_0,y_1\sim \widehat{\pi}(\cdot|x, g^\star),y_0\sim \pi_{\mathrm{sft}(\cdot|x, g^\star)}}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big],
+    \end{align}
+    and
+    \begin{align}
+        \text{Term (C)} = \beta \cdot \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) - \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big].
+    \end{align}
+    In the following, we bound Term (A) and Term (B) respectively.
+
+    \paragraph{Analysis of Term (A) in \eqref{eq: gap proof}.} 
+    Note that
+    \begin{align}
+        &\text{Term (A)}\notag\\
+        &\qquad = \mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big] \label{eq: term a}\notag\\
+        &\qquad\qquad  -\eta^{-1}\cdot\min_{R\in\mathcal{R}}\phi(\hat \pi, R)\notag\\
+        &\qquad\leq  \mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_{\mathrm{sft}}(\cdot|x, g^\star)}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+        &\qquad\qquad  -\eta^{-1}\cdot \min_{R\in\mathcal{R}}\phi( \pi^\star, R)\notag\\
+        &\qquad= \max_{R\in\mathcal{R}}\Bigg\{\mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}\Big[\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big] \notag\\
+        &\qquad\qquad\qquad- \eta^{-1}\cdot \cL(R,\bar{{\cD}})\Bigg\},  
+    \end{align}
+    where the inequality follows the fact that $\hat \pi$ solves the maxmin optimization problem in \eqref{claim:maxmin}.
+
+    \paragraph{Analysis of Term (B) in \eqref{eq: gap proof}.} Note that
+    \begin{align}
+        &\text{Term (B)}\notag\\
+        &\qquad = \eta^{-1}\cdot\min_{R\in\mathcal{R}}\phi(\hat \pi, R)\notag\\
+        &\qquad \qquad  - \mathbb{E}_{x\sim d_0,y_1\sim \widehat{\pi}(\cdot|x, g^\star),y_0\sim \pi_{\mathrm{sft}(\cdot|x, g^\star)}}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+        &\qquad  \leq \mathbb{E}_{x\sim d_0, y_1\sim\widehat{\pi}(\cdot|x, g^\star),y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) -\beta\cdot \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big] \notag\\
+        &\qquad\qquad+ \eta^{-1}\cdot \cL(R^{\star},\bar{{\cD}})\notag\\
+        &\qquad \qquad  - \mathbb{E}_{x\sim d_0,y_1\sim \widehat{\pi}(\cdot|x, g^\star),y_0\sim \pi_{\mathrm{sft}(\cdot|x, g^\star)}}\Big[R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star) - \beta\cdot \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big)\Big]\notag\\
+        &\qquad= \eta^{-1}\cdot \cL(R^{\star},\bar{{\cD}}),\label{eq: term b}
+    \end{align}
+    where the inequality uses the fact that $R^{\star}\in\cR$ by Assumption~\ref{as: regularity} and the definition of the optimization objective in \eqref{eq:phi}.
+
+    \paragraph{Concluding the remaining proof.}
+    Combining \eqref{eq: gap proof}, \eqref{eq: term a}, and \eqref{eq: term b}, we have
+    \allowdisplaybreaks
+    \begin{align}
+    &\mathrm{Gap}_{\beta}^{\pi^\star}(\widehat{\pi}) = \text{Term (A)} + \text{Term (B)} + \text{Term (C)}\label{eq: proof combine}\notag\\
+        &\qquad \leq \max_{R\in\mathcal{R}}\Bigg\{\mathbb{E}_{\substack{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),\\y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}}\Big[\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big]\notag\\
+&\qquad\qquad+\eta^{-1}\cdot\Big(\cL(R^{\star},\bar{{\cD}}) -  \cL(R,\bar{{\cD}})\Big)\Bigg\}\notag\\
+        &\qquad\qquad + \beta \cdot \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) - \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big].
+    \end{align}
+   Next, we upper bound the right-hand side of \eqref{eq: proof combine} by relating the negative log-likelihood loss difference term to the reward difference term. Recall the definition of the goal-conditioned preference model $\mathbb{P}_R$ in \eqref{eq: bt model}.
+    Applying Lemma~\ref{lem: concentration} to give an upper bound of the difference of the negative log-likelihood loss and setting $\varepsilon = (6\cdot(1+e^B)\cdot N)^{-1}$, it holds  with probability at least $1-\delta$ and for any reward model $R\in\mathcal{R}$ that
+    \begin{align}
+        &\cL(R^{\star},\bar{{\cD}}) -  \cL(R,\bar{{\cD}})\notag \\
+        &\qquad \leq -2\cdot \mathbb{E}_{(x,y_1,y_0,g)\sim \mu_{\bar{\cD}}}\Big[D_{\mathrm{Hellinger}}^2\big(\mathbb{P}_{R^{\star}}(\cdot|x,y_1,y_0,g)\|\mathbb{P}_{R}(\cdot|x,y_1,y_0,g)\big)\Big]\notag\\
+        &\qquad\qquad + \frac{3}{N}\cdot\log\left(\frac{\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})}{\delta}\right),
+    \end{align}
+    where $\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})$ denotes the $\varepsilon$-covering number \citep{zhou2002covering} of the reward model class $\mathcal{R}$.
+    By the relationship between the  Hellinger distance and TV distance, we have
+    \begin{align*}
+D_{\mathrm{Hellinger}}^2\big(\mathbb{P}_{R^{\star}}(\cdot|x,y_1,y_0,g)\|\mathbb{P}_{R}(\cdot|x,y_1,y_0,g)\big) \geq D_{\mathrm{TV}}^2\big(\mathbb{P}_{R^{\star}}(\cdot|x,y_1,y_0,g)\|\mathbb{P}_{R}(\cdot|x,y_1,y_0,g)\big),
+    \end{align*}
+    By the definition of the goal-conditioned preference model $\mathbb{P}_R$ in \eqref{eq: bt model}, we have 
+    \begin{align}
+        &D_{\mathrm{TV}}\big(\mathbb{P}_{R^{\star}}(\cdot|x,y_1,y_0,g)\|\mathbb{P}_{R}(\cdot|x,y_1,y_0,g)\big)\notag\\ &\qquad= \frac{1}{2}\cdot \Big|\sigma\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \sigma\big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|\notag\\
+        &\qquad\qquad + \frac{1}{2}\cdot \Big|\sigma\big(R^{\star}(x,y_0, g^\star) -R^{\star}(x,y_1, g^\star)\big) - \sigma\big(R(x,y_0, g^\star) -R(x,y_1, g^\star)\big)\Big|\notag\\
+        &\qquad = \Big|\sigma\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \sigma\big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|,\label{eq: tv calculation}
+    \end{align}
+    where the second equality uses the fact that $\sigma(-z) = 1-\sigma(z)$. 
+    Applying Lemma~\ref{lem: sigmoid} and the condition that $R(x,y,g)\in[B/2,B/2]$ for any $(x,y,R,g)\in\cX\times\cA\times\mathcal{R}\times\mathcal{G}$ in Assumption~\ref{as: regularity}, we have 
+    \begin{align}
+        &\Big|\sigma\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \sigma\big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|\notag\\
+        &\qquad \geq \kappa \cdot \Big|\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|,
+    \end{align}
+    where $\kappa = 1/(1+\exp( B))^2$.
+    Therefore, we bound the left-hand side of \eqref{eq: mle difference} as 
+    \begin{align}
+        &\cL(R^{\star},\bar{{\cD}}) -  \cL(R,\bar{{\cD}})\notag\\
+        &\qquad \leq -2\kappa^2 \cdot \mathbb{E}_{(x,y_1,y_0,g)\sim \mu_{\bar{\cD}}}\bigg[\Big|\big(R^{\star}(x,y_1, g) -R^{\star}(x,y_0, g)\big) - \big(R(x,y_1, g) -R(x,y_0, g)\big)\Big|^2\bigg]\notag\\
+        &\qquad \qquad + \frac{3}{N}\cdot\log\left(\frac{\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})}{\delta}\right).\label{eq: mle difference}
+    \end{align}
+    Meanwhile, the reward difference term in \eqref{eq: proof combine}, which is evaluated on responses sampled from $\pi^\star$ and $\pi_{\text{sft}}$, can be related to the reward difference evaluated on the data distribution $\mu_{\bar{\cD}}$ via Assumption~\ref{as: coverage} as follows,
+    \allowdisplaybreaks
+    % \begin{align}
+    %     &\mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_{\mathrm{ref}}(\cdot|x, g^\star)}\Big[\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big]\notag\\
+    %     &\qquad = \int_{\cX\times\cA^{\otimes 2}}\mathrm{d}\pi(a^1|x)\otimes\pi^{\mathrm{ref}}(a^0|x)\otimes d_0(x)\Big(\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big)\notag\\
+    %     &\qquad =\int_{\cX\times\cA^{\otimes 2}}\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,g,x)\frac{\mathrm{d}\pi(a^1|x)\otimes\pi^{\mathrm{ref}}(a^0|x)\otimes d_0(x)}{\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,g,x)}\cdot \Big(\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big) \\
+    %     &\qquad \leq \left(\int_{\cX\times\cA^{\otimes 2}}\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,g,x)\left(\frac{\mathrm{d}\pi(a^1|x)\otimes\pi^{\mathrm{ref}}(a^0|x)\otimes d_0(x)}{\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,g,x)}\right)^2\right)^{\frac{1}{2}}\notag\\
+    %     &\qquad\qquad  \cdot \Bigg(\int_{\cX\times\cA^{\otimes 2}}\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,g,x) \Big(\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big)^2\Bigg)^{\frac{1}{2}}\notag\\
+    %     %&\qquad \leq \!\!\sup_{(x,y_1,y_0)\in\cX\times\cA^{\otimes 2}}\left|\frac{\mathrm{d}\pi(a^1|x)\otimes\pi^{\mathrm{ref}}(a^0|x)\otimes d_0(x)}{\mathrm{d}\mu_{\bar{\cD}}(y_1,y_0,g,x)}\right|\cdot \mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}}\left[\Big|\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|\right]\notag\\
+    %     &\qquad = C_{\mathrm{ref}}^{\pi}\cdot \Bigg(\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}}\left[\Big|\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|^2\right]\Bigg)^{\frac{1}{2}},\label{eq: reward difference}
+    % \end{align}
+    \begin{align}
+        &\mathbb{E}_{x\sim d_0,y_1\sim \pi^\star(\cdot|x, g^\star),y_0\sim \pi_{\text{sft}}(\cdot|x, g^\star)}\Big[\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big]\notag\label{eq: reward difference}\notag\\
+        &\quad \leq C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_{\text{sft}})  \sqrt{\mathbb{E}_{(x,y_1,y_0,g)\sim \mu_{\bar{\cD}}}\left[\Big|\big(R^{\star}(x,y_1, g) -R^{\star}(x,y_0, g)\big) - \big(R(x,y_1, g) -R(x,y_0, g)\big)\Big|^2\right]}.
+    \end{align}
+    % where the inequality is by Cauchy-Schwartz inequality and the last equality uses the definition of the coverage coefficient in Assumption~\ref{as: coverage}.
+    Combining \eqref{eq: mle difference}, \eqref{eq: reward difference}, and \eqref{eq: proof combine} and defining 
+    \begin{align}
+        % \Delta_{R}:= \Bigg(\mathbb{E}_{(x,y_1,y_0)\sim \mu_{\bar{\cD}}}\left[\Big|\big(R^{\star}(x,y_1, g^\star) -R^{\star}(x,y_0, g^\star)\big) - \big(R(x,y_1, g^\star) -R(x,y_0, g^\star)\big)\Big|^2\right]\Bigg)^{\frac{1}{2}},
+        \Delta_{R}:= \sqrt{\mathbb{E}_{(x,y_1,y_0,g)\sim \mu_{\bar{\cD}}}\left[\Big|\big(R^{\star}(x,y_1, g) -R^{\star}(x,y_0, g)\big) - \big(R(x,y_1, g) -R(x,y_0, g)\big)\Big|^2\right]},
+    \end{align}
+    we obtain 
+    \begin{align}
+        \mathrm{Gap}^{\pi^\star}(\widehat{\pi}) &\leq \max_{R\in\mathcal{R}}\Big\{C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_{\text{sft}})\cdot \Delta_{R} - 2\eta^{-1}\kappa^2\cdot \Delta_{R}^2 \Big\}+  \frac{3}{\eta N}\cdot\log\left(\frac{\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})}{\delta}\right)\notag\\
+        &\qquad + \beta \cdot \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) - \mathrm{KL}\big(\widehat{\pi}(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big]\notag\\
+        &\leq \frac{\big(C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_{\text{sft}})\big)^2\eta}{8\kappa^2 } + \frac{3}{\eta N}\cdot \log\left(\frac{\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})}{\delta}\right)\notag\\
+        &\qquad + \beta \cdot \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big],
+    \end{align}
+    where the second inequality uses the fact that $az-bz^2\leq a^2/(4b)$ for any $z\in\mathbb{R}$ and  KL-divergence is non-negative.
+    As a result, selecting $\varepsilon = (6\cdot(1+e^B)\cdot N)^{-1}$ and
+    \begin{align}
+        \eta = 2\sqrt{6}\cdot\sqrt{\frac{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}{N}},\quad \beta = \frac{1}{\sqrt{N}},\quad \kappa = \frac{1}{(1+\exp(B))^2},
+    \end{align}
+    we prove that with probability at least $1-\delta$ that
+    \begin{align}
+         &\mathrm{Gap}^{\pi^\star}(\widehat{\pi}) \leq \sqrt{\frac{1}{N}}\cdot\bigg\{\frac{\sqrt{6}}{4} \big(1+\exp(B)\big)^2 \big(\big(C_{\mu_{\bar{\cD}}}(\cR; \pi^\star, \pi_\text{sft})\big)^2+1\big) \iota \notag\\&\qquad\qquad\qquad+  \mathbb{E}_{x\sim d_0}\Big[\mathrm{KL}\big(\pi^\star(\cdot|x, g^\star)\|\pi_{\mathrm{ref}}(\cdot|x, g^\star)\big) \Big]\bigg\},\label{eq:end_eq}
+    \end{align}
+    where we denote $\iota =  \sqrt{\log\left(\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})/\delta\right)}$. Combining Theorem \ref{thm:minimax}, \eqref{claim:maxmin}, and \eqref{eq:end_eq}, we
+conclude the proof of Theorem \ref{thm:main}.
+
+
+\subsection{Technical Lemmas}
+
+\begin{lemma}[Uniform concentration]\label{lem: concentration}
+    Consider the negative log-likelihood loss in \eqref{eq:mle-loss} and define the approximation error as $\varepsilon = (6\cdot(1+e^B)\cdot N)^{-1}$,  where we assume that $R(x,y,g)\in[-B/2, B/2]$ for any $(R,x,y,g)\in\mathcal{R}\times\mathcal{X}\times\mathcal
+    Y\times\mathcal{G}$.
+ Suppose that the reward model class $\cR$ has a finite $\varepsilon$-covering number $\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})<\infty$.
+    Then for any $\delta<1/e$ it holds with probability at least $1-\delta$ that 
+\begin{align}
+    &\cL(R^{\star},\bar{\cD}) -  \cL(R,\bar{\cD}) \\
+        &\qquad \leq -2\cdot \mathbb{E}_{(x,y_1,y_0,g)\sim \mu_{\bar{\cD}}}\Big[D_{\mathrm{Hellinger}}^2\big(\mathbb{P}_{R^{\star}}(\cdot|x,y_1,y_0,g)\|\mathbb{P}_{R}(\cdot|x,y_1,y_0,g)\big)\Big]\notag\\
+        &\qquad \qquad + \frac{3}{N}\cdot\log\left(\frac{\cN_{\varepsilon}(\cR,\|\cdot\|_{\infty})}{\delta}\right).
+\end{align}
+\end{lemma}
+\begin{proof}
+    See the proof of Lemma D.1 in \citet{liu2024provably}, where we use the fact that $(x,g)$ follows a fixed distribution.
+\end{proof}
+
+\begin{lemma}[Difference of Sigmoid functions]\label{lem: sigmoid}
+    For any real numbers $z_1,z_2\in[-B/2,B/2]$, it holds that 
+    \begin{align}
+        \kappa\cdot |z_1-z_2|\leq\left|\sigma(z_1) - \sigma(z_2)\right|\leq |z_1-z_2|,
+    \end{align}
+    where the constant $\kappa = 1/(1+\exp(B))^2$.
+\end{lemma}
+\begin{proof}
+    See the proof of Lemma D.2 in \citet{liu2024provably}.
+\end{proof}

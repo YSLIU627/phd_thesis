@@ -1,0 +1,20 @@
+\chapter{Paper III: Reward-Augmented Direct Preference Alignment}
+\label{chap:paper3}
+
+\section*{Chapter Overview}
+
+This chapter presents the work published as \citet{zhang2025reward}: \emph{Reward-Augmented Data Enhances Direct Preference Alignment of LLMs} (ICML 2025). This chapter extends the RLHF line of Chapters~\ref{chap:paper1} and \ref{chap:paper2} by addressing a complementary bottleneck: the lossy conversion of graded AI feedback into binary preference labels in direct alignment pipelines. The core observation is that direct alignment algorithms such as DPO discard the absolute quality scores produced by AI feedback systems, which causes two concrete problems -- high-quality rejected responses are unnecessarily unlearned, and low-quality chosen responses are rewarded indiscriminately -- both of which limit generalization to optimal responses that are sparse in the data. The proposed remedy is a reward-conditioned data relabeling strategy: using a goal-conditioned indicator function that compares a specified quality target with the actual response score, each preference pair is relabeled twice to produce two quality-conditioned training instances, one anchored at the chosen quality level and one at the rejected level, thereby preserving the full ordinal structure of the original feedback. The resulting augmented dataset is compatible with any off-the-shelf direct alignment algorithm, requires no changes to the training procedure, and can be applied iteratively as a plug-in to models that have already undergone DPO training. Experiments across six model families -- Zephyr-7B-$\beta$, Mistral-7B-Instruct-v0.3, Qwen2-7B-Instruct, Llama-3.1-8B-Instruct, Gemma-2-9B-It, and SPPO -- consistently demonstrate improvements on AlpacaEval 2.0, MT-Bench, and Arena-Hard-Auto, with ablations confirming that the gains stem from the reward-conditioning mechanism itself rather than the increased dataset size.
+
+{
+\color{black}
+\let\thesisorigcolor\color
+\renewcommand{\color}[2][]{\thesisorigcolor{black}}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/intro.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/background.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/analysis.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/method.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/related_work.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/experiments.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/conclusion.tex}
+}
+\color{black}

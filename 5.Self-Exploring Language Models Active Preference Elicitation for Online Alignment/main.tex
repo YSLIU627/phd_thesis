@@ -1,0 +1,93 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage{enumerate}
+\usepackage[OT1]{fontenc}
+
+\usepackage{mystyle}
+
+\usepackage[textsize=tiny]{todonotes}
+
+\newenvironment{hproof}{
+  \renewcommand{\proofname}{Sketch proof}\proof}{\endproof}
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+\newcommand{\RN}[1]{
+  \textup{\uppercase\expandafter{\romannumeral#1}}
+}
+
+\definecolor{ultramarine}{rgb}{0.,0.1,0.9}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}  % Use Input in the format of Algorithm  
+\renewcommand{\algorithmicensure}{\textbf{Output:}} % Use Output in the format of Algorithm 
+\usepackage[frozencache=true,cachedir=minted-cache]{minted} 
+
+\usepackage{paralist}
+\usepackage{fullpage}
+\renewcommand{\baselinestretch}{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{wrapfig}
+\definecolor{darkgreen}{RGB}{1,130,32}
+\let\oldthanks\thanks
+\renewcommand{\thanks}[1]{\let\footnotemark\relax\oldthanks{#1}}
+\usepackage{caption}
+\usepackage{minted}
+\usepackage{fancyvrb}
+\RecustomVerbatimCommand{\VerbatimInput}{VerbatimInput}
+{fontsize=\footnotesize,
+ breaklines=true,
+ breakanywhere=true, 
+ breaksymbol=,
+ frame=single,  
+ framesep=0.7em,
+ labelposition=topline,
+}
+\DeclareMathAlphabet{\mathmybb}{U}{bbold}{m}{n}
+\newcommand{\1}{\mathmybb{1}}
+\definecolor{darkgreen}{RGB}{1,170,32}
+\definecolor{lightblue}{RGB}{1,122,190}
+\def\beps{{\bm{\zeta}}}
+\usepackage{undertilde}
+\theoremstyle{plain}
+\newcommand{\mse}{\mbox{MSE}}
+\newcommand{\sgn}{\mathop{\mathrm{sign}}}
+\newcommand{\boxpar}[1]{\fbox{\begin{minipage}{0.9\textwidth}#1\end{minipage}}}
+
+\title{Self-Exploring Language Models:\\ Active Preference Elicitation for Online Alignment}
+\author{
+Shenao Zhang\textsuperscript{1}~~~Donghan Yu\textsuperscript{2}~~~Hiteshi Sharma\textsuperscript{2}~~~Han Zhong\textsuperscript{3}~~~Zhihan Liu\textsuperscript{1}\\
+Ziyi Yang\textsuperscript{2}~~~~Shuohang Wang\textsuperscript{2}~~~~Hany Hassan\textsuperscript{2}~~~~Zhaoran Wang\textsuperscript{1}
+\\
+\small
+\textsuperscript{1}Northwestern University~~~~~~~~
+\textsuperscript{2}Microsoft~~~~~~~~
+\textsuperscript{3}Peking University
+}
+
+\begin{document}
+\date{}
+\maketitle
+
+\begin{abstract}
+Preference optimization, particularly through Reinforcement Learning from Human Feedback (RLHF), has achieved significant success in aligning Large Language Models (LLMs) to adhere to human intentions. Unlike offline alignment with a fixed dataset, online feedback collection from humans or AI on model generations typically leads to more capable reward models and better-aligned LLMs through an iterative process. However, achieving a globally accurate reward model requires systematic exploration to generate diverse responses that span the vast space of natural language. Random sampling from standard reward-maximizing LLMs alone is insufficient to fulfill this requirement. To address this issue, we propose a bilevel objective optimistically biased towards potentially high-reward responses to actively explore out-of-distribution regions. By solving the inner-level problem with the reparameterized reward function, the resulting algorithm, named \textit{Self-Exploring Language Models} (SELM), eliminates the need for a separate RM and iteratively updates the LLM with a straightforward objective. Compared to \textit{Direct Preference Optimization} (DPO), the SELM objective reduces indiscriminate favor of unseen extrapolations and enhances exploration efficiency. Our experimental results demonstrate that when fine-tuned on Zephyr-7B-SFT and Llama-3-8B-Instruct models, SELM significantly boosts the performance on instruction-following benchmarks such as MT-Bench and AlpacaEval 2.0, as well as various standard academic benchmarks in different settings. Our code and models are available at \url{https://github.com/shenao-zhang/SELM}.
+\end{abstract}
+
+\input{intro}
+\input{related_work}
+\input{analysis}
+\input{experiments}
+\input{conclusion}
+
+\bibliographystyle{ims}
+\bibliography{reference.bib}
+
+\appendix
+\input{appendix}
+
+\end{document}

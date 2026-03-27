@@ -1,0 +1,139 @@
+\section{Introduction}
+
+
+A key step in building state-of-the-art LLMs is Reinforcement Learning from Human Feedback (RLHF) \citep{christiano2017deep, ziegler2019fine}, which aligns pretrained LLMs with human preferences using human assessment data, making the model more helpful, truthful, and harmless \citep{ouyang2022training, casper2023open}.
+Without doing RLHF, pretrained LLMs could exhibit harmful behaviors including offensive or toxic outputs, social biases, and leaking sensitive information from training data, etc \citep{ gehman2020realtoxicityprompts, carlini2021extracting, ganguli2022red}.
+Typically, RLHF first learns a reward model from data (pair-wise comparisons of responses) to quantify the human preferences of LLM outputs.
+Then it fine-tunes the LLM to maximize the learned reward using RL techniques.
+
+In this pipeline, a crucial challenge is \emph{reward overoptimization} or \emph{reward hacking} \citep{michaud2020understanding, tien2022causal, gao2023scaling}.
+Since the reward model is learned from finite data, this reward might not be perfectly aligned with the underlying human preference. 
+Optimizing the LLM towards such an imperfectly learned and potentially overfitted reward model leads to performance degeneration and a substantial decrease in the probability of choosing the preferred responses in the data \citep{hong2024orpo, rafailov2024r}.
+Given the importance of RLHF and the outlined challenge, a crucial research question is:
+\begin{center}
+\emph{
+How to mitigate reward overoptimization in RLHF in a principled \\
+and efficient manner for better alignment?}
+\end{center}
+
+To answer the question, we model RLHF as an offline contextual bandit \citep{ouyang2022training} and ascribe overoptimzation to distributional shifts and reward uncertainty.
+Intuitively, when fine-tuning an LLM, the response (action) distribution of the tuned LLM could deviate from that of the training data.
+For the out-of-distribution responses, which are dissimilar with (or not well covered by) the responses in the data, the high inherent uncertainty of underlying human preferences could make the learned reward model misleading for out-of-distribution responses. 
+In this situation, reward overoptimization can occur because the LLM is fine-tuned towards maximizing a reward model with defective out-of-distribution prediction, giving a potential consequence that the LLM responses are favored by the learned reward but
+less preferred by a human \citep{zhu2024iterative}. 
+We illustrate such an issue inherent to overoptimization in Figure~\ref{fig: 1}.
+
+
+In this work, we propose a new RLHF algorithm to mitigate reward overoptimization.
+From a high level, our theoretical algorithm seeks the best LLM for an \emph{adversarially} chosen reward model that minimizes the sum of its maximum likelihood estimation (MLE) loss and its own expected reward value.
+Intuitively, since the reward value is also minimized when minimizing the sum, it can automatically prevent the misleadingly high reward caused by the uncertainty inherent in learning from finite preference data.
+Furthermore, we show that the theoretical algorithm enjoys an easy implementation: it simply adopts a supervised fine-tuning (SFT) loss as a regularizer during training. By explicitly regularizing the LLM to imitate high-quality responses (e.g., the preferred responses in dataset), the algorithm can effectively mitigate the issue of overoptimization. We provide both theory and experiments to demonstrate our findings, which we summarize next.
+
+% \begin{figure}[!t]
+%         \begin{minipage}{0.31\linewidth}
+%             \centering
+%             \hspace{-1mm}\includegraphics[height=0.80\textwidth]{NeurIPS_2024/fig/RPO_Figure.pdf}
+%         \end{minipage}
+%                 \begin{minipage}{0.31\linewidth}
+%             \centering
+%             \vspace{2.5mm}
+%         \includegraphics[height=0.71\textwidth]{fig/training_stat.pdf}
+%         \end{minipage}
+%             \begin{minipage}{0.37\linewidth}
+%             \vspace{5mm}
+%              \caption{\small \textbf{Left:} Reward overoptimization due to the distributional shift and uncertainty in reward. \textbf{Right:} Overoptimization can cause the probability of outputting the preferred responses from preference data to decrease substantially using original DPO proposed by \citep{rafailov2024direct}. 
+%              Our algorithm (RPO) significantly alleviates this decrease. See more discussions in Section~\ref{sec: experiment}.
+%              }\label{fig: 1}
+%         \end{minipage}
+% \end{figure}
+
+
+\begin{figure}[!t]
+    \begin{minipage}{0.31\linewidth}
+            \centering
+            \hspace{-1mm}\includegraphics[height=0.80\textwidth]{NeurIPS_2024/fig/RPO_Figure.pdf}
+    \end{minipage}
+    \hspace{5mm}
+    \begin{minipage}{0.31\linewidth}
+            \centering
+            \vspace{2.5mm}
+        \includegraphics[height=0.71\textwidth]{fig/training_stat.pdf}
+    \end{minipage} 
+    \hspace{2mm}
+    \begin{subfigure}
+        \centering
+        {
+            \begin{tabular}{c|ccc}
+                \toprule
+                    action & $a$ & $b$ & $c$ \\
+                    \midrule 
+                    \midrule
+                    $r^{\star}$&  1 & 0.5 & 0\\
+                    Dataset  & \multicolumn{3}{c}{$\mathcal{D} = \{(a,b,1)\}$}\\
+                    \midrule
+                    $\pi^{\mathrm{ref}}$ &  $0.45$ & $0.45$ &$0.1$\\
+                     $\pi^{\mathrm{DPO}}$& $0.5$ & $0$ & \textcolor{red}{\bf 0.5}  \\
+                      $\pi^{\mathrm{RPO}}$& $\textcolor{blue}{\bf 1.0}$& $0$ & $0$  \\
+                \bottomrule
+            \end{tabular}%
+        }
+    \end{subfigure}
+    \caption{\small \textbf{Left:} Reward overoptimization due to distributional shift and uncertainty in reward. \textbf{Middle:} Overoptimization can cause the probability of outputting the preferred responses from preference data to decrease substantially using original DPO proposed by \citep{rafailov2024direct}. 
+    Our algorithm (RPO) can significantly alleviate this decrease. 
+    See more discussions in Section~\ref{sec: experiment}. 
+    \textbf{Right:} For the illustration of the intuition behind the success of RPO, we give a simple example with no prompts and only three responses $a$, $b$, and $c$ \citep{xu2024dpo}. 
+    The dataset $\cD$ only consists of a single data point where response $a$ is preferred than response $b$ (as indicated by the label $1$).
+    Writing out the DPO loss, one needs to minimize $\log(1+(\pi(b)/\pi(a))^\beta)$ for $0\leq \pi(a)+\pi(b)\leq 1$, which gives $\pi(b)=0$ and leaves $\pi(a)$ arbitrary. 
+    Thus possible solutions to DPO objective would bring out non-zero probabilities of response $c$ that is not desirable since $r^{\star}(c)=0$.
+    In contrast RPO objective simultaneously maximizes another term $\log\pi(a)$ as regularizer, avoiding the output of response $c$.
+    }\label{fig: 1}
+\end{figure}
+
+\subsection{Our Contributions}
+
+We summarize our contributions in three areas as follows.
+
+\paragraph{A theoretical algorithm under general function approximation.}
+Our first contribution is a new theoretical algorithm (Algorithm~\ref{alg0}).
+It features an \emph{unconstrained maximin} problem, outputting the optimal policy (LLM) against an adversarially chosen reward model that minimizes the summation of: 
+\texttt{\textcolor{blue}{(a)}} the MLE loss for estimating the underlying reward; and
+\texttt{\textcolor{blue}{(b)}}  a reward expected value term as a penalty that aims to prevent spuriously high reward estimation caused by data uncertainty and insufficient coverage.
+Algorithm~\ref{alg0} is compatible with general function approximations of the reward model, meaning that we do not impose any specific structural
+form to the hypothesis class of reward, demonstrating its generality.
+
+In this regime, we establish the finite-sample suboptimality gap of Algorithm~\ref{alg0} as $\widetilde{\cO}(C^2_{\mathrm{coverage
+}}\sqrt{\cN_{\cR}/N})$ when competing with any LLM in terms of the underlying human reward (Theorem~\ref{thm:main}).
+Here $N$ denotes the number of human comparison data. 
+$\cN_{\cR}$ denotes the complexity of the reward model class $\cR$, and $C_{\mathrm{coverage}}$ characterizes the coverage of the preference dataset with respect to the response distribution of the LLM to compete (please see Assumption~\ref{as: coverage} for details).
+This indicates that, as long as the training data well cover the LLM $\pi$ to compete, the algorithm is guaranteed to align an LLM to output responses as good as $\pi$ in terms of human reward, without suffering from overoptimization caused by distributional shifts and inherent uncertainty in human preference.
+
+\paragraph{An easy-to-implement practical objective.}
+Moving towards practice, we show that the objective of Algorithm~\ref{alg0} adopts a surprisingly simple and equivalent form for its use in practice.
+Specifically, with mild regularity conditions, we prove that the \emph{maximin} objective (Algorithm\ref{alg0}) is equivalent to the corresponding \emph{minimax} objective, which is further reduced to a single minimization problem for the reward model since its inner problem adopts a closed form solution.
+Inspired by recent RLHF research that uses reward-model-free methods to align LLMs \citep{rafailov2024direct}, 
+we further re-parameterize the reward model via its corresponding KL-regularized optimal policy.
+Then the minimization objective of the reward modeling naturally translates to a target that directly aligns the LLM,
+which we call \underline{R}egularized \underline{P}reference \underline{O}ptimization (RPO; Algorithm~\ref{alg1}).
+The objective of RPO features a simple weighted combination of two losses: 
+\begin{align}
+    \textcolor{black}{\text{RPO objective}} \,=\, \textcolor{blue!55}{\text{Preference optimization loss}} \,+\, \textcolor{purple!55}{\text{Imitation (SFT) loss}}.
+\end{align}
+Here the \textcolor{blue!55}{\text{Preference optimization loss}} coincides with the DPO \citep{rafailov2024direct} objective, which tends to optimize the LLM towards maximizing the underlying true reward.
+The \textcolor{purple!55}{\text{Imitation (SFT) loss}} explicitly supervises the LLM to mimic the responses from a proper distribution that is well covered by the dataset. 
+The choice of the distribution is guided and justified by our theory of Algorithm~\ref{alg0}, but can also be flexibly adapted in practice, e.g., the preferred response in the dataset, or the responses of the initial model. 
+
+We highlight that the \textcolor{purple!55}{\text{Imitation (SFT) loss}} serves as an important term to mitigate overoptimization.
+Even though the original DPO objective has already involved a KL regularization between the tuned LLM and the initial LLM, is not enough to prevent overoptimization. 
+As elaborated in Section~\ref{sec: practical algorithm}, the KL-regularization weight of the DPO objective could only control the scale of the gradient per training example, while the RPO objective can further modify the gradient direction.
+Calling back to the theoretical Algorithm~\ref{alg0}, such a modification of gradient direction originates from the reward penalty in the adversarial objective for the reward model. 
+This modification, as we expose in our theoretical analysis, helps to mitigate overoptimization.
+\emph{Thus, incorporating SFT loss in RLHF gives you a regularizer that provably mitigates overoptimization.}
+
+
+\paragraph{Empirical evaluations.} 
+Following the training setup of two series of released chat models \texttt{Zephyr}-\texttt{7b-beta} (trained on Ultrafeedback dataset \citep{cui2023ultrafeedback} using DPO) and \texttt{Zephyr-7b-gemma} (trained on Argilla-DPO-Mix-7K dataset \citep{dpo-mix-7k} using DPO) \citep{tunstall2023zephyr}, we implement RPO for the beta series and gemma series respectively to show that: 
+(i) RPO is a flexible plug-in module and can be applied to different reference models. 
+(ii) RPO effectively alleviates overoptimization.
+(iii) RPO consistently achieves better alignment performance than DPO in in-data distribution. 
+(iv) RPO can also achieve consistently better performance in standard LLM benchmarks like MT-bench and AlpacaEval 2.0, which shows its potential of mitigating overoptimization for better alignment performance, justifying our theory. 
+

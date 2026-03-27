@@ -1,0 +1,12 @@
+\chapter{Paper IV: Self-Exploring Language Models for Online Alignment}
+\label{chap:paper5}
+
+\section*{Chapter Overview}
+
+This chapter presents the work published as \citet{zhang2025selm}: \emph{Self-Exploring Language Models: Active Preference Elicitation for Online Alignment} (Transactions on Machine Learning Research, 2025). This chapter extends the RLHF branch from Chapters~\ref{chap:paper2} and \ref{chap:paper3} from the offline to the online data regime, confronting a problem that offline methods cannot address: the quality of future preference data depends on what the model currently generates, and passive sampling from the current policy tends to cluster responses around local optima, wasting annotation budget and preventing convergence to globally optimal behavior. Motivated by the optimism principle underlying MEX in Chapter~\ref{chap:paper1}, this chapter introduces Self-Exploring Language Models (SELM), which incorporates an optimism term into the reward-model fitting objective to bias the reward model toward hypotheses that simultaneously fit observed preference data well and assign high peak reward to unexplored responses. Applying the closed-form KL-constrained solution and reparameterizing the reward through the LLM policy yields a tractable iterative training objective that requires no additional model components beyond the standard online alignment pipeline. The policy gradient of SELM is shown to be biased toward more rewarding areas, and the method demonstrably reduces indiscriminate favoring of unseen extrapolations that characterizes DPO-trained models. Implemented with Zephyr-7B-SFT and Llama-3-8B-Instruct fine-tuned on UltraFeedback with PairRM for iterative AI feedback, SELM achieves AlpacaEval 2.0 LC win rate improvements of $+16.24\%$ and $+11.75\%$ respectively, and MT-Bench score improvements of $+2.31$ and $+0.32$, under fair comparisons with almost no additional computational overhead.
+
+\input{../5.Self-Exploring Language Models Active Preference Elicitation for Online Alignment/intro.tex}
+\input{../5.Self-Exploring Language Models Active Preference Elicitation for Online Alignment/related_work.tex}
+\input{../5.Self-Exploring Language Models Active Preference Elicitation for Online Alignment/analysis.tex}
+\input{../5.Self-Exploring Language Models Active Preference Elicitation for Online Alignment/experiments.tex}
+\input{../5.Self-Exploring Language Models Active Preference Elicitation for Online Alignment/conclusion.tex}

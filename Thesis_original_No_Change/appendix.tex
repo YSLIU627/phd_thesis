@@ -1,0 +1,55 @@
+\pagestyle{fancy}
+\begin{appendices}
+
+% Table of contents formatting for appendices.
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchapnumwidth}{6em}}
+\thispagestyle{fancy}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Approval Page
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{approvalPage.tex}
+
+\chapter{Paper Appendices}
+\label{chap:paper_appendices}
+
+\section{Appendix to Paper I (Chapter~\ref{chap:paper1})}
+\input{../1.mex and mac/tex/appendix/related_works_contd.tex}
+\input{../1.mex and mac/tex/appendix/example_mex_mg.tex}
+\input{../1.mex and mac/tex/appendix/proof_main.tex}
+\input{../1.mex and mac/tex/appendix/proof_mdp_example.tex}
+\input{../1.mex and mac/tex/appendix/proof_mg_example.tex}
+\input{../1.mex and mac/tex/appendix/proof_offline.tex}
+\input{../1.mex and mac/tex/appendix/technical.tex}
+
+\section{Appendix to Paper II (Chapter~\ref{chap:paper2})}
+\input{../2. RPO/tex/appendix/discussions.tex}
+\input{../2. RPO/tex/appendix/proofs.tex}
+\input{../2. RPO/tex/appendix/details.tex}
+\input{../2. RPO/tex/appendix/proof_generalization.tex}
+\input{../2. RPO/tex/appendix/training_details.tex}
+
+\section{Appendix to Paper III (Chapter~\ref{chap:paper3})}
+{
+\color{black}
+\let\thesisorigcolor\color
+\renewcommand{\color}[2][]{\thesisorigcolor{black}}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/append_theory.tex}
+\input{../3.Reward_Augmented_Data_Enhances_Direct_Preference_Alignment_of_LLMs_rebuttal/appendix.tex}
+}
+\color{black}
+
+\section{Appendix to Paper IV (Chapter~\ref{chap:paper5})}
+\input{../5.Self-Exploring Language Models Active Preference Elicitation for Online Alignment/appendix.tex}
+
+\section{Appendix to Paper V (Chapter~\ref{chap:paper4})}
+{
+\let\origsectionsymbol\S
+\renewcommand{\S}{\textsection}
+\input{../4.multi_agent_mex/appendix2.tex}
+\let\S\origsectionsymbol
+}
+
+\end{appendices}

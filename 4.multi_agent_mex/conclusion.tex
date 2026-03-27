@@ -1,0 +1,6 @@
+\section{Conclusion}
+In this paper, we study multi-player general-sum MGs under the general function approximation. 
+We propose a unified algorithmic framework MAMEX for both model-free and model-based RL problems with the general function approximation. 
+Compared with previous works that either solve constrained optimization subproblems within data-dependent sub-level sets \citep{wang2023breaking}, or complex multi-objective minimax optimization subproblems \citep{chen2022unified,foster2023complexity}, the implementation of MAMEX requires only an oracle for solving a single-objective unconstrained optimization problem with an equilibrium oracle of a normal-form game, thus being more amenable to empirical implementation. 
+Moreover, we introduce a complexity measure MADC to capture the exploration-exploitation tradeoff for general-sum MGs.  
+We prove that MAMEX is provably sample-efficient in learning NE/CCE/CE on RL problems with small MADCs, which covers a rich class of MG models. When specialized to the special examples with small MADCs, the regret of MAMEX is comparable to existing algorithms that are designed for specific MG subclasses.

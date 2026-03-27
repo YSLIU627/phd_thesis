@@ -1,0 +1,408 @@
+\begin{thebibliography}{58}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{}\fi
+
+\bibitem[{Abbasi-Yadkori et~al.(2011)Abbasi-Yadkori, P{\'a}l and
+  Szepesv{\'a}ri}]{abbasi2011improved}
+\text{Abbasi-Yadkori, Y.}, \text{P{\'a}l, D.} and \text{Szepesv{\'a}ri, C.}
+  (2011).
+\newblock Improved algorithms for linear stochastic bandits.
+\newblock \textit{Advances in neural information processing systems},
+  \textbf{24}.
+
+\bibitem[{Agarwal et~al.(2014)Agarwal, Hsu, Kale, Langford, Li and
+  Schapire}]{agarwal2014taming}
+\text{Agarwal, A.}, \text{Hsu, D.}, \text{Kale, S.}, \text{Langford, J.},
+  \text{Li, L.} and \text{Schapire, R.} (2014).
+\newblock Taming the monster: A fast and simple algorithm for contextual
+  bandits.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Agarwal and Zhang(2022)}]{agarwal2022model}
+\text{Agarwal, A.} and \text{Zhang, T.} (2022).
+\newblock Model-based rl with optimistic posterior sampling: Structural
+  conditions and sample complexity.
+\newblock In \textit{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Anagnostides et~al.(2022)Anagnostides, Farina, Kroer, Celli and
+  Sandholm}]{anagnostides2022faster}
+\text{Anagnostides, I.}, \text{Farina, G.}, \text{Kroer, C.}, \text{Celli, A.}
+  and \text{Sandholm, T.} (2022).
+\newblock Faster no-regret learning dynamics for extensive-form correlated and
+  coarse correlated equilibria.
+\newblock \textit{arXiv preprint arXiv:2202.05446}.
+
+\bibitem[{Bai and Jin(2020)}]{bai2020provable}
+\text{Bai, Y.} and \text{Jin, C.} (2020).
+\newblock Provable self-play algorithms for competitive reinforcement learning.
+\newblock In \textit{International conference on machine learning}. PMLR.
+
+\bibitem[{Bai et~al.(2021)Bai, Jin, Wang and Xiong}]{bai2021sample}
+\text{Bai, Y.}, \text{Jin, C.}, \text{Wang, H.} and \text{Xiong, C.} (2021).
+\newblock Sample-efficient learning of stackelberg equilibria in general-sum
+  games.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{34} 25799--25811.
+
+\bibitem[{Bai et~al.(2020)Bai, Jin and Yu}]{bai2020near}
+\text{Bai, Y.}, \text{Jin, C.} and \text{Yu, T.} (2020).
+\newblock Near-optimal reinforcement learning with self-play.
+\newblock \textit{Advances in neural information processing systems},
+  \textbf{33} 2159--2170.
+
+\bibitem[{Brown and Sandholm(2018)}]{brown2018superhuman}
+\text{Brown, N.} and \text{Sandholm, T.} (2018).
+\newblock Superhuman ai for heads-up no-limit poker: Libratus beats top
+  professionals.
+\newblock \textit{Science}, \textbf{359} 418--424.
+
+\bibitem[{Cayci et~al.(2021)Cayci, He and Srikant}]{cayci2021linear}
+\text{Cayci, S.}, \text{He, N.} and \text{Srikant, R.} (2021).
+\newblock Linear convergence of entropy-regularized natural policy gradient
+  with linear function approximation.
+\newblock \textit{arXiv preprint arXiv:2106.04096}.
+
+\bibitem[{Chen et~al.(2022{\natexlab{a}})Chen, Bai and Mei}]{chen2022partially}
+\text{Chen, F.}, \text{Bai, Y.} and \text{Mei, S.} (2022{\natexlab{a}}).
+\newblock Partially observable rl with b-stability: Unified structural
+  condition and sharp sample-efficient algorithms.
+\newblock \textit{arXiv preprint arXiv:2209.14990}.
+
+\bibitem[{Chen et~al.(2022{\natexlab{b}})Chen, Mei and Bai}]{chen2022unified}
+\text{Chen, F.}, \text{Mei, S.} and \text{Bai, Y.} (2022{\natexlab{b}}).
+\newblock Unified algorithms for rl with decision-estimation coefficients:
+  No-regret, pac, and reward-free learning.
+\newblock \textit{arXiv preprint arXiv:2209.11745}.
+
+\bibitem[{Chen et~al.(2022{\natexlab{c}})Chen, Li, Yuan, Gu and
+  Jordan}]{chen2022abc}
+\text{Chen, Z.}, \text{Li, C.~J.}, \text{Yuan, A.}, \text{Gu, Q.} and
+  \text{Jordan, M.~I.} (2022{\natexlab{c}}).
+\newblock A general framework for sample-efficient function approximation in
+  reinforcement learning.
+\newblock \textit{arXiv preprint arXiv:2209.15634}.
+
+\bibitem[{Chen et~al.(2022{\natexlab{d}})Chen, Zhou and Gu}]{chen2022almost}
+\text{Chen, Z.}, \text{Zhou, D.} and \text{Gu, Q.} (2022{\natexlab{d}}).
+\newblock Almost optimal algorithms for two-player zero-sum linear mixture
+  markov games.
+\newblock In \textit{International Conference on Algorithmic Learning Theory}.
+  PMLR.
+
+\bibitem[{Cui et~al.(2023)Cui, Zhang and Du}]{cui2023breaking}
+\text{Cui, Q.}, \text{Zhang, K.} and \text{Du, S.~S.} (2023).
+\newblock Breaking the curse of multiagents in a large state space: Rl in
+  markov games with independent linear function approximation.
+\newblock \textit{arXiv preprint arXiv:2302.03673}.
+
+\bibitem[{Dani et~al.(2008)Dani, Hayes and Kakade}]{dani2008stochastic}
+\text{Dani, V.}, \text{Hayes, T.~P.} and \text{Kakade, S.~M.} (2008).
+\newblock Stochastic linear optimization under bandit feedback.
+
+\bibitem[{Dann et~al.(2021)Dann, Mohri, Zhang and Zimmert}]{dann2021provably}
+\text{Dann, C.}, \text{Mohri, M.}, \text{Zhang, T.} and \text{Zimmert, J.}
+  (2021).
+\newblock A provably efficient model-free posterior sampling method for
+  episodic reinforcement learning.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{34} 12040--12051.
+
+\bibitem[{Daskalakis et~al.(2022)Daskalakis, Golowich and
+  Zhang}]{daskalakis2022complexity}
+\text{Daskalakis, C.}, \text{Golowich, N.} and \text{Zhang, K.} (2022).
+\newblock The complexity of markov equilibrium in stochastic games.
+\newblock \textit{arXiv preprint arXiv:2204.03991}.
+
+\bibitem[{Du et~al.(2021)Du, Kakade, Lee, Lovett, Mahajan, Sun and
+  Wang}]{du2021bilinear}
+\text{Du, S.}, \text{Kakade, S.}, \text{Lee, J.}, \text{Lovett, S.},
+  \text{Mahajan, G.}, \text{Sun, W.} and \text{Wang, R.} (2021).
+\newblock Bilinear classes: A structural framework for provable generalization
+  in rl.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Foster et~al.(2023)Foster, Foster, Golowich and
+  Rakhlin}]{foster2023complexity}
+\text{Foster, D.~J.}, \text{Foster, D.~P.}, \text{Golowich, N.} and
+  \text{Rakhlin, A.} (2023).
+\newblock On the complexity of multi-agent decision making: From learning in
+  games to partial monitoring.
+\newblock \textit{arXiv preprint arXiv:2305.00684}.
+
+\bibitem[{Foster et~al.(2021)Foster, Kakade, Qian and
+  Rakhlin}]{foster2021statistical}
+\text{Foster, D.~J.}, \text{Kakade, S.~M.}, \text{Qian, J.} and \text{Rakhlin,
+  A.} (2021).
+\newblock The statistical complexity of interactive decision making.
+\newblock \textit{arXiv preprint arXiv:2112.13487}.
+
+\bibitem[{Hart and Mas-Colell(2000)}]{hart2000simple}
+\text{Hart, S.} and \text{Mas-Colell, A.} (2000).
+\newblock A simple adaptive procedure leading to correlated equilibrium.
+\newblock \textit{Econometrica}, \textbf{68} 1127--1150.
+
+\bibitem[{Huang et~al.(2021)Huang, Lee, Wang and Yang}]{huang2021towards}
+\text{Huang, B.}, \text{Lee, J.~D.}, \text{Wang, Z.} and \text{Yang, Z.}
+  (2021).
+\newblock Towards general function approximation in zero-sum markov games.
+\newblock In \textit{International Conference on Learning Representations}.
+
+\bibitem[{Jiang et~al.(2017)Jiang, Krishnamurthy, Agarwal, Langford and
+  Schapire}]{jiang2017contextual}
+\text{Jiang, N.}, \text{Krishnamurthy, A.}, \text{Agarwal, A.}, \text{Langford,
+  J.} and \text{Schapire, R.~E.} (2017).
+\newblock Contextual decision processes with low bellman rank are
+  pac-learnable.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Jin et~al.(2020{\natexlab{a}})Jin, Kakade, Krishnamurthy and
+  Liu}]{jin2020sample}
+\text{Jin, C.}, \text{Kakade, S.}, \text{Krishnamurthy, A.} and \text{Liu, Q.}
+  (2020{\natexlab{a}}).
+\newblock Sample-efficient reinforcement learning of undercomplete pomdps.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{33} 18530--18539.
+
+\bibitem[{Jin et~al.(2021{\natexlab{a}})Jin, Liu and
+  Miryoosefi}]{jin2021bellman}
+\text{Jin, C.}, \text{Liu, Q.} and \text{Miryoosefi, S.} (2021{\natexlab{a}}).
+\newblock Bellman eluder dimension: New rich classes of rl problems, and
+  sample-efficient algorithms.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{34}.
+
+\bibitem[{Jin et~al.(2021{\natexlab{b}})Jin, Liu, Wang and Yu}]{jin2021v}
+\text{Jin, C.}, \text{Liu, Q.}, \text{Wang, Y.} and \text{Yu, T.}
+  (2021{\natexlab{b}}).
+\newblock V-learning--a simple, efficient, decentralized algorithm for
+  multiagent rl.
+\newblock \textit{arXiv preprint arXiv:2110.14555}.
+
+\bibitem[{Jin et~al.(2022)Jin, Liu and Yu}]{jin2022power}
+\text{Jin, C.}, \text{Liu, Q.} and \text{Yu, T.} (2022).
+\newblock The power of exploiter: Provable multi-agent rl in large state
+  spaces.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Jin et~al.(2020{\natexlab{b}})Jin, Yang, Wang and
+  Jordan}]{jin2020provably}
+\text{Jin, C.}, \text{Yang, Z.}, \text{Wang, Z.} and \text{Jordan, M.~I.}
+  (2020{\natexlab{b}}).
+\newblock Provably efficient reinforcement learning with linear function
+  approximation.
+\newblock In \textit{Conference on Learning Theory}. PMLR.
+
+\bibitem[{Littman(1994)}]{littman1994markov}
+\text{Littman, M.~L.} (1994).
+\newblock Markov games as a framework for multi-agent reinforcement learning.
+\newblock In \textit{Machine learning proceedings 1994}. Elsevier, 157--163.
+
+\bibitem[{Liu et~al.(2022{\natexlab{a}})Liu, Chung, Szepesv{\'a}ri and
+  Jin}]{liu2022partially}
+\text{Liu, Q.}, \text{Chung, A.}, \text{Szepesv{\'a}ri, C.} and \text{Jin, C.}
+  (2022{\natexlab{a}}).
+\newblock When is partially observable reinforcement learning not scary?
+\newblock \textit{arXiv preprint arXiv:2204.08967}.
+
+\bibitem[{Liu et~al.(2022{\natexlab{b}})Liu, Szepesv{\'a}ri and
+  Jin}]{liu2022sample}
+\text{Liu, Q.}, \text{Szepesv{\'a}ri, C.} and \text{Jin, C.}
+  (2022{\natexlab{b}}).
+\newblock Sample-efficient reinforcement learning of partially observable
+  markov games.
+\newblock \textit{arXiv preprint arXiv:2206.01315}.
+
+\bibitem[{Liu et~al.(2021)Liu, Yu, Bai and Jin}]{liu2021sharp}
+\text{Liu, Q.}, \text{Yu, T.}, \text{Bai, Y.} and \text{Jin, C.} (2021).
+\newblock A sharp analysis of model-based reinforcement learning with
+  self-play.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Liu et~al.(2023)Liu, Lu, Xiong, Zhong, Hu, Zhang, Zheng, Yang and
+  Wang}]{liu2023objective}
+\text{Liu, Z.}, \text{Lu, M.}, \text{Xiong, W.}, \text{Zhong, H.}, \text{Hu,
+  H.}, \text{Zhang, S.}, \text{Zheng, S.}, \text{Yang, Z.} and \text{Wang, Z.}
+  (2023).
+\newblock One objective to rule them all: A maximization objective fusing
+  estimation and planning for exploration.
+\newblock \textit{arXiv preprint arXiv:2305.18258}.
+
+\bibitem[{Ni et~al.(2022)Ni, Song, Zhang, Jin and Wang}]{ni2022representation}
+\text{Ni, C.}, \text{Song, Y.}, \text{Zhang, X.}, \text{Jin, C.} and
+  \text{Wang, M.} (2022).
+\newblock Representation learning for general-sum low-rank markov games.
+\newblock \textit{arXiv preprint arXiv:2210.16976}.
+
+\bibitem[{Puterman(2014)}]{puterman2014markov}
+\text{Puterman, M.~L.} (2014).
+\newblock \textit{Markov decision processes: discrete stochastic dynamic
+  programming}.
+\newblock John Wiley \& Sons.
+
+\bibitem[{Russo and Van~Roy(2013)}]{russo2013eluder}
+\text{Russo, D.} and \text{Van~Roy, B.} (2013).
+\newblock Eluder dimension and the sample complexity of optimistic exploration.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{26}.
+
+\bibitem[{Silver et~al.(2016)Silver, Huang, Maddison, Guez, Sifre, Van
+  Den~Driessche, Schrittwieser, Antonoglou, Panneershelvam, Lanctot
+  et~al.}]{silver2016mastering}
+\text{Silver, D.}, \text{Huang, A.}, \text{Maddison, C.~J.}, \text{Guez, A.},
+  \text{Sifre, L.}, \text{Van Den~Driessche, G.}, \text{Schrittwieser, J.},
+  \text{Antonoglou, I.}, \text{Panneershelvam, V.}, \text{Lanctot, M.}
+  \text{et~al.} (2016).
+\newblock Mastering the game of go with deep neural networks and tree search.
+\newblock \textit{nature}, \textbf{529} 484--489.
+
+\bibitem[{Song et~al.(2021)Song, Mei and Bai}]{song2021can}
+\text{Song, Z.}, \text{Mei, S.} and \text{Bai, Y.} (2021).
+\newblock When can we learn general-sum markov games with a large number of
+  players sample-efficiently?
+\newblock \textit{arXiv preprint arXiv:2110.04184}.
+
+\bibitem[{Sun et~al.(2019)Sun, Jiang, Krishnamurthy, Agarwal and
+  Langford}]{sun2019model}
+\text{Sun, W.}, \text{Jiang, N.}, \text{Krishnamurthy, A.}, \text{Agarwal, A.}
+  and \text{Langford, J.} (2019).
+\newblock Model-based rl in contextual decision processes: Pac bounds and
+  exponential improvements over model-free approaches.
+\newblock In \textit{Conference on learning theory}. PMLR.
+
+\bibitem[{Sutton and Barto(2018)}]{sutton2018reinforcement}
+\text{Sutton, R.~S.} and \text{Barto, A.~G.} (2018).
+\newblock \textit{Reinforcement learning: An introduction}.
+\newblock MIT press.
+
+\bibitem[{Tian et~al.(2021)Tian, Wang, Yu and Sra}]{tian2021online}
+\text{Tian, Y.}, \text{Wang, Y.}, \text{Yu, T.} and \text{Sra, S.} (2021).
+\newblock Online learning in unknown markov games.
+\newblock In \textit{International conference on machine learning}. PMLR.
+
+\bibitem[{Vinyals et~al.(2019)Vinyals, Babuschkin, Czarnecki, Mathieu, Dudzik,
+  Chung, Choi, Powell, Ewalds, Georgiev et~al.}]{vinyals2019grandmaster}
+\text{Vinyals, O.}, \text{Babuschkin, I.}, \text{Czarnecki, W.~M.},
+  \text{Mathieu, M.}, \text{Dudzik, A.}, \text{Chung, J.}, \text{Choi, D.~H.},
+  \text{Powell, R.}, \text{Ewalds, T.}, \text{Georgiev, P.} \text{et~al.}
+  (2019).
+\newblock Grandmaster level in starcraft ii using multi-agent reinforcement
+  learning.
+\newblock \textit{Nature}, \textbf{575} 350--354.
+
+\bibitem[{Wang et~al.(2020{\natexlab{a}})Wang, Salakhutdinov and
+  Yang}]{wang2020provably}
+\text{Wang, R.}, \text{Salakhutdinov, R.} and \text{Yang, L.~F.}
+  (2020{\natexlab{a}}).
+\newblock Provably efficient reinforcement learning with general value function
+  approximation.
+\newblock \textit{arXiv preprint arXiv:2005.10804}.
+
+\bibitem[{Wang et~al.(2020{\natexlab{b}})Wang, Salakhutdinov and
+  Yang}]{wang2020reinforcement}
+\text{Wang, R.}, \text{Salakhutdinov, R.~R.} and \text{Yang, L.}
+  (2020{\natexlab{b}}).
+\newblock Reinforcement learning with general value function approximation:
+  Provably efficient approach via bounded eluder dimension.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{33} 6123--6135.
+
+\bibitem[{Wang et~al.(2023)Wang, Liu, Bai and Jin}]{wang2023breaking}
+\text{Wang, Y.}, \text{Liu, Q.}, \text{Bai, Y.} and \text{Jin, C.} (2023).
+\newblock Breaking the curse of multiagency: Provably efficient decentralized
+  multi-agent rl with function approximation.
+\newblock \textit{arXiv preprint arXiv:2302.06606}.
+
+\bibitem[{Wang et~al.(2019)Wang, Wang, Du and Krishnamurthy}]{wang2019optimism}
+\text{Wang, Y.}, \text{Wang, R.}, \text{Du, S.~S.} and \text{Krishnamurthy, A.}
+  (2019).
+\newblock Optimism in reinforcement learning with generalized linear function
+  approximation.
+\newblock \textit{arXiv preprint arXiv:1912.04136}.
+
+\bibitem[{Wei et~al.(2017)Wei, Hong and Lu}]{wei2017online}
+\text{Wei, C.-Y.}, \text{Hong, Y.-T.} and \text{Lu, C.-J.} (2017).
+\newblock Online reinforcement learning in stochastic games.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{30}.
+
+\bibitem[{Xie et~al.(2020)Xie, Chen, Wang and Yang}]{xie2020learning}
+\text{Xie, Q.}, \text{Chen, Y.}, \text{Wang, Z.} and \text{Yang, Z.} (2020).
+\newblock Learning zero-sum simultaneous-move markov games using function
+  approximation and correlated equilibrium.
+\newblock In \textit{Conference on learning theory}. PMLR.
+
+\bibitem[{Xie et~al.(2021)Xie, Cheng, Jiang, Mineiro and
+  Agarwal}]{xie2021bellman}
+\text{Xie, T.}, \text{Cheng, C.-A.}, \text{Jiang, N.}, \text{Mineiro, P.} and
+  \text{Agarwal, A.} (2021).
+\newblock Bellman-consistent pessimism for offline reinforcement learning.
+\newblock \textit{Advances in neural information processing systems},
+  \textbf{34} 6683--6694.
+
+\bibitem[{Xiong et~al.(2022)Xiong, Zhong, Shi, Shen and Zhang}]{xiong2022self}
+\text{Xiong, W.}, \text{Zhong, H.}, \text{Shi, C.}, \text{Shen, C.} and
+  \text{Zhang, T.} (2022).
+\newblock A self-play posterior sampling algorithm for zero-sum markov games.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Yuan et~al.(2022)Yuan, Du, Gower, Lazaric and Xiao}]{yuan2022linear}
+\text{Yuan, R.}, \text{Du, S.~S.}, \text{Gower, R.~M.}, \text{Lazaric, A.} and
+  \text{Xiao, L.} (2022).
+\newblock Linear convergence of natural policy gradient methods with log-linear
+  policies.
+\newblock \textit{arXiv preprint arXiv:2210.01400}.
+
+\bibitem[{Zanette et~al.(2020)Zanette, Lazaric, Kochenderfer and
+  Brunskill}]{zanette2020learning}
+\text{Zanette, A.}, \text{Lazaric, A.}, \text{Kochenderfer, M.} and
+  \text{Brunskill, E.} (2020).
+\newblock Learning near optimal policies with low inherent bellman error.
+\newblock In \textit{International Conference on Machine Learning}. PMLR.
+
+\bibitem[{Zanette et~al.(2021)Zanette, Wainwright and
+  Brunskill}]{zanette2021provable}
+\text{Zanette, A.}, \text{Wainwright, M.~J.} and \text{Brunskill, E.} (2021).
+\newblock Provable benefits of actor-critic methods for offline reinforcement
+  learning.
+\newblock \textit{Advances in neural information processing systems},
+  \textbf{34} 13626--13640.
+
+\bibitem[{Zhan et~al.(2022{\natexlab{a}})Zhan, Lee and
+  Yang}]{zhan2022decentralized}
+\text{Zhan, W.}, \text{Lee, J.~D.} and \text{Yang, Z.} (2022{\natexlab{a}}).
+\newblock Decentralized optimistic hyperpolicy mirror descent: Provably
+  no-regret learning in markov games.
+\newblock \textit{arXiv preprint arXiv:2206.01588}.
+
+\bibitem[{Zhan et~al.(2022{\natexlab{b}})Zhan, Uehara, Sun and
+  Lee}]{zhan2022pac}
+\text{Zhan, W.}, \text{Uehara, M.}, \text{Sun, W.} and \text{Lee, J.~D.}
+  (2022{\natexlab{b}}).
+\newblock Pac reinforcement learning for predictive state representations.
+\newblock \textit{arXiv preprint arXiv:2207.05738}.
+
+\bibitem[{Zhang et~al.(2020)Zhang, Kakade, Basar and Yang}]{zhang2020model}
+\text{Zhang, K.}, \text{Kakade, S.}, \text{Basar, T.} and \text{Yang, L.}
+  (2020).
+\newblock Model-based multi-agent rl in zero-sum markov games with near-optimal
+  sample complexity.
+\newblock \textit{Advances in Neural Information Processing Systems},
+  \textbf{33} 1166--1178.
+
+\bibitem[{Zhao et~al.(2021)Zhao, Tian, Lee and Du}]{zhao2021provably}
+\text{Zhao, Y.}, \text{Tian, Y.}, \text{Lee, J.~D.} and \text{Du, S.~S.}
+  (2021).
+\newblock Provably efficient policy optimization for two-player zero-sum markov
+  games.
+\newblock \textit{arXiv preprint arXiv:2102.08903}.
+
+\bibitem[{Zhong et~al.(2022)Zhong, Xiong, Zheng, Wang, Wang, Yang and
+  Zhang}]{zhong2022gec}
+\text{Zhong, H.}, \text{Xiong, W.}, \text{Zheng, S.}, \text{Wang, L.},
+  \text{Wang, Z.}, \text{Yang, Z.} and \text{Zhang, T.} (2022).
+\newblock A posterior sampling framework for interactive decision making.
+\newblock \textit{arXiv preprint arXiv:2211.01962}.
+
+\end{thebibliography}

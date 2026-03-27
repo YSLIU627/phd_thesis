@@ -1,0 +1,106 @@
+\chapter{Integrated Conclusions: What This PhD Established and Why It Matters}
+\label{chap:conclusion}
+
+\section{A complete recap of the PhD story}
+
+This dissertation started from one practical observation: in both RL and RLHF, strong formal objectives are often implemented through fragmented pipelines with many auxiliary heuristics. During my PhD, I explored a consistent alternative: \textbf{encode more of the learning logic directly into the objective function}. The resulting five papers form a single arc:
+\begin{itemize}
+    \item establish an objective-centric RL foundation;
+    \item specialize that perspective to robust offline RLHF;
+    \item improve supervision efficiency in offline alignment;
+    \item extend to online preference exploration;
+    \item and finally generalize to strategic multi-agent settings.
+\end{itemize}
+
+The thesis contribution is therefore not only a set of independent algorithms. It is a research program showing that objective design can systematically connect theoretical analysis, algorithmic simplicity, and practical robustness.
+
+\section{What I learned from each stage}
+
+\subsection{Stage 1: foundational objective design in RL (Chapter~\ref{chap:paper1})}
+
+Paper I showed that a single optimization target can coordinate estimation, policy improvement, and exploration. This result was the turning point of the PhD because it changed my methodological strategy: rather than adding more modules, I focused on objective structure.
+
+\textbf{Main lesson.} If the objective correctly captures uncertainty and future value tradeoffs, then exploration can emerge from optimization itself instead of requiring a separate constrained mechanism.
+
+\subsection{Stage 2: robustness in offline RLHF (Chapter~\ref{chap:paper2})}
+
+Paper II translated the same philosophy to RLHF, where overoptimization of imperfect reward models is a known risk. RPO reframed supervised regularization as adversarial robustness, clarifying why it helps beyond empirical stabilization.
+
+\textbf{Main lesson.} Robustness should be treated as part of the objective, not merely as post-hoc tuning.
+
+\subsection{Stage 3: better use of fixed preference data (Chapter~\ref{chap:paper3})}
+
+Paper III addressed information loss in offline alignment pipelines that only use binary comparisons. Reward-augmented relabeling extracted richer quality signals from existing datasets.
+
+\textbf{Main lesson.} Data efficiency is not only about collecting more data; it is also about preserving and exploiting the supervision already available.
+
+\subsection{Stage 4: online alignment needs explicit exploration (Chapter~\ref{chap:paper5})}
+
+Paper IV moved from static preference datasets to online interaction. SELM demonstrated that active exploration is essential for collecting informative preferences and improving reward-model quality over time.
+
+\textbf{Main lesson.} Alignment quality depends on both optimization and data acquisition policy; objective design must govern both.
+
+\subsection{Stage 5: strategic generalization to multi-agent learning (Chapter~\ref{chap:paper4})}
+
+Paper V, intentionally placed last, extended the framework to general-sum Markov games and equilibrium-oriented learning.
+
+\textbf{Main lesson.} The objective-centric perspective remains useful even when moving from single-agent optimization to strategic interaction among multiple agents.
+
+\section{How the papers are correlated in one framework}
+
+The five papers connect through a shared mechanism and a progressive expansion of scope.
+\begin{itemize}
+    \item \textbf{Shared mechanism:} objective-driven control of exploration, robustness, and learning dynamics.
+    \item \textbf{Progressive scope:} single-agent RL $\rightarrow$ offline RLHF $\rightarrow$ online RLHF $\rightarrow$ multi-agent games.
+    \item \textbf{Shared implementation goal:} avoid unnecessary constrained subroutines and keep training pipelines practical.
+\end{itemize}
+
+This correlation explains the chapter order. The multi-agent work appears last because it depends conceptually on earlier objective-design insights and represents the broadest generalization.
+
+\section{Consolidated contributions}
+
+\subsection{Theoretical contributions}
+\begin{itemize}
+    \item Objective-centric analyses for sample-efficient learning under function approximation in RL settings.
+    \item Robustness interpretations and guarantees for preference optimization under reward uncertainty.
+    \item Structured analysis for equilibrium-oriented learning in general-sum multi-agent environments.
+\end{itemize}
+
+\subsection{Algorithmic contributions}
+\begin{itemize}
+    \item Practical objective formulations that unify multiple learning roles in one optimization loop.
+    \item Regularization and relabeling schemes that improve stability and supervision usage in RLHF.
+    \item Exploration-aware online alignment mechanisms for active preference elicitation.
+\end{itemize}
+
+\subsection{Empirical contributions}
+\begin{itemize}
+    \item Strong results in sparse-reward and benchmark RL environments.
+    \item Improved performance across offline and online LLM alignment evaluations.
+    \item Demonstrated effectiveness of objective-centric principles in both single-agent and multi-agent regimes.
+\end{itemize}
+
+\section{Limitations}
+
+The thesis also surfaces several unresolved issues.
+\begin{itemize}
+    \item \textbf{Assumption gap:} theoretical conditions (for example realizability and coverage) may be stronger than what large production systems satisfy.
+    \item \textbf{Evaluation quality in RLHF:} judge models and preference data can contain hidden biases that are difficult to audit.
+    \item \textbf{Scalability in multi-agent games:} equilibrium learning remains computationally intensive in large joint spaces.
+\end{itemize}
+
+\section{Future work directions}
+
+The most direct continuation of this PhD is to combine the five-paper insights into broader unified systems.
+\begin{itemize}
+    \item \textbf{Closed-loop alignment:} integrate robust objective design, reward-augmented data processing, and active preference exploration into one continual training loop.
+    \item \textbf{Uncertainty-aware objective families:} model annotator disagreement, reward ambiguity, and calibration uncertainty explicitly in the optimization target.
+    \item \textbf{Scalable strategic learning:} develop factorized and structure-aware approximations for equilibrium learning in large multi-agent domains.
+    \item \textbf{Safety-critical deployment:} test objective-centric methods in partially observable, long-horizon, and high-risk settings where robustness constraints are strict.
+\end{itemize}
+
+\section{Final conclusion}
+
+The core contribution of this dissertation is a coherent objective-centric methodology that connects all five papers and all studied settings. During my PhD, I used this methodology to answer a single question in progressively harder environments: how to design learning objectives that are theoretically principled, practically trainable, and robust to real-world imperfections.
+
+The answer developed in this thesis is that carefully structured objectives can serve as the common language across RL, RLHF, and multi-agent learning. This is the main scientific thread and the lasting outcome of my PhD research.

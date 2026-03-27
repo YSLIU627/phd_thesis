@@ -1,0 +1,88 @@
+
+\contentsline {chapter}{Acknowledgments}{3}{Doc-Start}%
+\contentsline {chapter}{List of Figures}{7}{chapter*.1}%
+\contentsline {chapter}{List of Tables}{8}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Introduction}{9}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation and Problem Background}{9}{section.1.1}%
+\contentsline {section}{\numberline {1.2}The Objective-Centric Perspective}{12}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Research Gaps, Guiding Questions, and Methodology}{13}{section.1.3}%
+\contentsline {section}{\numberline {1.4}How the Papers Form a Research Program}{16}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Summary of Contributions}{17}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Thesis Organization}{19}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Paper I: Maximize to Explore}{21}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{22}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Related Works}{26}{subsection.2.1.1}%
+\contentsline {paragraph}{Algorithmic design for sample-efficient online RL with function approximation.}{26}{paragraph*.4}%
+\contentsline {paragraph}{Algorithm design for sample efficient offline RL with function approximation.}{27}{paragraph*.5}%
+\contentsline {paragraph}{Two-player zero-sum Markov game.}{28}{paragraph*.6}%
+\contentsline {subsection}{\numberline {2.1.2}Notations and Outlines}{28}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Preliminaries}{29}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Episodic Markov Decision Process and Reinforcement Learning}{29}{subsection.2.2.1}%
+\contentsline {paragraph}{Policy and value functions.}{29}{paragraph*.7}%
+\contentsline {subsubsection}{\numberline {2.2.1.1}Online reinforcement learning.}{30}{subsubsection.2.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.2.1.2}Offline reinforcement learning.}{31}{subsubsection.2.2.1.2}%
+\contentsline {subsection}{\numberline {2.2.2}Function Approximation: Model-Free and Model-Based Hypothesis}{32}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Algorithm Framework and Theory for Online RL: Maximize to Explore}{33}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Algorithm Design: Maximize to Explore}{34}{subsection.2.3.1}%
+\contentsline {paragraph}{Generic algorithm.}{34}{paragraph*.8}%
+\contentsline {paragraph}{Model-free algorithm.}{35}{paragraph*.9}%
+\contentsline {paragraph}{Model-based algorithm.}{37}{paragraph*.10}%
+\contentsline {subsection}{\numberline {2.3.2}Regret Analysis for MEX Framework}{37}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Examples of MEX Framework and Theory}{40}{subsection.2.3.3}%
+\contentsline {subsubsection}{\numberline {2.3.3.1}Model-free online RL in Markov Decision Processes}{41}{subsubsection.2.3.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.3.2}Model-based online RL in Markov Decision Processes}{42}{subsubsection.2.3.3.2}%
+\contentsline {section}{\numberline {2.4}Extensions to Two-player Zero-sum Markov Games}{44}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Online Reinforcement Learning in Two-player Zero-sum Markov Games}{44}{subsection.2.4.1}%
+\contentsline {paragraph}{Policies and value functions.}{44}{paragraph*.11}%
+\contentsline {paragraph}{Best response, Nash equilibrium, and Bellman equations.}{45}{paragraph*.12}%
+\contentsline {paragraph}{Performance metric.}{47}{paragraph*.13}%
+\contentsline {subsection}{\numberline {2.4.2}Function Approximation: Model-Free and Model-Based Hypothesis}{48}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Algorithm Framework: Maximize to Explore (MEX-MG)}{49}{subsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.3.1}Generic algorithm}{50}{subsubsection.2.4.3.1}%
+\contentsline {paragraph}{Max-player.}{51}{paragraph*.14}%
+\contentsline {paragraph}{Min-player.}{51}{paragraph*.15}%
+\contentsline {paragraph}{Data collection.}{51}{paragraph*.16}%
+\contentsline {subsubsection}{\numberline {2.4.3.2}Model-free algorithm}{52}{subsubsection.2.4.3.2}%
+\contentsline {subsubsection}{\numberline {2.4.3.3}Model-based algorithm.}{53}{subsubsection.2.4.3.3}%
+\contentsline {subsection}{\numberline {2.4.4}Regret Analysis for MEX-MG Framework}{53}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Algorithm Framework and Theory for Offline RL: Maximin to Conserve}{56}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Algorithm Design: Maximin to Conserve}{57}{subsection.2.5.1}%
+\contentsline {paragraph}{Generic algorithm.}{57}{paragraph*.17}%
+\contentsline {paragraph}{Model-free algorithm.}{58}{paragraph*.18}%
+\contentsline {paragraph}{Model-based algorithm.}{59}{paragraph*.19}%
+\contentsline {subsection}{\numberline {2.5.2}Suboptimality Analysis of \texttt {MAC} Framework}{59}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Experiments for Online RL}{62}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Experiment Setups}{62}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Implementation Details}{63}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Experimental Results}{64}{subsection.2.6.3}%
+\contentsline {paragraph}{Answer to Question 1: How does \texttt {MEX} perform compared to baselines?}{64}{paragraph*.20}%
+\contentsline {paragraph}{Answer to Question 2: How do model-based and model-free variants perform?}{65}{paragraph*.23}%
+\contentsline {paragraph}{Answer to Question 3: How sensitive is $\eta $ for performance?}{67}{paragraph*.24}%
+\contentsline {paragraph}{Answer to Question 4: How important is the \texttt {CQL} trick for performance?}{67}{paragraph*.26}%
+\contentsline {section}{\numberline {2.7}Experiments for Offline RL}{68}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Implementation Details}{69}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Experimental Setup}{70}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Experimental Results}{70}{subsection.2.7.3}%
+\contentsline {paragraph}{Answer to Question 1: Does \texttt {MAC} outperform existing offline reinforcement learning approaches?}{70}{paragraph*.28}%
+\contentsline {paragraph}{Answer to Question 2: How does \texttt {MAC} perform in the presence of different qualities of the data set?}{71}{paragraph*.29}%
+\contentsline {section}{\numberline {2.8}Conclusions}{72}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Paper II: Regularized Preference Optimization}{73}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{74}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Our Contributions}{75}{subsection.3.1.1}%
+\contentsline {paragraph}{A theoretical algorithm under general function approximation.}{75}{paragraph*.32}%
+\contentsline {paragraph}{An easy-to-implement practical objective.}{77}{paragraph*.33}%
+\contentsline {paragraph}{Empirical evaluations.}{78}{paragraph*.34}%
+\contentsline {subsection}{\numberline {3.1.2}Related Works}{78}{subsection.3.1.2}%
+\contentsline {paragraph}{RLHF: algorithm design.}{78}{paragraph*.35}%
+\contentsline {paragraph}{RLHF: theoretical investigation.}{79}{paragraph*.36}%
+\contentsline {paragraph}{Reward hacking and overoptimization in RLHF for LLM.}{81}{paragraph*.37}%
+\contentsline {section}{\numberline {3.2}Preliminaries of RLHF}{81}{section.3.2}%
+\contentsline {paragraph}{Preference model.}{82}{paragraph*.38}%
+\contentsline {paragraph}{Learning protocol.}{82}{paragraph*.39}%
+\contentsline {paragraph}{Performance metric.}{83}{paragraph*.40}%
+\contentsline {section}{\numberline {3.3}A Theory-motivated Objective}{84}{section.3.3}%
+\contentsline {section}{\numberline {3.4}An Equivalent and Implementation-friendly Objective}{86}{section.3.4}%
+\contentsline {paragraph}{An equivalent minimax objective.}{86}{paragraph*.41}%
+\contentsline {paragraph}{How does RPO improve DPO?}{90}{paragraph*.42}%
+\contentsline {section}{\numberline {3.5}Theoretical Analysis}{90}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Establishing the Sample Complexity of Maximin Objective (Algorithm\nobreakspace {}\ref {a

@@ -1,0 +1,57 @@
+\section{Reward-Conditioning Addresses Limitations of Direct Preference Alignment}
+\subsection{Limitations of Direct Alignment from Preference}
+\label{sec_lim}
+We will first demonstrate the limitations of vanilla direct alignment over the preference data.
+\paragraph{High-Quality Rejected Responses are Unnecessarily \revise{Suppressed}.} The dataset $\mathcal{D}_N$ often contains preference pairs where the rejected response $y_l$ is only marginally worse than the chosen one $y_w$. Direct alignment algorithms, however,  primarily focus on relative preferences and are unaware of the responses' quality values and gaps. Striving to maximize the reparameterized reward gap between the chosen and rejected responses will risk overfitting and unnecessary \revise{``unlearning", i.e., probability decrease,} of high-quality responses, potentially diminishing the model's performance by discarding valuable alternatives. Furthermore, in such a finite data regime where only a sample estimate of the true preference is accessible, it can be very possible that $p^*(y_l \succ y_w\mid x) > 0.5$, i.e., $y_l$ is in fact more preferred than $y_w$ in expectation. This issue becomes even more pronounced when the preference data generated with the imperfect judge model is noisy.
+
+We illustrate this limitation with the example in Table \ref{tab_unlearn}\revise{, where we define the maximum reward $r_\text{max}$ as $10$.} For $\mathcal{D}_{N=1}$ that contains a single preference pair\footnote{For simplicity, we write $(x, y_w, y_l)\in\mathcal{D}_N$ as $y_w \succ y_l$.} with reward $r(x, y_1)=9$ and $r(x, y_2)=8$, the optimal policy learned from $\mathcal{D}_{N=1}$ is $\pi^*(y_1\mid x)=1$. This causes the model to avoid generating $y_2$, a response of nearly equivalent quality.
+
+\paragraph{Low-Quality Chosen Responses are Indiscriminately Learned.} For a similar reason, direct alignment algorithms also  indiscriminately reinforce the chosen responses. As illustrated in Table \ref{tab_learn}, when $\mathcal{D}_{N=2}$ contains two preference pairs, where one of the chosen responses, $y_2$, is of low quality, $\pi^*$ still indiscriminately generates $y_2$ with an arbitrary probability $0\leq a\leq 1$, i.e., $\pi^*(y_2\mid x)=a$.
+
+\paragraph{Reward Sparsity.} Preference data often contains responses that, despite being preferred in pairwise comparisons, exhibit substantial variation in quality. As a result, the optimal responses---those associated with the highest reward value \revise{$r_{\text{max}}$}---are sparse in the dataset. Since direct alignment algorithms do not account for these reward values, the trained model struggles to differentiate between responses of varying quality and fails to generalize effectively to the sparse optimal responses. 
+
+\begin{table}[htb]
+\centering
+\setlength{\tabcolsep}{4pt}  % Reduce column separation
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tabular}{@{}l|*{2}{>{\centering\arraybackslash}p{1.3cm}}@{}}
+\toprule
+response & $y_1$ & $y_2$ \\
+\midrule
+$r(x, y)$ & 9 & 8\\
+$\mathcal{D}_{N=1}$ & \multicolumn{2}{c}{$\{y_1 > y_2\}$} \\
+\midrule
+$\pi^*(y\mid x)$ & 1 & 0 \\
+\midrule
+$\pi^*(y\mid x , g=9)$ & 1 & 0 \\
+$\pi^*(y\mid x , g=8)$ & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{High-quality rejected responses such as $y_2$ can be unnecessarily unlearned: $\pi^*(\cdot\mid x)$ deterministically generates $y_1$. Reward-conditioned policies learn both responses and are easier to generalize to $g=10$ with the extracted features from $g=8$ and $g=9$.}
+\label{tab_unlearn}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tabular}{@{}l|*{3}{>{\centering\arraybackslash}p{1.1cm}}@{}}
+\toprule
+response & $y_1$ & $y_2$ & $y_3$ \\
+\midrule
+$r(x, y)$ & 9 & 1 & 0 \\
+$\mathcal{D}_{N=2}$ & \multicolumn{3}{c}{$\{y_1> y_3\, ,\, y_2> y_3\}$} \\
+\midrule
+$\pi^*(y\mid x)$ & $1-a$ & $a$ & 0 \\
+\midrule
+$\pi^*(y\mid x, g=9)$ & 1 & 0 & 0 \\
+$\pi^*(y\mid x, g=1)$ & 0 & 1 & 0 \\
+$\pi^*(y\mid x, g=0)$ & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Low-quality chosen responses such as $y_2$ can be learned: $\pi^*$ indiscriminately generates $y_1$ and $y_2$. Reward-conditioned policies distinguish the differences and learn the behaviors corresponding to different reward scores.}
+\label{tab_learn}
+\end{minipage}
+\end{table}
+
+\subsection{\small Reward-Conditioned Policies \revise{Learn from the Full Spectrum of Response Quality}} %Resolve the Limitations}
+A straightforward way to address the limitations of direct alignment algorithms---specifically, their inability to account for the quality of responses---is to optimize a reward-conditioned policy. In this approach, the LLM policy is trained to generate responses corresponding to different reward values, enabling it to become aware of and adapt to these reward distinctions. By doing so, the LLM not only learns the patterns associated with the preferred responses but also retains the valuable information from the rejected ones, preventing the unlearning of high-quality rejected responses. For example, in Table \ref{tab_unlearn}, reward-conditioned policies learn to generate both $y_1$ and $y_2$, instead of unlearning $y_2$. This reward-based conditioning also enhances the model’s ability to differentiate between responses of varying quality, even if both are preferred over a rejected alternative, as illustrated in Table \ref{tab_learn}. Besides, by extracting common patterns across responses with different quality levels, the LLM becomes more generalizable and is capable of generating the highest-quality responses with \revise{ reward $r_{\text{max}}$ (e.g., $r_{\text{max}}=10$)}, which are often sparse in the training preference data.

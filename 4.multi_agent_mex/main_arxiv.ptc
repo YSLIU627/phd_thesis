@@ -1,0 +1,30 @@
+\ttl@starttoc {default@1}
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Models and Preliminaries}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Notation}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Markov Games}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Function Approximation}{7}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Algorithm and Results}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Algorithm}{9}{subsection.3.1}%
+\contentsline {paragraph}{Model-Free Algorithm}{11}{equation.3.1}%
+\contentsline {paragraph}{Model-Based Algorithm}{12}{equation.3.2}%
+\contentsline {subsection}{\numberline {3.2}Theoretical Results}{12}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Conclusion}{13}{section.4}%
+\contentsline {section}{\numberline {A}Proof of Main Results}{16}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Proof of Model-Free Version of Theorem\nobreakspace {}\ref {thm:mainresult}}{16}{subsection.A.1}%
+\contentsline {paragraph}{NE/CCE}{16}{subsection.A.1}%
+\contentsline {paragraph}{CE}{19}{equation.A.6}%
+\contentsline {subsection}{\numberline {A.2}Proof of Model-Based Version of Theorem\nobreakspace {}\ref {thm:mainresult}}{20}{subsection.A.2}%
+\contentsline {paragraph}{NE/CCE}{20}{subsection.A.2}%
+\contentsline {paragraph}{CE}{22}{equation.A.9}%
+\contentsline {section}{\numberline {B}Proof of Theorems and Lemmas}{22}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Proof of Theorem\nobreakspace {}\ref {thm:multi BE in MADC}}{22}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Proof of Theorem \ref {thm:low eluder dimension}}{24}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Proof of Theorem\nobreakspace {}\ref {thm:bilinear class}}{25}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}Proof of Theorem\nobreakspace {}\ref {thm:witness rank}}{27}{subsection.B.4}%
+\contentsline {subsection}{\numberline {B.5}Proof of Theorem \ref {thm:linear mixture}}{30}{subsection.B.5}%
+\contentsline {subsection}{\numberline {B.6}Proof of Lemma\nobreakspace {}\ref {lemma:concentration}}{31}{subsection.B.6}%
+\contentsline {subsection}{\numberline {B.7}Proof of Lemma\nobreakspace {}\ref {lemma:optimal concentration}}{33}{subsection.B.7}%
+\contentsline {subsection}{\numberline {B.8}Proof of Lemma \ref {lemma:concentration:model-based}}{34}{subsection.B.8}%
+\contentsline {section}{\numberline {C}Technical Tools}{35}{appendix.C}%
+\contentsfinish 

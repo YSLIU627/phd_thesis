@@ -1,0 +1,337 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%	Author Submission Template for Operations Research (OPRE)
+%%	INFORMS, <informs@informs.org>
+%%	Ver. 1.00, June 2024
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Use dblanonrev for Double Anonymous Review submission
+% Use sglanonrev for Single Anonymous Review submission
+% For example, submission to INFORMS Mathematics of Operation Research, MOOR will have
+% \documentclass[moor,dblanonrev]{informs4}
+%
+\documentclass[opre,dblanonrev]{informs4}
+%\documentclass[opre,sglanonrev]{informs4}
+%\usepackage{eqndefns-center} % For checking the display equation width and equation environment definitions %
+\RequirePackage{tgtermes}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\RequirePackage{bm}
+\RequirePackage{endnotes}
+
+%\OneAndAHalfSpacedXI
+\OneAndAHalfSpacedXII % Current default line spacing
+%%\DoubleSpacedXI
+%%\DoubleSpacedXII
+
+% Optional LaTeX Packages
+\usepackage{algorithm}
+%\usepackage{algpseudocode}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usepackage{amsthm}
+% Private macros here (check that there is no clash with the style)
+
+% Natbib setup for author-number style
+\usepackage{natbib}
+ \bibpunct[, ]{(}{)}{,}{a}{}{,}%
+ \def\bibfont{\small}%
+ \def\bibsep{\smallskipamount}%
+ \def\bibhang{24pt}%
+ \def\newblock{\ }%
+ \def\BIBand{and}%
+
+
+%% Setup of the equation numbering system. Outcomment only one.
+%% Preferred default is the first option.
+\EquationsNumberedThrough    % Default: (1), (2), ...
+%\EquationsNumberedBySection % (1.1), (1.2), ...
+
+%% Setup of theorem styles. Outcomment only one.
+%% Preferred default is the first option.
+\TheoremsNumberedThrough     % Preferred (Theorem 1, Lemma 1, Theorem 2)
+%\TheoremsNumberedByChapter  % (Theorem 1.1, Lema 1.1, Theorem 1.2)
+\ECRepeatTheorems  %  
+
+% For new submissions, leave this number blank.
+% For revisions, input the manuscript number assigned by the on-line
+% system along with a suffix ".Rx" where x is the revision number.
+\MANUSCRIPTNO{MOOR-0001-2024.00}
+
+
+
+
+
+
+\usepackage{smile}
+\def\##1\#{\begin{align}#1\end{align}}
+\def\$#1\${\begin{align*}#1\end{align*}}
+
+%%%%%%%%%%%%%%%%%%% MATH COMMAND %%%%%%%%%%%%%%%%%%%
+\def\sign{\mathop{\text{sign}}}
+\def\supp{\mathop{\text{supp}}}
+\def\card{\mathop{\text{card}}}
+\def\rank{\mathrm{rank}}
+\long\def\comment#1{}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\bPiox{\it NPN}}
+\def\vec{\mathop{\text{vec}}}
+\def\tr{\mathop{\text{Tr}}}
+\def\trc{\mathop{\text{TRC}}}
+\def\cS{{\mathcal{S}}}
+\def\dr{\displaystyle \rm}
+\def\skeptic{{\sc skeptic}}
+\providecommand{\bnorm}[1]{\Big\vvvert#1\Big\vvvert}
+\providecommand{\norm}[1]{\vvvert#1\vvvert}
+\def\oper{\mathop{\text{op}}}
+\def\fro{\mathop{\text{fro}}}
+\newcommand{\bel}{\begin{eqnarray}\label}
+\newcommand{\eel}{\end{eqnarray}}
+\newcommand{\bes}{\begin{eqnarray*}}
+\newcommand{\ees}{\end{eqnarray*}}
+\def\bess{\bes\small }
+\def\Shat{{\widehat S}}
+\def\lam{\rho}
+\def\real{{\mathbb{R}}}
+\def\R{{\real}}
+\def\Ti{T_{\rm init}}
+\def\Tm{T_{\rm main}}
+\def\bcdot{{\bm \cdot}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cIs}{\cI_{\hat{s}}}
+\newcommand{\pess}{\text{Pess}}
+\newcommand{\linpess}{\text{Pess}}
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\let\hat\widehat
+\let\tilde\widetilde
+\def\mid{\,|\,}
+\def\eps{\epsilon}
+\def\reals{{\mathbb R}}
+\def\GG{{\mathbb G}}
+\def\HH{{\mathbb H}}
+\def\E{{\mathbb E}}
+\def\B{{\mathbb B}}
+\def\htheta{\widehat \btheta}
+\def\ttheta{\widetilde \btheta}
+\def\hSigma{\widehat \bSigma}
+\def\hS{\widehat S}
+\def\hR{\widehat \Rb}
+\def\hu{\widehat \bu}
+\def\supp{\mathop{\text{supp}\kern.2ex}}
+\def\argmin{\mathop{\text{\rm arg\,min}}}
+\def\argmax{\mathop{\text{\rm arg\,max}}}
+\def\S{\mathbb{S}}
+\def\Deltab{{\mathbf \Delta}}
+\def\given{{\,|\,}}
+\def\ds{\displaystyle}
+\def\bs{\backslash}
+\def\R{{\mathcal{R}}}
+\def\tr{{\rm{Tr}}}
+\def\sign{\mathrm{sign}}
+\def\supp{\mathop{\text{supp}}}
+\def\card{\mathop{\text{card}}}
+\def\rank{\mathrm{rank}}
+\def\median{\mathrm{median}}
+\def\M{{\mathrm M}}
+\def\Q{{\mathrm Q}}
+\def\Psib{{\mathbf \Psi}}
+\def\hmedian{\hat{\mathrm{median}}}
+\def\skeptic{{\sc skeptic}}
+\def\NPN{\mbox{\it NPN}}
+\def\vec{\mathop{\text{vec}}}
+\def\tr{\mathrm{Tr}}
+\def\trc{\mathop{\text{TRC}}}
+\def\var{\mathop{\text{var}}}
+\def\I{{\mathbf{I}}}
+\newcommand{\op}{o_{\raisemath{-1.5pt}\PP}}
+\newcommand{\Op}{O_{\raisemath{-1.5pt}\PP}}
+\def\sep{\;\big|\;}
+\def \trunc{\mathop{\text{trunc}}}
+\def \obs {{\rm obs}}
+\def \mis {{\rm mis}}
+\def \hbSigma {\widehat{\bSigma}}
+\def \bbSigma {\bar{\bSigma}}
+\def \iid {\stackrel{\text{i.i.d.}}{\sim}}
+\newcommand{\geqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{\geq}}
+\newcommand{\leqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{\leq}}
+\newcommand{\eqw}[1]{\stackrel{\mathclap{\textnormal{#1}}}{=}}
+% \def \offlinemexfull {{Maximin to Conserve}}
+% \def \offlinemex {{\texttt{MAC}}}
+%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%%%%%%%%%%
+
+% Outcomment only when entries are known. Otherwise leave as is and
+%   default values will be used.
+%\setcounter{page}{1}
+%\VOLUME{00}%
+%\NO{0}%
+%\MONTH{Xxxxx}% (month or a similar seasonal id)
+%\YEAR{0000}% e.g., 2005
+%\FIRSTPAGE{000}%
+%\LASTPAGE{000}%
+%\SHORTYEAR{00}% shortened year (two-digit)
+%\ISSUE{0000} %
+%\LONGFIRSTPAGE{0001} %
+%\DOI{10.1287/xxxx.0000.0000}%
+
+% Author's names for the running heads
+% Sample depending on the number of authors;
+% \RUNAUTHOR{Jones}
+% \RUNAUTHOR{Jones and Wilson}
+% \RUNAUTHOR{Jones, Miller, and Wilson}
+% \RUNAUTHOR{Jones et al.} % for four or more authors
+% Enter authors following the given pattern:
+%\RUNAUTHOR{}
+\RUNAUTHOR{Smith and Johnson}
+
+% Title or shortened title suitable for running heads. Sample:
+% \RUNTITLE{Predictive Maintenance in Manufacturing}
+% Enter the (shortened) title:
+\RUNTITLE{Maximize to Explore: One Objective Function Fusing Estimation, Planning, and Exploration}
+
+% Full title. Sample:
+% \TITLE{Optimal Resource Allocation in Humanitarian Logistics: A Stochastic Programming Approach}
+% Enter the full title:
+\TITLE{Bridging Optimism and Pessimism via Optimization: A Unified Framework for Online and Offline RL}
+
+% Block of authors and their affiliations starts here:
+% NOTE: Authors with same affiliation, if the order of authors allows,
+%   should be entered in ONE field, separated by a comma.
+%   \EMAIL field can be repeated if more than one author
+\ARTICLEAUTHORS{%
+%\AUTHOR{John Doe,\textsuperscript{a} Jane Smith,\textsuperscript{b}}
+%\AFF{\textsuperscript{a}Department of Industrial Engineering, University of XYZ, \EMAIL{john.doe@xyz.edu; \textsuperscript{b}Department of Computer Science, University of ABC, \EMAIL{jane.smith@abc.edu}} 
+\AUTHOR{John Smith}
+\AFF{Department of Logistics,
+University of XYZ, \EMAIL{john.smith@xyz.edu}}
+
+\AUTHOR{Emily Johnson}
+\AFF{Department of Logistics,
+University of ABC, \EMAIL{emily.johnson@abc.edu}}
+% Enter all authors
+} % end of the block
+
+\ABSTRACT{
+The fundamental challenge in reinforcement learning (RL) lies in addressing data coverage issues that affect both estimation and planning. In online RL, exploration is crucial for collecting informative data, while in offline RL, conservatism is necessary to mitigate risks associated with limited data coverage. Existing approaches rely on optimism for online RL and pessimism for offline RL, but they often involve constrained optimization or posterior sampling, which become computationally intractable under general function approximation.  
+
+This paper introduces two novel frameworks:  MEX (Maximize to Explore)  for online RL and MAC (Maximin to Conserve)  for offline RL that unify estimation and planning through a single unconstrained optimization objective. MEX balances exploration and exploitation by maximizing a weighted sum of estimated return and estimation accuracy, while MAC ensures conservative learning from offline data by optimizing a similar objective. Unlike existing methods based on constrained optimization or ensemble sampling, our frameworks avoid additional optimization loops, making them computationally efficient and suitable for deep learning implementations.  
+
+Theoretically, we prove that MEX achieves a  $\widetilde{\mathcal{O}}(\sqrt{T})$ regret bound under general function approximation in Markov decision processes (MDPs), where $T$ is the number of episodes.  Extending MEX to two-player zero-sum Markov games, we also provide a similar sample efficiency guarantee. For offline RL, we establish that MAC attains global convergence at a rate of \(\tilde{\mathcal{O}}(1/\sqrt{n})\) under a partial coverage assumption, where $n$ is the size of the offline dataset. Empirical results demonstrate that both MEX and MAC outperform existing baselines in various MuJoCo tasks with a stable margin, validating the effectiveness in practical scenarios. Our frameworks provide a unified and practical solution to data coverage challenges in both online and offline RL, bridging optimism and pessimism through a principled optimization perspective.
+}
+\iffalse
+\ABSTRACT{%
+In online reinforcement learning (RL), balancing exploration and exploitation is essential for achieving sample-efficient policy learning. A theoretically sound algorithm typically requires three key components: estimation, planning, and exploration. However, existing approaches that handle general function approximation often rely on impractical mechanisms, such as constrained optimization within data-dependent level sets or complex posterior sampling, leading to a significant gap between theoretical guarantees and practical implementation.
+
+In this work, we propose Maximize to Explore (MEX), a simple yet effective RL framework that unifies estimation and planning through a single unconstrained optimization objective, inherently balancing exploration and exploitation. Theoretically, we prove that MEX achieves a $\widetilde{\mathcal{O}}(\sqrt{T})$ regret bound under general function approximation in Markov decision processes (MDPs), where $T$ is the number of episodes. Extending this framework, we also propose new algorithms for (i) online RL in two-player zero-sum Markov games (MGs) and (ii) offline RL in MDPs, both of which retain provable sample efficiency while maintaining the simplicity of unconstrained optimization.
+
+To bridge the gap between theory and practice, we adapt deep RL baselines to implement practical versions of our framework in both model-free and model-based settings. Our experiments on various MuJoCo environments with sparse rewards demonstrate that MEX and its offline counterpart consistently outperform existing baselines while maintaining computational efficiency and ease of implementation. These results highlight the versatility of our framework in advancing sample-efficient RL under general function approximation.
+\textcolor{red}{[lm: I think the abstract needs to match the introduction (online and offline single agent should be parallel). The abstract still looks like the original online one. Take a look at the beginning of the introduction.]}
+}%
+\fi
+\FUNDING{This research was supported by [grant number, funding agency].}
+
+%Supplemental Material:
+%Data Ethics & Reproducibility Note:
+
+% Sample
+%\KEYWORDS{Stochastic programming, Decision support,Uncertainty, Disaster response, Optimization}
+
+% Fill in data. If unknown, outcomment the field
+\KEYWORDS{online and offline reinforcement learning, Markov decision processes, Markov games, sample efficiency, general function approximations.} 
+%\HISTORY{Received: Month DD, YYYY; Accepted: Month DD, YYYY; Published Online: Month DD, YYYY}
+
+\maketitle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Text of your paper here
+
+
+%\THEEndNotes
+%\begingroup \parindent 0pt \parskip 0.0ex \def\enotesize{\normalsize} \theendnotes \endgroup
+
+% Appendix here
+% Options are (1) APPENDIX (with or without general title) or
+%             (2) APPENDICES (if it has more than one unrelated sections)
+% Outcomment the appropriate case if necessary
+%
+% \begin{APPENDIX}{<Title of the Appendix>}
+% \end{APPENDIX}
+%
+%   or
+%
+% \begin{APPENDICES}
+% \section{<Title of Section A>}
+% \section{<Title of Section B>}
+% etc
+% \end{APPENDICES}
+
+\input{tex/introduction.tex}
+
+\input{tex/preliminaries.tex}
+
+\input{tex/algorithm.tex}
+
+\input{tex/theory.tex}
+
+\input{tex/examples.tex}
+
+\input{tex/offline}
+
+\input{tex/exp.tex}
+
+\input{tex/offline_exp.tex}
+% Acknowledgments here
+%\ACKNOWLEDGMENT{We would like to express our sincere gratitude to [acknowledge individuals, organizations, or institutions] for their invaluable contributions to this research. We are also grateful to [mention any additional acknowledgements, such as technical assistance, data providers, or colleagues] for their support and assistance throughout the course of this work.}
+
+
+% References here (outcomment the appropriate case)
+
+% CASE 1: BiBTeX used to constantly update the references
+%   (while the paper is being written).
+\input{OR-version/tex/conclusion}
+\bibliographystyle{informs2014} % outcomment this and next line in Case 1
+\bibliography{ref.bib} % if more than one, comma separated
+
+%\bibliographystyle{informs2014} % outcomment this and next line in Case 1
+%\bibliography{sample} % if more than one, comma separated
+
+% CASE 2: BiBTeX used to generate mypaper.bbl (to be further fine tuned)
+%\input{mypaper.bbl} % outcomment this line in Case 2
+
+%If you don't use BiBTex, you can manually itemize references as shown below.
+
+%\bibliographystyle{nonumber}
+
+\begin{APPENDICES}
+
+\input{tex/appendix/related_works_contd.tex}
+
+\input{tex/mg.tex}
+
+\input{tex/appendix/example_mex_mg.tex}
+
+\input{tex/appendix/proof_main.tex}
+
+\input{tex/appendix/proof_mdp_example.tex}
+
+\input{tex/appendix/proof_offline.tex}
+
+\input{tex/appendix/proof_mg_example.tex}
+
+\input{tex/appendix/technical.tex}
+
+
+\end{APPENDICES}
+
+%%%%%%%%%%%%%%%%%
+\end{document}
+%%%%%%%%%%%%%%%%%
+
+
+

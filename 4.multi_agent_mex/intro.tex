@@ -1,0 +1,237 @@
+\section{Introduction}
+Multi-agent reinforcement learning (MARL) has achieved remarkable empirical successes in solving complicated  games involving sequential and strategic decision-making across multiple agents   
+\citep{vinyals2019grandmaster, brown2018superhuman, silver2016mastering}. 
+These achievements have catalyzed many research efforts focusing on developing efficient MARL algorithms in a  theoretically principled manner. 
+Specifically, a multi-agent system is typically modeled as a  general-sum Markov Game  (MG)  \citep{littman1994markov},
+with the primary aim of efficiently discerning a certain equilibrium notion among multiple agents from data collected via online interactions.
+Some popular equilibrium notions include Nash equilibrium (NE), correlated equilibrium (CE), and coarse correlated equilibrium (CCE). 
+
+
+%Previous studies \citep{jin2022power, liu2022sample, wang2023breaking,song2021can,song2022sample,tian2021online} have developed various methods to provably attain  desired equilibria with low sample complexity or sublinear regret in MGs.
+
+% In the theoretical aspect,   
+% The multi-agent system is modeled by the MGs~\citep{littman1994markov}, in which the goal is to find an equilibrium between multiple agents efficiently. 
+% A flurry of previous works \citep{jin2022power, liu2022sample, wang2023breaking,song2021can,song2022sample,tian2021online} study how to find an equilibrium with a small sample complexity or sublinear regret in MGs. 
+
+However, multi-agent general-sum Markov Games (MGs) bring forth various challenges.
+%Foremost among these is the large state space  that is intrinsic to many empirical applications.
+In particular, empirical application suffers from the large state space. 
+Such a challenge necessitates the use of the function approximation as an effective way to extract the essential features of RL problems and avoid dealing directly with the large state space. 
+Yet, adopting function approximation in a general-sum MG brings about additional complexities not found in single-agent RL or a zero-sum MG. 
+Many prevailing studies on single-agent RL or two-agent zero-sum MGs with the function approximation
+  leverage the special relationships between the optimal policy and the optimal value function  \citep{jin2021bellman, du2021bilinear, zhong2022gec, jin2022power, huang2021towards, xiong2022self}.
+In particular, 
+in single-agent RL, 
+the optimal policy is the greedy policy with respect to the optimal value function. 
+Whereas in a two-agent zero-sum MG,
+the Nash equilibrium is obtained by solving a minimax estimation problem based on the optimal value function. 
+Contrastingly, in a general-sum MG, individual agents possess distinct value functions, and thus there exists no unified optimal value function that characterizes the equilibrium behavior.
+Moreover, unlike a zero-sum MG, a general-sum 
+MG can admit diverse equilibrium notions, where each corresponds to a set of policies. Consequently, methodologies developed for single-agent RL or zero-sum MGs cannot be directly extended to general-sum MGs.
+ 
+
+Recently, several works propose sample-efficient  RL algorithms for general-sum MGs. 
+In particular, \cite{chen2022unified, foster2023complexity} 
+propose model-based 
+algorithms for learning NE/CCE/CE based on  multi-agent extensions  of the Estimation-to-Decision algorithm 
+\citep{foster2021statistical}, and they establish regret upper bounds in terms of complexity metrics that extend  Decision-Estimation Coefficient \citep{foster2021statistical} to MGs.
+In addition, \cite{wang2023breaking} study model-free RL for general-sum MGs with the general function approximation. 
+They focus on developing a  decentralized and no-regret algorithm that finds a CCE. 
+Thus, it seems unclear how to design a provably sample-efficient MARL algorithm for NE/CCE/CE for general-sum MGs in a \emph{model-free} manner. 
+Furthermore, motivated by the recent development in single-agent RL  \citep{jin2021bellman, du2021bilinear, zhong2022gec, foster2021statistical, liu2023objective}, we aim to develop a unified algorithmic framework for MARL that covers both model-free and model-based approaches. 
+Thus, 
+we aim to address the following questions:
+
+\begin{center}
+Can we design a  unified algorithmic framework for general-sum MGs such that  
+(i) it is provably sample-efficient in learning NE/CCE/CE in the context of the function approximation and (ii)  it covers both model-free and model-based MARL approaches?
+\end{center} 
+ 
+ %\nuoya{change the sentence.}
+ %These techniques are not directly applicable to general-sum MG. This is because the optimal equilibrium in the general-sum MG is not unique, and the optimal policies of individual players may vary across different equilibria.
+ 
+
+
+
+
+%Recently, \cite{wang2023breaking} study the model-free general-sum MG under general function approximation, while  \cite{chen2022unified} and a concurrent work \citep{foster2023complexity} provide model-based algorithms to learn equilibria in MG. However,   
+%none of these works provide a unified framework for both model-based and model-free MARL with general function approximation.
+
+%Another challenge arises from the  dimensional curse of the number of agents $n$ for finding \textbf{N}ash \textbf{E}quilibrium (NE), that is, the sample complexity is exponential with respect to $n$ \citep{rubinstein2017settling}.
+% To circumvent this negative result, some previous papers try to study other equilibria named \textbf{C}oarse \textbf{C}orrelated \textbf{E}quilibrium (CCE) and  \textbf{C}orrelated \textbf{E}quilibrium (CE) \citep{jin2021v, cui2023breaking, wang2023breaking}.
+% However, the negative result does not rule out the possibility of providing   a sample-efficient algorithm  learning all three equilibrium NE/CCE/CE. 
+% It remains crucial to investigate whether it is feasible to propose a sample-efficient algorithm that covers a wide range of MARL classes with specific features.
+ %It is important to know whether there is a  sample-efficient algorithm for a wide range of subclasses of MARL with special features.
+%which has been extensively studied in the single-agent setting (\cite{wang2020reinforcement,jin2021bellman,foster2021statistical,du2021bilinear,zhong2022gec}). 
+%To address the challenges above, we are aimed at answering the following two questions:
+
+
+ 
+
+%\centerline{\textbf{for finding equilibrium including NE?}}
+
+In this paper, we provide an affirmative answer to the above questions. 
+Specifically, we propose a unified algorithmic framework named \textbf{M}ulti-\textbf{A}gent \textbf{M}aximize-to-\textbf{EX}plore (MAMEX) for general-sum MGs with the general function approximation.   
+MAMEX 
+extends the framework of   Maximize-to-Explore    \citep{liu2023objective} to  
+general-sum MGs 
+by employing it together with an 
+equilibrium solver for general-sum normal-form games defined over the policy space. 
+
+Maximize-to-Explore (MEX) is a class  of  RL algorithms for single-agent MDP and two-agent zero-sum MGs  
+where each new policy is updated by solving an optimization problem involving a hypothesis $f$, which can be regarded as the action-value function in the model-free version and the transition model in the model-based version.
+The optimization objective of MEX contains two terms ---  (a) the optimal value with respect to the hypothesis $f$ and (b) a loss function computed from data that quantifies how far $f$ is from being the true hypothesis.
+Here, the term (a) reflects the planning part of online RL and leverages the fact that the optimal policy is uniquely characterized by the given hypothesis. 
+On the other hand, the term (b), which can be the mean-squared Bellman error or log-likelihood function, reflects the estimation part of online RL.
+By optimizing the sum of (a) and (b) over the space of hypotheses \emph{without any data-dependent constraints}, MEX balances exploitation with exploration in the context of the function approximation.
+
+
+
+%Maximize-to-Explore (MEX) is a class  of  RL algorithms for single-agent RL and two-agent zero-sum games 
+% where each new policy is updated by solving a regularized policy optimization problem involving a hypothesis $f$ and a policy $\pi$.
+% The hypothesis $f$ can be regarded as the action-value function in the model-free version and the transition model in the model-based version.  
+% The optimization objective of MEX contains two terms ---  (a) the performance of policy $\pi$ with respect to the hypothesis $f$ and (b) a loss function that quantifies how far $f$ is from being the true hypothesis. 
+% Here, term (a) reflects the planning part of online RL, while term (b), which can be the mean-squared Bellman error or log-likelihood function, reflects the estimation part of online RL. 
+% By optimizing the single objective function in both $f$ and $\pi$, MEX balances exploitation with exploration in the context of the function approximation. 
+
+However, the first term in MEX's optimization objective leverages the fact that the optimal policy can be uniquely constructed from the optimal value function or the true model, using a greedy step or dynamic programming. 
+Such a nice property cannot be extended to general-sum MGs, where the relationship between the equilibrium policies and value function is more complicated, and each agent has its own value function. As a result,  it is impractical to construct a single-objective optimization problem in the style of MEX over the hypothesis space for general-sum MGs.
+
+%However, the first term in MEX's optimization objective leverages the fact that the optimal policy can be uniquely constructed from the optimal value function or the true model via  a greedy step  or dynamic programming. 
+% Therefore, policy updates in MEX essentially are reduced to  a regularized   optimization problem over the hypothesis $f$. 
+% However, as we mentioned above, 
+% in general-sum MGs, 
+% the relationship between the equilibrium policies and value function is more complicated, and each agent has its own value function. 
+% As a result, 
+% constructing a single-objective optimization problem over hypothesis space in the style of MEX  in general-sum MGs seems unviable. 
+
+Instead of optimizing over the spaces of hypotheses, 
+MAMEX optimizes over the policy space. 
+Specifically, 
+in each iteration, MAMEX updates the joint policy of all agents by solving for a desired equilibrium  (NE/CCE/CE) of a \emph{normal-form game}, where the pure strategies are a class of joint policies of the  $n$  agents, e.g., the class of deterministic joint policies.
+Besides, for each pure strategy of this normal form game, the corresponding payoff function is obtained by solving a regularized optimization problem over the hypothesis space  \`{a} la  MEX. 
+Thus,  policy updates in MAMEX  involve the following  two steps:
+\begin{itemize}
+    \item [(i)] For each pure strategy $\pi$, construct the payoff function $\overline V_i (\pi)$ for each agent $i$ by solving an  unconstrained and  regularized optimization problem;
+    \item [(ii)] Compute the NE/CCE/CE of the normal-form game over the space of pure strategies with payoff functions $\{ \overline {V_i} (\pi) \}_{i=1}^n$, where $n$ is the number of agents. 
+\end{itemize}
+The implementation of MAMEX only requires an oracle for solving a single-objective and unconstrained optimization problem and an oracle for solving NE/CCE/CE of a normal-form game. 
+Compared to existing works that either solve  constrained optimization subproblems within  data-dependent constraints \citep{wang2023breaking},  or complex multi-objective or minimax optimization subproblems \citep{foster2023complexity, chen2022unified}, 
+MAMEX is more amenable to practical implementations. 
+Furthermore, step (i) of MAMEX resembles MEX,
+which enables both model-free and model-based instantiations.  
+
+%which optimizes a regularized value function directly (Line~\ref{line:optimize policy} in Algorithm~\ref{alg:OES}) with an equilibrium solver,
+
+
+We prove that MAMEX is provably sample-efficient in a rich class of general-sum MGs. 
+To this end, \
+we introduce a novel complexity measure named \textbf{M}ulti-\textbf{A}gent \textbf{D}ecoupling \textbf{C}oefficient (MADC) to capture the exploration-exploitation tradeoff in MARL. 
+Compared to  the decoupling coefficient and its variants \citep{dann2021provably, agarwal2022model, zhong2022gec} proposed for the single-agent setting, 
+  MADC characterize the 
+hardness of exploration in MGs in terms of the discrepancy between the out-of-sample \textit{prediction error}  and the in-sample 
+\textit{training error} incurred by minimizing a discrepancy function $\ell$ on the historical data. 
+MADC is defined based on the intuition that 
+if a hypothesis attains a small training error on a well-explored dataset, it would also incur a small prediction error. 
+When the MADC of an MG instance  is small, 
+achieving a small training error ensures a small prediction error, and thus exploration is relatively easy.  We prove that MAMEX  achieves a   sublinear regret for learning NE/CCE/CE in classes with small MADCs, which includes multi-agent counterparts of models with low  Bellman eluder dimensions \citep{jin2021bellman, jin2022power, huang2021towards},  Bilinear Classes  \citep{du2021bilinear}, and models with low witness ranks \citep{sun2019model, huang2021towards}. 
+When specialized to specific members within these classes, MAMEX yields comparable regret upper bounds 
+to existing works.  
+
+% {\red CHECK GEC OR DC Similar to the generalized eluder coefficient (GEC) \citep{zhong2022gec} proposed for  the single-agent setting, such a  new complexity metric represents the gap between the \textit{prediction error} of a function-policy pair $(f,\pi)$ and the \textit{training error} incurred by minimizing the discrepancy function $\ell$ on the historical data. Intuitively, when the MADC is small, achieving a small training error ensures a small prediction error. 
+% Thus, we develop an algorithm that enables the sample-efficient learning of NE/CCE/CE with sublinear regret for function classes with a low MADC.}
+
+%Then for the function class with small MADC, we provide sample-efficient algorithm \textbf{M}ulti-\textbf{A}gent \textbf{I}mplicit \textbf{O}ptimism (MAMEX) for finding  NE/CCE/CE with sublinear regret. 
+
+% {\red REMOVE? Moreover, previous works for the general-sum MG under general function approximation either solve  constrained optimization problems within a data-dependent level set as the constraint \citep{wang2023breaking}  or require complex multi-objective optimization procedures \citep{foster2023complexity}.
+% Instead, our algorithm extends the Maximize-to-Explore algorithm \citep{liu2023objective} to the general-sum MG, which optimizes a regularized value function directly (Line~\ref{line:optimize policy} in Algorithm~\ref{alg:OES}) with an equilibrium solver,  thus being more amenable to practical implementations. 
+% However, as we mentioned earlier,  function approximation in   general-sum MG presents inherent challenges for extending the single-agent algorithm to the multi-agent setting. The non-uniqueness of optimal equilibria 
+%  for multiple agents makes it necessary to develop new techniques specifically tailored to address these challenges.  To overcome the difficulties brought by multi-agent general-sum MG, we use a policy-search style algorithm, which takes the policy $\pi$ as one of the inputs in the optimization objective (regularized value function). This policy-search approach can help us  deal with the challenges that arise from the non-uniqueness of optimal equilibria. %\nuoya{Add some explanations that why our approach works}
+% Concretely, our main contributions are summarized below.} 
+
+\vspace{5pt}
+{\noindent \bf Our Contributions.} In summary, our contributions are two-fold. 
+
+$\bullet$ First,  we provide a unified algorithmic framework named \textbf{M}ulti-\textbf{A}gent \textbf{M}aximize-to-\textbf{EX}plore (MAMEX) for both model-free and model-based MARL, which is sample-efficient in finding the NE/CCE/CE in general-sum MGs with small MADCs. 
+    Moreover, MAMEX leverages an equilibrium-solving oracle for normal-form games defined over a class of  joint policies for policy updates, and a 
+    single-objective optimization procedure that solves for the payoff functions of these normal-form games. 
+     To our best knowledge, the model-free version of  MAMEX is the first model-free algorithm for general-sum MGs that learns all three equilibria NE, CCE, and CE with sample efficiency.
+    %MAMEX avoids solving an optimization problem within a data-dependent sub-level set as constraints \citep{wang2023breaking} or complex multi-objective or minimax optimization \citep{foster2023complexity, chen2022unified}, thus is  more amenable to empirical implementation compared. %\nuoya{I modify the paragraph about the "single-objective"}  
+
+$\bullet$    Second, we introduce a complexity measure,  \textbf{M}ulti-\textbf{A}gent \textbf{D}ecoupling \textbf{C}oefficient (MADC), to quantify the hardness of exploration in a general-sum MG in the context of the function approximation. 
+    The class of MGs with  low MADCs  includes  a rich class of MG instances, 
+    such as multi-agent counterparts of models with low  Bellman eluder dimensions \citep{jin2021bellman, jin2022power,huang2021towards},  Bilinear Classes \citep{du2021bilinear}, and models with low witness ranks \citep{sun2019model, huang2021towards}. 
+    When specialized to specific  MG instances in these classes, we achieve comparable regret upper bounds to existing works.
+
+
+
+    %The MADC captures the gap between the out-of-sample prediction error and the in-sample training error, serving as an indicator of the learning difficulty of an MARL problem. 
+    %We provide a new complexity measure \textit{Multi-agent Decoupling Coefficient} to capture the complexity of a function class in general-sum MG.   This measure represents the gap between the out-of-sample prediction error and in-sample training error and describe the hardness of efficient learning in an environment.
+
+
+    %\item We consider several general function classes suitable for multi-agent reinforcement learning, including the multi-agent BE dimension and multi-agent Bilinear class. All of these function classes exhibit a low multi-agent decoupling coefficient, indicating favorable properties for efficient learning in MARL.
+%Building upon our algorithmic framework, we achieve comparable regret to existing works. %These results highlight the effectiveness of our approach in addressing the challenges of MARL and provide valuable insights for future research and applications.
+    
+    %We provide some general function classes for multi-agent reinforcement learning such as multi-agent BE dimension and multi-agent Bilinear class. Then we show all of these function classes have a small multi-agent decoupling coefficient. Based on our algorithm framework, we provide comparable regret results to the existing works.
+
+{\noindent \bf Related Works.} Our paper is closely related to the prior research on Markov Games and MARL with the function approximation. A comprehensive summary of the related literature is in \S \ref{appendix: related work}. 
+% \section{Related Work}
+% \vspace{5pt}\paragraph{Markov Games}
+%  Markov Game (MG) \citep{littman1994markov} is a popular model of multi-agent reinforcement learning, which generalizes the Markov decision process to multiple agents.
+% A series of recent works design the sample-efficient algorithm for two-agent zero-sum games \citep{wei2017online,zhang2020model,xie2020learning,bai2020near,bai2020provable,bai2021sample,zhao2021provably,huang2021towards,jin2022power, chen2022unified,chen2022almost}. 
+% For instance, \cite{bai2020provable} provide a sample-efficient algorithm in an episodic MG based on optimistic value iteration. \cite{xie2020learning,chen2022almost} 
+% mainly focus on zero-sum MGs with a linear structure. 
+% \cite{huang2021towards,jin2022power,chen2022unified} further consider the two-player zero-sum MGs under general function approximation, and provide algorithms with a sublinear regret. %{\red !!Cite \cite{huang2021towards}.}
+% Another line of research focuses on general-sum MGs with multiple players \citep{jin2020sample,liu2021sharp,tian2021online,jin2021v,song2021can,liu2022sample,daskalakis2022complexity,zhan2022decentralized,cui2023breaking,wang2023breaking}. Some of previous works \citep{liu2021sharp, tian2021online, liu2022sample} %consider the \textit{centralized} approach, in which a learning algorithm controls the policies of all the agents. Most of them 
+% consider learning all three equilibrium notions ---   NE, CCE, and CE --- and their regret or sample complexity results are exponential in the number of agents. 
+% To break this exponential curse, some existing works  propose decentralized algorithm for learning CCE or CE rather than NE \citep{jin2021v,daskalakis2022complexity,zhan2022decentralized,cui2023breaking,wang2023breaking}. %They provide \textit{decentralized} algorithms in which each agent observes her own reward and optimizes her own policy independently. 
+% %On the other hand, some negative results \citep{daskalakis2013complexity,babichenko2016query,rubinstein2017settling} show that computing NE is PPAD-complete 
+% %with exponential query complexity.
+
+% %In this paper, we introduce a key complexity measure MADC for both model-free and model-based MARL problems. We then provide a unified sample-efficient algorithmic framework MAMEX in learning NE/CCE/CE for RL problems with small MADC. 
+% %Our framework offers an effective solution without the need for the explicit construction of optimistic confidence sets \citep{jin2020sample,wang2023breaking}. This characteristic makes our algorithm more practical to implement.
+% %Moreover, our algorithm framework does not need to explicitly construct the optimistic confidence set like previous work \citep{jin2020sample,wang2023breaking}, thus being more amenable to implementation.
+% %We provide a sample-efficient centralized algorithm with general function approximation to learn the equilibria NE/CCE/CE, which evades the exponential sample complexity lower bound due to the particular structure of the function classes.
+
+% \vspace{5pt}\paragraph{MARL with Function Approximation}
+% There are many papers working on multi-player general-sum MGs with the function approximation \citep{zhan2022decentralized,ni2022representation,chen2022unified,wang2023breaking,cui2023breaking, foster2023complexity} that build upon previous works for function approximation in the single-agent setting \citep{jiang2017contextual,sun2019model,jin2020provably,wang2020reinforcement,dann2021provably,du2021bilinear, jin2021bellman,foster2021statistical,chen2022abc,agarwal2022model, zhong2022gec,liu2023objective}. 
+% In recent years, \cite{chen2022unified} and  \cite {foster2023complexity}  generalize the complexity measure Decision-Estimation Coefficient (DEC), and learn the equilibria in model-based general-sum MGs. %and provide the model-based algorithm to achieve sublinear regret.  
+% % Due to the model-based style, their result contains a logarithm term $\log(\cN_\cM(1/T))$, where $\cN_\cM(1/T)$ is the $1/T$-covering number of the model set $\cM.$
+% % Our model-free algorithm with the function approximation only have the term $\log(\max_{i \in [n]}\cN_{\cF^{(i)}}(1/T))$ with covering number for function classes. 
+% \cite{ni2022representation} provide both a model-based algorithm and a model-free algorithm for the low-rank MGs. Some previous works \citep{zhan2022decentralized,wang2023breaking,cui2023breaking}
+%  provide   model-free algorithms that learns CCE and CE with polynomial sample complexity. Compared to their works, this paper provides a unified algorithmic framework for both model-free and model-based MARL problems, which learns NE/CCE/CE  efficiently under general function approximation and provides comparable regret to existing works. %There is a concurrent independent work (\cite{foster2023complexity}) studying the multi-agent 
+
+% \section{Related Work}\label{appendix: related work}
+% \vspace{5pt}
+% \paragraph{Markov Games}
+%  Markov Game (MG) \citep{littman1994markov} is a popular model of multi-agent reinforcement learning, which generalizes the Markov decision process to multiple agents.
+% A series of recent works design the sample-efficient algorithm for two-agent zero-sum games \citep{wei2017online,zhang2020model,xie2020learning,bai2020near,bai2020provable,bai2021sample,zhao2021provably,huang2021towards,jin2022power, chen2022unified,chen2022almost}. 
+% For instance, \cite{bai2020provable} provide a sample-efficient algorithm in an episodic MG based on optimistic value iteration. \cite{xie2020learning,chen2022almost} 
+% mainly focus on zero-sum MGs with a linear structure. 
+% \cite{huang2021towards,jin2022power,chen2022unified} further consider the two-player zero-sum MGs under general function approximation, and provide algorithms with a sublinear regret. %{\red !!Cite \cite{huang2021towards}.}
+% Another line of research focuses on general-sum MGs with multiple players \citep{jin2020sample,liu2021sharp,tian2021online,jin2021v,song2021can,liu2022sample,daskalakis2022complexity,zhan2022decentralized,cui2023breaking,wang2023breaking}. Some of previous works \citep{liu2021sharp, tian2021online, liu2022sample} %consider the \textit{centralized} approach, in which a learning algorithm controls the policies of all the agents. Most of them 
+% consider learning all three equilibrium notions ---   NE, CCE, and CE --- and their regret or sample complexity results are exponential in the number of agents. 
+% To break this exponential curse, some existing works propose decentralized algorithms for learning CCE or CE rather than NE \citep{jin2021v,daskalakis2022complexity,zhan2022decentralized,cui2023breaking,wang2023breaking}. %They provide \textit{decentralized} algorithms in which each agent observes her own reward and optimizes her own policy independently. 
+% %On the other hand, some negative results \citep{daskalakis2013complexity,babichenko2016query,rubinstein2017settling} show that computing NE is PPAD-complete 
+% %with exponential query complexity.
+
+% %In this paper, we introduce a key complexity measure MADC for both model-free and model-based MARL problems. We then provide a unified sample-efficient algorithmic framework MAMEX in learning NE/CCE/CE for RL problems with small MADC. 
+% %Our framework offers an effective solution without the need for the explicit construction of optimistic confidence sets \citep{jin2020sample,wang2023breaking}. This characteristic makes our algorithm more practical to implement.
+% %Moreover, our algorithm framework does not need to explicitly construct the optimistic confidence set like previous work \citep{jin2020sample,wang2023breaking}, thus being more amenable to implementation.
+% %We provide a sample-efficient centralized algorithm with general function approximation to learn the equilibria NE/CCE/CE, which evades the exponential sample complexity lower bound due to the particular structure of the function classes.
+
+% \vspace{5pt}\paragraph{MARL with Function Approximation}
+% There are many papers working on multi-player general-sum MGs with the function approximation \citep{zhan2022decentralized,ni2022representation,chen2022unified,wang2023breaking,cui2023breaking, foster2023complexity} that build upon previous works for function approximation in the single-agent setting \citep{jiang2017contextual,sun2019model,jin2020provably,wang2020reinforcement,dann2021provably,du2021bilinear, jin2021bellman,foster2021statistical,chen2022abc,agarwal2022model, zhong2022gec,liu2023objective}. 
+% In recent years, 
+% \cite{xiong2022self} consider the multi-agent decoupling coefficient in the two-player zero-sum MGs, and provide the posterior sampling algorithm. However, unlike a zero-sum MG, a general-sum MG can have various equilibrium concepts, each of which aligns with a specific set of policies. Hence, their definition of the multi-agent decoupling coefficient cannot be extended to the general-sum setting. 
+% \cite{chen2022unified} and  \cite {foster2023complexity}  generalize the complexity measure Decision-Estimation Coefficient (DEC), and learn the equilibria in model-based general-sum MGs. %and provide the model-based algorithm to achieve sublinear regret.  
+% % Due to the model-based style, their result contains a logarithm term $\log(\cN_\cM(1/T))$, where $\cN_\cM(1/T)$ is the $1/T$-covering number of the model set $\cM.$
+% % Our model-free algorithm with the function approximation only have the term $\log(\max_{i \in [n]}\cN_{\cF^{(i)}}(1/T))$ with covering number for function classes. 
+% \cite{ni2022representation} provide both a model-based algorithm and a model-free algorithm for the low-rank MGs. Some previous works \citep{zhan2022decentralized,wang2023breaking,cui2023breaking}
+%  provide model-free algorithms that learn CCE and CE with polynomial sample complexity. Compared to their works, this paper provides a unified algorithmic framework for both model-free and model-based MARL problems, which learns NE/CCE/CE  efficiently under general function approximation and provides comparable regret to existing works. %There is a concurrent independent work (\cite{foster2023complexity}) studying the multi-agent 
+%  In particular, our work provides the first model-free algorithm for learning NE/CCE/CE of general-sum MGs in the context of the general function approximation.  
+ 
+ 
+
+
+

@@ -1,0 +1,132 @@
+\section{Background}
+%\subsection{Large Language Models}
+\paragraph{Large Language Models.} A language model $\pi\in\Delta_\mathcal{Y}^\mathcal{X}$ typically takes the prompt $x\in\mathcal{X}$ as input and outputs the response $y\in\mathcal{Y}$. Here, $\mathcal{X}$ and $\mathcal{Y}$ are finite spaces of prompts and responses, respectively. Given the prompt $x\in\mathcal{X}$, a discrete probability distribution $\pi(\cdot\mid x)\in\Delta_\mathcal{Y}$ is generated, where $\Delta_\mathcal{Y}$ is the set of discrete distributions over $\mathcal{Y}$. After pretraining and Supervised Fine-Tuning (SFT), preference alignment is employed to enhance the ability of the language model to follow instructions with human intentions.
+%Modern recipes for training LLMs consist of pre-training and post-training procedures, where during pre-training, LLMs learn to predict the next word on a huge and diverse dataset of text sequences in order to understand the underlying patterns and structures of natural language in a self-supervised manner. The post-training procedure aims to align better to end tasks and human preferences with two phases happening in order: Supervised Fine-Tuning (SFT) and human preference alignment. Here, SFT fine-tunes the pre-trained LLM with supervised learning on high-quality data to follow instructions on downstream tasks and obtain a model $\pi^{\text{SFT}}$. In the following of this paper, we focus mainly on preference alignment.
+
+%\subsection{Reward Modeling and Preference Optimization}
+\paragraph{Reinforcement Learning from Human Feedback (RLHF).}
+Standard RLHF frameworks consist of learning a reward model and then optimizing the LLM policy using the learned reward. 
+
+Specifically, a point-wise reward $r(x, y): \mathcal{X}\times\mathcal{Y}\rightarrow \mathcal{R}$ represents the Elo score \citep{elo1978rating} of the response $y$ given the prompt $x$. Then the preference distribution can be expressed by the Bradley-Terry model that distinguishes between the preferred response $y_w$ and the dispreferred response $y_l$ given prompt $x$, denoted as $y_w\succ y_l \mid x$, using the logistic function $\sigma$:
+\#\label{bt_model}
+p(y_w\succ y_l \mid x) &:= \EE_{h}\bigl[\1(h \text{ prefers } y_w \text{ over } y_l \text{ given } x)\bigr] \notag\\
+&\,= \sigma\bigl(r(x, y_w) - r(x, y_l)\bigr) = \frac{\exp\bigl(r(x, y_w)\bigr)}{\exp\bigl(r(x, y_w)\bigr) + \exp\bigl(r(x, y_l)\bigr)},
+\#
+where $h$ denotes the human rater and the expectation is over $h$ to account for the randomness of the choices of human raters we ask for their preference. When provided a static dataset of $N$ comparisons $\mathcal{D}=\{x_i, y_{w,i}, y_{l,i}\}_{i=1}^N$, the parameterized reward model can be learned by minimizing the following negative log-likelihood loss:
+\#\label{lr_loss}
+\mathcal{L}_{\text{lr}}(r; \mathcal{D}) = -\EE_{(x, y_w, y_l)\sim\mathcal{D}}\bigl[\log\sigma\bigl(r(x, y_w) - r(x, y_l)\bigr)\bigr].
+\#
+
+Using the learned reward, the LLM policy $\pi\in\Delta_\mathcal{Y}^\mathcal{X}$ is optimized with reinforcement learning (RL) to maximize the expected reward while maintaining a small deviation from some base reference policy $\pi_{\text{ref}}$, i.e., maximizing the following objective
+\#\label{rlhf_kl}
+\mathcal{J}(\pi) = \EE_{x\sim\mathcal{D}, y\sim\pi(\cdot\mid x)}\bigl[r(x, y)\bigr] - \beta\mathbb{D}_{\text{KL}}(\pi \,|| \,\pi_{\text{ref}}),
+\#
+where $\beta$ is a hyperparameter and $\mathbb{D}_{\text{KL}}(\pi \,|| \,\pi_{\text{ref}}):=\EE_{x\sim\mathcal{D}}[\text{KL}(\pi(\cdot \mid x) \,||\, \pi_{\text{ref}}(\cdot \mid x))]$ is the expected Kullback-Leibler (KL) divergence. An ideal $\pi_{\text{ref}}$ is the policy that helps mitigate the distribution shift issue \citep{rafailov2024direct,guo2024direct} between the true preference distribution and the policy $\pi$ during the off-policy RL training. Since we only have access to the dataset $\mathcal{D}$ sampled from the unavailable true preference distribution, $\pi_{\text{ref}}$ can be obtained by fine-tuning on the preferred responses in $\mathcal{D}$ or simply setting $\pi_{\text{ref}}=\pi^{\text{SFT}}$ and performing RLHF based on the SFT model.
+
+\paragraph{Direct Alignment from Preference.} With the motivation to get rid of a separate reward model, which is computationally costly to train, recent works \citep{rafailov2024direct,azar2023general,zhao2023slic,tunstall2023zephyr,ethayarajh2024kto} derived the preference loss as a function of the policy by changing of variables. Among them, DPO \citep{rafailov2024direct} shows that when the BT model in \eqref{bt_model} can perfectly fit the preference, the global optimizers of the RLHF objective in \eqref{rlhf_kl} and the following loss are equivalent:
+\$
+\mathcal{L}_{\text{DPO}}(\pi;\mathcal{D}) = -\EE_{(x, y_w, y_l)\sim\mathcal{D}}\biggl[\log\sigma\biggl(\beta\log\frac{\pi(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)} - \beta\log\frac{\pi(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\biggr)\biggr].
+\$
+
+\section{Self-Exploring Language Models}
+\subsection{RM-Free Objective for Active Exploration}
+\label{sec_der}
+In this section, we present several modifications to the optimistically biased objective \eqref{eq_intro} motivated in the introduction. Then we derive an RM-free objective for the LLM policy and analyze how active exploration works by examining its gradient.
+
+First, we consider the equivalence of \eqref{eq_intro}: $\max_r-\mathcal{L}_{\text{lr}}(r; \mathcal{D}) + \alpha\max_\pi\EE_{y\sim\pi}[r(x, y)]$, where the inner $\pi$ is deterministic when optimal. To account for the change of $\pi$ relative to the reference policy $\pi_{\text{ref}}$, we introduce two modifications: (1) replacing the optimistic bias term $\max_\pi\EE_{y\sim\pi}[r(x, y)]$ with $\max_\pi\EE_{y\sim\pi, y'\sim\pi_{\text{ref}}}[r(x, y)-r(x, y')]$, and (2) incorporating a KL-divergence loss term between $\pi$ and $\pi_{\text{ref}}$. These changes ensure that the resulting optimistic RM elicits responses with high potential unknown to the reference policy $\pi_{\text{ref}}$ while minimizing the deviation between $\pi$ and $\pi_{\text{ref}}$.
+
+Formally, for the reward $r$, the bilevel optimization problem with optimism is formulated as:
+\#\label{our_obj}
+\max_r  -\mathcal{L}_{\text{lr}}(r; \mathcal{D}_t) +\alpha\max_\pi\Biggl(\underbrace{\EE_{\substack{x\sim\mathcal{D}_t, y\sim\pi(\cdot\mid x)\\ y'\sim\pi_{\text{ref}}(\cdot\mid x)}}\Bigl[r(x, y) - r(x, y')\Bigr] - \beta\mathbb{D}_{\text{KL}}(\pi \,|| \,\pi_{\text{ref}})}_{\mathcal{F}(\pi; r)}\Biggr),
+\#
+where $\mathcal{D}_t=\{x_i, y_{w,i}^t, y_{l,i}^t\}_{i=1}^N$ is the associated dataset at iteration $t$ and $\mathcal{L}_{\text{lr}}$ is the logistic regression loss defined in \eqref{lr_loss}. The nested optimization in \eqref{our_obj} can be handled by first solving the inner optimization $\mathcal{F}(\pi; r)$ to obtain $\pi_r$ that is optimal under $r$. The solution is as follows and we defer all the derivations in this section to Appendix \ref{derivation_1}.
+\$
+\pi_r(y\mid x) := \argmax_\pi\mathcal{F}(\pi; r) = \frac{1}{Z(x)}\pi_{\text{ref}}(y\mid x)\exp\bigl(r(x, y) / \beta\bigr), 
+\$
+where the partition function $Z(x) = \sum_y\pi_{\text{ref}}(y| x)\exp(r(x, y)/\beta)$. By substituting $\pi=\pi_r$ into $\mathcal{F}(\pi; r)$, we can rewrite the bilevel objective in \eqref{our_obj} as a single-level one: \$\max_r -\mathcal{L}_{\text{lr}}(r; \mathcal{D}_t) + \alpha\mathcal{F}(\pi_r; r).\$
+Following the implicit reward formulation in DPO, we reparameterize the reward function with $\theta\in\Theta$ as $\hat{r}_\theta(x, y)=\beta(\log\pi_\theta(y\mid x) - \log\pi_{\text{ref}}(y\mid x))$, which is the optimal solution of \eqref{rlhf_kl} and can express \textit{all} reward classes consistent with the BT model as proved in \citep{rafailov2024direct}. With the above change of variable, we obtain the RM-free objective for direct preference alignment with optimism:
+\#\label{final_obj}
+\max_{\pi_\theta} -\mathcal{L}_{\text{DPO}}(\pi_\theta; \mathcal{D}_t) - \alpha\beta\EE_{x\sim\mathcal{D}, y\sim\pi_{\text{ref}}(\cdot\mid x)}\bigl[\log\pi_\theta(y\mid x)\bigr].
+\#
+We now analyze how this new objective encourages active exploration. Specifically, we derive the gradient of \eqref{final_obj} with respect to $\theta$ as
+\#\label{eq_grad}
+&\underbrace{\beta\EE_{(x, y_w, y_l)\sim\mathcal{D}_t}\Bigl[\sigma\bigl(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)\bigr)\bigl(\nabla_\theta\log\pi_\theta(y_w\mid x) - \nabla_\theta\log\pi_\theta(y_l\mid x)\bigr)\Bigr]}_{-\nabla_\theta\mathcal{L}_{\text{DPO}}(\pi_\theta; \mathcal{D}_t)} \notag\\
+&\qquad\qquad\qquad\qquad\qquad\qquad - \alpha\beta\EE_{x\sim\mathcal{D}, y\sim\pi_\theta(\cdot\mid x)}\bigl[\exp\bigl(-\hat{r}_\theta(x, y)/\beta\bigr)\nabla_\theta\log\pi_\theta(y\mid x)\bigr].
+\#
+We note that the second line, corresponding to the gradient of the optimism term, decreases the log-likelihood of response $y$ generated by $\pi_\theta$ that has a high value of $\exp(-\hat{r}_\theta(x, y)/\beta)$. Therefore, the added optimism term biases the gradient toward parameter regions that can elicit responses $y$ with high implicit reward $\hat{r}_\theta$, consistent with our intuition outlined in Figure \ref{urm_illu}.
+
+This also explains why $\EE_{\pi_{\text{ref}}}[\log\pi_\theta]$ is minimized in our objective \eqref{final_obj}, which is equivalent to maximizing the KL divergence between $\pi_{\text{ref}}$ and $\pi_\theta$, while the reverse KL in the policy optimization objective \eqref{rlhf_kl} is minimized. For the DPO gradient $\nabla_\theta\mathcal{L}_{\text{DPO}}(\pi_\theta; \mathcal{D}_t)$, the degree of deviation of policy $\pi_\theta$ from $\pi_{\text{ref}}$ only affects the preference estimated with $\hat{r}_\theta$. In other words, $\sigma(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w))$ is a scalar value and the policy deviation only determines the \textit{step size} of the policy gradient, instead of its \textit{direction}. On the other hand, our added exploration term directly controls the direction of the gradient toward potentially more rewarding areas while still fitting the preference data in $\mathcal{D}_t$. As more feedback data is collected iteratively, deviating from the unbiasedly fitted model incurs a higher DPO loss, which ultimately dominates our objective at convergence. This mechanism ensures that the resulting LLM effectively balances between exploring novel responses and exploiting previously observed ones, leading to a more accurate and aligned model.
+
+\subsection{Algorithm}
+\label{sec_algo}
+With the optimistically biased objective derived above, the language model can actively generate OOD responses worth exploring. Human or AI feedback follows to reduce the uncertainty in these regions. These two steps are executed iteratively to get a more and more aligned model. 
+
+In practice, we split the offline preference dataset into three portions with equal sizes, one for each iteration. Besides, we use AI rankers, such as external RMs, to provide feedback on the model-generated response and the original chosen, rejected responses. The complete pseudocode of our algorithm, named \textit{Self-Exploring Language Models} (SELM), is outlined in Algorithm \ref{alg_se}.
+\begin{algorithm}[H]
+\caption{Self-Exploring Language Models (SELM)}
+\begin{algorithmic}[1]\label{alg_se}
+\REQUIRE Reference model $\pi_{\text{ref}}$, preference dataset $\mathcal{D}$, online iterations $T$, optimism coefficient $\alpha$.
+\FOR{iteration $t = 1, 2, \ldots, T$}
+\STATE Set $\mathcal{D}_{t}$ as the $t$-th portion of $\mathcal{D}$ and generate $y\sim\pi_{\text{ref}}(\cdot\mid x)$ for each prompt $x$ in $\mathcal{D}_t$.
+\STATE Rank $\{y, y_w, y_l\}$ and update $\mathcal{D}_t$ to contain the best (chosen) and worst (rejected) responses.
+\STATE Train the LLM $\pi_{\theta_t} = \argmax_{\pi_\theta} \{-\mathcal{L}_{\text{DPO}}(\pi_\theta; \mathcal{D}_t) - \alpha \EE_{x\sim\mathcal{D}_t}[\log\pi_{\theta}(y \mid x)]\}$, let $\pi_{\text{ref}}=\pi_{\theta_t}$.
+\ENDFOR 
+\end{algorithmic}
+\end{algorithm}
+  
+\section{Analysis}
+\label{analysis}
+\subsection{Self-Exploration Reduces Indiscriminate Favor of Unseen Extrapolations}
+It has been observed recently \citep{rafailov2024r,pal2024smaug,xu2024dpo} that DPO decreases the likelihood of responses generated by the reference policy. It is because for any prompt $x$, at convergence when $\pi_\theta \neq \pi_{\text{ref}}$, it holds that
+\$\EE_{y\sim\pi_{\text{ref}}}\bigl[\hat{r}_\theta(x, y)/\beta\bigr] = \EE_{y\sim\pi_{\text{ref}}}\bigl[\log\pi_\theta(y\mid x) - \log\pi_{\text{ref}}(y\mid x)\bigr] = -\text{KL}\bigl(\pi_{\text{ref}}(\cdot\mid x) \,||\, \pi_\theta(\cdot\mid x)\bigr) < 0,\$
+while at the beginning of training when $\pi_\theta = \pi_{\text{ref}}$, the above terms are zero. Thus, the expected implicit reward $\hat{r}_\theta$ as well as the likelihood of $\pi_\theta$ will decrease on the reference model's responses. 
+This indicates that DPO stimulates a biased distribution favoring unseen extrapolated responses. In the online iterative setting that we consider, the LLM policy generates responses and receives preference feedback alternately, where biasing towards OOD regions may sometimes help discover outstanding novel responses. However, DPO \textit{indiscriminately} favors unseen extrapolations and \textit{passively} explores based purely on the randomness inherent in sampling from the LLM. As a consequence, the vast space of natural language makes it almost impossible to exhaustively explore all the possible responses and identify those that most effectively benefit alignment.
+
+Next, we demonstrate that SELM mitigates this issue by performing guided exploration. Specifically, consider the proposed self-exploration objective in \eqref{final_obj}, which, in addition to the standard DPO loss, also minimizes $\EE_{x, y\sim\pi_{\text{ref}}}[\log\pi_\theta(y\mid x)]$. We now investigate how the probability distribution changes with this term incorporated.
+\begin{theorem}
+\label{thm}
+For any $\rho\in\Theta$ in the policy parameter space, let $\hat{r}_\rho(x, y) = \beta(\log\pi_\rho(y\mid x) - \log\pi_{\text{ref}}(y\mid x))$ be the reparameterized implicit reward. Denote $\pi^{\min}_\rho$ as the policy that minimizes the expected implicit reward under the KL constraint, i.e.,
+\#\label{eq_pi_rho}
+\pi^{\min}_\rho(\cdot\mid x) := \argmin_\pi\EE_{x, y\sim\pi(\cdot\mid x)}\bigl[\hat{r}_\rho(x, y)\bigr] + \beta\mathbb{D}_{\text{KL}}(\pi \,|| \,\pi_\rho).
+\#
+Then minimizing $\EE_{x, y\sim\pi_{\text{ref}}}[\log\pi_\theta(y| x)]$ decreases the likelihood of responses sampled from $\pi^{\min}_\rho$:
+\$
+\min_{\pi_\theta}\EE_{x, y\sim\pi_{\text{ref}}(\cdot\mid x)}\bigl[\log\pi_\theta(y\mid x)\bigr] = \min_{\pi_\theta}\EE_{x,y\sim\pi^{\min}_\rho(\cdot\mid x)}\bigl[\log\pi_\theta(y\mid x)\bigr].
+\$
+\end{theorem}
+
+%\begin{proof}
+%See Appendix \ref{proof_indis} for a detailed proof.
+%\end{proof}
+
+The proofs for theorems in this section can be found in Appendix \ref{proof_indis} and \ref{proof_thm}. The above theorem states that maximizing the divergence between $\pi_\theta$ and $\pi_{\text{ref}}$ is essentially reducing the probability of generating responses with low implicit rewards reparameterized by any policy parameter $\rho$ during training. In other words, the LLM policy not only exploits the existing preference data but also learns to avoid generating the text $y$ that is assigned a low reward value. This process occurs in every iteration with updated reference models. Consequently, responses with high potential rewards are selectively preferred and many commonplace responses receive a small probability mass, thus mitigating the indiscriminate favoring of unseen responses and improving the exploration efficiency. In the next section, we will formally prove that the self-exploration mechanism is sample-efficient.
+
+\subsection{Self-Exploration is Provably Sample-Efficient}
+Following the proof technique of \cite{xie2024exploratory}, we provide the sample efficiency of the self-exploration mechanism by establishing a sublinear cumulative regret. Specifically, the cumulative regret $\mathcal{R}(T)$ up to $T$ iterations is defined as the cumulative performance discrepancy between the learned policy $\pi_t$ at iteration $t$ and the optimal policy $\pi^*$ over the run of the algorithm:
+\$
+\mathcal{R}(T) & = \sum_{t = 1}^T [\mathcal{J}(\pi^*) - \mathcal{J}(\pi_t)].
+\$
+The key idea is a reduction technique from \cite{xie2024exploratory}, which connects the sample complexity of SELM to that of existing RL algorithms \citep{zhong2022gec, liu2024maximize}. It is worth noting that the theoretical version of the self-exploration mechanism (Algorithm~\ref{alg_se_theory}) is a bit different from the practical one used in the numerical experiments and is closer to the proposed algorithm in \cite{xie2024exploratory}.
+%, which are not tailored to RLHF but enjoy strong theoretical guarantees. 
+\begin{assumption}[Realizable Policy Class with Regularity Condition] \label{assumption:policy:class}
+    We assume access to a policy class $\Pi$ containing the optimal policy $\pi^*$. Moreover, we assume that
+    \$
+    \left| \log \frac{\pi(y \mid x)}{\pi_{\mathrm{ref}}(y \mid x)} \right| \le R_{\max}.
+    \$
+    for any $\pi \in \Pi$ and prompt-response pair $(x, y)$.
+\end{assumption}
+
+Assumption \ref{assumption:policy:class} stipulates that the policy class $\Pi$ is sufficiently comprehensive to include the optimal policy. Additionally, it imposes a bounded condition on $\log (\pi/\pi_{\mathrm{ref}})$, which has been identified as the implicit reward function for DPO \citep{rafailov2024direct}.
+
+\begin{theorem}\label{thm:regret}
+Under Assumption~\ref{assumption:policy:class}, let $\eta = \sqrt{T d_{\mathrm{PGEC}}/(\exp(4R_{\max}) \log(|\Pi|/\delta)) }$, $\alpha = 2/(\eta \exp(4R_{\max}))$, and $\delta \in (0, 1)$. Then with probability at least $1 - \delta$, we have
+    \$
+    \mathcal{R}(T) &\lesssim \sqrt{d_{\mathrm{PGEC}} \cdot \exp(2R_{\max}) \cdot T \cdot \log (|\Pi|/\delta)},
+    \$
+where $\lesssim$ omits absolute constants, and $d_{\mathrm{PGEC}}$ is a preference-based version of Generalized Eluder Coefficient \citep[GEC;][]{zhong2022gec} defined in Appendix~\ref{def:pgec} capturing the complexity of learning problem. For log-linear policy class $\Pi = \{\pi_\theta: \pi_\theta(y \given x) \propto \exp(\la \phi(x, y), \theta\ra/\beta)\}$ with $d$-dimensional feature $\phi$, it holds that $d_{\mathrm{PGEC}} \le \tilde{O}(d)$. 
+\end{theorem}
+%\begin{proof}
+%See Appendix \ref{proof_thm} for a detailed proof.
+%\end{proof}
+
+The proof technique is from \cite{xie2024exploratory}, which connects RLHF with RL and allows us to use the preference-based version of GEC \citep{zhong2022gec,liu2024maximize} as the complexity measure to characterize the cumulative regret $\cR(T)$. We restate the proof technique from \cite{xie2024exploratory} for completeness. We emphasize that it is not a novel contribution of the present work. Since the cumulative regret is sublinear in the number of iterations $T$, the above theorem indicates that the policy $\pi_t$ converges to the optimal $\pi^*$ within sufficient iterations. Moreover, by the standard online-to-batch argument, Theorem~\ref{thm:regret} shows that SELM is capable of finding an $\varepsilon$-optimal policy with a sample complexity of $\tilde{O}(1/\varepsilon^2)$. This highlights the sample efficiency of SELM from the theoretical perspective. 
